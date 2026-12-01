@@ -12,6 +12,10 @@ stages:
       hash: md5
       md5: ea63f708d164075069aaf521995574dc
       size: 100839
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
     - path: src/eligo/reconcile.py
       hash: md5
       md5: 6835cdc8100a7eb89362de65d5b636a2
@@ -42,6 +46,10 @@ stages:
       hash: md5
       md5: 68e38d918ca4f40d53e8f261893528bd
       size: 1006
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
     - path: src/eligo/flatten.py
       hash: md5
       md5: 6ad16b98e75c941f152697c67e8f8e57
@@ -58,7 +66,7 @@ stages:
       nfiles: 5
     - path: reports/flatten_stats.json
       hash: md5
-      md5: d22d386b99b71640e021b3fd9b136561
+      md5: 85c995f71b20e26a4b99ceb3201e8abf
       size: 1092
   audit:
     cmd: python src/eligo/audit_flatten.py
@@ -70,7 +78,7 @@ stages:
       nfiles: 5
     - path: reports/flatten_stats.json
       hash: md5
-      md5: d22d386b99b71640e021b3fd9b136561
+      md5: 85c995f71b20e26a4b99ceb3201e8abf
       size: 1092
     - path: reports/manifest.json
       hash: md5
@@ -80,6 +88,10 @@ stages:
       hash: md5
       md5: b37697698458eb529bbab97149860a7e
       size: 7445
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
     - path: src/eligo/flatten.py
       hash: md5
       md5: 6ad16b98e75c941f152697c67e8f8e57
@@ -109,6 +121,10 @@ stages:
       hash: md5
       md5: d3e3ceaec4549817b225680e192d206c
       size: 7699
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
     params:
       params.yaml:
         paths.docs: docs
@@ -121,3 +137,29 @@ stages:
       hash: md5
       md5: aeec0e529f1fb474418764df9a3a867b
       size: 2438
+  acquire:
+    cmd: python src/eligo/acquire.py
+    deps:
+    - path: src/eligo/acquire.py
+      hash: md5
+      md5: 004488acade00402128a1c228d599f8a
+      size: 7013
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
+    params:
+      params.yaml:
+        ctgov.base_url: https://clinicaltrials.gov/api/v2
+        ctgov.max_pages:
+        ctgov.page_size: 1000
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 8c9d51eb23525e72fa2b721ae7eaef78.dir
+      size: 10640562631
+      nfiles: 616
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
