@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Eligo ---
+# Data lives in DVC + S3, never in Git. Keep only DVC pointer files.
+/data/*
+!/data/*.dvc
+
+# Local database files
+*.duckdb
+*.duckdb.wal
+
+# macOS
+.DS_Store
