@@ -81,6 +81,9 @@ def main():
     no_lines = one("SELECT count(*) FROM trials t WHERE has_criteria AND NOT EXISTS "
                    "(SELECT 1 FROM criteria_lines c WHERE c.nct_id = t.nct_id)")
     check("criteria_trials_have_lines", no_lines == 0, trials_without_lines=no_lines)
+    bad_sections = rows("SELECT section, count(*) FROM criteria_lines "
+                        "WHERE section NOT IN ('inclusion', 'exclusion', 'none') GROUP BY 1")
+    check("section_values_valid", not bad_sections, unexpected=bad_sections)
     check("lossless_split", stats["lossless_failures"] == 0,
           failures=stats["lossless_failures"], examples=stats["lossless_failure_examples"])
 
@@ -101,6 +104,9 @@ def main():
         "trials_with_criteria_but_no_heading": one(
             "SELECT count(DISTINCT nct_id) FROM criteria_lines WHERE nct_id NOT IN "
             "(SELECT nct_id FROM criteria_lines WHERE kind = 'heading')"),
+        "heading_qualifiers_top": dist(
+            "SELECT section_qualifier, count(*) FROM criteria_lines WHERE kind = 'heading' "
+            "AND section_qualifier IS NOT NULL GROUP BY 1 ORDER BY 2 DESC LIMIT 15"),    
         "lines_with_backslash": one("SELECT count(*) FROM criteria_lines WHERE contains(raw_text, '\\')"),
         "trials_with_mesh_condition": one(
             "SELECT count(DISTINCT nct_id) FROM mesh WHERE relation = 'condition'"),

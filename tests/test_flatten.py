@@ -70,3 +70,36 @@ def test_extract_study_skips_contacts_and_flags_unbounded_age():
     assert [m["relation"] for m in mesh] == ["condition", "ancestor"]
     assert sites[0]["lat"] == 1.0 and "contacts" not in sites[0]
     assert "A Person" not in str((trial, sites)) and "B Person" not in str((trial, sites))
+
+def test_heading_variants_from_real_data():
+    from eligo.flatten import heading_info
+    # Real heading spellings found in snapshot 20261201T0531Z (see reports/audit_flatten.md)
+    assert heading_info("İnclusion Criteria:") == ("inclusion", None)        # NCT07060235
+    assert heading_info("inclusıon criteria") == ("inclusion", None)
+    assert heading_info("* INCLUSION CRITERIA:") == ("inclusion", None)
+    assert heading_info("-INCLUSION CRITERIA:") == ("inclusion", None)
+    assert heading_info("2. Exclusion Criteria:") == ("exclusion", None)
+    assert heading_info("Inclusion Criteria\uff1a") == ("inclusion", None)    # full-width colon
+    assert heading_info("\\*\\*Exclusion Criteria:\\*\\*") == ("exclusion", None)
+    assert heading_info("Main Inclusion Criteria:") == ("inclusion", "main")
+    assert heading_info("Caregiver Inclusion Criteria:") == ("inclusion", "caregiver")
+    assert heading_info("Inclusion Criteria for patients:") == ("inclusion", "for patients")
+
+
+def test_criteria_sentences_are_not_headings():
+    from eligo.flatten import heading_info
+    assert heading_info("* Exclusion of pregnancy") is None
+    assert heading_info("Inclusion criteria include adults aged 18 to 65") is None
+    assert heading_info("* Patients meeting all inclusion criteria will be enrolled") is None
+
+def test_non_inclusion_means_exclusion_and_no_criteria_is_a_statement():
+    from eligo.flatten import heading_info
+    # Real examples from snapshot 20261201T0531Z
+    assert heading_info("Non inclusion criteria:") == ("exclusion", "non-inclusion")   # NCT05893030
+    assert heading_info("Non-inclusion Criteria:") == ("exclusion", "non-inclusion")
+    assert heading_info("NON-INCLUSION CRITERIA") == ("exclusion", "non-inclusion")
+    assert heading_info("* Non inclusion criteria") == ("exclusion", "non-inclusion")  # NCT04888130
+    assert heading_info("Criteria for non-inclusion") == ("exclusion", "non-inclusion")
+    assert heading_info("No exclusion criteria") == ("exclusion", "none_declared")    # NCT06610045
+    assert heading_info("* no exclusion criteria") == ("exclusion", "none_declared")  # NCT06301581
+    assert heading_info("* Meeting any non-inclusion criterion") is None

@@ -16,6 +16,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -26,9 +27,12 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 AGE_UNITS = {"year": 1.0, "month": 1 / 12, "week": 7 / 365.25, "day": 1 / 365.25,
              "hour": 1 / 8766, "minute": 1 / 525960}
 AGE_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s+([A-Za-z]+?)s?\s*$")
-HEADING_RE = re.compile(r"(?i)^\s*(key\s+)?(inclusion|exclusion)(\s+criteria)?\s*:?\s*$")
+HEADING_RE = re.compile(
+    r"^(?P<pre>[a-z][a-z /&,()-]{0,40}?\s+)?(?P<sec>inclusion|exclusion)"
+    r"(?P<crit>\s+criteria)?(?P<post>\s+(?:for|in|of)\s+[a-z][a-z /&,()-]{0,40}?)?\s*:?\s*$")
 ESCAPE_RE = re.compile(r"\\([^\w\s])")          # markdown escapes such as \> \< \[ \&
 MARKER_RE = re.compile(r"^\s*(?:[*\-\u2022\u25cf\u25aa]|\(?\d+[.)])\s+")
+HEAD_MARKER_RE = re.compile(r"^\s*(?:[*\-\u2022\u25cf\u25aa]+\s*|\(?\d+[.)]\s+)")
 
 
 def parse_age(raw):
@@ -44,11 +48,50 @@ def parse_age(raw):
     return round(float(m.group(1)) * AGE_UNITS[unit], 4), unit
 
 
+def normalize_heading(line):
+    """Fold a possible heading to plain lowercase ASCII-like text: undo markdown
+    escapes and bold, drop a leading bullet or number, NFKC (full-width colon -> ':'),
+    and map Turkish dotted/dotless i to plain i."""
+    t = ESCAPE_RE.sub(r"\1", line).replace("**", "")
+    t = HEAD_MARKER_RE.sub("", t)
+    t = unicodedata.normalize("NFKC", t).replace("\u0130", "I").replace("\u0131", "i")
+    t = t.lower().replace("\u0307", "")
+    return t.strip()
+
+
+NON_INCLUSION_RE = re.compile(r"\bnon[\s-]*inclusion\b")
+CRITERIA_FOR_RE = re.compile(r"^criteria\s+(?:for|of)\s+(inclusion|exclusion)\b")
+
+
+def heading_info(line):
+    """Return (section, qualifier) if the line is an inclusion/exclusion heading, else None.
+    'Caregiver Inclusion Criteria:'  -> ('inclusion', 'caregiver')
+    'Non-inclusion criteria:'        -> ('exclusion', 'non-inclusion')   (French usage)
+    'No exclusion criteria'          -> ('exclusion', 'none_declared')   (a statement)"""
+    t = normalize_heading(line)
+    if len(t) > 80:
+        return None
+    non_inclusion = bool(NON_INCLUSION_RE.search(t))
+    t = NON_INCLUSION_RE.sub("exclusion", t)
+    t = CRITERIA_FOR_RE.sub(r"\1 criteria", t)
+    m = HEADING_RE.match(t)
+    if not m:
+        return None
+    if not m.group("crit") and (m.group("pre") or m.group("post")):
+        return None  # "Exclusion of pregnancy" is a criterion, not a heading
+    pre = (m.group("pre") or "").strip()
+    if pre == "no":
+        return m.group("sec"), "none_declared"
+    qual = " ".join(x for x in (pre, (m.group("post") or "").strip()) if x)
+    if non_inclusion:
+        qual = " ".join(x for x in ("non-inclusion", qual) if x)
+    return m.group("sec"), qual or None
+
 def line_kind(line):
     t = line.strip()
     if not t:
         return "blank"
-    if HEADING_RE.match(t):
+    if heading_info(line):
         return "heading"
     if re.match(r"^\*\s", t):
         return "nested_star" if line[:1] in (" ", "\t") else "star"
@@ -67,16 +110,17 @@ def clean_line(line):
 def split_criteria(nct_id, text):
     """Every line becomes a row, blanks included, so joining raw_text with '\\n'
     reproduces the original text exactly (the lossless check)."""
-    rows, section, parent = [], "none", None
+    rows, section, qualifier, parent = [], "none", None, None
     for i, line in enumerate(text.split("\n"), start=1):
         kind = line_kind(line)
         if kind == "heading":
-            section = HEADING_RE.match(line.strip()).group(2).lower()
+            section, qualifier = heading_info(line)
             parent = None
         elif kind in ("star", "numbered", "other_bullet", "plain_text"):
             parent = i
         rows.append({
-            "nct_id": nct_id, "line_no": i, "section": section, "kind": kind,
+            "nct_id": nct_id, "line_no": i, "section": section,
+            "section_qualifier": qualifier, "kind": kind,
             "depth": 1 if kind == "nested_star" else 0,
             "parent_line_no": parent if kind == "nested_star" else None,
             "raw_text": line,
@@ -156,7 +200,8 @@ def schemas():
                              ("source_index", i)]),
         "conditions": pa.schema([("nct_id", s), ("position", i), ("condition", s)]),
         "mesh": pa.schema([("nct_id", s), ("mesh_id", s), ("term", s), ("relation", s)]),
-        "criteria_lines": pa.schema([("nct_id", s), ("line_no", i), ("section", s), ("kind", s),
+        "criteria_lines": pa.schema([("nct_id", s), ("line_no", i), ("section", s),
+                                     ("section_qualifier", s), ("kind", s),
                                      ("depth", i), ("parent_line_no", i), ("raw_text", s),
                                      ("clean_text", s)]),
         "sites": pa.schema([("nct_id", s), ("position", i), ("facility", s), ("city", s),
