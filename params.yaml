@@ -18,4 +18,4 @@ paths:
   reports: reports
 
 reconcile:
-  tolerance: null        # not chosen yet: team decision
+  tolerance: 0.0         # counts captured in the same run; any gap must be explained
