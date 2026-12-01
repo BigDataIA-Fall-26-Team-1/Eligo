@@ -1,0 +1,28 @@
+{
+  "snapshot_id": "FIXTURE",
+  "source_snapshot": "20261201T0531Z",
+  "complete": true,
+  "pages": 1,
+  "studies_per_page": [
+    7
+  ],
+  "studies_total": 7,
+  "studies_unique_nct_ids": 7,
+  "duplicate_nct_ids": 0,
+  "missing_nct_ids": 0,
+  "total_count_first_page": 7,
+  "stats_total_studies": 7,
+  "bytes_total": 87930,
+  "files": [
+    {
+      "name": "page_0001.json",
+      "bytes": 87911,
+      "sha256": "883ef077355b7ea1682c31a23161084b1cf7399f0b525b87bb5fa7b7ac7c4a9f"
+    },
+    {
+      "name": "stats_size.json",
+      "bytes": 19,
+      "sha256": "51990ca3b1eab42d3b0fa55ab7bdb739f4296c36bbf9a0331adecb2d4d2e584e"
+    }
+  ]
+}

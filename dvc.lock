@@ -1,0 +1,123 @@
+schema: '2.0'
+stages:
+  reconcile:
+    cmd: python src/eligo/reconcile.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 8c9d51eb23525e72fa2b721ae7eaef78.dir
+      size: 10640562631
+      nfiles: 616
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: src/eligo/reconcile.py
+      hash: md5
+      md5: 0399692ea42022d2706b8c76e81aaad8
+      size: 3248
+    params:
+      params.yaml:
+        paths.raw: data/raw
+        paths.reports: reports
+        reconcile.tolerance: 0.0
+    outs:
+    - path: reports/reconcile.json
+      hash: md5
+      md5: 68e38d918ca4f40d53e8f261893528bd
+      size: 1006
+  flatten:
+    cmd: python src/eligo/flatten.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 8c9d51eb23525e72fa2b721ae7eaef78.dir
+      size: 10640562631
+      nfiles: 616
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: reports/reconcile.json
+      hash: md5
+      md5: 68e38d918ca4f40d53e8f261893528bd
+      size: 1006
+    - path: src/eligo/flatten.py
+      hash: md5
+      md5: 26ba0f298612eec3f72217cc75e0c3dd
+      size: 12226
+    params:
+      params.yaml:
+        paths.flat: data/flat
+        paths.raw: data/raw
+    outs:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
+    - path: reports/flatten_stats.json
+      hash: md5
+      md5: db1dcda3ae7d6f76d8bd6526a64cec42
+      size: 1092
+  audit:
+    cmd: python src/eligo/audit_flatten.py
+    deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
+    - path: reports/flatten_stats.json
+      hash: md5
+      md5: db1dcda3ae7d6f76d8bd6526a64cec42
+      size: 1092
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: src/eligo/audit_flatten.py
+      hash: md5
+      md5: ce37d059b2a32b19e781065adf6a2bb3
+      size: 7434
+    - path: src/eligo/flatten.py
+      hash: md5
+      md5: 26ba0f298612eec3f72217cc75e0c3dd
+      size: 12226
+    outs:
+    - path: reports/audit_flatten.json
+      hash: md5
+      md5: 2410a1e5797e46fc43d949ed45b8d98f
+      size: 9698
+    - path: reports/audit_flatten.md
+      hash: md5
+      md5: 45acd845b7afc44631f3b0b39ebfce90
+      size: 4477
+  cleaning_log:
+    cmd: python src/eligo/cleaning_log.py
+    deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: src/eligo/cleaning_log.py
+      hash: md5
+      md5: 42b27337db6938c311ce0c56332c62fa
+      size: 7645
+    params:
+      params.yaml:
+        paths.docs: docs
+    outs:
+    - path: docs/cleaning_log.md
+      hash: md5
+      md5: 3a245bdf474141139c461d21faaed1c6
+      size: 3352
+    - path: reports/cleaning_log.csv
+      hash: md5
+      md5: aeec0e529f1fb474418764df9a3a867b
+      size: 2438

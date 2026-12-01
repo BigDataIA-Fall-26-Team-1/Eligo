@@ -17,6 +17,7 @@ import re
 import sys
 import time
 import unicodedata
+import os
 from collections import Counter
 from pathlib import Path
 
@@ -215,7 +216,7 @@ def main():
     import pyarrow.parquet as pq
     import yaml
 
-    params = yaml.safe_load((REPO_ROOT / "params.yaml").read_text())
+    params = yaml.safe_load((REPO_ROOT / os.environ.get("ELIGO_PARAMS", "params.yaml")).read_text())
     reports = REPO_ROOT / params["paths"]["reports"]
     snapshot_id = json.loads((reports / "manifest.json").read_text())["snapshot_id"]
     raw = REPO_ROOT / params["paths"]["raw"] / snapshot_id

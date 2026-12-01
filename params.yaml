@@ -16,6 +16,7 @@ paths:
   sample: data/sample
   flat: data/flat
   reports: reports
+  docs: docs
 
 reconcile:
   tolerance: 0.0         # counts captured in the same run; any gap must be explained

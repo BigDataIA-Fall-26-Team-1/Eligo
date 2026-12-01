@@ -1,0 +1,61 @@
+# Eligo pipeline. data/raw is acquired once by src/eligo/acquire.py and tracked with
+# `dvc add` (data/raw.dvc); re-running acquire gives a new snapshot, so it is kept
+# outside `dvc repro` on purpose. Every stage below rebuilds from that snapshot.
+
+stages:
+  reconcile:
+    cmd: python src/eligo/reconcile.py
+    deps:
+      - src/eligo/reconcile.py
+      - data/raw
+      - reports/manifest.json
+    params:
+      - reconcile.tolerance
+      - paths.raw
+      - paths.reports
+    outs:
+      - reports/reconcile.json:
+          cache: false
+
+  flatten:
+    cmd: python src/eligo/flatten.py
+    deps:
+      - src/eligo/flatten.py
+      - data/raw
+      - reports/manifest.json
+      - reports/reconcile.json
+    params:
+      - paths.raw
+      - paths.flat
+    outs:
+      - data/flat
+      - reports/flatten_stats.json:
+          cache: false
+
+  audit:
+    cmd: python src/eligo/audit_flatten.py
+    deps:
+      - src/eligo/audit_flatten.py
+      - src/eligo/flatten.py
+      - data/flat
+      - reports/flatten_stats.json
+      - reports/manifest.json
+    outs:
+      - reports/audit_flatten.json:
+          cache: false
+      - reports/audit_flatten.md:
+          cache: false
+
+  cleaning_log:
+    cmd: python src/eligo/cleaning_log.py
+    deps:
+      - src/eligo/cleaning_log.py
+      - data/flat
+      - reports/manifest.json
+    params:
+      - paths.docs
+    outs:
+      - reports/cleaning_log.csv:
+          cache: false
+      - docs/cleaning_log.md:
+          cache: false

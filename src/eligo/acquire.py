@@ -13,6 +13,7 @@ import hashlib
 import json
 import sys
 import time
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -24,7 +25,7 @@ RETRY_STATUS = {429, 500, 502, 503, 504}
 
 
 def load_params():
-    params = yaml.safe_load((REPO_ROOT / "params.yaml").read_text())
+    params = yaml.safe_load((REPO_ROOT / os.environ.get("ELIGO_PARAMS", "params.yaml")).read_text())
     ct = params["ctgov"]
     required = ["base_url", "user_agent", "page_size", "request_timeout_s",
                 "max_retries", "request_delay_s"]
