@@ -1,0 +1,47 @@
+{
+  "snapshot_id": "20261201T0529Z",
+  "started_at": "2026-12-01T05:29:38.542330+00:00",
+  "finished_at": "2026-12-01T05:29:41.636524+00:00",
+  "complete": false,
+  "base_url": "https://clinicaltrials.gov/api/v2",
+  "query": {
+    "format": "json",
+    "pageSize": 1000
+  },
+  "user_agent": "Eligo DAMG7245 praveen.p@northeastern.edu",
+  "pages": 3,
+  "studies_per_page": [
+    1000,
+    1000,
+    1000
+  ],
+  "studies_total": 3000,
+  "studies_unique_nct_ids": 3000,
+  "duplicate_nct_ids": 0,
+  "missing_nct_ids": 0,
+  "total_count_first_page": 613955,
+  "stats_total_studies": 613955,
+  "bytes_total": 49565828,
+  "files": [
+    {
+      "name": "page_0001.json",
+      "bytes": 16286674,
+      "sha256": "069cca35465d19c58b179aa67c83ea3b5b3e6cd302b2dd0e838cee99bddf7dbf"
+    },
+    {
+      "name": "page_0002.json",
+      "bytes": 16648691,
+      "sha256": "c93bb1672d8904e674445dd45feb91b4d1bf653d8316448ce08c59083ca94cba"
+    },
+    {
+      "name": "page_0003.json",
+      "bytes": 16623067,
+      "sha256": "301bdc975d375a6a171163fd7c761526ad4daf66cbc23fe6d7cfdf92f46d21d7"
+    },
+    {
+      "name": "stats_size.json",
+      "bytes": 7396,
+      "sha256": "b7b06d3cecd6ab2c3f11b542e7fcd9261bcfb457fb080e42da9c82cad5fbb107"
+    }
+  ]
+}
