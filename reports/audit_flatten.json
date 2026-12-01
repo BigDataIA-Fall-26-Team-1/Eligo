@@ -1,0 +1,436 @@
+{
+  "snapshot_id": "20261201T0531Z",
+  "all_pass": true,
+  "checks": [
+    {
+      "check": "schema_trials",
+      "pass": true,
+      "columns": [
+        "nct_id",
+        "brief_title",
+        "official_title",
+        "overall_status",
+        "study_type",
+        "phases",
+        "sex",
+        "healthy_volunteers",
+        "std_ages",
+        "min_age_raw",
+        "max_age_raw",
+        "min_age_years",
+        "max_age_years",
+        "max_age_unbounded",
+        "last_update_post_date",
+        "has_criteria",
+        "criteria_sha256",
+        "snapshot_id",
+        "source_page",
+        "source_index"
+      ]
+    },
+    {
+      "check": "rows_match_flatten_stats_trials",
+      "pass": true,
+      "audit_rows": 613955,
+      "flatten_rows": 613955
+    },
+    {
+      "check": "no_null_nct_id_trials",
+      "pass": true,
+      "null_nct_id": 0
+    },
+    {
+      "check": "schema_conditions",
+      "pass": true,
+      "columns": [
+        "nct_id",
+        "position",
+        "condition"
+      ]
+    },
+    {
+      "check": "rows_match_flatten_stats_conditions",
+      "pass": true,
+      "audit_rows": 1107012,
+      "flatten_rows": 1107012
+    },
+    {
+      "check": "no_null_nct_id_conditions",
+      "pass": true,
+      "null_nct_id": 0
+    },
+    {
+      "check": "schema_mesh",
+      "pass": true,
+      "columns": [
+        "nct_id",
+        "mesh_id",
+        "term",
+        "relation"
+      ]
+    },
+    {
+      "check": "rows_match_flatten_stats_mesh",
+      "pass": true,
+      "audit_rows": 4443827,
+      "flatten_rows": 4443827
+    },
+    {
+      "check": "no_null_nct_id_mesh",
+      "pass": true,
+      "null_nct_id": 0
+    },
+    {
+      "check": "schema_criteria_lines",
+      "pass": true,
+      "columns": [
+        "nct_id",
+        "line_no",
+        "section",
+        "section_qualifier",
+        "kind",
+        "depth",
+        "parent_line_no",
+        "raw_text",
+        "clean_text"
+      ]
+    },
+    {
+      "check": "rows_match_flatten_stats_criteria_lines",
+      "pass": true,
+      "audit_rows": 12088069,
+      "flatten_rows": 12088069
+    },
+    {
+      "check": "no_null_nct_id_criteria_lines",
+      "pass": true,
+      "null_nct_id": 0
+    },
+    {
+      "check": "schema_sites",
+      "pass": true,
+      "columns": [
+        "nct_id",
+        "position",
+        "facility",
+        "city",
+        "state",
+        "zip",
+        "country",
+        "site_status",
+        "lat",
+        "lon"
+      ]
+    },
+    {
+      "check": "rows_match_flatten_stats_sites",
+      "pass": true,
+      "audit_rows": 3570426,
+      "flatten_rows": 3570426
+    },
+    {
+      "check": "no_null_nct_id_sites",
+      "pass": true,
+      "null_nct_id": 0
+    },
+    {
+      "check": "raw_to_flat_trials",
+      "pass": true,
+      "flat_trials": 613955,
+      "raw_studies": 613955
+    },
+    {
+      "check": "unique_nct_id_trials",
+      "pass": true,
+      "duplicates": 0
+    },
+    {
+      "check": "no_orphans_conditions",
+      "pass": true,
+      "orphan_rows": 0
+    },
+    {
+      "check": "no_orphans_mesh",
+      "pass": true,
+      "orphan_rows": 0
+    },
+    {
+      "check": "no_orphans_criteria_lines",
+      "pass": true,
+      "orphan_rows": 0
+    },
+    {
+      "check": "no_orphans_sites",
+      "pass": true,
+      "orphan_rows": 0
+    },
+    {
+      "check": "unique_line_per_trial",
+      "pass": true,
+      "duplicate_keys": 0
+    },
+    {
+      "check": "criteria_trials_have_lines",
+      "pass": true,
+      "trials_without_lines": 0
+    },
+    {
+      "check": "section_values_valid",
+      "pass": true,
+      "unexpected": []
+    },
+    {
+      "check": "lossless_split",
+      "pass": true,
+      "failures": 0,
+      "examples": []
+    }
+  ],
+  "tables": {
+    "trials": {
+      "rows": 613955,
+      "bytes": 145582440,
+      "columns": {
+        "nct_id": "VARCHAR",
+        "brief_title": "VARCHAR",
+        "official_title": "VARCHAR",
+        "overall_status": "VARCHAR",
+        "study_type": "VARCHAR",
+        "phases": "VARCHAR[]",
+        "sex": "VARCHAR",
+        "healthy_volunteers": "BOOLEAN",
+        "std_ages": "VARCHAR[]",
+        "min_age_raw": "VARCHAR",
+        "max_age_raw": "VARCHAR",
+        "min_age_years": "DOUBLE",
+        "max_age_years": "DOUBLE",
+        "max_age_unbounded": "BOOLEAN",
+        "last_update_post_date": "VARCHAR",
+        "has_criteria": "BOOLEAN",
+        "criteria_sha256": "VARCHAR",
+        "snapshot_id": "VARCHAR",
+        "source_page": "VARCHAR",
+        "source_index": "INTEGER"
+      },
+      "nulls": {
+        "nct_id": 0,
+        "brief_title": 0,
+        "official_title": 9983,
+        "overall_status": 0,
+        "study_type": 990,
+        "phases": 145524,
+        "sex": 1404,
+        "healthy_volunteers": 15144,
+        "std_ages": 990,
+        "min_age_raw": 39680,
+        "max_age_raw": 288064,
+        "min_age_years": 39680,
+        "max_age_years": 288064,
+        "max_age_unbounded": 0,
+        "last_update_post_date": 0,
+        "has_criteria": 0,
+        "criteria_sha256": 1081,
+        "snapshot_id": 0,
+        "source_page": 0,
+        "source_index": 0
+      }
+    },
+    "conditions": {
+      "rows": 1107012,
+      "bytes": 20869067,
+      "columns": {
+        "nct_id": "VARCHAR",
+        "position": "INTEGER",
+        "condition": "VARCHAR"
+      },
+      "nulls": {
+        "nct_id": 0,
+        "position": 0,
+        "condition": 0
+      }
+    },
+    "mesh": {
+      "rows": 4443827,
+      "bytes": 31864153,
+      "columns": {
+        "nct_id": "VARCHAR",
+        "mesh_id": "VARCHAR",
+        "term": "VARCHAR",
+        "relation": "VARCHAR"
+      },
+      "nulls": {
+        "nct_id": 0,
+        "mesh_id": 0,
+        "term": 0,
+        "relation": 0
+      }
+    },
+    "criteria_lines": {
+      "rows": 12088069,
+      "bytes": 977240600,
+      "columns": {
+        "nct_id": "VARCHAR",
+        "line_no": "INTEGER",
+        "section": "VARCHAR",
+        "section_qualifier": "VARCHAR",
+        "kind": "VARCHAR",
+        "depth": "INTEGER",
+        "parent_line_no": "INTEGER",
+        "raw_text": "VARCHAR",
+        "clean_text": "VARCHAR"
+      },
+      "nulls": {
+        "nct_id": 0,
+        "line_no": 0,
+        "section": 0,
+        "section_qualifier": 11670921,
+        "kind": 0,
+        "depth": 0,
+        "parent_line_no": 11600535,
+        "raw_text": 0,
+        "clean_text": 0
+      }
+    },
+    "sites": {
+      "rows": 3570426,
+      "bytes": 135217231,
+      "columns": {
+        "nct_id": "VARCHAR",
+        "position": "INTEGER",
+        "facility": "VARCHAR",
+        "city": "VARCHAR",
+        "state": "VARCHAR",
+        "zip": "VARCHAR",
+        "country": "VARCHAR",
+        "site_status": "VARCHAR",
+        "lat": "DOUBLE",
+        "lon": "DOUBLE"
+      },
+      "nulls": {
+        "nct_id": 0,
+        "position": 0,
+        "facility": 219148,
+        "city": 110,
+        "state": 1394636,
+        "zip": 680340,
+        "country": 110,
+        "site_status": 3051164,
+        "lat": 90241,
+        "lon": 90241
+      }
+    }
+  },
+  "eda": {
+    "overall_status": {
+      "COMPLETED": 336550,
+      "UNKNOWN": 99528,
+      "RECRUITING": 64893,
+      "TERMINATED": 34852,
+      "NOT_YET_RECRUITING": 29941,
+      "ACTIVE_NOT_RECRUITING": 22067,
+      "WITHDRAWN": 17062,
+      "ENROLLING_BY_INVITATION": 5235,
+      "SUSPENDED": 1758,
+      "WITHHELD": 990,
+      "NO_LONGER_AVAILABLE": 546,
+      "AVAILABLE": 251,
+      "APPROVED_FOR_MARKETING": 245,
+      "TEMPORARILY_NOT_AVAILABLE": 37
+    },
+    "study_type": {
+      "INTERVENTIONAL": 468564,
+      "OBSERVATIONAL": 143322,
+      "EXPANDED_ACCESS": 1079,
+      "None": 990
+    },
+    "sex": {
+      "ALL": 528514,
+      "FEMALE": 59241,
+      "MALE": 24796,
+      "None": 1404
+    },
+    "has_criteria": {
+      "False": 1081,
+      "True": 612874
+    },
+    "max_age_unbounded": {
+      "False": 325891,
+      "True": 288064
+    },
+    "age_units": {
+      "max:day": 2402,
+      "max:hour": 648,
+      "max:minute": 140,
+      "max:month": 5333,
+      "max:week": 1934,
+      "max:year": 315434,
+      "max:None": 288064,
+      "min:day": 3669,
+      "min:hour": 644,
+      "min:minute": 466,
+      "min:month": 9193,
+      "min:week": 2061,
+      "min:year": 558242,
+      "min:None": 39680
+    },
+    "line_kind": {
+      "star": 5293265,
+      "blank": 2492721,
+      "numbered": 2128446,
+      "heading": 1202911,
+      "nested_star": 499835,
+      "plain_text": 461969,
+      "other_bullet": 8922
+    },
+    "line_section": {
+      "exclusion": 6054789,
+      "inclusion": 5432675,
+      "none": 600605
+    },
+    "trials_with_criteria_but_no_heading": 18622,
+    "heading_qualifiers_top": {
+      "key": 9432,
+      "main": 1682,
+      "general": 1078,
+      "patient": 741,
+      "non-inclusion": 737,
+      "angiographic": 558,
+      "for patients": 538,
+      "none_declared": 298,
+      "for all participants": 292,
+      "major": 275,
+      "other": 246,
+      "donor": 232,
+      "for healthy controls": 232,
+      "clinical": 214,
+      "for healthy volunteers": 205
+    },
+    "lines_with_backslash": 845054,
+    "trials_with_mesh_condition": 483482,
+    "trials_with_sites": 552657,
+    "longest_criteria": [
+      [
+        "NCT04398628",
+        338
+      ],
+      [
+        "NCT03642626",
+        325
+      ],
+      [
+        "NCT07848594",
+        321
+      ]
+    ],
+    "protocol_modules_not_mapped": {
+      "armsInterventionsModule": 583721,
+      "descriptionModule": 612965,
+      "outcomesModule": 596327,
+      "oversightModule": 569253,
+      "sponsorCollaboratorsModule": 613955,
+      "referencesModule": 260013,
+      "ipdSharingStatementModule": 327662
+    },
+    "trials_total": 613955
+  }
+}

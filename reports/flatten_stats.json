@@ -1,0 +1,45 @@
+{
+  "snapshot_id": "20261201T0531Z",
+  "pages_read": 614,
+  "seconds": 116.0,
+  "rows": {
+    "trials": 613955,
+    "conditions": 1107012,
+    "mesh": 4443827,
+    "criteria_lines": 12088069,
+    "sites": 3570426
+  },
+  "lossless_failures": 0,
+  "lossless_failure_examples": [],
+  "age_units": {
+    "max:day": 2402,
+    "max:hour": 648,
+    "max:minute": 140,
+    "max:month": 5333,
+    "max:week": 1934,
+    "max:year": 315434,
+    "max:None": 288064,
+    "min:day": 3669,
+    "min:hour": 644,
+    "min:minute": 466,
+    "min:month": 9193,
+    "min:week": 2061,
+    "min:year": 558242,
+    "min:None": 39680
+  },
+  "protocol_modules_seen": {
+    "armsInterventionsModule": 583721,
+    "conditionsModule": 612931,
+    "contactsLocationsModule": 595276,
+    "descriptionModule": 612965,
+    "designModule": 612965,
+    "eligibilityModule": 612965,
+    "identificationModule": 613955,
+    "outcomesModule": 596327,
+    "oversightModule": 569253,
+    "sponsorCollaboratorsModule": 613955,
+    "statusModule": 613955,
+    "referencesModule": 260013,
+    "ipdSharingStatementModule": 327662
+  }
+}
