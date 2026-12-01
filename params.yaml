@@ -1,0 +1,19 @@
+# Eligo pipeline settings. Every path is relative to the repo root.
+project:
+  name: eligo
+
+ctgov:
+  base_url: https://clinicaltrials.gov/api/v2
+  user_agent: "Eligo DAMG7245 praveen.p@northeastern.edu"
+  page_size: null        # set after checking the API's documented maximum
+  request_timeout_s: 60  # starting value; adjust if requests time out
+  max_retries: 5         # starting value
+
+paths:
+  raw: data/raw
+  sample: data/sample
+  flat: data/flat
+  reports: reports
+
+reconcile:
+  tolerance: null        # not chosen yet: team decision
