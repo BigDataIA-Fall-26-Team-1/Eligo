@@ -52,6 +52,8 @@ stages:
       - src/eligo/cleaning_log.py
       - data/flat
       - reports/manifest.json
+    params:
+      - paths.docs
     outs:
       - reports/cleaning_log.csv:
           cache: false

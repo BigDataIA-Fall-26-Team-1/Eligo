@@ -10,6 +10,7 @@ Usage (from the repo root):
 
 import json
 import sys
+import os
 from pathlib import Path
 
 import duckdb
@@ -25,7 +26,7 @@ MODULES_READ = {"identificationModule", "statusModule", "designModule", "eligibi
 
 
 def main():
-    params = yaml.safe_load((REPO_ROOT / "params.yaml").read_text())
+    params = yaml.safe_load((REPO_ROOT / os.environ.get("ELIGO_PARAMS", "params.yaml")).read_text())
     reports = REPO_ROOT / params["paths"]["reports"]
     manifest = json.loads((reports / "manifest.json").read_text())
     stats = json.loads((reports / "flatten_stats.json").read_text())

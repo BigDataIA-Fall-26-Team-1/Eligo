@@ -10,6 +10,7 @@ Usage (from the repo root):
 import hashlib
 import json
 import sys
+import os
 from pathlib import Path
 
 import yaml
@@ -33,7 +34,7 @@ def gap(actual, expected):
 
 
 def main():
-    params = yaml.safe_load((REPO_ROOT / "params.yaml").read_text())
+    params = yaml.safe_load((REPO_ROOT / os.environ.get("ELIGO_PARAMS", "params.yaml")).read_text())
     tol = params["reconcile"].get("tolerance")
     if tol is None:
         sys.exit("params.yaml: reconcile.tolerance is not set")
