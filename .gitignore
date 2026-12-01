@@ -229,6 +229,10 @@ __marimo__/
 /data/sample/
 /data/flat/
 /data/patients/
+# Fixture outputs (inputs in tests/fixtures/raw and the manifest are committed)
+/tests/fixtures/out/
+/tests/fixtures/reports/*
+!/tests/fixtures/reports/manifest.json
 
 # Local database files
 *.duckdb

@@ -1,0 +1,2185 @@
+{
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT00052104",
+     "orgStudyIdInfo": {
+      "id": "R21MH062561",
+      "type": "NIH",
+      "link": "https://reporter.nih.gov/quickSearch/R21MH062561"
+     },
+     "secondaryIdInfos": [
+      {
+       "id": "R21MH062561",
+       "type": "NIH",
+       "link": "https://reporter.nih.gov/quickSearch/R21MH062561"
+      },
+      {
+       "id": "DSIR GT-GS"
+      }
+     ],
+     "organization": {
+      "fullName": "Rhode Island Hospital",
+      "class": "OTHER"
+     },
+     "briefTitle": "Telephone-Based Support for Caregivers of Patients With Dementia",
+     "officialTitle": "A Telephone Intervention for Dementia Caregivers"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2008-03",
+     "overallStatus": "COMPLETED",
+     "expandedAccessInfo": {
+      "hasExpandedAccess": false
+     },
+     "startDateStruct": {
+      "date": "2001-12"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2005-11",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2005-11",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2003-01-22",
+     "studyFirstSubmitQcDate": "2003-01-22",
+     "studyFirstPostDateStruct": {
+      "date": "2003-01-23",
+      "type": "ESTIMATED"
+     },
+     "lastUpdateSubmitDate": "2013-08-07",
+     "lastUpdatePostDateStruct": {
+      "date": "2013-08-09",
+      "type": "ESTIMATED"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Rhode Island Hospital",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "National Institute of Mental Health (NIMH)",
+       "class": "NIH"
+      }
+     ]
+    },
+    "descriptionModule": {
+     "briefSummary": "The purpose of this study is to develop an effective, low-cost, telephone-based intervention to reduce anxiety, depression, and feelings of burden and stress in caregivers of patients with dementia. This study will also determine whether the intervention can alter the course of dementia.",
+     "detailedDescription": "Caregivers are randomized to receive either telephone-based intervention or standard medical care. Both groups receive a resource packet containing information about caring for someone with dementia and a list of local resources. Caregivers in the intervention group also receive a series of telephone calls over 12 months, during which education, emotional support, and training in problem-solving skills are provided by trained therapists. Caregivers in the standard care group receive no additional psychosocial intervention. Participants are assessed pre-treatment, mid-treatment (6 months), post-treatment, and at a 3-month follow-up."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Dementia"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2",
+      "PHASE3"
+     ],
+     "designInfo": {
+      "allocation": "RANDOMIZED",
+      "interventionModel": "PARALLEL",
+      "primaryPurpose": "TREATMENT",
+      "maskingInfo": {
+       "masking": "SINGLE"
+      }
+     },
+     "enrollmentInfo": {
+      "count": 85
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Cognitive-Behavioral Family Systems Intervention"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Patient Inclusion Criteria:\n\n* DSM-IV diagnosis of dementia (vascular, mixed, or associated with Alzheimer's disease)\n* Lives in the community, including senior/retirement centers, but excluding nursing homes and assisted living centers\n* 50 years old or older\n* Resides in Southeastern New England\n\nCaregiver Inclusion Criteria:\n\n* Living with a person with dementia\n* Provides care for at least 6 months for at least 4 hours a day\n* English as primary language\n* Telephone access\n* Resides in Southeastern New England\n\nPatient Exclusion Criteria:\n\n* Major acute medical condition affecting independent functioning\n\nCaregiver Exclusion Criteria:\n\n* Acute medical illness\n* Cognitive impairment as defined by an MMSE score \\< 25",
+     "healthyVolunteers": true,
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "maximumAge": "90 Years",
+     "stdAges": [
+      "ADULT",
+      "OLDER_ADULT"
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "facility": "Rhode Island Hospital",
+       "city": "Providence",
+       "state": "Rhode Island",
+       "zip": "02903",
+       "country": "United States",
+       "geoPoint": {
+        "lat": 41.82399,
+        "lon": -71.41283
+       }
+      }
+     ]
+    }
+   },
+   "derivedSection": {
+    "miscInfoModule": {
+     "versionHolder": "2026-11-30"
+    },
+    "conditionBrowseModule": {
+     "meshes": [
+      {
+       "id": "D003704",
+       "term": "Dementia"
+      }
+     ],
+     "ancestors": [
+      {
+       "id": "D001927",
+       "term": "Brain Diseases"
+      },
+      {
+       "id": "D002493",
+       "term": "Central Nervous System Diseases"
+      },
+      {
+       "id": "D009422",
+       "term": "Nervous System Diseases"
+      },
+      {
+       "id": "D019965",
+       "term": "Neurocognitive Disorders"
+      },
+      {
+       "id": "D001523",
+       "term": "Mental Disorders"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03183115",
+     "orgStudyIdInfo": {
+      "id": "ED102807"
+     },
+     "secondaryIdInfos": [
+      {
+       "id": "MOST105-2314-B-650-005",
+       "type": "OTHER_GRANT",
+       "domain": "Ministry of Science and Technology, Taiwan"
+      }
+     ],
+     "organization": {
+      "fullName": "E-DA Hospital",
+      "class": "OTHER"
+     },
+     "briefTitle": "RFA to Prevent Metachronous Squamous Neoplasia Recurrence After Complete Endoscopic Submucosal Dissection",
+     "officialTitle": "Preemptive Radiofrequency Ablation for Esophageal Speckled Lugol Background Mucosa to Prevent Metachronous Neoplastic Recurrence After Complete Endoscopic Submucosal Dissection ~A Randomized Controlled Study"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2023-03",
+     "overallStatus": "RECRUITING",
+     "expandedAccessInfo": {
+      "hasExpandedAccess": false
+     },
+     "startDateStruct": {
+      "date": "2016-04-18",
+      "type": "ACTUAL"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-10-30",
+      "type": "ESTIMATED"
+     },
+     "completionDateStruct": {
+      "date": "2026-12-30",
+      "type": "ESTIMATED"
+     },
+     "studyFirstSubmitDate": "2017-05-28",
+     "studyFirstSubmitQcDate": "2017-06-08",
+     "studyFirstPostDateStruct": {
+      "date": "2017-06-09",
+      "type": "ACTUAL"
+     },
+     "lastUpdateSubmitDate": "2023-03-02",
+     "lastUpdatePostDateStruct": {
+      "date": "2023-03-03",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "E-DA Hospital",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "National Taiwan University Hospital",
+       "class": "OTHER"
+      }
+     ]
+    },
+    "oversightModule": {
+     "oversightHasDmc": true,
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "descriptionModule": {
+     "briefSummary": "Esophageal cancer is a highly lethal disease, and its incidence is still increasing in the world. Recent advances in image-enhanced techniques such as Lugol chromoendoscopy and narrow band imaging, the number of patients with early esophageal squamous cell neoplasias (ESCNs) detected has markedly increased. Endoscopic submucosal dissection (ESD) enables en bloc resection of the neoplasia, and the resected specimen allows for a pathological assessment to evaluate the curability. However, the patients who received complete ESD for early ESCNs frequently developed metachronous recurrence. The cumulative metachronous recurrence rate at 5 years was 50%, and the mean annual incidence of newly diagnosed metachronous tumors was 10%. Among them, those with \"speckled\" lugol staining pattern over the esophageal background mucosa have the highest risk and should be seen as a precancerous lesion of ESCCs. This issue is gaining attention in the era of endoscopic treatment, but currently there was no appropriate strategy to prevent the tumor recurrence in these high-risk subjects.\n\nEndoscopic radiofrequency ablation (RFA) is a rapidly evolving therapeutic modality, and recent studies have shown its efficacy and safety for eradicating for flat type early ESCNs. To search a best strategy for the prevention of ESCNs, the investigators thus propose a hypothesis that the preemptive RFA for esophageal \"speckled\" lugol background mucosa may prevent the metachronous neoplastic recurrence after complete endoscopic resection."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Esophageal Squamous Cell Neoplasm"
+     ],
+     "keywords": [
+      "Early esophageal squamous cell neoplasm",
+      "Radiofrequency ablation",
+      "Endoscopic submucosal dissection",
+      "Esophageal cancer",
+      "Recurrence",
+      "Field cancerization"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "designInfo": {
+      "allocation": "RANDOMIZED",
+      "interventionModel": "PARALLEL",
+      "primaryPurpose": "PREVENTION",
+      "maskingInfo": {
+       "masking": "NONE"
+      }
+     },
+     "enrollmentInfo": {
+      "count": 100,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "RFA group",
+       "type": "EXPERIMENTAL",
+       "description": "Balloon type RFA (12J/cm2, 1 application) will be applied for the entire speckled esophageal mucosa at the 3 months after complete ESD.\n\nOral prednisolone 30mg/day will be prescribed at day 3 after RFA procedure and continue for 28 days to prevent the post-RFA stenosis.",
+       "interventionNames": [
+        "Procedure: Radiofrequency ablation",
+        "Device: Endoscopy",
+        "Drug: Lugol's Solution (1.5%)"
+       ]
+      },
+      {
+       "label": "Control group",
+       "type": "NO_INTERVENTION",
+       "description": "No intervention; surveillance endoscopy alone"
+      }
+     ],
+     "interventions": [
+      {
+       "type": "PROCEDURE",
+       "name": "Radiofrequency ablation",
+       "description": "HALO360 System (Covidien GI Solutions, Sunnyvale, California, USA), which has been approved by the US Food and Drug Administration (FDA) and is approved for use in Europe (CE mark) and Taiwan (Ministry of Health and Welfare). Because the HALO 360 balloon catheter has been phased out since 2019, a new Barrx\u2122 360 Express catheter was used thereafter.",
+       "armGroupLabels": [
+        "RFA group"
+       ]
+      },
+      {
+       "type": "DEVICE",
+       "name": "Endoscopy",
+       "description": "The participants will receive meticulous endoscopic examination with Lugol chromoendoscopy and Narrow-band imaging",
+       "armGroupLabels": [
+        "RFA group"
+       ]
+      },
+      {
+       "type": "DRUG",
+       "name": "Lugol's Solution (1.5%)",
+       "description": "Before the RFA intervention, the participants will received Lugol staining over the esophagus",
+       "armGroupLabels": [
+        "RFA group"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Tumor recurrence",
+       "description": "Metachronous tumor recurrence is defined as a tumor (high-grade dysplasia or squamous cell carcinoma) recurring at a new site after more than 6 months of complete remission status.",
+       "timeFrame": "From date of randomization until the date of first documented tumor recurrence, assessed up to 100 months"
+      }
+     ],
+     "secondaryOutcomes": [
+      {
+       "measure": "Major adverse events",
+       "description": "including perforation, dysphagia, stenosis, defined as the failure of a standard endoscope (9.8 mm in diameter) to pass through the stenosis, or others resulting in the patients intolerable and discontinued intervention.",
+       "timeFrame": "From date of intervention until the date of first documented adverse events, assessed up to 12months"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Adults with early stage ESCNs (squamous high grade dysplasia, carcinoma in situ, or T1N0M0 SCC) who were treated by endoscopic submucosal dissection.\n* Lugol staining showed \"speckled\" (\\>10 small lugol-unstained lesions) pattern of background mucosa.\n\nExclusion Criteria:\n\n* Having a history of incomplete endoscopic treatment, or complications during/after treatment (perforation, stricture).\n* Having history of systemic chemotherapy or radiation therapy for esophagus or post esophagectomy.\n* Life expectancy \\<2 yr.\n* Decompensated cirrhosis (Child score B, C).\n* Having large esophageal varices.\n* Poor performance status (ECOG\\>2).",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "minimumAge": "20 Years",
+     "maximumAge": "90 Years",
+     "stdAges": [
+      "ADULT",
+      "OLDER_ADULT"
+     ]
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [
+      {
+       "name": "Wen-Lun Wang, Ph.D",
+       "role": "CONTACT",
+       "phone": "886-7-6150011",
+       "phoneExt": "251346",
+       "email": "warrengodr@gmail.com"
+      },
+      {
+       "name": "Ching-Tai Lee, M.D.",
+       "role": "CONTACT",
+       "phone": "886-7-6150011",
+       "phoneExt": "251205",
+       "email": "fattoo@gmail.com"
+      }
+     ],
+     "locations": [
+      {
+       "facility": "EDA Hospital",
+       "status": "RECRUITING",
+       "city": "Kaohsiung City",
+       "zip": "82445",
+       "country": "Taiwan",
+       "contacts": [
+        {
+         "name": "Wen-Lun Wang, Ph.D",
+         "role": "CONTACT",
+         "phone": "886-7-6150011",
+         "phoneExt": "251346",
+         "email": "warrengodr@gmail.com"
+        }
+       ],
+       "geoPoint": {
+        "lat": 22.61626,
+        "lon": 120.31333
+       }
+      }
+     ]
+    },
+    "referencesModule": {
+     "references": [
+      {
+       "pmid": "20669074",
+       "type": "RESULT",
+       "citation": "Lee CT, Chang CY, Lee YC, Tai CM, Wang WL, Tseng PH, Hwang JC, Hwang TZ, Wang CC, Lin JT. Narrow-band imaging with magnifying endoscopy for the screening of esophageal cancer in patients with primary head and neck cancers. Endoscopy. 2010 Aug;42(8):613-9. doi: 10.1055/s-0030-1255514. Epub 2010 Jul 28."
+      },
+      {
+       "pmid": "22423666",
+       "type": "RESULT",
+       "citation": "Lee CT, Chang CY, Tai CM, Wang WL, Tseng CH, Hwang JC, Lin JT. Endoscopic submucosal dissection for early esophageal neoplasia: a single center experience in South Taiwan. J Formos Med Assoc. 2012 Mar;111(3):132-9. doi: 10.1016/j.jfma.2010.12.002. Epub 2012 Feb 8."
+      },
+      {
+       "pmid": "11474389",
+       "type": "RESULT",
+       "citation": "Shimizu Y, Tukagoshi H, Fujita M, Hosokawa M, Kato M, Asaka M. Metachronous squamous cell carcinoma of the esophagus arising after endoscopic mucosal resection. Gastrointest Endosc. 2001 Aug;54(2):190-4. doi: 10.1067/mge.2001.116877."
+      },
+      {
+       "pmid": "19340732",
+       "type": "RESULT",
+       "citation": "Urabe Y, Hiyama T, Tanaka S, Oka S, Yoshihara M, Arihiro K, Chayama K. Metachronous multiple esophageal squamous cell carcinomas and Lugol-voiding lesions after endoscopic mucosal resection. Endoscopy. 2009 Apr;41(4):304-9. doi: 10.1055/s-0029-1214477. Epub 2009 Apr 1."
+      },
+      {
+       "pmid": "12297767",
+       "type": "RESULT",
+       "citation": "Muto M, Hironaka S, Nakane M, Boku N, Ohtsu A, Yoshida S. Association of multiple Lugol-voiding lesions with synchronous and metachronous esophageal squamous cell carcinoma in patients with head and neck cancer. Gastrointest Endosc. 2002 Oct;56(4):517-21. doi: 10.1067/mge.2002.128104."
+      },
+      {
+       "pmid": "19474425",
+       "type": "RESULT",
+       "citation": "Shaheen NJ, Sharma P, Overholt BF, Wolfsen HC, Sampliner RE, Wang KK, Galanko JA, Bronner MP, Goldblum JR, Bennett AE, Jobe BA, Eisen GM, Fennerty MB, Hunter JG, Fleischer DE, Sharma VK, Hawes RH, Hoffman BJ, Rothstein RI, Gordon SR, Mashimo H, Chang KJ, Muthusamy VR, Edmundowicz SA, Spechler SJ, Siddiqui AA, Souza RF, Infantolino A, Falk GW, Kimmey MB, Madanick RD, Chak A, Lightdale CJ. Radiofrequency ablation in Barrett's esophagus with dysplasia. N Engl J Med. 2009 May 28;360(22):2277-88. doi: 10.1056/NEJMoa0808145."
+      },
+      {
+       "pmid": "21679712",
+       "type": "RESULT",
+       "citation": "Shaheen NJ, Overholt BF, Sampliner RE, Wolfsen HC, Wang KK, Fleischer DE, Sharma VK, Eisen GM, Fennerty MB, Hunter JG, Bronner MP, Goldblum JR, Bennett AE, Mashimo H, Rothstein RI, Gordon SR, Edmundowicz SA, Madanick RD, Peery AF, Muthusamy VR, Chang KJ, Kimmey MB, Spechler SJ, Siddiqui AA, Souza RF, Infantolino A, Dumot JA, Falk GW, Galanko JA, Jobe BA, Hawes RH, Hoffman BJ, Sharma P, Chak A, Lightdale CJ. Durability of radiofrequency ablation in Barrett's esophagus with dysplasia. Gastroenterology. 2011 Aug;141(2):460-8. doi: 10.1053/j.gastro.2011.04.061. Epub 2011 May 6."
+      },
+      {
+       "pmid": "24668102",
+       "type": "RESULT",
+       "citation": "Phoa KN, van Vilsteren FG, Weusten BL, Bisschops R, Schoon EJ, Ragunath K, Fullarton G, Di Pietro M, Ravi N, Visser M, Offerhaus GJ, Seldenrijk CA, Meijer SL, ten Kate FJ, Tijssen JG, Bergman JJ. Radiofrequency ablation vs endoscopic surveillance for patients with Barrett esophagus and low-grade dysplasia: a randomized clinical trial. JAMA. 2014 Mar 26;311(12):1209-17. doi: 10.1001/jama.2014.2511."
+      },
+      {
+       "pmid": "21839994",
+       "type": "RESULT",
+       "citation": "Bergman JJ, Zhang YM, He S, Weusten B, Xue L, Fleischer DE, Lu N, Dawsey SM, Wang GQ. Outcomes from a prospective trial of endoscopic radiofrequency ablation of early squamous cell neoplasia of the esophagus. Gastrointest Endosc. 2011 Dec;74(6):1181-90. doi: 10.1016/j.gie.2011.05.024. Epub 2011 Aug 15."
+      },
+      {
+       "pmid": "21455869",
+       "type": "RESULT",
+       "citation": "van Vilsteren FG, Alvarez Herrero L, Pouw RE, ten Kate FJ, Visser M, Seldenrijk CA, van Berge Henegouwen MI, Weusten BL, Bergman JJ. Radiofrequency ablation for the endoscopic eradication of esophageal squamous high grade intraepithelial neoplasia and mucosal squamous cell carcinoma. Endoscopy. 2011 Apr;43(4):282-90. doi: 10.1055/s-0030-1256309. Epub 2011 Mar 31."
+      },
+      {
+       "pmid": "25257127",
+       "type": "RESULT",
+       "citation": "Wang WL, Chang IW, Chang CY, Lin JT, Mo LR, Wang HP, Lee CT. Circumferential balloon-based radiofrequency ablation for ultralong and extensive flat esophageal squamous neoplasia. Gastrointest Endosc. 2014 Dec;80(6):1185-9. doi: 10.1016/j.gie.2014.07.025. Epub 2014 Sep 23. No abstract available."
+      },
+      {
+       "pmid": "26656367",
+       "type": "RESULT",
+       "citation": "Wang WL, Chang IW, Chen CC, Chang CY, Mo LR, Lin JT, Wang HP, Lee CT. Radiofrequency Ablation Versus Endoscopic Submucosal Dissection in Treating Large Early Esophageal Squamous Cell Neoplasia. Medicine (Baltimore). 2015 Dec;94(49):e2240. doi: 10.1097/MD.0000000000002240."
+      },
+      {
+       "pmid": "25668428",
+       "type": "RESULT",
+       "citation": "He S, Bergman J, Zhang Y, Weusten B, Xue L, Qin X, Dou L, Liu Y, Fleischer D, Lu N, Dawsey SM, Wang GQ. Endoscopic radiofrequency ablation for early esophageal squamous cell neoplasia: report of safety and effectiveness from a large prospective trial. Endoscopy. 2015 May;47(5):398-408. doi: 10.1055/s-0034-1391285. Epub 2015 Feb 10."
+      },
+      {
+       "pmid": "39521094",
+       "type": "DERIVED",
+       "citation": "Wang WL, Tsai YN, Hsu MH, Lin JT, Wang HP, Lee CT. Endoscopic background mucosal resurfacing to prevent metachronous recurrence of superficial esophageal squamous cell cancer after curative endoscopic submucosal dissection: randomized pilot study with 5-year follow-up (with video). Gastrointest Endosc. 2025 Jun;101(6):1145-1154. doi: 10.1016/j.gie.2024.11.003. Epub 2024 Nov 8."
+      }
+     ]
+    },
+    "ipdSharingStatementModule": {
+     "ipdSharing": "UNDECIDED",
+     "description": "The initial outcome and the data of adverse events will be shared with other researchers, by mail, when they are available."
+    }
+   },
+   "derivedSection": {
+    "miscInfoModule": {
+     "versionHolder": "2026-11-30"
+    },
+    "conditionBrowseModule": {
+     "meshes": [
+      {
+       "id": "D004938",
+       "term": "Esophageal Neoplasms"
+      },
+      {
+       "id": "D012008",
+       "term": "Recurrence"
+      }
+     ],
+     "ancestors": [
+      {
+       "id": "D005770",
+       "term": "Gastrointestinal Neoplasms"
+      },
+      {
+       "id": "D004067",
+       "term": "Digestive System Neoplasms"
+      },
+      {
+       "id": "D009371",
+       "term": "Neoplasms by Site"
+      },
+      {
+       "id": "D009369",
+       "term": "Neoplasms"
+      },
+      {
+       "id": "D006258",
+       "term": "Head and Neck Neoplasms"
+      },
+      {
+       "id": "D004066",
+       "term": "Digestive System Diseases"
+      },
+      {
+       "id": "D004935",
+       "term": "Esophageal Diseases"
+      },
+      {
+       "id": "D005767",
+       "term": "Gastrointestinal Diseases"
+      },
+      {
+       "id": "D020969",
+       "term": "Disease Attributes"
+      },
+      {
+       "id": "D010335",
+       "term": "Pathologic Processes"
+      },
+      {
+       "id": "D013568",
+       "term": "Pathological Conditions, Signs and Symptoms"
+      }
+     ]
+    },
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "id": "D000078703",
+       "term": "Radiofrequency Ablation"
+      },
+      {
+       "id": "D004724",
+       "term": "Endoscopy"
+      },
+      {
+       "id": "C010389",
+       "term": "Lugol's solution"
+      }
+     ],
+     "ancestors": [
+      {
+       "id": "D000078702",
+       "term": "Radiofrequency Therapy"
+      },
+      {
+       "id": "D013812",
+       "term": "Therapeutics"
+      },
+      {
+       "id": "D055011",
+       "term": "Ablation Techniques"
+      },
+      {
+       "id": "D013514",
+       "term": "Surgical Procedures, Operative"
+      },
+      {
+       "id": "D003949",
+       "term": "Diagnostic Techniques, Surgical"
+      },
+      {
+       "id": "D019937",
+       "term": "Diagnostic Techniques and Procedures"
+      },
+      {
+       "id": "D003933",
+       "term": "Diagnosis"
+      },
+      {
+       "id": "D019060",
+       "term": "Minimally Invasive Surgical Procedures"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05367635",
+     "orgStudyIdInfo": {
+      "id": "SKB315-I-01"
+     },
+     "organization": {
+      "fullName": "Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd.",
+      "class": "INDUSTRY"
+     },
+     "briefTitle": "A Study of SKB315 in Patients With Advanced Solid Tumors",
+     "officialTitle": "A Phase 1 Clinical Study to Evaluate the Safety, Tolerability, Pharmacokinetics and Preliminary Efficacy of SKB315 for Injection in Patients With Advanced Solid Tumors Expressing Claudin18.2"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-05",
+     "overallStatus": "RECRUITING",
+     "expandedAccessInfo": {
+      "hasExpandedAccess": false
+     },
+     "startDateStruct": {
+      "date": "2022-03-16",
+      "type": "ACTUAL"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-06-30",
+      "type": "ESTIMATED"
+     },
+     "completionDateStruct": {
+      "date": "2028-06-30",
+      "type": "ESTIMATED"
+     },
+     "studyFirstSubmitDate": "2022-04-21",
+     "studyFirstSubmitQcDate": "2022-05-05",
+     "studyFirstPostDateStruct": {
+      "date": "2022-05-10",
+      "type": "ACTUAL"
+     },
+     "lastUpdateSubmitDate": "2026-05-05",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-05-08",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd.",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "oversightHasDmc": false,
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "descriptionModule": {
+     "briefSummary": "This is a multicenter, open-label, multiple-dose dose finding and expansion study to evaluate the safety, tolerability, pharmacokinetic(PK) profile, and anti-tumor efficacy of SKB315 for injection in patients with advanced solid tumors.",
+     "detailedDescription": "This is a multicenter, open-label, multiple-dose dose finding and expansion study to evaluate the safety, tolerability, PK profile, and anti-tumor efficacy of SKB315 for injection in patients with advanced solid tumors.The study is divided into Phase 1a and Phase 1b: Phase 1a is a dose escalation study to determine the maximum tolerated dose(MTD); Phase 1b \uff08monotherapy\uff09is a dose expansion study to conduct preliminary evaluation of anti-tumor efficacy and further evaluation of safety, tolerability, PK, and immunogenicity of SKB315.Phase 1b\uff08combination with Tagitanlimab and Capecitabine\uff09 is designed to evaluate the efficacy and safety of SKB315 combination with Tagitanlimab and Capecitabine in CLDN18.2-positive of patients with locally advanced, recurrent, or metastatic gastric and esophagogastric junction adenocarcinoma."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Advanced Solid Tumors"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "designInfo": {
+      "allocation": "NON_RANDOMIZED",
+      "interventionModel": "SINGLE_GROUP",
+      "primaryPurpose": "TREATMENT",
+      "maskingInfo": {
+       "masking": "NONE"
+      }
+     },
+     "enrollmentInfo": {
+      "count": 246,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Phase 1a\uff1aDose escalation",
+       "type": "EXPERIMENTAL",
+       "description": "Eleven dose levels are tentatively planned for Phase 1a",
+       "interventionNames": [
+        "Drug: SKB315 for injection"
+       ]
+      },
+      {
+       "label": "Phase 1b: Dose expansion",
+       "type": "EXPERIMENTAL",
+       "description": "The dose of SKB315 for injection in Phase 1b is selected based on the Phase 1a monotherapy dose escalation study.",
+       "interventionNames": [
+        "Drug: SKB315 for injection"
+       ]
+      },
+      {
+       "label": "Phase 1b combination",
+       "type": "EXPERIMENTAL",
+       "description": "The dose of SKB315 for injection in Phase 1b is selected based on the Phase 1a monotherapy dose escalation study.",
+       "interventionNames": [
+        "Drug: SKB315 for injection",
+        "Drug: Drug: Tagitanlimab Drug: Capecitabine"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "SKB315 for injection",
+       "description": "SKB315 for injection is an Antibody Drug Conjugates (ADC) drug targeting Claudin18.2. The strength of SKB315 is 200 mg/vial.",
+       "armGroupLabels": [
+        "Phase 1a\uff1aDose escalation",
+        "Phase 1b combination",
+        "Phase 1b: Dose expansion"
+       ]
+      },
+      {
+       "type": "DRUG",
+       "name": "Drug: Tagitanlimab Drug: Capecitabine",
+       "armGroupLabels": [
+        "Phase 1b combination"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Phase 1a: Dose Limiting Toxicities (DLT)",
+       "description": "Incidence of Dose Limiting Toxicities",
+       "timeFrame": "From data of initial dose until up to 21/28 days for treatment"
+      },
+      {
+       "measure": "Phase 1b: Objective Response Rate (ORR)",
+       "description": "The sum of the number of cases with Complete Response (CR) and Partial Response (PR) in all treated tumor patients (CR + PR) divided by the total number of cases.",
+       "timeFrame": "Up to 2 years"
+      }
+     ],
+     "secondaryOutcomes": [
+      {
+       "measure": "Progression Free Survival (PFS)",
+       "description": "PFS: Time from start of treatment to progression of disease (PD) or death, whichever occurs first, in patients with tumors.",
+       "timeFrame": "Up to 2 years"
+      },
+      {
+       "measure": "Duration of Response (DOR)",
+       "description": "DOR: Time from the start of the first assessment of CR or PR in tumor patients to PD or death due to any reason.",
+       "timeFrame": "Up to 2 years"
+      },
+      {
+       "measure": "Overall Survival (OS)",
+       "description": "OS: Time from start of treatment to death due to any reason.",
+       "timeFrame": "Up to 2 years"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\nIa\\&Ib(monotherapy):1) Male or female patients aged 18 to 80 years (inclusive) at the time of signing the informed consent form (ICF); 2) Patients with histologically and/or cytologically confirmed advanced solid tumors who have failed standard of care, or who have no available standard of care regimen, or who are unqualified for standard of care; 3) Consent to provide archival or fresh tumor tissue slides for immunohistochemistry (IHC) assessment, and advanced solid tumors with Claudin 18.2 expression as determined by IHC; 4) Presence of at least one measurable lesion based on Response Evaluation Criteria in Solid Tumors (RECIST) v1.1; 5) Eastern Cooperative Oncology Group (ECOG) score of 0 or 1; 6) Estimated survival \u2265 3 months as judged by the investigator; 7) Adequate organ and bone marrow function (no blood components and cytokines are allowed within 2 weeks prior to the first dose) ; 8) Have recovered to \u2264 Grade 1 (according to national cancer institute (NCI) common terminology criteria adverse events (CTCAE) V5.0) from previously treated toxicity prior to the first dose of study treatment; 9) Patients of childbearing potential (male or female) must use effective medical contraception during the study and for 6 months after the end of dosing; 10) Patients voluntarily participate in the study, sign the ICF, and will be able to comply with the protocol-specified visits and relevant procedures.\n\nPhase Ib (combination) Inclusion criteria\n\n1. Age 18 to 80 years old (including boundary values);\n2. Histopathologically confirmed unresectable locally advanced, recurrent, or metastatic adenocarcinoma of the gastric and gastroesophageal junction 3 positive CLDN18.2 expression in tumor tissue;\n\n4\\. ECOG score 0-1; 5. Expected survival \u22653 months; 6. There is at least one measurable lesion that meets the RECIST 1.1 criteria; 7. Adequate bone marrow and organ function\n\nExclusion Criteria:\n\nIa\\&Ib(monotherapy)1) Received other drugs in clinical study, major surgeries, or any other anti-tumor therapies within 4 weeks prior to the first dose of study treatment; 2) Received any previous therapy targeting Claudin18.2; 3) Plan to receive any other anti-tumor therapy during the study; 4) Received strong cytochrome P450 3A4(CYP3A4) inhibitors or inducers within 2 weeks prior to the first dose of study treatment or within 5 half-lives of drug elimination, whichever is longer; 5) Have other malignancies within 5 years prior to signing of ICF; 6) Pregnant or lactating women; 7) Known history of allergy to any component of SKB315 or other monoclonal antibodies (mAbs); 8) Known history of alcohol abuse (consumption of more than 14 units of alcohol per week or drug abuse); 9) Patients with active hepatitis B or hepatitis C; 10) Human immunodeficiency virus (HIV) positive; 11) Active severe digestive disease; 12) History of major cardiovascular diseases 13) Confirmed serious lung disease or lung disease that may impair the respiratory reserve function of the patient as judged by the investigator; 14) History of serious dementia, altered mental status, or any psychiatric disorder; 15) Concomitant or known metastases to brain or central nervous system; 16) Have clinically significant systemic diseases that may adversely affect the safety of the study; 17) Subjects who may have poor compliance with the clinical study or have other factors based on which the investigator considers that the subjects are not appropriate to participate in the study.\n\nIb(combination)\n\n1. HER2 expression in tumor tissue is positive.\n2. Has a history of brain metastases.\n3. Additional malignancy within the five years prior to the first administration.\n4. Has an active autoimmune disease or a history of autoimmune disease.\n5. Received systemic use of corticosteroids or other immunosuppressants for immunosuppressive effects within 14 days prior to the first administration.\n6. A history of immunodeficiency, including a positive HIV test; Presence of active hepatitis B or hepatitis C.\n7. In the investigator's judgment, the subjects has other factors that could have affected the study results or led to the forced termination of the study.",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "maximumAge": "80 Years",
+     "stdAges": [
+      "ADULT",
+      "OLDER_ADULT"
+     ]
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [
+      {
+       "name": "Yi Ba, Professor",
+       "role": "CONTACT",
+       "phone": "022-23340123",
+       "email": "bayi@tjmuch.com"
+      }
+     ],
+     "overallOfficials": [
+      {
+       "name": "Yi Ba, Professor",
+       "affiliation": "Tianjin Medical University Cancer Institute and Hospital",
+       "role": "PRINCIPAL_INVESTIGATOR"
+      }
+     ],
+     "locations": [
+      {
+       "facility": "Tianjin Medical University Cancer Institute & Hospital",
+       "status": "RECRUITING",
+       "city": "Tianjin",
+       "state": "Tianjin Municipality",
+       "zip": "300060",
+       "country": "China",
+       "contacts": [
+        {
+         "name": "Yi Ba, Professor",
+         "role": "CONTACT",
+         "email": "bayi@tjmuch.com"
+        }
+       ],
+       "geoPoint": {
+        "lat": 39.14222,
+        "lon": 117.17667
+       }
+      }
+     ]
+    }
+   },
+   "derivedSection": {
+    "miscInfoModule": {
+     "versionHolder": "2026-11-30"
+    },
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "id": "D007267",
+       "term": "Injections"
+      }
+     ],
+     "ancestors": [
+      {
+       "id": "D004333",
+       "term": "Drug Administration Routes"
+      },
+      {
+       "id": "D004358",
+       "term": "Drug Therapy"
+      },
+      {
+       "id": "D013812",
+       "term": "Therapeutics"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05893030",
+     "orgStudyIdInfo": {
+      "id": "20PH283"
+     },
+     "secondaryIdInfos": [
+      {
+       "id": "ANSM",
+       "type": "OTHER",
+       "domain": "2022-A01122-41"
+      }
+     ],
+     "organization": {
+      "fullName": "Centre Hospitalier Universitaire de Saint Etienne",
+      "class": "OTHER"
+     },
+     "briefTitle": "Prevention of Organ Dysfunction and Mortality by Monitoring the Administration of Opioids and Hypnotics in Patients at High Postoperative Risk",
+     "officialTitle": "Prevention of Organ Dysfunction and Mortality by Monitoring the Administration of Opioids and Hypnotics in Patients at High Postoperative Risk: the Opti-Two Study. A Multi-center Controlled Randomized Study.",
+     "acronym": "OPTI-TWO"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-10",
+     "overallStatus": "RECRUITING",
+     "expandedAccessInfo": {
+      "hasExpandedAccess": false
+     },
+     "startDateStruct": {
+      "date": "2023-10-12",
+      "type": "ACTUAL"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2028-02",
+      "type": "ESTIMATED"
+     },
+     "completionDateStruct": {
+      "date": "2028-02",
+      "type": "ESTIMATED"
+     },
+     "studyFirstSubmitDate": "2023-05-22",
+     "studyFirstSubmitQcDate": "2023-06-05",
+     "studyFirstPostDateStruct": {
+      "date": "2023-06-07",
+      "type": "ACTUAL"
+     },
+     "lastUpdateSubmitDate": "2026-10-06",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-10-08",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Centre Hospitalier Universitaire de Saint Etienne",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Direction G\u00e9n\u00e9rale de l'Offre de Soins",
+       "class": "OTHER_GOV"
+      }
+     ]
+    },
+    "oversightModule": {
+     "oversightHasDmc": true,
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "descriptionModule": {
+     "briefSummary": "Intraoperative hypotension is a common situation. It increases postoperative morbidity and mortality, especially in patients at high postoperative risk undergoing high-risk surgery. Intraoperative hypotension is partly related to anesthesia, and mainly to the combined, dose-dependent, synergistic effect of hypnotics and opioids. Monitoring sedation and monitoring analgesia reduce intraoperative consumption of each anesthetic agent. To date, the beneficial effect of combined sedation and analgesia monitoring on the reduction of intraoperative hypotension has only been found in one study, involving major abdominal surgery. Up to now, no study has been designed to demonstrate the benefit of monitoring the two components of anesthesia on postoperative organ dysfunction and mortality.\n\nThe study propose to evaluate the relevance of a combined optimization of hypnotic and opioid agents on the most frequently encountered dysfunctions related to intraoperative hypotension."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Sedation and Analgesia Monitoring"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "designInfo": {
+      "allocation": "RANDOMIZED",
+      "interventionModel": "PARALLEL",
+      "primaryPurpose": "PREVENTION",
+      "maskingInfo": {
+       "masking": "NONE"
+      }
+     },
+     "enrollmentInfo": {
+      "count": 1132,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Intervention Group",
+       "type": "EXPERIMENTAL",
+       "interventionNames": [
+        "Procedure: anesthesia guided by sedation and analgesia monitoring"
+       ]
+      },
+      {
+       "label": "Control Group",
+       "type": "PLACEBO_COMPARATOR",
+       "interventionNames": [
+        "Procedure: anesthesia performed according only to the clinical judgment of the anesthetist as usual practice"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "PROCEDURE",
+       "name": "anesthesia guided by sedation and analgesia monitoring",
+       "description": "Anesthesia guided by sedation and analgesia monitoring The level of sedation will be monitored by\n\n* Monitoring System BIS\u2122 : Bispectral index (BIS) between 45 and 60 AND Suppression Ratio (SR) at 0;\n* or SedLine\u00ae Sedation Monitor : Patient State Index (PSi) between 25 and 50;\n* or Entropy Sensor\u2122: State entropy (SE) between 45 and 60 AND Burst Suppression Ratio (BSR) at 0;\n\nand the level of nociception by :\n\n* Nociception monitor PMD-200\u00ae : Nociception Level (NoL) between 10 and 25.",
+       "armGroupLabels": [
+        "Intervention Group"
+       ]
+      },
+      {
+       "type": "PROCEDURE",
+       "name": "anesthesia performed according only to the clinical judgment of the anesthetist as usual practice",
+       "description": "Administration of anesthesia will be performed according to the clinical judgment of the anesthetist as usual practice without sedation and analgesia monitoring",
+       "armGroupLabels": [
+        "Control Group"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "death",
+       "timeFrame": "Day 30"
+      },
+      {
+       "measure": "Postoperative acute kidney injury (PO-AKI)",
+       "description": "The PO-AKI will be defined as an increase to 1.5 times the reference level, or as more than 0.3 mg.dl-1 (i.e. 26.5 \u00b5mol.l-1) between the last preoperative value and the maximal value observed after surgery, or urine volume \\< 0.5 ml.kg-1.h-1 for 6 hours, according to the recommendations of the Acute Kidney Injury Network",
+       "timeFrame": "Day 30"
+      },
+      {
+       "measure": "cardiovascular complication",
+       "description": "postoperative myocardial infarction, acute heart failure, acute/non pre-existing atrial fibrillation or flutter, cardiac arrest with successful resuscitation, coronary revascularisation",
+       "timeFrame": "Day 30"
+      },
+      {
+       "measure": "neurological complication",
+       "description": "Stroke or transient ischemic attack",
+       "timeFrame": "Day 30"
+      },
+      {
+       "measure": "Post-operative delirium (POD)",
+       "description": "Post-operative delirium (POD) will be evaluated using the 3-minute Diagnostic Confusion Assessment Method (3D-CAM), appropriated and validated for the assessment of delirium in the postoperative period, or the Confusion Assessment Method for Intensive Care Unit (CAM-ICU) for the intubated patients.",
+       "timeFrame": "Day 30"
+      }
+     ],
+     "secondaryOutcomes": [
+      {
+       "measure": "doses of hypnotics administered",
+       "timeFrame": "during surgery"
+      },
+      {
+       "measure": "doses opioids administered;",
+       "timeFrame": "during surgery"
+      },
+      {
+       "measure": "number and duration of hypotensive periods",
+       "description": "an hypotensive event will be defined as a Mean Arterial Pressure (MAP) \u2264 65 mmHg.",
+       "timeFrame": "during surgery"
+      },
+      {
+       "measure": "time spent within the desired range of sedation:",
+       "description": "Monitoring System BIS\u2122 : Bispectral index (BIS) between 45 and 60 AND Suppression Ratio (SR) at 0 or SedLine\u00ae Sedation Monitor : Patient State Index (PSI) between 25 and 50 AND Suppression Ratio (SR) at 0 or Entropy Sensor\u2122: State entropy (SE) between 45 and 60 AND Burst Suppression Ratio (BSR) at 0 The anesthetist will have access to the value of sedation monitoring in the \"intervention\" group; these data will be recorded but not available to the anesthetist in the \"control\" group: they will be analyzed at the end of the study to answer this point.",
+       "timeFrame": "during surgery"
+      },
+      {
+       "measure": "time spent within the desired range of analgesia:",
+       "description": "Nociception monitor PMD-200\u00ae : Nociception Level (NOL) between 10 and 25. The anesthetist will have access to the value of sedation and analgesia monitoring in the \"intervention\" group; these data will be recorded but not available to the anesthetist in the \"control\" group: they will be analyzed at the end of the study to answer this point.",
+       "timeFrame": "during surgery"
+      },
+      {
+       "measure": "doses of vasopressive amines (ephedrine or norepinephrine) administered;",
+       "timeFrame": "during surgery"
+      },
+      {
+       "measure": "pain \u2265 5 as assessed with the Visual Analogic Scale (VAS)",
+       "description": "VAS 0 to 10 \\[0 corresponds to no pain - 10 corresponds to maximum pain\\]",
+       "timeFrame": "At 48 Hours after surgery"
+      },
+      {
+       "measure": "dose of opioid administered;",
+       "timeFrame": "At 48 Hours after surgery"
+      },
+      {
+       "measure": "incidence of awareness and recall during anesthesia (explicit memory).",
+       "timeFrame": "At 48 Hours after surgery"
+      },
+      {
+       "measure": "acute respiratory failure or Acute Respiratory Distress Syndrome (ARDS)",
+       "timeFrame": "Day 30"
+      },
+      {
+       "measure": "duration of stay in Intensive Care Unit (ICU);",
+       "timeFrame": "Day 30"
+      },
+      {
+       "measure": "rate of unexpected ICU admission, or readmission",
+       "timeFrame": "Day 30"
+      },
+      {
+       "measure": "duration of hospital stay;",
+       "timeFrame": "Day 30"
+      },
+      {
+       "measure": "early hospital readmission rate",
+       "timeFrame": "Day 30"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* patients affiliated to the French Social Security;\n* informed and signed consent to participating in the study;\n* planned postoperative hospitalization \\> 48 hours;\n* patients over 75 years of age with at least one of the following postoperative risk factors:\n\n  * ischemic coronary disease;\n  * history of compensated or prior heart failure;\n  * stroke;\n  * significant arrhythmias: fibrillation or auricular flutter with ventricular response \\> 100/minute, multiform QRS complex) or cardiac conduction abnormalities (trifascicular block, auriculoventricular block of the second or third degree);\n  * peripheral vascular disease;\n  * chronic obstructive pulmonary disease;\n  * chronic respiratory failure;\n  * renal insufficiency, defined by a creatinine \\> 175 \u00b5mol.l-1 (2 mg.dl-1);\n  * insulin therapy for diabetes;\n  * active cancer;\n  * chronic alcohol abuse;\n  * dementia.\n* elective or emergency high-risk surgery under general anesthesia with a combination of hypnotic and opioid, and intubation or placement of a supraglottic airway control device\n\nNon inclusion criteria:\n\n* Patients who meet one or more of the preoperative following criteria will not be included:\n* acute heart failure or acute myocardial infarction;\n* complete arrhythmia due to atrial fibrillation;\n* acute respiratory failure or pneumonia;\n* septic shock;\n* acute stroke;\n* cardiac surgery;\n* open chest surgery;\n* opioid free anesthesia;\n* intraoperative ketamine at a dose \\> 0.25 mg.kg-1; \\> 0.25 mg/kg or or intravenous electric syringe\n* lidocaine or dexmedetomidine by continuous infusion;\n* refusal to participate in the study;\n* patient under guardianship, conservatorship, or unable to understand the study.",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "minimumAge": "75 Years",
+     "stdAges": [
+      "OLDER_ADULT"
+     ]
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [
+      {
+       "name": "David CHARIER, MD, PhD",
+       "role": "CONTACT",
+       "phone": "+33.4.77.82.85.65",
+       "email": "david.charier@chu-st-etienne.fr"
+      },
+      {
+       "name": "Marl\u00e8ne BONNEFOI, CRA",
+       "role": "CONTACT",
+       "phone": "(0)477828822",
+       "phoneExt": "+33",
+       "email": "marlene.bonnefoi@chu-st-etienne.fr"
+      }
+     ],
+     "overallOfficials": [
+      {
+       "name": "David CHARIER, MD, PhD",
+       "affiliation": "CHU DE SAINT-ETIENNE",
+       "role": "PRINCIPAL_INVESTIGATOR"
+      }
+     ],
+     "locations": [
+      {
+       "facility": "Chu D'Amiens Picardie",
+       "status": "RECRUITING",
+       "city": "Amiens",
+       "zip": "80054",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Herv\u00e9 DUPONT, MD PhD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 49.9,
+        "lon": 2.3
+       }
+      },
+      {
+       "facility": "Clinique Victor Pauchet",
+       "status": "RECRUITING",
+       "city": "Amiens",
+       "zip": "80090",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Pierre HUETTE, MD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 49.9,
+        "lon": 2.3
+       }
+      },
+      {
+       "facility": "Chru de Besancon",
+       "status": "NOT_YET_RECRUITING",
+       "city": "Besan\u00e7on",
+       "zip": "25030",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Guillaume BESCH, MD PhD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 47.24878,
+        "lon": 6.01815
+       }
+      },
+      {
+       "facility": "Polyclinique Bordeaux Nord Aquitaine",
+       "status": "RECRUITING",
+       "city": "Bordeaux",
+       "zip": "33300",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Philippe RICHEBE, MD, PhD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 44.84124,
+        "lon": -0.58046
+       }
+      },
+      {
+       "facility": "H\u00f4pital de La Cavale Blanche",
+       "status": "NOT_YET_RECRUITING",
+       "city": "Brest",
+       "zip": "29200",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Ana\u00efs CAILLARD, PhD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 48.39029,
+        "lon": -4.48628
+       }
+      },
+      {
+       "facility": "Chu Clermont-Ferrand",
+       "status": "NOT_YET_RECRUITING",
+       "city": "Clermont-Ferrand",
+       "zip": "63000",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Bertille PAQUETTE, MD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 45.77969,
+        "lon": 3.08682
+       }
+      },
+      {
+       "facility": "Chu de Grenoble",
+       "status": "NOT_YET_RECRUITING",
+       "city": "Grenoble",
+       "zip": "38700",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Pierre BOUZAT, MD PhD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 45.17869,
+        "lon": 5.71479
+       }
+      },
+      {
+       "facility": "Chu de Lille",
+       "status": "RECRUITING",
+       "city": "Lille",
+       "zip": "59037",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Gilles LEBUFFE, MD PhD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 50.63391,
+        "lon": 3.05512
+       }
+      },
+      {
+       "facility": "APHM - Centre H\u00f4pital Marseille Nord",
+       "status": "NOT_YET_RECRUITING",
+       "city": "Marseille",
+       "zip": "13015",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Marc LEONE, MD PhD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 43.29695,
+        "lon": 5.38107
+       }
+      },
+      {
+       "facility": "Chu de Nantes",
+       "status": "NOT_YET_RECRUITING",
+       "city": "Nantes",
+       "zip": "44093",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Rapha\u00ebl CINOTTI, MD PhD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 47.21725,
+        "lon": -1.55336
+       }
+      },
+      {
+       "facility": "H\u00f4pital l'Archet",
+       "status": "NOT_YET_RECRUITING",
+       "city": "Nice",
+       "zip": "06200",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Romain ROZIER, MD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 43.70313,
+        "lon": 7.26608
+       }
+      },
+      {
+       "facility": "Chu de Nimes",
+       "status": "RECRUITING",
+       "city": "N\u00eemes",
+       "zip": "30000",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Yann GRICOURT, MD",
+         "role": "SUB_INVESTIGATOR"
+        },
+        {
+         "name": "Philippe CUVILLON, MD PhD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 43.83665,
+        "lon": 4.35788
+       }
+      },
+      {
+       "facility": "Hopital Bichat Claude Bernard",
+       "status": "RECRUITING",
+       "city": "Paris",
+       "zip": "75018",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Aur\u00e9lie GOUEL, MD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 48.85341,
+        "lon": 2.3488
+       }
+      },
+      {
+       "facility": "Chu Lyon Sud",
+       "status": "RECRUITING",
+       "city": "Pierre-B\u00e9nite",
+       "zip": "69495",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Arnaud FRIGGERI, MD, PhD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 45.70359,
+        "lon": 4.82424
+       }
+      },
+      {
+       "facility": "Chu de Poitiers",
+       "status": "RECRUITING",
+       "city": "Poitiers",
+       "zip": "86000",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Matthieu BOISSON, MD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 46.58261,
+        "lon": 0.34348
+       }
+      },
+      {
+       "facility": "H\u00f4pital Saint Charles",
+       "status": "NOT_YET_RECRUITING",
+       "city": "Saint-Di\u00e9",
+       "zip": "88100",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Claude MEISTELMAN, MD, PhD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 48.28429,
+        "lon": 6.94921
+       }
+      },
+      {
+       "facility": "Chu St-Etienne",
+       "status": "RECRUITING",
+       "city": "Saint-Etienne",
+       "zip": "42100",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Serge MOLLIEX, MD, PhD",
+         "role": "SUB_INVESTIGATOR"
+        },
+        {
+         "name": "David CHARIER, MD, PhD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 45.43389,
+        "lon": 4.39
+       }
+      },
+      {
+       "facility": "Chu de Toulouse",
+       "status": "RECRUITING",
+       "city": "Toulouse",
+       "zip": "31059",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Fabrice FERRE, MD PhD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 43.60426,
+        "lon": 1.44367
+       }
+      },
+      {
+       "facility": "Institut Gustave Roussy",
+       "status": "NOT_YET_RECRUITING",
+       "city": "Villejuif",
+       "zip": "94800",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Cyrus MOTAMED, MD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 48.7939,
+        "lon": 2.35992
+       }
+      },
+      {
+       "facility": "M\u00e9dipole Lyon Villeurbanne",
+       "status": "RECRUITING",
+       "city": "Villeurbanne",
+       "zip": "69100",
+       "country": "France",
+       "contacts": [
+        {
+         "name": "Vincent COLLANGE, MD",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 45.76601,
+        "lon": 4.8795
+       }
+      }
+     ]
+    },
+    "ipdSharingStatementModule": {
+     "ipdSharing": "NO"
+    }
+   },
+   "derivedSection": {
+    "miscInfoModule": {
+     "versionHolder": "2026-11-30"
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06610045",
+     "orgStudyIdInfo": {
+      "id": "PROxy202301"
+     },
+     "organization": {
+      "fullName": "PeriPharm",
+      "class": "OTHER"
+     },
+     "briefTitle": "The Burden of Multiple Myeloma on Patients and Caregivers Quality of Life: a Canadian Real-World Study",
+     "officialTitle": "The Burden of Multiple Myeloma on Patients and Caregivers Quality of Life: a Canadian Real-World Study"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-03",
+     "overallStatus": "COMPLETED",
+     "expandedAccessInfo": {
+      "hasExpandedAccess": false
+     },
+     "startDateStruct": {
+      "date": "2024-10-15",
+      "type": "ACTUAL"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-02-24",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-03-12",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2024-09-12",
+     "studyFirstSubmitQcDate": "2024-09-19",
+     "studyFirstPostDateStruct": {
+      "date": "2024-09-24",
+      "type": "ACTUAL"
+     },
+     "lastUpdateSubmitDate": "2025-03-12",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-03-13",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "PeriPharm",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "oversightHasDmc": false,
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false,
+     "isUsExport": false
+    },
+    "descriptionModule": {
+     "briefSummary": "The purpose of this observational study is to estimate the burden of multiple myeloma on patients and caregivers in terms of QoL. Additionally, this study will assess the correlation between QoL, obtained from commonly used and validated questionnaires, and the perceptions of both patients and caregivers respectively., obtain from a 10-point scale and a comment box.",
+     "detailedDescription": "Potential participants will be identified by Myeloma Canada using their database. Myeloma Canada is a registered non-profit organization created by, and for, Canadians impacted by multiple myeloma. As part of Myeloma Canada website, patients and caregivers can subscribe to a mailing list to receive their monthly newsletter and to participate in surveys. This database comprises about 5,000 individuals, including patients and caregivers.\n\nAn e-mail will be sent to 600 patients and 200 caregivers randomly selected to invited them to participate in the survey. Interested participants will be invited to visit the Participant Portal on the PROxy website (https://periproxy.com/en), to sign the informed consent form and complete online questionnaires. Upon request, paper-based documents (i.e., informed consent form and questionnaires) can also be sent by mail. The following questionnaires will be used:\n\nPatients\n\n* Patient Information Questionnaire (i.e., baseline characteristics)\n* EORTC QLQ-C30\n* EORTC QLQ-MY20\n* EQ-5D-5L\n* ESAS-R\n* Patients Perspective\n\nCaregivers\n\n* Caregiver Information Questionnaire (i.e., baseline characteristics)\n* CarGOQoL\n* Caregivers Perspective\n\nIf the sample size (i.e., 300 patients and 100 caregivers) is not reached one month after the first e-mail, an invitation e-mail will be sent to an additional 600 eligible patients and/or 200 caregivers randomly selected. This scheme of participant identification will be performed until the sample size is reached."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Multiple Myeloma",
+      "Caregiver Subjective Burden",
+      "Quality of Life (QOL)"
+     ],
+     "keywords": [
+      "quality of life",
+      "real-world",
+      "observational",
+      "myeloma",
+      "caregiver"
+     ]
+    },
+    "designModule": {
+     "studyType": "OBSERVATIONAL",
+     "patientRegistry": false,
+     "designInfo": {
+      "observationalModel": "COHORT",
+      "timePerspective": "CROSS_SECTIONAL"
+     },
+     "enrollmentInfo": {
+      "count": 400,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Patients with multiple myeloma",
+       "description": "Patients with multiple myeloma member of Myeloma Canada database",
+       "interventionNames": [
+        "Other: No intervention"
+       ]
+      },
+      {
+       "label": "Caregivers of patients with myeloma",
+       "description": "Caregiver of a multiple myeloma patient member of Myeloma Canada database",
+       "interventionNames": [
+        "Other: No intervention"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "No intervention",
+       "description": "No specific intervention is assess in this study.",
+       "armGroupLabels": [
+        "Caregivers of patients with myeloma",
+        "Patients with multiple myeloma"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "To estimate quality of life of patients with myeloma and caregivers of patients with myeloma",
+       "timeFrame": "From enrollment until sample size is reached"
+      }
+     ],
+     "secondaryOutcomes": [
+      {
+       "measure": "To assess the correlation between QoL scores and perception of patients and caregivers respectively",
+       "timeFrame": "From recruitment until sample size is reached"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n1. 18 years of age or older;\n2. Part of the Myeloma Canada database;\n\n   1. Identified as a patient with MM or\n   2. Identified as a current caregiver of a patient with MM at the time of participation.\n3. Ability to read and understand English or French;\n4. Signature of informed consent form (ICF).\n\nExclusion Criteria:\n\nNo exclusion criteria",
+     "healthyVolunteers": true,
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "stdAges": [
+      "ADULT",
+      "OLDER_ADULT"
+     ],
+     "studyPopulation": "Patients with myeloma and caregivers of patients with myeloma who are part of Myeloma Canada database",
+     "samplingMethod": "NON_PROBABILITY_SAMPLE"
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "facility": "PROxy Network, an initiative of PeriPharm inc.",
+       "city": "Montreal",
+       "state": "Quebec",
+       "zip": "H2Y 2H4",
+       "country": "Canada",
+       "geoPoint": {
+        "lat": 45.50884,
+        "lon": -73.58781
+       }
+      }
+     ]
+    },
+    "ipdSharingStatementModule": {
+     "ipdSharing": "NO"
+    }
+   },
+   "derivedSection": {
+    "miscInfoModule": {
+     "versionHolder": "2026-11-30"
+    },
+    "conditionBrowseModule": {
+     "meshes": [
+      {
+       "id": "D009101",
+       "term": "Multiple Myeloma"
+      },
+      {
+       "id": "D054219",
+       "term": "Neoplasms, Plasma Cell"
+      }
+     ],
+     "ancestors": [
+      {
+       "id": "D009370",
+       "term": "Neoplasms by Histologic Type"
+      },
+      {
+       "id": "D009369",
+       "term": "Neoplasms"
+      },
+      {
+       "id": "D020141",
+       "term": "Hemostatic Disorders"
+      },
+      {
+       "id": "D014652",
+       "term": "Vascular Diseases"
+      },
+      {
+       "id": "D002318",
+       "term": "Cardiovascular Diseases"
+      },
+      {
+       "id": "D010265",
+       "term": "Paraproteinemias"
+      },
+      {
+       "id": "D001796",
+       "term": "Blood Protein Disorders"
+      },
+      {
+       "id": "D006402",
+       "term": "Hematologic Diseases"
+      },
+      {
+       "id": "D006425",
+       "term": "Hemic and Lymphatic Diseases"
+      },
+      {
+       "id": "D006474",
+       "term": "Hemorrhagic Disorders"
+      },
+      {
+       "id": "D008232",
+       "term": "Lymphoproliferative Disorders"
+      },
+      {
+       "id": "D007160",
+       "term": "Immunoproliferative Disorders"
+      },
+      {
+       "id": "D007154",
+       "term": "Immune System Diseases"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07060235",
+     "orgStudyIdInfo": {
+      "id": "BaskentU-FTR-FA-02"
+     },
+     "organization": {
+      "fullName": "Baskent University",
+      "class": "OTHER"
+     },
+     "briefTitle": "Development of a Fascial Training Based Mobile Application and Investigation of Its Effectiveness in Patients With Disc Herniation",
+     "officialTitle": "Lumbal Disk Hernili Hastalarda Fasyal Egzersiz Tabanl\u0131 Mobil Uygulama Geli\u015ftirilmesi ve Etkinli\u011finin Ara\u015ft\u0131r\u0131lmas\u0131",
+     "acronym": "Fascia-M"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-09",
+     "overallStatus": "ENROLLING_BY_INVITATION",
+     "expandedAccessInfo": {
+      "hasExpandedAccess": false
+     },
+     "startDateStruct": {
+      "date": "2025-02-01",
+      "type": "ACTUAL"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-11-30",
+      "type": "ESTIMATED"
+     },
+     "completionDateStruct": {
+      "date": "2026-12-15",
+      "type": "ESTIMATED"
+     },
+     "studyFirstSubmitDate": "2025-02-06",
+     "studyFirstSubmitQcDate": "2025-07-01",
+     "studyFirstPostDateStruct": {
+      "date": "2025-07-11",
+      "type": "ACTUAL"
+     },
+     "lastUpdateSubmitDate": "2025-09-22",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-09-23",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Baskent University",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "oversightHasDmc": true,
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false,
+     "isUsExport": false
+    },
+    "descriptionModule": {
+     "briefSummary": "This study will compare three different groups for lumbar disc herniation. The first group will do fascia exercises via a mobile application, the second group will do fascia exercises via a home leaflet, and the third group will do lumbar stabilization exercises via a home leaflet. Since there is not yet a mobile application that includes fascia exercises, this application will be made available to patients for home use after it is developed during the study.\n\nThe physiotherapist will teach the exercises in the clinical setting in three different groups.",
+     "detailedDescription": "In the study, 20 people in three different groups with a drop-out rate of twenty percent will participate in the study. This number is 60 people in total.\n\nIn the study, fascia exercises will be applied at home with the mobile application named Fascia-M for the first group, fascia exercises will be applied at home with the home brochure for the second group, and lumbar stabilization exercises will be applied at home with the home brochure for the third group. Visual pain scale, Tampa kinesiophobia scale, SF-12 Quality of Life Questionnaire, Pittsburg Sleep Quality Scale, modified schober test, digital inclinometer measurements will be applied and evaluated by the physiotherapist before and after the study."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Lumbar Disc Disease",
+      "Lumbal Disc Herniation"
+     ],
+     "keywords": [
+      "fascia",
+      "mobile app",
+      "disc herniation"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "designInfo": {
+      "allocation": "NON_RANDOMIZED",
+      "interventionModel": "SEQUENTIAL",
+      "primaryPurpose": "OTHER",
+      "maskingInfo": {
+       "masking": "NONE"
+      }
+     },
+     "enrollmentInfo": {
+      "count": 1,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Fascial exercise",
+       "type": "ACTIVE_COMPARATOR",
+       "description": "Fascial exercises are a systematic set of movements and manual techniques that target the fascia-the body's connective tissue network-with the aim of improving or maintaining its elasticity, hydration, mobility, and functional integrity. These exercises seek to enhance gliding between fascial layers, reduce tissue restrictions, improve neuromuscular coordination, and alleviate chronic musculoskeletal pain.Fascia is not merely a passive structure; it functions as an active sensory organ containing proprioceptors, nociceptors, and mechanoreceptors.\n\nThis exercise system will first be taught to the patient by a physiotherapist, then a home brochure will be given and the patient will be given 14 days to practice it at home.",
+       "interventionNames": [
+        "Other: fascial exercise home brochure"
+       ]
+      },
+      {
+       "label": "Fascial exercise based mobile application",
+       "type": "ACTIVE_COMPARATOR",
+       "description": "Individuals in this arm will do fascia exercises at home through a mobile application as home exercises. These exercises would be taught to the participant by the physiotherapist in the clinical setting and then the participant would be allowed to install a mobile application on their phone. The name of this mobile application is Fascia-M. This mobile application will be developed by the researcher of this study during the study process.",
+       "interventionNames": [
+        "Other: Fascial exercise based mobile application"
+       ]
+      },
+      {
+       "label": "lumbal stabilization",
+       "type": "ACTIVE_COMPARATOR",
+       "description": "Within the scope of this study, lumbar stabilization exercises will be applied to a specific group of participants within a home-based exercise program. The program is structured to support individuals' activities of daily living, maintain spinal health and improve muscle balance in the lumbar region. Lumbar stabilization exercises consist of controlled movements that target the deep spinal stabilizer muscles (especially m. transversus abdominis and m. multifidus) and contribute to maintaining the spine in a neutral position.",
+       "interventionNames": [
+        "Other: lumbal stabilizasyon home brochure"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "fascial exercise home brochure",
+       "description": "Fascia exercises are taught by the physiotherapist in the clinical setting and if the exercises are performed incorrectly, intervention is made and the correct exercise is taught. At home, the individual is motivated and monitored with an exercise diary. He/she remembers the exercises from the home brochure.",
+       "armGroupLabels": [
+        "Fascial exercise"
+       ]
+      },
+      {
+       "type": "OTHER",
+       "name": "Fascial exercise based mobile application",
+       "description": "Fascia exercises are taught by the physiotherapist in the clinical setting and if the exercises are performed incorrectly, intervention is made and the correct exercise is taught. At home, the individual is motivated and monitored with an exercise diary. Performs the exercises by watching videos on the mobile application. The physiotherapist intervenes in motivation with instant notifications via the mobile application.",
+       "armGroupLabels": [
+        "Fascial exercise based mobile application"
+       ]
+      },
+      {
+       "type": "OTHER",
+       "name": "lumbal stabilizasyon home brochure",
+       "description": "Participants assigned to the intervention group will receive a structured home-based lumbar stabilization exercise program designed to improve spinal stability, core muscle control, and functional performance. The program will target deep trunk stabilizer muscles, including the transversus abdominis and multifidus, through low-load, motor control-based exercises.\n\nThe intervention will last for 14 days, with exercises to be performed 3 times for everyday, Each session will last approximately 20-30 minutes and consist of:\n\nWarm-up (1 minutes): Breathing exercises and gentle mobility\n\nCore Stabilization (15-20 minutes): Exercises such as abdominal hollowing, bridging, bird-dog, side plank, and dead bug - progressing from static holds to dynamic movements as tolerated\n\nCool-down (1 minutes): Light stretching and relaxation",
+       "armGroupLabels": [
+        "lumbal stabilization"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Development of a Fascial Exercise Based Mobile Application and Investigation of Its Effectiveness in Patients with Disc Herniation",
+       "description": "Change in self-reported low back pain intensity as measured by the Visual Analog Scale (VAS). The VAS is a unidimensional pain assessment tool consisting of a 10 cm horizontal line anchored by \"no pain\" (0 cm) and \"worst imaginable pain\" (10 cm). Participants will mark their current pain level on the line. The distance (in cm) from the left end to the mark will be recorded as the pain score.",
+       "timeFrame": "14 days after the start of the exercise programme"
+      }
+     ],
+     "secondaryOutcomes": [
+      {
+       "measure": "Development of a Fascial Exercise Based Mobile Application and Investigation of Its Effectiveness in Patients with Disc Herniation",
+       "description": "Change in lumbar functional disability assessed using the Oswestry Disability Index (ODI). The ODI consists of 10 sections measuring the degree of disability in daily living activities due to low back pain. Total scores range from 0% (no disability) to 100% (maximum disability).",
+       "timeFrame": "14 days after the start of exercise programme"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Exclusion Criteria:\n\n* Mobile on Android devices have the competence to use the application\n* No neurological deficit\n* painkillers during the treatment process\n* They are volunteer individuals who do not use medication\n\n\u0130nclusion Criteria:\n\n* speak Turkish, and have Turkish literacy.\n* included lumbar\n* diagnosed with disc herniation with doctor's diagnosis\n* participants is between the ages of 20-55,\n* able to use mobile technology\n* willing to participate in the study individuals with",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "minimumAge": "20 Years",
+     "maximumAge": "55 Years",
+     "stdAges": [
+      "ADULT"
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "facility": "Ba\u015fkent Universty",
+       "city": "Ankara",
+       "zip": "06790",
+       "country": "Turkey (T\u00fcrkiye)",
+       "geoPoint": {
+        "lat": 39.91987,
+        "lon": 32.85427
+       }
+      }
+     ]
+    },
+    "referencesModule": {
+     "seeAlsoLinks": [
+      {
+       "label": "fascial f\u0131tness",
+       "url": "https://www.anatomytrains.com/fascialfitness/fascial_fitness1.pdf"
+      }
+     ],
+     "availIpds": [
+      {
+       "id": "fascial tarining",
+       "type": "statics",
+       "url": "https://www.anatomytrains.com/fascialfitness/fascial_fitness1.pdf",
+       "comment": "fascia and mobile app"
+      }
+     ]
+    },
+    "ipdSharingStatementModule": {
+     "ipdSharing": "NO"
+    }
+   },
+   "derivedSection": {
+    "miscInfoModule": {
+     "versionHolder": "2026-11-30"
+    },
+    "conditionBrowseModule": {
+     "meshes": [
+      {
+       "id": "C535531",
+       "term": "Intervertebral disc disease"
+      },
+      {
+       "id": "D007405",
+       "term": "Intervertebral Disc Displacement"
+      }
+     ],
+     "ancestors": [
+      {
+       "id": "D013122",
+       "term": "Spinal Diseases"
+      },
+      {
+       "id": "D001847",
+       "term": "Bone Diseases"
+      },
+      {
+       "id": "D009140",
+       "term": "Musculoskeletal Diseases"
+      },
+      {
+       "id": "D006547",
+       "term": "Hernia"
+      },
+      {
+       "id": "D020763",
+       "term": "Pathological Conditions, Anatomical"
+      },
+      {
+       "id": "D013568",
+       "term": "Pathological Conditions, Signs and Symptoms"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07584135",
+     "orgStudyIdInfo": {
+      "id": "JS107-004-III-GC"
+     },
+     "organization": {
+      "fullName": "NingBo Junyan Hongshi Biosciences Co., Ltd",
+      "class": "INDUSTRY"
+     },
+     "briefTitle": "JS107 in Combination With Toripalimab and Chemotherapy for the Treatment of CLDN18.2-positive Gastric or Gastroesophageal Junction Adenocarcinoma",
+     "officialTitle": "A Multicenter, Randomized, Controlled, Open-label Phase III Clinical Trial Evaluating the Efficacy and Safety of JS107 in Combination With Toripalimab and Chemotherapy Versus Sintilimab in Combination With Chemotherapy as First-line Treatment for CLDN18.2-positive Advanced Gastric or Gastroesophageal Junction Adenocarcinoma"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-06",
+     "overallStatus": "RECRUITING",
+     "expandedAccessInfo": {
+      "hasExpandedAccess": false
+     },
+     "startDateStruct": {
+      "date": "2026-05-28",
+      "type": "ACTUAL"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2029-01-31",
+      "type": "ESTIMATED"
+     },
+     "completionDateStruct": {
+      "date": "2029-12-31",
+      "type": "ESTIMATED"
+     },
+     "studyFirstSubmitDate": "2026-05-07",
+     "studyFirstSubmitQcDate": "2026-05-07",
+     "studyFirstPostDateStruct": {
+      "date": "2026-05-13",
+      "type": "ACTUAL"
+     },
+     "lastUpdateSubmitDate": "2026-06-25",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-06-29",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "NingBo Junyan Hongshi Biosciences Co., Ltd",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "oversightHasDmc": true,
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "descriptionModule": {
+     "briefSummary": "This study is a multicenter, randomized, open-label, controlled Phase III clinical trial aimed at evaluating the efficacy and safety of JS107 combined with toripalimab XELOX versus sintilimab combined with XELOX as first-line treatment for patients with advanced G/GEJ adenocarcinoma.\n\nThe research subjects were patients with unresectable locally advanced, recurrent or metastatic G/GEJ adenocarcinoma who were CLDN18.2-positive and HER2-negative and had not received systemic treatment before (except for neoadjuvant/adjuvant therapy that occurred more than 6 months after disease progression/recurrence from the last treatment). The study took BICR-PFS and OS as Dual primary endpoints."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Gastric Adenocarcinoma"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "designInfo": {
+      "allocation": "RANDOMIZED",
+      "interventionModel": "PARALLEL",
+      "primaryPurpose": "TREATMENT",
+      "maskingInfo": {
+       "masking": "NONE"
+      }
+     },
+     "enrollmentInfo": {
+      "count": 600,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "JS107 in combination with Toripalimab and XELOX Chemotherapy",
+       "type": "EXPERIMENTAL",
+       "interventionNames": [
+        "Drug: Injection JS107&Toripalimab& Oxaliplatin Injection& Capecitabine"
+       ]
+      },
+      {
+       "label": "Sintilimab in combination with XELOX Chemotherapy",
+       "type": "ACTIVE_COMPARATOR",
+       "interventionNames": [
+        "Drug: Sintilimab& Oxaliplatin Injection& Capecitabine"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Injection JS107&Toripalimab& Oxaliplatin Injection& Capecitabine",
+       "description": "JS107: 2 mg/kg on day 1 Q3W; Toripalimab (T): 240 mg on day 1 Q3W. Capecitabine (C): 750 mg/m\u00b2 BID Day1-Day14, Q3W\uff0cOxaliplatin 100mg/m\u00b2 on Day1 Q3W, Maximum of 6 cycles.",
+       "armGroupLabels": [
+        "JS107 in combination with Toripalimab and XELOX Chemotherapy"
+       ]
+      },
+      {
+       "type": "DRUG",
+       "name": "Sintilimab& Oxaliplatin Injection& Capecitabine",
+       "description": "Sintilimab: 3 mg/kg or 200 mg Day1 Q3W, Capecitabine: 1000 mg/m\u00b2 BID Day1-Day14, Q3W\uff0cOxaliplatin 130mg/m\u00b2 on Day1 Q3W, Maximum of 6 cycles.",
+       "armGroupLabels": [
+        "Sintilimab in combination with XELOX Chemotherapy"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "BICR-PFS",
+       "description": "Progression-Free Survival (BICR-PFS) evaluated based on Blinded Independent Central Review (BICR) (according to the RECIST v1.1 criteria)",
+       "timeFrame": "up to 2 years"
+      },
+      {
+       "measure": "Overall Survival",
+       "description": "The primary endpoint of overall survival (OS) in this multicenter, randomized, open-label Phase III study is the time from randomization to death from any cause, aiming to compare the benefit between JS107 and investigator's choice of therapy in patients with CLDN18.2-positive, HER2-negative advanced gastric or gastroesophageal junction adenocarcinoma who have received at least one prior line of systemic therapy.",
+       "timeFrame": "up to 5 years"
+      }
+     ],
+     "secondaryOutcomes": [
+      {
+       "measure": "INV-PFS",
+       "description": "Progression-Free Survival evaluated by investigators (INV-PFS, according to the RECIST v1.1 criteria)",
+       "timeFrame": "up to 2 years"
+      },
+      {
+       "measure": "BICR-ORR or INV-ORR",
+       "description": "ORR evaluated by investigators or BICR (according to the RECIST v1.1 criteria)",
+       "timeFrame": "up to 2 years"
+      },
+      {
+       "measure": "BICR-DCR or INV -DCR",
+       "description": "Progression-Free Survival evaluated by investigators (INV-PFS, according to the RECIST v1.1 criteria)",
+       "timeFrame": "up to 2 years"
+      },
+      {
+       "measure": "BICR-DoR or INV -DoR",
+       "description": "DoR (based on the RECIST v1.1 criteria) evaluated by investigators or BICR",
+       "timeFrame": "up to 2 years"
+      },
+      {
+       "measure": "The incidence rate and severity of AE",
+       "description": "The incidence and severity of adverse events (AEs) evaluated according to the NCI-CTC AE v5.0 standard",
+       "timeFrame": "up to 2 years"
+      },
+      {
+       "measure": "Valley concentration of JS107",
+       "description": "Valley concentration of JS107 (including ADC, total antibody, and toxin)",
+       "timeFrame": "up to 2 years"
+      },
+      {
+       "measure": "Anti-drug antibodies (ADA) for JS107",
+       "description": "Incidence and titer of anti-drug antibodies (ADA) for JS107 (including ADC, total antibody, and toxin)",
+       "timeFrame": "up to 2 years"
+      },
+      {
+       "measure": "Incidence of neutralizing antibodies (NAb) to JS107",
+       "description": "Incidence of neutralizing antibodies (NAb) to JS107 (including ADC, total antibody, and toxin)",
+       "timeFrame": "up to 2 years"
+      },
+      {
+       "measure": "Blood trough concentration of toripalimab",
+       "description": "To evaluate the blood trough concentration of toripalimab",
+       "timeFrame": "up to 2 years"
+      },
+      {
+       "measure": "Immunogenicity of toripalimab",
+       "description": "Incidence and titer of anti-drug antibody (ADA) of toripalimab,",
+       "timeFrame": "up to 2 years"
+      },
+      {
+       "measure": "Incidence of neutralizing antibodies (NAb) to Toripalimab",
+       "description": "ADA-positive samples for the presence of Neutralising antibodies (Nab).",
+       "timeFrame": "up to 2 years"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria\n\n1. The patient voluntarily participated, provided informed consent, signed a written informed consent form, and had good compliance.\n2. Age \u226518 years (including), male and female. 3)Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1. 4\uff09Expected survival period \u22653 months.\n\n5\uff09Patients with HER2-negative, unresectable locally advanced, recurrent, or Metastatic gastric or gastroesophageal junction (GEJ) adenocarcinoma confirmed by histology/cytology. 6\uff09Previously untreated for systemic therapy for locally advanced, recurrent, or Metastatic gastric/gastroesophageal junction (G/GEJ) adenocarcinoma. 7\uff09Positive for CLDN18.2 by IHC testing at the central laboratory. 8\uff09According to the RECIST v1.1 criteria, the patient has \u22651 measurable lesion. 9\uff09The functional level of the organ meets the requirements of the protocol. 10\uff09Agree to use contraception during the study period; females of reproductive potential will undergo a blood pregnancy test within 7 days prior to randomization, with a negative result.\n\nExclusion Criteria:\n\n1. Previously received any drug or cell therapy targeting CLDN18.2\n2. Received major surgery, live vaccine administration, or Drug therapy with other investigational medicinal products, or received radiotherapy within 2 weeks prior to randomization.\n3. Imaging shows cerebral tumor lesions (unless whole-brain radiotherapy or surgery, etc., local treatment has been completed, and imaging and clinical stability have been assessed according to the protocol) 4)Peripheral neuropathy \u2265 Grade 2\n\n5\uff09Idiopathic pulmonary fibrosis, Organising pneumonia, drug-induced pneumonia, idiopathic pneumonia, or evidence of active pneumonia on screening chest computerised tomography (CT) scan 6\uff09Pericardial effusion, Pleural effusion, or ascites with a large volume, or with clinical symptoms, or requiring symptomatic treatment.\n\n7\uff09There is a need for systemic antimicrobial or antiviral therapy for active infection.\n\n8\uff09Subjects who cannot take oral medications, require enteral nutrition to maintain feeding, or have Malabsorption syndrome or other conditions affecting gastrointestinal Malabsorption.\n\n9\uff09Presence of biliary or gastrointestinal obstruction, or persistent recurrent vomiting 10\uff09Weight loss of \\>10% within the previous 2 months or severe Malnutrition, known prior to randomization.\n\n11\uff09History of gastrointestinal perforation and/or fistula within the prior 6 months; presence of high-risk Haemorrhage of digestive tract disease or risk of rupture bleeding or gastrointestinal/respiratory fistula 12\uff09Serious cardiovascular and cerebrovascular diseases 13\uff09History of systemic treatment for autoimmune diseases within the past 2 years 14\uff09Randomly selected patients with any other Neoplasm malignant within the past 5 years.\n\n15\uff09Known severe allergic reaction to any ingredient in the study drug formulation 16\uff09Known active Hepatitis B, active Hepatitis C, human immunodeficiency (HIV) infection, or have undergone allogeneic stem cell or Solid organ transplant.\n\n17\uff09Diseases determined by researchers to be unsuitable for participation.",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "genderBased": true,
+     "minimumAge": "18 Years",
+     "stdAges": [
+      "ADULT",
+      "OLDER_ADULT"
+     ]
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [
+      {
+       "name": "Bifeng Liu",
+       "role": "CONTACT",
+       "phone": "021-61058800",
+       "email": "bifeng_liu@junshipharma.com"
+      },
+      {
+       "name": "Junliang Li",
+       "role": "CONTACT",
+       "email": "Junliang_li@junshipharma.com"
+      }
+     ],
+     "locations": [
+      {
+       "facility": "Sun Yat-sen University Cancer Center",
+       "status": "RECRUITING",
+       "city": "Guangzhou",
+       "state": "Guangdong",
+       "zip": "510060",
+       "country": "China",
+       "contacts": [
+        {
+         "name": "Ruihua Xu, PhD",
+         "role": "CONTACT",
+         "phone": "18758246502",
+         "email": "xurh@sysucc.org.cn"
+        },
+        {
+         "name": "Ruihua Xu, Ph.D",
+         "role": "PRINCIPAL_INVESTIGATOR"
+        }
+       ],
+       "geoPoint": {
+        "lat": 23.11667,
+        "lon": 113.25
+       }
+      }
+     ]
+    },
+    "ipdSharingStatementModule": {
+     "ipdSharing": "NO"
+    }
+   },
+   "derivedSection": {
+    "miscInfoModule": {
+     "versionHolder": "2026-11-30"
+    }
+   },
+   "hasResults": false
+  }
+ ],
+ "totalCount": 7
+}
