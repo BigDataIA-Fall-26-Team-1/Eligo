@@ -17,7 +17,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 FX_REPORTS = ROOT / "tests" / "fixtures" / "reports"
 FX_OUT = ROOT / "tests" / "fixtures" / "out"
-STAGES = ["reconcile", "flatten", "audit_flatten", "cleaning_log"]
+STAGES = ["reconcile", "flatten", "audit_flatten", "cleaning_log", "metrics"]
 FIXTURE_TRIALS = 7
 
 
@@ -67,3 +67,11 @@ def test_every_cleaning_rule_fires_on_its_example(fixture_run):
 
 def test_real_reports_are_untouched(fixture_run):
     assert _hashes(ROOT / "reports") == fixture_run
+
+def test_metrics_summarise_the_run(fixture_run):
+    m = _load("metrics.json")
+    assert m["studies_downloaded"] == FIXTURE_TRIALS
+    assert m["reconcile_checks_passed"] == m["reconcile_checks_total"]
+    assert m["audit_checks_passed"] == m["audit_checks_total"]
+    assert m["lossless_failures"] == 0
+    assert m["cleaning_rules_with_verified_example"] == m["cleaning_rules"] == 8

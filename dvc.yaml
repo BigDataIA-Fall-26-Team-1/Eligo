@@ -77,3 +77,17 @@ stages:
           cache: false
       - docs/cleaning_log.md:
           cache: false
+
+  metrics:
+    cmd: python src/eligo/metrics.py
+    deps:
+      - src/eligo/metrics.py
+      - src/eligo/config.py
+      - reports/manifest.json
+      - reports/reconcile.json
+      - reports/flatten_stats.json
+      - reports/audit_flatten.json
+      - reports/cleaning_log.csv
+    metrics:
+      - reports/metrics.json:
+          cache: false

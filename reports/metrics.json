@@ -1,0 +1,21 @@
+{
+  "studies_downloaded": 613955,
+  "reconcile_checks_passed": 7,
+  "reconcile_checks_total": 7,
+  "audit_checks_passed": 25,
+  "audit_checks_total": 25,
+  "lossless_failures": 0,
+  "rows": {
+    "trials": 613955,
+    "conditions": 1107012,
+    "mesh": 4443827,
+    "criteria_lines": 12088069,
+    "sites": 3570426
+  },
+  "trials_with_criteria": 612874,
+  "trials_with_criteria_but_no_heading": 18622,
+  "heading_coverage": 0.969615,
+  "recruiting_trials": 64893,
+  "cleaning_rules": 8,
+  "cleaning_rules_with_verified_example": 8
+}
