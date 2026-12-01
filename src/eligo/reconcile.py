@@ -10,12 +10,12 @@ Usage (from the repo root):
 import hashlib
 import json
 import sys
-import os
 from pathlib import Path
 
-import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+from eligo.config import load_params, parse_args  # noqa: E402
 
 
 def sha256_of(path):
@@ -34,7 +34,8 @@ def gap(actual, expected):
 
 
 def main():
-    params = yaml.safe_load((REPO_ROOT / os.environ.get("ELIGO_PARAMS", "params.yaml")).read_text())
+    args = parse_args()
+    params = load_params(fixture=args.fixture)
     tol = params["reconcile"].get("tolerance")
     if tol is None:
         sys.exit("params.yaml: reconcile.tolerance is not set")

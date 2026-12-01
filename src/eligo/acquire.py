@@ -13,19 +13,19 @@ import hashlib
 import json
 import sys
 import time
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
-import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]  # src/eligo/acquire.py -> repo root
+sys.path.insert(0, str(REPO_ROOT / "src"))
+from eligo.config import load_params as load_settings, parse_args  # noqa: E402
 RETRY_STATUS = {429, 500, 502, 503, 504}
 
 
-def load_params():
-    params = yaml.safe_load((REPO_ROOT / os.environ.get("ELIGO_PARAMS", "params.yaml")).read_text())
+def load_params(fixture=False):
+    params = load_settings(fixture)
     ct = params["ctgov"]
     required = ["base_url", "user_agent", "page_size", "request_timeout_s",
                 "max_retries", "request_delay_s"]
@@ -76,11 +76,12 @@ def read_page(path):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--resume", help="snapshot id to continue")
-    args = ap.parse_args()
-
-    params = load_params()
+    args = parse_args(lambda ap: ap.add_argument("--resume", help="snapshot id to continue"))
+    params = load_params(fixture=args.fixture)
+    if params["data"]["use_fixture"]:
+        print("Fixture mode: the fixture snapshot is committed in tests/fixtures/raw; nothing to download.")
+        return
+    
     ct = params["ctgov"]
     raw_root = REPO_ROOT / params["paths"]["raw"]
     reports = REPO_ROOT / params["paths"]["reports"]

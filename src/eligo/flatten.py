@@ -17,11 +17,12 @@ import re
 import sys
 import time
 import unicodedata
-import os
 from collections import Counter
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+from eligo.config import load_params, parse_args  # noqa: E402
 
 # ---------- pure helpers (unit-tested in tests/test_flatten.py) ----------
 
@@ -214,9 +215,9 @@ def schemas():
 def main():
     import pyarrow as pa
     import pyarrow.parquet as pq
-    import yaml
 
-    params = yaml.safe_load((REPO_ROOT / os.environ.get("ELIGO_PARAMS", "params.yaml")).read_text())
+    args = parse_args()
+    params = load_params(fixture=args.fixture)
     reports = REPO_ROOT / params["paths"]["reports"]
     snapshot_id = json.loads((reports / "manifest.json").read_text())["snapshot_id"]
     raw = REPO_ROOT / params["paths"]["raw"] / snapshot_id

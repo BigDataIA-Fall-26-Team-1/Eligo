@@ -14,8 +14,8 @@ stages:
       size: 100839
     - path: src/eligo/reconcile.py
       hash: md5
-      md5: 0399692ea42022d2706b8c76e81aaad8
-      size: 3248
+      md5: 6835cdc8100a7eb89362de65d5b636a2
+      size: 3302
     params:
       params.yaml:
         paths.raw: data/raw
@@ -44,8 +44,8 @@ stages:
       size: 1006
     - path: src/eligo/flatten.py
       hash: md5
-      md5: 26ba0f298612eec3f72217cc75e0c3dd
-      size: 12226
+      md5: 6ad16b98e75c941f152697c67e8f8e57
+      size: 12276
     params:
       params.yaml:
         paths.flat: data/flat
@@ -58,7 +58,7 @@ stages:
       nfiles: 5
     - path: reports/flatten_stats.json
       hash: md5
-      md5: db1dcda3ae7d6f76d8bd6526a64cec42
+      md5: d22d386b99b71640e021b3fd9b136561
       size: 1092
   audit:
     cmd: python src/eligo/audit_flatten.py
@@ -70,7 +70,7 @@ stages:
       nfiles: 5
     - path: reports/flatten_stats.json
       hash: md5
-      md5: db1dcda3ae7d6f76d8bd6526a64cec42
+      md5: d22d386b99b71640e021b3fd9b136561
       size: 1092
     - path: reports/manifest.json
       hash: md5
@@ -78,12 +78,12 @@ stages:
       size: 100839
     - path: src/eligo/audit_flatten.py
       hash: md5
-      md5: ce37d059b2a32b19e781065adf6a2bb3
-      size: 7434
+      md5: b37697698458eb529bbab97149860a7e
+      size: 7445
     - path: src/eligo/flatten.py
       hash: md5
-      md5: 26ba0f298612eec3f72217cc75e0c3dd
-      size: 12226
+      md5: 6ad16b98e75c941f152697c67e8f8e57
+      size: 12276
     outs:
     - path: reports/audit_flatten.json
       hash: md5
@@ -107,8 +107,8 @@ stages:
       size: 100839
     - path: src/eligo/cleaning_log.py
       hash: md5
-      md5: 42b27337db6938c311ce0c56332c62fa
-      size: 7645
+      md5: d3e3ceaec4549817b225680e192d206c
+      size: 7699
     params:
       params.yaml:
         paths.docs: docs

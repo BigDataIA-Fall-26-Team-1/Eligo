@@ -7,7 +7,6 @@ from the cleaning log, so every stage and every cleaning rule is exercised.
 import csv
 import hashlib
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -34,9 +33,8 @@ def fixture_run():
     for f in FX_REPORTS.iterdir():
         if f.name != "manifest.json":
             f.unlink()
-    env = {**os.environ, "ELIGO_PARAMS": "params_fixture.yaml"}
     for stage in STAGES:
-        p = subprocess.run([sys.executable, f"src/eligo/{stage}.py"], cwd=ROOT, env=env,
+        p = subprocess.run([sys.executable, f"src/eligo/{stage}.py", "--fixture"], cwd=ROOT,
                            capture_output=True, text=True)
         assert p.returncode == 0, f"{stage} failed:\n{p.stdout}\n{p.stderr}"
     return real_before

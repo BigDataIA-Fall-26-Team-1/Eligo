@@ -10,15 +10,14 @@ Usage (from the repo root):
 
 import json
 import sys
-import os
 from pathlib import Path
 
 import duckdb
-import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 from eligo.flatten import schemas  # noqa: E402
+from eligo.config import load_params, parse_args  # noqa: E402
 
 TABLES = ["trials", "conditions", "mesh", "criteria_lines", "sites"]
 MODULES_READ = {"identificationModule", "statusModule", "designModule", "eligibilityModule",
@@ -26,7 +25,8 @@ MODULES_READ = {"identificationModule", "statusModule", "designModule", "eligibi
 
 
 def main():
-    params = yaml.safe_load((REPO_ROOT / os.environ.get("ELIGO_PARAMS", "params.yaml")).read_text())
+    args = parse_args()
+    params = load_params(fixture=args.fixture)
     reports = REPO_ROOT / params["paths"]["reports"]
     manifest = json.loads((reports / "manifest.json").read_text())
     stats = json.loads((reports / "flatten_stats.json").read_text())

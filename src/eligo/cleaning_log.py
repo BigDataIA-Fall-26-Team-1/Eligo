@@ -12,13 +12,13 @@ Usage (from the repo root):
 import csv
 import json
 import sys
-import os
 from pathlib import Path
 
 import duckdb
-import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+from eligo.config import load_params, parse_args  # noqa: E402
 
 # Each rule: what motivated it, a real example, how to count it, how to confirm the example.
 RULES = [
@@ -110,7 +110,8 @@ NOT_INGESTED = (
 
 
 def main():
-    params = yaml.safe_load((REPO_ROOT / os.environ.get("ELIGO_PARAMS", "params.yaml")).read_text())
+    args = parse_args()
+    params = load_params(fixture=args.fixture)
     reports = REPO_ROOT / params["paths"]["reports"]
     snap = json.loads((reports / "manifest.json").read_text())["snapshot_id"]
     flat = REPO_ROOT / params["paths"]["flat"] / snap
