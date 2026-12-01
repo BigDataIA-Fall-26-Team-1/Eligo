@@ -1,0 +1,52 @@
+{
+  "snapshot_id": "20261201T0531Z",
+  "all_pass": true,
+  "checks": [
+    {
+      "check": "download_complete",
+      "pass": true,
+      "complete": true
+    },
+    {
+      "check": "studies_vs_stats_endpoint",
+      "pass": true,
+      "actual": 613955,
+      "expected": 613955,
+      "gap": 0,
+      "gap_fraction": 0.0,
+      "tolerance": 0.0
+    },
+    {
+      "check": "studies_vs_totalCount",
+      "pass": true,
+      "actual": 613955,
+      "expected": 613955,
+      "gap": 0,
+      "gap_fraction": 0.0,
+      "tolerance": 0.0
+    },
+    {
+      "check": "pages_sum_to_total",
+      "pass": true,
+      "sum_of_pages": 613955,
+      "studies_total": 613955
+    },
+    {
+      "check": "no_duplicate_nct_ids",
+      "pass": true,
+      "duplicates": 0
+    },
+    {
+      "check": "no_missing_nct_ids",
+      "pass": true,
+      "missing": 0
+    },
+    {
+      "check": "files_match_manifest",
+      "pass": true,
+      "files_checked": 615,
+      "mismatched": [],
+      "missing": []
+    }
+  ]
+}

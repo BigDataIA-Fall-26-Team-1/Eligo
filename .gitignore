@@ -223,9 +223,12 @@ __marimo__/
 .streamlit/secrets.toml
 
 # --- Eligo ---
-# Data lives in DVC + S3, never in Git. Keep only DVC pointer files.
-/data/*
-!/data/*.dvc
+# Data lives in DVC + S3, never in Git. Ignore each data folder by name
+# (DVC must still see data/*.dvc). Add a line here for every new data folder.
+/data/raw/
+/data/sample/
+/data/flat/
+/data/patients/
 
 # Local database files
 *.duckdb
