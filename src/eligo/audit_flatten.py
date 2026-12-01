@@ -82,7 +82,7 @@ def main():
                    "(SELECT 1 FROM criteria_lines c WHERE c.nct_id = t.nct_id)")
     check("criteria_trials_have_lines", no_lines == 0, trials_without_lines=no_lines)
     bad_sections = rows("SELECT section, count(*) FROM criteria_lines "
-                        "WHERE section NOT IN ('inclusion', 'exclusion', 'none') GROUP BY 1")
+                        "WHERE section NOT IN ('inclusion', 'exclusion', 'none') GROUP BY 1 ORDER BY 1")
     check("section_values_valid", not bad_sections, unexpected=bad_sections)
     check("lossless_split", stats["lossless_failures"] == 0,
           failures=stats["lossless_failures"], examples=stats["lossless_failure_examples"])
@@ -93,26 +93,27 @@ def main():
 
     n = tables["trials"]["rows"]
     eda = {
-        "overall_status": dist("SELECT overall_status, count(*) FROM trials GROUP BY 1 ORDER BY 2 DESC"),
-        "study_type": dist("SELECT study_type, count(*) FROM trials GROUP BY 1 ORDER BY 2 DESC"),
-        "sex": dist("SELECT sex, count(*) FROM trials GROUP BY 1 ORDER BY 2 DESC"),
-        "has_criteria": dist("SELECT has_criteria, count(*) FROM trials GROUP BY 1"),
+        "overall_status": dist("SELECT overall_status, count(*) FROM trials GROUP BY 1 ORDER BY 2 DESC, 1"),
+        "study_type": dist("SELECT study_type, count(*) FROM trials GROUP BY 1 ORDER BY 2 DESC, 1"),
+        "sex": dist("SELECT sex, count(*) FROM trials GROUP BY 1 ORDER BY 2 DESC, 1"),
+        "has_criteria": dist("SELECT has_criteria, count(*) FROM trials GROUP BY 1 ORDER BY 1"),
+        "max_age_unbounded": dist("SELECT max_age_unbounded, count(*) FROM trials GROUP BY 1 ORDER BY 1"),
         "max_age_unbounded": dist("SELECT max_age_unbounded, count(*) FROM trials GROUP BY 1"),
         "age_units": stats["age_units"],
-        "line_kind": dist("SELECT kind, count(*) FROM criteria_lines GROUP BY 1 ORDER BY 2 DESC"),
-        "line_section": dist("SELECT section, count(*) FROM criteria_lines GROUP BY 1 ORDER BY 2 DESC"),
+        "line_kind": dist("SELECT kind, count(*) FROM criteria_lines GROUP BY 1 ORDER BY 2 DESC, 1"),
+        "line_section": dist("SELECT section, count(*) FROM criteria_lines GROUP BY 1 ORDER BY 2 DESC, 1"),
         "trials_with_criteria_but_no_heading": one(
             "SELECT count(DISTINCT nct_id) FROM criteria_lines WHERE nct_id NOT IN "
             "(SELECT nct_id FROM criteria_lines WHERE kind = 'heading')"),
         "heading_qualifiers_top": dist(
             "SELECT section_qualifier, count(*) FROM criteria_lines WHERE kind = 'heading' "
-            "AND section_qualifier IS NOT NULL GROUP BY 1 ORDER BY 2 DESC LIMIT 15"),    
+            "AND section_qualifier IS NOT NULL GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 15"),    
         "lines_with_backslash": one("SELECT count(*) FROM criteria_lines WHERE contains(raw_text, '\\')"),
         "trials_with_mesh_condition": one(
             "SELECT count(DISTINCT nct_id) FROM mesh WHERE relation = 'condition'"),
         "trials_with_sites": one("SELECT count(DISTINCT nct_id) FROM sites"),
         "longest_criteria": rows(
-            "SELECT nct_id, count(*) AS lines FROM criteria_lines GROUP BY 1 ORDER BY 2 DESC LIMIT 3"),
+            "SELECT nct_id, count(*) AS lines FROM criteria_lines GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 3"),
         "protocol_modules_not_mapped": {m: c for m, c in stats["protocol_modules_seen"].items()
                                         if m not in MODULES_READ},
         "trials_total": n,
