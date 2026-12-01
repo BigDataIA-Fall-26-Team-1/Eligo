@@ -5,7 +5,7 @@ project:
 ctgov:
   base_url: https://clinicaltrials.gov/api/v2
   user_agent: "Eligo DAMG7245 praveen.p@northeastern.edu"
-  page_size: null        # set after checking the API's documented maximum
+  page_size: 1000        # measured: requesting 1001 returns 1000 (data/sample/ctgov_pagesize_100*_2026-11-30.json)
   request_timeout_s: 60  # starting value; adjust if requests time out
   max_retries: 5         # starting value
 
