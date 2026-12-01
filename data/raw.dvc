@@ -1,0 +1,6 @@
+outs:
+- md5: 8c9d51eb23525e72fa2b721ae7eaef78.dir
+  size: 10640562631
+  nfiles: 616
+  hash: md5
+  path: raw
