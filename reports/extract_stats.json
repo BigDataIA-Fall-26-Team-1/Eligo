@@ -1,0 +1,23 @@
+{
+  "snapshot_id": "20261201T0531Z",
+  "mode": "replay",
+  "scope": "nct_ids",
+  "prompt_version": "v1",
+  "model_id": "claude-haiku-5-5",
+  "confidence_threshold": 0.7,
+  "confidence_threshold_label": "starting value, not tuned",
+  "trials_in": 0,
+  "lines_in": 0,
+  "lines_accounted": 0,
+  "balanced": true,
+  "categories": {},
+  "llm_lines": 0,
+  "rules_written": 0,
+  "unique_cache_keys_used": 0,
+  "not_recorded_unique_keys": 0,
+  "not_recorded_keys_first_50": [],
+  "tokens": {
+    "input_tokens": 0,
+    "output_tokens": 0
+  }
+}
