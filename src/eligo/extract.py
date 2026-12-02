@@ -9,7 +9,10 @@ unless a line reaches the last step):
     4. section none (the trial has no heading)     -> no_section_heading (never guess)
     5. qualifier names a non-patient group         -> non_patient_population
        qualifier not null and not patient-like     -> cohort_specific (conservative)
-    6. LLMClient.extract, then contract.validate_output:
+    6. nested inclusion line whose parent signals
+       a disjunction ("at least one of ...")       -> inclusion_disjunction (an OR-group: matching
+                                                      would wrongly require every item)
+    7. LLMClient.extract, then contract.validate_output:
        cache miss in replay                        -> not_recorded
        Refused                                     -> schema_refused:<code>
        Accepted decline                            -> decline:<reason>
@@ -55,6 +58,17 @@ NON_PATIENT_KEYWORDS = (
     "parent", "spouse", "family", "relative", "sibling",
 )
 NON_PATIENT_RE = re.compile(r"\b(?:" + "|".join(NON_PATIENT_KEYWORDS) + r")s?\b")
+# Phrases in a parent line that make its nested items alternatives (an OR-group).
+# Only inclusion is routed away: under exclusion each item excludes on its own.
+# Over-captures "without any of the following" (required absences): conservative, those
+# items go to triage instead of the LLM.
+DISJUNCTION_MARKERS = (
+    "at least one of", "at least 1 of", "any of", "any one of", "one or more of",
+    "one of the following", "either",
+)
+DISJUNCTION_RE = re.compile(
+    r"\b(?:" + "|".join(re.escape(m).replace(r"\ ", r"\s+") for m in DISJUNCTION_MARKERS) + r")\b",
+    re.IGNORECASE)
 
 
 def qualifier_group(qualifier):
@@ -77,7 +91,7 @@ class Routed:
 
 
 def route_line(row, parent_text, client, threshold):
-    """One criteria_lines row -> Routed. Only step 6 calls the client."""
+    """One criteria_lines row -> Routed. Only step 7 calls the client."""
     if row["kind"] == "blank":
         return Routed("not_a_criterion")
     if row["section_qualifier"] == "none_declared":
@@ -91,6 +105,10 @@ def route_line(row, parent_text, client, threshold):
         return Routed("non_patient_population")
     if group == "cohort":
         return Routed("cohort_specific")
+    if row["depth"] == 1 and parent_text and row["section"] == "inclusion":
+        marker = DISJUNCTION_RE.search(parent_text)
+        if marker:
+            return Routed("inclusion_disjunction", marker.group(0).lower())
 
     text = row["clean_text"]
     try:

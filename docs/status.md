@@ -22,8 +22,8 @@ check GitHub).
 | One `params.yaml`, acquire as a stage, `metrics` | Pipeline to CS2B standard | heading coverage 0.969615 (`reports/metrics.json`); 14 tests pass (from the PR description; rerun `pytest -q`) |
 | README reproduction section, `.env.example` | README reproduction section and .env.example | n/a |
 | Rule contract (`src/eligo/contract.py`), Part 4 step 1 | not yet merged | 9 contract tests on real fixture lines |
-| Prompt v1 (`prompts/extract_v1.md`) and record/replay client (`src/eligo/llm_client.py`), Part 4 step 2 | not yet merged | 11 client tests with a fake API, no network; 0 responses recorded (`outputs/cache/` is empty) |
-| `extract` stage (`src/eligo/extract.py`), Part 4 step 3 | not yet merged | fixture replay run: 150 lines in, 150 accounted for: not_a_criterion 57, not_recorded 82, non_patient_population 7, cohort_specific 3, none_declared 1; 0 rules (`tests/fixtures/reports/extract_stats.json`, ignored, regenerate with `python src/eligo/extract.py --fixture`); 27 extract tests; 61 tests pass in total (`pytest -q`, run 2 December 2026) |
+| Prompt v1 (`prompts/extract_v1.md`) and record/replay client (`src/eligo/llm_client.py`), Part 4 step 2 | not yet merged | 13 client tests with a fake API, no network; 82 fixture responses recorded (`outputs/cache/`, commit d3d7100); cache writes are atomic (temp file, then a no-overwrite hard link) |
+| `extract` stage (`src/eligo/extract.py`), Part 4 steps 3 and 4 | not yet merged | fixture replay: 150 lines in, 150 accounted for; not_a_criterion 57, rule 11, decline 56 (out_of_catalog 18, ambiguous 18, administrative 11, subjective 8, not_patient_criterion 1), inclusion_disjunction 12, non_patient_population 7, cohort_specific 3, schema_refused:both_rule_and_decline 3, none_declared 1, not_recorded 0; 70 lines reach the LLM; 18 rules written; 282,354 input and 8,798 output tokens across the cache entries used (`tests/fixtures/reports/extract_stats.json`, regenerate with `python src/eligo/extract.py --fixture`); in the fixture pipeline test with not_recorded == 0 and an identical rules.parquet hash across two runs; 37 extract tests; 75 tests pass in total (`pytest -q`, run 2 December 2026) |
 
 Rule contract decisions:
 - Output per line: `{"rules": [...], "decline": null}` or `{"rules": [], "decline": {...}}`.
@@ -31,7 +31,8 @@ Rule contract decisions:
   `medication_within` and `procedure_within`. Operators: `gte lte gt lt eq present absent`, with no
   `between` (a range becomes two rules).
 - Five refusal codes: `unknown_field`, `bad_unit`, `span_not_found`, `both_rule_and_decline`, `malformed`.
-- `confidence` (0 to 1) is required on every rule; the review threshold is not set yet.
+- `confidence` (0 to 1) is required on every rule; the review threshold is `review.confidence_threshold`
+  (starting value 0.7).
 - Known limit: `lab_range` requires a unit but does not yet check it against a list.
 
 LLM client decisions:
@@ -53,14 +54,23 @@ LLM client decisions:
   `out_of_catalog`. Now "Received X within N days" is `present` and "No X within N days" is `absent`.
 
 Extraction stage decisions:
-- Every line gets one category, in this order (no LLM call before step 6):
+- Every line gets one category, in this order (no LLM call before step 7):
   1. blank -> `not_a_criterion`;
   2. qualifier `none_declared` -> `none_declared`;
   3. heading -> `not_a_criterion`;
   4. section `none` -> `no_section_heading`;
   5. a non-patient qualifier -> `non_patient_population`, and any other qualifier outside the patient allowlist ->
      `cohort_specific`;
-  6. the LLM line gets `not_recorded`, `schema_refused:<code>`, `decline:<reason>`, `low_confidence` or `rule`.
+  6. a nested (depth 1) inclusion line whose parent's clean_text has a disjunction marker ->
+     `inclusion_disjunction`;
+  7. the LLM line gets `not_recorded`, `schema_refused:<code>`, `decline:<reason>`, `low_confidence` or `rule`.
+- `inclusion_disjunction` (added in step 4): items under an inclusion parent such as "at least one of the
+  following" are alternatives, so any one of them satisfies the criterion. Matching treats every inclusion rule as
+  required, so extracting them one by one would wrongly fail a patient who meets a different item. They are
+  triaged until matching supports OR-groups. Under exclusion nothing changes, because each item excludes on its
+  own. Markers are `DISJUNCTION_MARKERS` in `extract.py`: at least one of, at least 1 of, any of, any one of, one
+  or more of, one of the following, either. Fixture effect: NCT05893030 lines 8 to 19 (12 lines) no longer reach
+  the LLM, and their 12 recorded entries stay in the cache, unused.
 - `none_declared` is checked before headings: the statement "No exclusion criteria" is itself a heading row
   (NCT06610045 line 13).
 - Patient allowlist (`PATIENT_QUALIFIERS` in `extract.py`): null, patient, non-inclusion, key, main, general,
@@ -79,6 +89,18 @@ Extraction stage decisions:
   own fixture output path.
 - Known limit: cohort labels written inline in a line's text are not detected (for example NCT05367635 line 3,
   "Ia&Ib(monotherapy):1) ...", qualifier null), so such lines go to the LLM.
+- Known limit: multi-criterion lines. One line holding several criteria (for example NCT05367635 line 3, with 10
+  numbered criteria) is declined whole or refused; 3 fixture lines are `schema_refused:both_rule_and_decline`.
+- Known limit: disjunctions are detected only through the parent link (depth 1). If the items under "at least one
+  of the following:" are written as depth-0 lines (as NCT05893030 lines 25 to 36 are under line 24, which is
+  exclusion and therefore safe), they are not caught and would become AND rules. Planned fix after 4 December:
+  detect a depth-0 line ending in ":" with a disjunction marker, and route the items after it until the next
+  heading or blank line.
+- Known limit: "without any of the following" also matches "any of", so those inclusion items (required
+  absences) are triaged instead of extracted. This is conservative: coverage is lost, but no wrong match results.
+- Prompt v2 candidate (no prompt change before 4 December): bare condition lines are declined as `ambiguous`
+  instead of `condition_present`, for example NCT05893030 lines 27 to 29 ("acute respiratory failure or
+  pneumonia;", "septic shock;", "acute stroke;"); lines 30 and 31 likewise.
 - `dvc.lock` has no `extract` stage yet. Someone with working AWS access must run `dvc pull data/flat && dvc repro`
   (the AWS key in use on 2 December 2026 fails with SignatureDoesNotMatch).
 
@@ -93,9 +115,8 @@ Extraction stage decisions:
 ## 4. Next
 
 1. Choose the disease area from the recruiting trials (64,893 in `reports/audit_flatten.json`).
-2. Part 4: record the fixture cache (`python src/eligo/extract.py --fixture --record`, 82 lines to record).
-   Then add `extract` to `tests/test_pipeline_fixture.py` with an assert that `not_recorded == 0`. Then choose
-   the sample and set `extract.nct_ids`.
+2. Part 4: choose the sample and set `extract.nct_ids`, then record it with `--record`. (The fixture cache is
+   recorded, and extract runs in the fixture pipeline test with `not_recorded == 0`.)
 3. Part 4: crosscheck against `min_age_years`, `max_age_years`, `max_age_unbounded` and `sex`.
 4. Part 5: Synthea patients at a fixed seed; matching SQL with three test patients (pass, fail, unknown).
 5. Part 8 lite: demo page; Part 11: README proposal sections, Codelab, video, by 4 December.
@@ -103,7 +124,8 @@ Extraction stage decisions:
 ## 5. Blockers
 
 - UMLS licence requested 1 December 2026; approval not yet received (blocks Part 3 ontology only, not the prototype).
-- Recording not yet run: a person records v1 after review (needs `ANTHROPIC_API_KEY` in `.env`).
+- Sample recording waits for the sample choice (the fixture is recorded; recording needs `ANTHROPIC_API_KEY` in
+  `.env`).
 
 ## 6. Open decisions
 

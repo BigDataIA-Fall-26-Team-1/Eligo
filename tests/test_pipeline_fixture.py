@@ -17,7 +17,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 FX_REPORTS = ROOT / "tests" / "fixtures" / "reports"
 FX_OUT = ROOT / "tests" / "fixtures" / "out"
-STAGES = ["reconcile", "flatten", "audit_flatten", "cleaning_log", "metrics"]
+STAGES = ["reconcile", "flatten", "audit_flatten", "cleaning_log", "metrics", "extract"]
+RULES = FX_OUT / "rules" / "FIXTURE" / "rules.parquet"
 FIXTURE_TRIALS = 7
 
 
@@ -75,3 +76,19 @@ def test_metrics_summarise_the_run(fixture_run):
     assert m["audit_checks_passed"] == m["audit_checks_total"]
     assert m["lossless_failures"] == 0
     assert m["cleaning_rules_with_verified_example"] == m["cleaning_rules"] == 8
+
+
+def test_extract_replays_the_committed_cache(fixture_run):
+    # Replay only: outputs/cache/ is committed, so this needs no API key and no network.
+    s = _load("extract_stats.json")
+    assert s["mode"] == "replay" and s["balanced"]
+    assert s["lines_in"] == s["lines_accounted"] == 150
+    assert s["not_recorded_unique_keys"] == 0 and "not_recorded" not in s["categories"]
+
+
+def test_extract_is_deterministic(fixture_run):
+    first = hashlib.sha256(RULES.read_bytes()).hexdigest()
+    p = subprocess.run([sys.executable, "src/eligo/extract.py", "--fixture"], cwd=ROOT,
+                       capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr
+    assert hashlib.sha256(RULES.read_bytes()).hexdigest() == first

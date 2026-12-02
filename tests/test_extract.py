@@ -136,11 +136,14 @@ def test_decline_refused_and_not_recorded():
 
 
 def test_nested_line_sends_parent_text():
-    row = _line("NCT05893030", 8)
-    assert row["depth"] == 1 and row["clean_text"] == "ischemic coronary disease;"
+    # Constructed: all 12 nested fixture lines sit under NCT05893030's disjunctive parent
+    # (measured) and are triaged as inclusion_disjunction, so none of them reaches the LLM.
+    rows = split_criteria("NCT_CONSTRUCTED",
+                          "Inclusion Criteria:\n* Adequate organ function:\n  * creatinine below 1.5 mg/dL")
+    assert rows[-1]["depth"] == 1
     client = FakeClient(miss=True)
-    run_extraction([_line("NCT05893030", 6), row], client, THRESHOLD)
-    assert (row["clean_text"], _line("NCT05893030", 6)["clean_text"]) in client.calls
+    run_extraction(rows, client, THRESHOLD)
+    assert ("creatinine below 1.5 mg/dL", "Adequate organ function:") in client.calls
 
 
 @pytest.mark.parametrize("qualifier,group", [
@@ -162,3 +165,42 @@ def test_balance_over_the_whole_fixture():
     assert stats["tokens"]["input_tokens"] == 1000 * stats["unique_cache_keys_used"]
     assert not balance(LINES, coverage[1:])                    # a line dropped
     assert not balance(LINES, coverage + coverage[:1])         # a line counted twice
+
+
+def test_inclusion_items_under_a_disjunctive_parent_are_triaged():
+    parent = _line("NCT05893030", 6)
+    items = [_line("NCT05893030", n) for n in range(8, 20)]
+    assert "at least one of" in parent["clean_text"]
+    assert all(r["depth"] == 1 and r["parent_line_no"] == 6 and r["section"] == "inclusion" for r in items)
+    client = FakeClient(miss=True)
+    coverage, _, _ = run_extraction([parent] + items, client, THRESHOLD)
+    by_line = {c["line_no"]: c for c in coverage}
+    assert {by_line[n]["category"] for n in range(8, 20)} == {"inclusion_disjunction"}
+    assert by_line[8]["detail"] == "at least one of"
+    assert client.calls == [(parent["clean_text"], None)]    # only the parent line reaches the LLM
+
+
+def test_exclusion_items_still_reach_the_llm():
+    # NCT05893030 lines 25 to 36 are depth 0 under the non-inclusion heading: unchanged by the new rule.
+    items = [_line("NCT05893030", n) for n in range(25, 37)]
+    assert all(r["section"] == "exclusion" and r["depth"] == 0 for r in items)
+    client = FakeClient(miss=True)
+    coverage, _, _ = run_extraction(items, client, THRESHOLD)
+    assert {c["category"] for c in coverage} == {"not_recorded"} and len(client.calls) == 12
+    # Constructed: a nested exclusion item under a disjunctive parent excludes on its own.
+    rows = split_criteria("NCT_CONSTRUCTED", "Exclusion Criteria:\n* Any of the following:\n  * septic shock")
+    client = FakeClient(miss=True)
+    coverage, _, _ = run_extraction(rows, client, THRESHOLD)
+    assert coverage[-1]["category"] == "not_recorded" and client.calls[-1] == ("septic shock",
+                                                                                 "Any of the following:")
+
+
+@pytest.mark.parametrize("parent,hit", [
+    ("patients over 75 years of age with at least one of the following postoperative risk factors:", True),
+    ("Any of the following:", True), ("One or more of:", True), ("Either:", True),
+    ("at least 1 of the following", True), ("Any one of these conditions", True),
+    ("Adequate organ function, defined as:", False), ("All of the following:", False),
+])
+def test_disjunction_markers(parent, hit):
+    from eligo.extract import DISJUNCTION_RE
+    assert bool(DISJUNCTION_RE.search(parent)) is hit

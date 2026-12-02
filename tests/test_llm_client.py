@@ -131,3 +131,18 @@ def test_prompt_examples_pass_the_contract_and_are_not_fixture_lines():
         fixture_lines |= {r["clean_text"].lower() for r in extract_study(study, "F", "p", i)[3] if r["clean_text"]}
     for line, _ in examples:
         assert not any(line.lower() in f for f in fixture_lines), f"example copies a fixture line: {line}"
+
+
+def test_record_leaves_exactly_one_entry_and_no_temp_files(root):
+    result = LLMClient(_llm(), mode="record", api=FakeAPI(), repo_root=root).extract(LINE)
+    assert sorted(p.name for p in (root / "cache").iterdir()) == [f"{result.key}.json"]
+
+
+def test_atomic_write_never_overwrites(tmp_path):
+    from eligo.llm_client import _write_new
+    target = tmp_path / "abc.json"
+    _write_new(target, '{"first": true}\n')
+    with pytest.raises(FileExistsError):
+        _write_new(target, '{"second": true}\n')
+    assert target.read_text() == '{"first": true}\n'
+    assert [p.name for p in tmp_path.iterdir()] == ["abc.json"]

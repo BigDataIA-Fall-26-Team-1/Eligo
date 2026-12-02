@@ -24,6 +24,8 @@ Usage (the extraction step will wrap this):
 
 import hashlib
 import json
+import os
+import tempfile
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -56,6 +58,23 @@ class Result:
 
 def _sha256(data):
     return hashlib.sha256(data if isinstance(data, bytes) else data.encode("utf-8")).hexdigest()
+
+
+def _write_new(path, text):
+    """Atomic and never-overwrite: write a temp file in the same directory, then hard-link it to
+    `path`. os.link fails with FileExistsError if `path` exists (os.replace would overwrite), so a
+    reader never sees a half-written entry and an existing entry is never replaced. A crash leaves
+    at most a .tmp-*.part file, which replay ignores and .gitignore hides."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp-", suffix=".part")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.link(tmp, path)
+    finally:
+        os.unlink(tmp)
 
 
 def cache_key(prompt_version, model_id, effort, clean_text, parent_text):
@@ -119,10 +138,7 @@ class LLMClient:
             raise CacheMissError(f"no cached response for key {key} (clean_text {clean_text!r}, "
                                  f"parent_text {parent_text!r}); record it with --record")
         entry = self._record(key, clean_text, parent_text, user_message)
-        self.cache_dir.mkdir(parents=True, exist_ok=True)
-        with open(path, "x", encoding="utf-8") as f:   # "x": never overwrite an entry
-            json.dump(entry, f, indent=2, ensure_ascii=False)
-            f.write("\n")
+        _write_new(path, json.dumps(entry, indent=2, ensure_ascii=False) + "\n")
         return Result(key, entry["raw_response"], entry, from_cache=False)
 
     def _check(self, entry, key, user_message):
