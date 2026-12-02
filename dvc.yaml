@@ -118,3 +118,23 @@ stages:
           cache: false
       - reports/extract_stats.json:
           cache: false
+
+  crosscheck:
+    # Compares the LLM's age and sex rules with the registry fields for the trials extract processed.
+    cmd: python src/eligo/crosscheck.py
+    deps:
+      - src/eligo/crosscheck.py
+      - src/eligo/contract.py
+      - src/eligo/flatten.py
+      - src/eligo/config.py
+      - data/rules
+      - data/flat
+      - reports/coverage.csv
+      - reports/manifest.json
+    params:
+      - llm.prompt_version
+    outs:
+      - reports/agreement.csv:
+          cache: false
+      - reports/agreement.md:
+          cache: false

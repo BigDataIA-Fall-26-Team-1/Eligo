@@ -17,7 +17,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 FX_REPORTS = ROOT / "tests" / "fixtures" / "reports"
 FX_OUT = ROOT / "tests" / "fixtures" / "out"
-STAGES = ["reconcile", "flatten", "audit_flatten", "cleaning_log", "metrics", "extract"]
+STAGES = ["reconcile", "flatten", "audit_flatten", "cleaning_log", "metrics", "extract", "crosscheck"]
 RULES = FX_OUT / "rules" / "FIXTURE" / "rules.parquet"
 FIXTURE_TRIALS = 7
 
@@ -92,3 +92,28 @@ def test_extract_is_deterministic(fixture_run):
                        capture_output=True, text=True)
     assert p.returncode == 0, p.stderr
     assert hashlib.sha256(RULES.read_bytes()).hexdigest() == first
+
+
+def test_crosscheck_outcomes(fixture_run):
+    with open(FX_REPORTS / "agreement.csv") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == FIXTURE_TRIALS * 3
+    six = {"agree", "boundary", "disagree", "llm_only", "structured_only", "both_unrestricted"}
+    assert {r["outcome"] for r in rows} <= six
+
+    def counts(field):
+        out = {}
+        for r in rows:
+            if r["field"] == field:
+                out[r["outcome"]] = out.get(r["outcome"], 0) + 1
+        return out
+
+    assert counts("age_min") == {"agree": 2, "boundary": 1, "disagree": 1, "structured_only": 3}
+    assert counts("age_max") == {"agree": 1, "both_unrestricted": 3, "structured_only": 3}
+    assert counts("sex") == {"both_unrestricted": 7}
+    md = (FX_REPORTS / "agreement.md").read_text()
+    assert "| age_min | 2 | 1 | 1 | 0 | 3 | 0 | 2/4 = 0.500 |" in md
+    assert "| age_max | 1 | 0 | 0 | 0 | 3 | 3 | 1/1 = 1.000 |" in md
+    assert "| sex | 0 | 0 | 0 | 0 | 0 | 7 | n/a |" in md
+    disagree, boundary = md.split("## disagree")[1].split("## boundary")
+    assert "NCT00052104" in disagree and "NCT05893030" in boundary

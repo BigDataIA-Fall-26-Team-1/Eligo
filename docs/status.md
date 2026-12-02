@@ -23,7 +23,8 @@ check GitHub).
 | README reproduction section, `.env.example` | README reproduction section and .env.example | n/a |
 | Rule contract (`src/eligo/contract.py`), Part 4 step 1 | not yet merged | 9 contract tests on real fixture lines |
 | Prompt v1 (`prompts/extract_v1.md`) and record/replay client (`src/eligo/llm_client.py`), Part 4 step 2 | not yet merged | 13 client tests with a fake API, no network; 82 fixture responses recorded (`outputs/cache/`, commit d3d7100); cache writes are atomic (temp file, then a no-overwrite hard link) |
-| `extract` stage (`src/eligo/extract.py`), Part 4 steps 3 and 4 | not yet merged | fixture replay: 150 lines in, 150 accounted for; not_a_criterion 57, rule 11, decline 56 (out_of_catalog 18, ambiguous 18, administrative 11, subjective 8, not_patient_criterion 1), inclusion_disjunction 12, non_patient_population 7, cohort_specific 3, schema_refused:both_rule_and_decline 3, none_declared 1, not_recorded 0; 70 lines reach the LLM; 18 rules written; 282,354 input and 8,798 output tokens across the cache entries used (`tests/fixtures/reports/extract_stats.json`, regenerate with `python src/eligo/extract.py --fixture`); in the fixture pipeline test with not_recorded == 0 and an identical rules.parquet hash across two runs; 37 extract tests; 75 tests pass in total (`pytest -q`, run 2 December 2026) |
+| `extract` stage (`src/eligo/extract.py`), Part 4 steps 3 and 4 | not yet merged | fixture replay: 150 lines in, 150 accounted for; not_a_criterion 57, rule 11, decline 56 (out_of_catalog 18, ambiguous 18, administrative 11, subjective 8, not_patient_criterion 1), inclusion_disjunction 12, non_patient_population 7, cohort_specific 3, schema_refused:both_rule_and_decline 3, none_declared 1, not_recorded 0; 70 lines reach the LLM; 18 rules written; 282,354 input and 8,798 output tokens across the cache entries used (`tests/fixtures/reports/extract_stats.json`, regenerate with `python src/eligo/extract.py --fixture`); in the fixture pipeline test with not_recorded == 0 and an identical rules.parquet hash across two runs; 37 extract tests |
+| `crosscheck` stage (`src/eligo/crosscheck.py`), Part 4 step 5 | not yet merged | fixture: 7 trials x 3 fields = 21 rows; age_min agree 2, boundary 1, disagree 1, structured_only 3; age_max agree 1, both_unrestricted 3, structured_only 3; sex both_unrestricted 7; agreement rate 3/5 = 0.600 over rows where the LLM produced a rule (`tests/fixtures/reports/agreement.md`, regenerate with `python src/eligo/crosscheck.py --fixture`); 22 crosscheck tests; 98 tests pass in total (`pytest -q`, run 2 December 2026) |
 
 Rule contract decisions:
 - Output per line: `{"rules": [...], "decline": null}` or `{"rules": [], "decline": {...}}`.
@@ -101,8 +102,31 @@ Extraction stage decisions:
 - Prompt v2 candidate (no prompt change before 4 December): bare condition lines are declined as `ambiguous`
   instead of `condition_present`, for example NCT05893030 lines 27 to 29 ("acute respiratory failure or
   pneumonia;", "septic shock;", "acute stroke;"); lines 30 and 31 likewise.
-- `dvc.lock` has no `extract` stage yet. Someone with working AWS access must run `dvc pull data/flat && dvc repro`
+- `dvc.lock` has no `extract` or `crosscheck` stage yet. Someone with working AWS access must run `dvc pull data/flat && dvc repro`
   (the AWS key in use on 2 December 2026 fails with SignatureDoesNotMatch).
+
+Crosscheck decisions:
+- Compares rules with `line_category` rule and low_confidence (the category is shown) against `min_age_years`,
+  `max_age_years`, `max_age_unbounded` and `sex`, for the trials extract processed.
+- Polarity: an inclusion gte or gt is a lower bound, and an inclusion lte or lt an upper bound. Exclusion flips
+  both side and strictness: exclusion lt 18 means a lower bound of 18 (inclusive), and exclusion gte 65 means an
+  upper bound below 65 (strict). An inclusion eq gives both bounds. An exclusion eq is a hole, not a bound: it is
+  listed in agreement.md and not compared.
+- Several bounds on one side are ANDed, so the tightest one is compared and every contributing line is listed.
+- Registry minimumAge and maximumAge are inclusive.
+- Six outcomes:
+  - `agree`: the LLM produced a bound, and it matches.
+  - `boundary`: strictness differs at the same value, or the values are one unit apart in the equivalent
+    direction ("> 17 years" vs 18). Not a conflict.
+  - `disagree`: any other difference. Also an unbounded registry max plus an LLM upper bound, and registry sex
+    ALL plus any LLM sex rule.
+  - `structured_only`: the registry has a limit and the LLM has none. Not a conflict.
+  - `llm_only`: the LLM has a bound and the registry has no limit on that side.
+  - `both_unrestricted`: the registry has no limit and the LLM has no rule. Not agree.
+- The agreement rate is agree / (agree + boundary + disagree + llm_only): only rows where the LLM produced a rule.
+  structured_only and both_unrestricted are reported as separate counts.
+- The fixture disagreement is real and explainable. NCT00052104's registry minimum of 18 covers its caregivers,
+  while the patient criterion (line 5) says 50 or older.
 
 ## 3. In progress
 
@@ -117,7 +141,7 @@ Extraction stage decisions:
 1. Choose the disease area from the recruiting trials (64,893 in `reports/audit_flatten.json`).
 2. Part 4: choose the sample and set `extract.nct_ids`, then record it with `--record`. (The fixture cache is
    recorded, and extract runs in the fixture pipeline test with `not_recorded == 0`.)
-3. Part 4: crosscheck against `min_age_years`, `max_age_years`, `max_age_unbounded` and `sex`.
+3. Part 4: review the crosscheck disagree and boundary rows for the chosen sample. (The crosscheck stage is built.)
 4. Part 5: Synthea patients at a fixed seed; matching SQL with three test patients (pass, fail, unknown).
 5. Part 8 lite: demo page; Part 11: README proposal sections, Codelab, video, by 4 December.
 
