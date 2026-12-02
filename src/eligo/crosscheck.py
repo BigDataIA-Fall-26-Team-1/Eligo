@@ -245,10 +245,11 @@ def main():
     with open(reports / "agreement.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["nct_id", "field", "outcome", "registry_value", "registry_raw",
                                           "llm_bound", "llm_value_years", "line_nos", "source_spans",
-                                          "line_categories"])
+                                          "line_categories"],
+                           lineterminator="\n")   # LF: Git stores LF, and dvc.lock must hash the same bytes
         w.writeheader()
         w.writerows(rows)
-    meta = {"snapshot_id": snapshot_id, "trials": len(trials), "scope": "fixture" if fixture else "extract.nct_ids",
+    meta = {"snapshot_id": snapshot_id, "trials": len(trials), "scope": "fixture" if fixture else "reports/sample.json",
             "prompt_version": params["llm"]["prompt_version"]}
     (reports / "agreement.md").write_text(render_md(rows, unused, counts, rates, meta), encoding="utf-8")
     print(json.dumps({f: dict(counts[f]) for f in FIELDS} | {"rates": rates}, indent=2))

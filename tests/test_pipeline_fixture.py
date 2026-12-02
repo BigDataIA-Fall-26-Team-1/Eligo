@@ -17,7 +17,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 FX_REPORTS = ROOT / "tests" / "fixtures" / "reports"
 FX_OUT = ROOT / "tests" / "fixtures" / "out"
-STAGES = ["reconcile", "flatten", "audit_flatten", "cleaning_log", "metrics", "extract", "crosscheck"]
+STAGES = ["reconcile", "flatten", "audit_flatten", "cleaning_log", "metrics", "sample", "extract",
+          "crosscheck"]
 RULES = FX_OUT / "rules" / "FIXTURE" / "rules.parquet"
 FIXTURE_TRIALS = 7
 
@@ -117,3 +118,16 @@ def test_crosscheck_outcomes(fixture_run):
     assert "| sex | 0 | 0 | 0 | 0 | 0 | 7 | n/a |" in md
     disagree, boundary = md.split("## disagree")[1].split("## boundary")
     assert "NCT00052104" in disagree and "NCT05893030" in boundary
+
+
+def test_sample_on_the_fixture(fixture_run):
+    s = _load("sample.json")
+    assert s["mesh_term"] == "Diabetes Mellitus, Type 2" and s["eligible"] == 0 and s["selected"] == 0
+    assert s["query"].count("?") == len(s["query_params"]) == 3
+    with open(FX_REPORTS / "disease_area_candidates.csv") as f:
+        assert len(list(csv.DictReader(f))) > 0
+
+
+def test_stage_csvs_use_lf(fixture_run):
+    for name in ("coverage.csv", "agreement.csv", "disease_area_candidates.csv"):
+        assert b"\r" not in (FX_REPORTS / name).read_bytes(), name

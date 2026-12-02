@@ -221,6 +221,10 @@ stages:
       hash: md5
       md5: ea63f708d164075069aaf521995574dc
       size: 100839
+    - path: reports/sample.json
+      hash: md5
+      md5: 8651cdca4da0439ecbc6894063832244
+      size: 1093
     - path: src/eligo/config.py
       hash: md5
       md5: f1118beefdc41c3537c91a42f0378e9c
@@ -231,8 +235,8 @@ stages:
       size: 10475
     - path: src/eligo/extract.py
       hash: md5
-      md5: 143d447b16babdfceedaf96befa6cffc
-      size: 12699
+      md5: 63708a4dd44dbdd83d0d5226ba1b6343
+      size: 13204
     - path: src/eligo/flatten.py
       hash: md5
       md5: 6ad16b98e75c941f152697c67e8f8e57
@@ -243,7 +247,6 @@ stages:
       size: 8788
     params:
       params.yaml:
-        extract.nct_ids: []
         llm:
           provider: anthropic
           model: claude-haiku-5-5
@@ -266,12 +269,12 @@ stages:
       nfiles: 1
     - path: reports/coverage.csv
       hash: md5
-      md5: afcea2049501e70bd70cf4eb881e214b
-      size: 42
+      md5: 0053791b95ea9abe8b42260a58aec57d
+      size: 60917
     - path: reports/extract_stats.json
       hash: md5
-      md5: de7cb8f37b3e47325743dc6dc23456ca
-      size: 536
+      md5: b3accbf8dd0a7ffb9bbe7eb76c9462d8
+      size: 4235
   crosscheck:
     cmd: python src/eligo/crosscheck.py
     deps:
@@ -287,8 +290,8 @@ stages:
       nfiles: 1
     - path: reports/coverage.csv
       hash: md5
-      md5: afcea2049501e70bd70cf4eb881e214b
-      size: 42
+      md5: 0053791b95ea9abe8b42260a58aec57d
+      size: 60917
     - path: reports/manifest.json
       hash: md5
       md5: ea63f708d164075069aaf521995574dc
@@ -303,8 +306,8 @@ stages:
       size: 10475
     - path: src/eligo/crosscheck.py
       hash: md5
-      md5: 5543979068d71c688a8c64915fa9fbdc
-      size: 12406
+      md5: 989a3caea1019f990ec22f27cab698ea
+      size: 12519
     - path: src/eligo/flatten.py
       hash: md5
       md5: 6ad16b98e75c941f152697c67e8f8e57
@@ -315,9 +318,46 @@ stages:
     outs:
     - path: reports/agreement.csv
       hash: md5
-      md5: 7174b780ec9da700f3e5d9413fa1cafb
-      size: 114
+      md5: 19d644e80fbe218111cf308f4f72d26a
+      size: 5011
     - path: reports/agreement.md
       hash: md5
-      md5: 7d060293db8f72dea0953c1ac71d5be6
-      size: 745
+      md5: 548bb23171ac4ba7607c52c69931d330
+      size: 756
+  sample:
+    cmd: python src/eligo/sample.py
+    deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
+    - path: src/eligo/sample.py
+      hash: md5
+      md5: 0b759bbfaa44e50a9c8df4cf56a97cf7
+      size: 4398
+    params:
+      params.yaml:
+        sample:
+          area_name: Type 2 diabetes
+          mesh_term: Diabetes Mellitus, Type 2
+          status: RECRUITING
+          n: 30
+          selection: ORDER BY md5(nct_id) LIMIT n
+    outs:
+    - path: reports/disease_area_candidates.csv
+      hash: md5
+      md5: 76693ca025a4d4e8e67d95fa351f21ca
+      size: 2335
+    - path: reports/sample.json
+      hash: md5
+      md5: 8651cdca4da0439ecbc6894063832244
+      size: 1093

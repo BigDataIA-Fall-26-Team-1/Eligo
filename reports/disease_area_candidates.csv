@@ -1,0 +1,61 @@
+source,rank,term,recruiting_trials
+mesh_condition,1,Breast Neoplasms,1781
+mesh_condition,2,Neoplasms,1467
+mesh_condition,3,Obesity,1142
+mesh_condition,4,"Carcinoma, Non-Small-Cell Lung",1069
+mesh_condition,5,Stroke,1054
+mesh_condition,6,Prostatic Neoplasms,972
+mesh_condition,7,Motor Activity,957
+mesh_condition,8,Colorectal Neoplasms,887
+mesh_condition,9,Depression,858
+mesh_condition,10,Lung Neoplasms,834
+mesh_condition,11,Anxiety Disorders,747
+mesh_condition,12,"Diabetes Mellitus, Type 2",720
+mesh_condition,13,Heart Failure,678
+mesh_condition,14,Cognitive Dysfunction,615
+mesh_condition,15,Pain,613
+mesh_condition,16,Parkinson Disease,606
+mesh_condition,17,Pancreatic Neoplasms,571
+mesh_condition,18,Cardiovascular Diseases,567
+mesh_condition,19,Alzheimer Disease,549
+mesh_condition,20,"Carcinoma, Hepatocellular",538
+mesh_condition,21,Recurrence,535
+mesh_condition,22,"Leukemia, Myeloid, Acute",527
+mesh_condition,23,Stomach Neoplasms,523
+mesh_condition,24,Diabetes Mellitus,520
+mesh_condition,25,Ischemic Stroke,518
+mesh_condition,26,Neoplasm Metastasis,516
+mesh_condition,27,Ovarian Neoplasms,514
+mesh_condition,28,"Pain, Postoperative",513
+mesh_condition,29,Overweight,499
+mesh_condition,30,Multiple Myeloma,495
+condition_text,1,breast cancer,1151
+condition_text,2,stroke,734
+condition_text,3,prostate cancer,625
+condition_text,4,cancer,581
+condition_text,5,obesity,568
+condition_text,6,heart failure,489
+condition_text,7,colorectal cancer,445
+condition_text,8,healthy,404
+condition_text,9,lung cancer,403
+condition_text,10,depression,394
+condition_text,11,anxiety,346
+condition_text,12,coronary artery disease,340
+condition_text,13,hypertension,340
+condition_text,14,non-small cell lung cancer,334
+condition_text,15,ovarian cancer,332
+condition_text,16,cardiovascular diseases,331
+condition_text,17,parkinson disease,331
+condition_text,18,multiple myeloma,312
+condition_text,19,alzheimer disease,293
+condition_text,20,multiple sclerosis,293
+condition_text,21,pancreatic cancer,277
+condition_text,22,acute myeloid leukemia,270
+condition_text,23,gastric cancer,268
+condition_text,24,pain,254
+condition_text,25,quality of life,250
+condition_text,26,type 2 diabetes,248
+condition_text,27,hepatocellular carcinoma,245
+condition_text,28,solid tumor,243
+condition_text,29,chronic pain,239
+condition_text,30,atrial fibrillation,232

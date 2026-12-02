@@ -24,7 +24,8 @@ check GitHub).
 | Rule contract (`src/eligo/contract.py`), Part 4 step 1 | not yet merged | 9 contract tests on real fixture lines |
 | Prompt v1 (`prompts/extract_v1.md`) and record/replay client (`src/eligo/llm_client.py`), Part 4 step 2 | not yet merged | 13 client tests with a fake API, no network; 82 fixture responses recorded (`outputs/cache/`, commit d3d7100); cache writes are atomic (temp file, then a no-overwrite hard link) |
 | `extract` stage (`src/eligo/extract.py`), Part 4 steps 3 and 4 | not yet merged | fixture replay: 150 lines in, 150 accounted for; not_a_criterion 57, rule 11, decline 56 (out_of_catalog 18, ambiguous 18, administrative 11, subjective 8, not_patient_criterion 1), inclusion_disjunction 12, non_patient_population 7, cohort_specific 3, schema_refused:both_rule_and_decline 3, none_declared 1, not_recorded 0; 70 lines reach the LLM; 18 rules written; 282,354 input and 8,798 output tokens across the cache entries used (`tests/fixtures/reports/extract_stats.json`, regenerate with `python src/eligo/extract.py --fixture`); in the fixture pipeline test with not_recorded == 0 and an identical rules.parquet hash across two runs; 37 extract tests |
-| `crosscheck` stage (`src/eligo/crosscheck.py`), Part 4 step 5 | not yet merged | fixture: 7 trials x 3 fields = 21 rows; age_min agree 2, boundary 1, disagree 1, structured_only 3; age_max agree 1, both_unrestricted 3, structured_only 3; sex both_unrestricted 7; agreement rate 3/5 = 0.600 over rows where the LLM produced a rule (`tests/fixtures/reports/agreement.md`, regenerate with `python src/eligo/crosscheck.py --fixture`); 22 crosscheck tests; 98 tests pass in total (`pytest -q`, run 2 December 2026) |
+| `crosscheck` stage (`src/eligo/crosscheck.py`), Part 4 step 5 | not yet merged | fixture: 7 trials x 3 fields = 21 rows; age_min agree 2, boundary 1, disagree 1, structured_only 3; age_max agree 1, both_unrestricted 3, structured_only 3; sex both_unrestricted 7; agreement rate 3/5 = 0.600 over rows where the LLM produced a rule (`tests/fixtures/reports/agreement.md`, regenerate with `python src/eligo/crosscheck.py --fixture`); 22 crosscheck tests |
+| `sample` stage (`src/eligo/sample.py`), disease-area sample | not yet merged | real snapshot: 720 recruiting trials with MeSH condition term "Diabetes Mellitus, Type 2", 30 selected by md5(nct_id) (`reports/sample.json`); extract on the sample: 795 lines in, 795 accounted for (not_recorded 572 with 542 unique keys, not_a_criterion 218, no_section_heading 5) (`reports/extract_stats.json`); crosscheck: age_min structured_only 30; age_max structured_only 18, both_unrestricted 12; sex both_unrestricted 28, structured_only 2 (`reports/agreement.md`, no LLM rules until recorded); 5 sample tests; 105 tests pass in total (`pytest -q`, run 2 December 2026) |
 
 Rule contract decisions:
 - Output per line: `{"rules": [...], "decline": null}` or `{"rules": [], "decline": {...}}`.
@@ -83,8 +84,11 @@ Extraction stage decisions:
 - `review.confidence_threshold` is 0.7 (starting value, not tuned). Rules from `low_confidence` lines are kept in
   `rules.parquet` with `line_category`; matching uses `line_category = 'rule'` only.
 - A replay cache miss is the category `not_recorded`, so the stage still reports honest coverage.
-- The real run reads only `extract.nct_ids` in `params.yaml` (empty until the disease-area sample is chosen:
-  0 lines in, balanced).
+- The real run reads its trials from `reports/sample.json` (the sample stage); `--fixture` runs every fixture
+  trial. `extract.nct_ids` was removed from `params.yaml`.
+- Stage CSVs (`coverage.csv`, `agreement.csv`, `disease_area_candidates.csv`) are written with LF line endings.
+  Git stores LF, so CRLF output made the `dvc.lock` hashes fail on teammates' checkouts. `cleaning_log.csv` still
+  uses the csv default CRLF and was committed that way, so it is consistent and left unchanged.
 - `rules.parquet` splits `value` into `value_number` and `value_text`, because Parquet needs one type per column.
 - `config.py` is unchanged: it is a dependency of every stage, `acquire` included, so `extract.py` resolves its
   own fixture output path.
@@ -102,8 +106,10 @@ Extraction stage decisions:
 - Prompt v2 candidate (no prompt change before 4 December): bare condition lines are declined as `ambiguous`
   instead of `condition_present`, for example NCT05893030 lines 27 to 29 ("acute respiratory failure or
   pneumonia;", "septic shock;", "acute stroke;"); lines 30 and 31 likewise.
-- `dvc.lock` has no `extract` or `crosscheck` stage yet. Someone with working AWS access must run `dvc pull data/flat && dvc repro`
-  (the AWS key in use on 2 December 2026 fails with SignatureDoesNotMatch).
+- `dvc.lock` records `sample`, `extract` and `crosscheck` on the real snapshot (2 December 2026, run with
+  `dvc repro -s <stage>` one stage at a time). On a machine without `data/raw` pulled, `dvc status` lists acquire,
+  reconcile and flatten as changed: that is the missing local raw data, not a change. Do not run a plain
+  `dvc repro` there, because it would try to re-run flatten.
 
 Crosscheck decisions:
 - Compares rules with `line_category` rule and low_confidence (the category is shown) against `min_age_years`,
@@ -128,6 +134,22 @@ Crosscheck decisions:
 - The fixture disagreement is real and explainable. NCT00052104's registry minimum of 18 covers its caregivers,
   while the patient criterion (line 5) says 50 or older.
 
+Disease-area decision (2 December 2026): Type 2 diabetes.
+- Sample: `sample.mesh_term` "Diabetes Mellitus, Type 2" (MeSH condition term), status RECRUITING, n 30, selected
+  by `ORDER BY md5(nct_id) LIMIT n` (deterministic). The query text and its bound parameter values are in
+  `reports/sample.json`.
+- Measured (`reports/disease_area_candidates.csv`, `reports/sample.json`): 720 recruiting trials carry the term,
+  ranking 12th among MeSH condition terms of recruiting trials (Breast Neoplasms is 1st with 1,781). The broader
+  "Diabetes Mellitus" ranks 24th with 520, and free-text "type 2 diabetes" 26th with 248. The 30 selected trials
+  have 795 criteria lines.
+- Why:
+  - a large recruiting pool (720, measured);
+  - expected: eligibility leans on age, sex and labs (HbA1c, BMI, eGFR) that the catalog can encode with `age`,
+    `sex` and `lab_range`. This is to be measured from coverage after recording;
+  - Synthea, checked by hand on 2 December 2026: 4 living patients in the seed-42 population have active
+    44054006 "Diabetes mellitus type 2", plus complication codes naming type 2 diabetes. Part 5 will report this
+    from a script.
+
 ## 3. In progress
 
 | Who | What |
@@ -138,31 +160,30 @@ Crosscheck decisions:
 
 ## 4. Next
 
-1. Choose the disease area from the recruiting trials (64,893 in `reports/audit_flatten.json`).
-2. Part 4: choose the sample and set `extract.nct_ids`, then record it with `--record`. (The fixture cache is
-   recorded, and extract runs in the fixture pipeline test with `not_recorded == 0`.)
-3. Part 4: review the crosscheck disagree and boundary rows for the chosen sample. (The crosscheck stage is built.)
-4. Part 5: Synthea patients at a fixed seed; matching SQL with three test patients (pass, fail, unknown).
-5. Part 8 lite: demo page; Part 11: README proposal sections, Codelab, video, by 4 December.
+1. Part 4: record the 30 sample trials (`python src/eligo/extract.py --record`: 572 lines, 542 unique cache
+   keys), then `dvc repro -s extract` and `dvc repro -s crosscheck`. (The disease area is decided and the sample
+   is built.)
+2. Part 4: review the crosscheck disagree and boundary rows for the chosen sample. (The crosscheck stage is built.)
+3. Part 5: Synthea patients at a fixed seed; matching SQL with three test patients (pass, fail, unknown).
+4. Part 8 lite: demo page; Part 11: README proposal sections, Codelab, video, by 4 December.
 
 ## 5. Blockers
 
 - UMLS licence requested 1 December 2026; approval not yet received (blocks Part 3 ontology only, not the prototype).
-- Sample recording waits for the sample choice (the fixture is recorded; recording needs `ANTHROPIC_API_KEY` in
-  `.env`).
+- Sample recording not yet run (needs `ANTHROPIC_API_KEY` in `.env`); the fixture is recorded.
 
 ## 6. Open decisions
 
 | Decision | Options | Recommendation | Owner | Due |
 |---|---|---|---|---|
 | Final delivery date | 18 or 19 December | Plan for 18 | | |
-| Disease area | from recruiting trials | | | before Part 4 |
 | Spark/EMR | keep out, or add for a slow stage | Keep out: flatten runs in about two minutes on one machine (`reports/flatten_stats.json`) | | |
 | Airflow location | MWAA, one EC2 instance | Price both first | | |
 | On-demand rules | provisional or blocked until review | | | |
 | Where team notes live | in repo `docs/`, or outside the repo | | | |
 
 Decided: LLM provider Anthropic, model `claude-haiku-5-5` (was: Gemini or Claude, due before Part 4).
+Decided: disease area Type 2 diabetes (see the disease-area decision above).
 
 ## 7. Not started
 

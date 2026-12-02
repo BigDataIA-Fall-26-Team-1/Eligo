@@ -40,6 +40,9 @@ llm:
 review:
   confidence_threshold: 0.7   # starting value, not tuned: a rule below this sends its line to low_confidence
 
-extract:
-  nct_ids: []            # trials for the real run; empty until the disease-area sample is chosen
-                         # (--fixture always runs every fixture trial)
+sample:                  # the disease-area sample; extract's real run reads reports/sample.json
+  area_name: Type 2 diabetes
+  mesh_term: "Diabetes Mellitus, Type 2"   # MeSH condition term (mesh.relation = 'condition')
+  status: RECRUITING
+  n: 30
+  selection: "ORDER BY md5(nct_id) LIMIT n"   # deterministic; the only value sample.py supports

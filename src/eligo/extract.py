@@ -27,7 +27,7 @@ if lines in != lines accounted for.
 Usage (from the repo root):
     python src/eligo/extract.py --fixture            # every fixture trial, replay
     python src/eligo/extract.py --fixture --record   # record cache misses (needs ANTHROPIC_API_KEY)
-    python src/eligo/extract.py                      # real snapshot: only params extract.nct_ids
+    python src/eligo/extract.py                      # real snapshot: the trials in reports/sample.json
 """
 
 import csv
@@ -212,6 +212,14 @@ def load_lines(flat, fixture, nct_ids):
     return [dict(zip(cols, row)) for row in cur.fetchall()]
 
 
+def sample_nct_ids(reports):
+    """The real run's trials: nct_ids from reports/sample.json, written by the sample stage."""
+    path = Path(reports) / "sample.json"
+    if not path.exists():
+        sys.exit(f"{path} not found: run the sample stage first (python src/eligo/sample.py)")
+    return list(json.loads(path.read_text())["nct_ids"])
+
+
 def main():
     import pyarrow as pa
     import pyarrow.parquet as pq
@@ -232,15 +240,17 @@ def main():
 
     threshold = float(params["review"]["confidence_threshold"])
     client = LLMClient(params["llm"], mode="record" if args.record else None)
-    lines = load_lines(flat, fixture, params["extract"]["nct_ids"] or [])
+    lines = load_lines(flat, fixture, [] if fixture else sample_nct_ids(reports))
     coverage, rules, stats = run_extraction(lines, client, threshold)
 
     pq.write_table(pa.Table.from_pylist(rules, schema=rules_schema()), out / "rules.parquet")
     with open(reports / "coverage.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["nct_id", "line_no", "category", "detail", "cache_key"])
+        # LF, not the csv default CRLF: Git stores LF, and dvc.lock must hash the same bytes
+        w = csv.DictWriter(f, fieldnames=["nct_id", "line_no", "category", "detail", "cache_key"],
+                           lineterminator="\n")
         w.writeheader()
         w.writerows(coverage)
-    stats = {"snapshot_id": snapshot_id, "mode": client.mode, "scope": "fixture" if fixture else "nct_ids",
+    stats = {"snapshot_id": snapshot_id, "mode": client.mode, "scope": "fixture" if fixture else "sample.json",
              "prompt_version": client.prompt_version, "model_id": client.model_id,
              "confidence_threshold": threshold, "confidence_threshold_label": "starting value, not tuned",
              **stats}
