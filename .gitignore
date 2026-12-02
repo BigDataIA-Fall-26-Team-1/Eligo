@@ -229,6 +229,7 @@ __marimo__/
 /data/sample/
 /data/flat/
 /data/patients/
+/data/rules/
 # Fixture outputs (inputs in tests/fixtures/raw and the manifest are committed)
 /tests/fixtures/out/
 /tests/fixtures/reports/*

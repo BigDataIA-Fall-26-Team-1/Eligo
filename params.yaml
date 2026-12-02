@@ -19,6 +19,7 @@ paths:
   raw: data/raw
   sample: data/sample
   flat: data/flat
+  rules: data/rules
   reports: reports
   docs: docs
 
@@ -35,3 +36,10 @@ llm:
   request_delay_s: 0.5   # pause after each API call (record only); starting value
   cache_dir: outputs/cache   # committed to Git; one JSON file per cache key
   mode: replay           # permanent; recording is a --record flag on the extraction step
+
+review:
+  confidence_threshold: 0.7   # starting value, not tuned: a rule below this sends its line to low_confidence
+
+extract:
+  nct_ids: []            # trials for the real run; empty until the disease-area sample is chosen
+                         # (--fixture always runs every fixture trial)

@@ -91,3 +91,30 @@ stages:
     metrics:
       - reports/metrics.json:
           cache: false
+
+  extract:
+    # Real run: only params extract.nct_ids (empty until the disease-area sample is chosen).
+    # Replay from the committed outputs/cache; recording is a manual --record run, never dvc repro.
+    cmd: python src/eligo/extract.py
+    deps:
+      - src/eligo/extract.py
+      - src/eligo/contract.py
+      - src/eligo/llm_client.py
+      - src/eligo/flatten.py
+      - src/eligo/config.py
+      - prompts
+      - outputs/cache
+      - data/flat
+      - reports/manifest.json
+    params:
+      - llm
+      - review
+      - extract.nct_ids
+      - paths.flat
+      - paths.rules
+    outs:
+      - data/rules
+      - reports/coverage.csv:
+          cache: false
+      - reports/extract_stats.json:
+          cache: false

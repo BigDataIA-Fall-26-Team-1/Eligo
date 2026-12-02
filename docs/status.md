@@ -22,7 +22,8 @@ check GitHub).
 | One `params.yaml`, acquire as a stage, `metrics` | Pipeline to CS2B standard | heading coverage 0.969615 (`reports/metrics.json`); 14 tests pass (from the PR description; rerun `pytest -q`) |
 | README reproduction section, `.env.example` | README reproduction section and .env.example | n/a |
 | Rule contract (`src/eligo/contract.py`), Part 4 step 1 | not yet merged | 9 contract tests on real fixture lines |
-| Prompt v1 (`prompts/extract_v1.md`) and record/replay client (`src/eligo/llm_client.py`), Part 4 step 2 | not yet merged | 11 client tests with a fake API, no network; 34 tests pass in total (`pytest -q`, run 2 December 2026); 0 responses recorded (`outputs/cache/` is empty) |
+| Prompt v1 (`prompts/extract_v1.md`) and record/replay client (`src/eligo/llm_client.py`), Part 4 step 2 | not yet merged | 11 client tests with a fake API, no network; 0 responses recorded (`outputs/cache/` is empty) |
+| `extract` stage (`src/eligo/extract.py`), Part 4 step 3 | not yet merged | fixture replay run: 150 lines in, 150 accounted for: not_a_criterion 57, not_recorded 82, non_patient_population 7, cohort_specific 3, none_declared 1; 0 rules (`tests/fixtures/reports/extract_stats.json`, ignored, regenerate with `python src/eligo/extract.py --fixture`); 27 extract tests; 61 tests pass in total (`pytest -q`, run 2 December 2026) |
 
 Rule contract decisions:
 - Output per line: `{"rules": [...], "decline": null}` or `{"rules": [], "decline": {...}}`.
@@ -51,6 +52,36 @@ LLM client decisions:
   days", a common exclusion wording (for example NCT05367635 line 22 in the fixture). Those lines were declined as
   `out_of_catalog`. Now "Received X within N days" is `present` and "No X within N days" is `absent`.
 
+Extraction stage decisions:
+- Every line gets one category, in this order (no LLM call before step 6):
+  1. blank -> `not_a_criterion`;
+  2. qualifier `none_declared` -> `none_declared`;
+  3. heading -> `not_a_criterion`;
+  4. section `none` -> `no_section_heading`;
+  5. a non-patient qualifier -> `non_patient_population`, and any other qualifier outside the patient allowlist ->
+     `cohort_specific`;
+  6. the LLM line gets `not_recorded`, `schema_refused:<code>`, `decline:<reason>`, `low_confidence` or `rule`.
+- `none_declared` is checked before headings: the statement "No exclusion criteria" is itself a heading row
+  (NCT06610045 line 13).
+- Patient allowlist (`PATIENT_QUALIFIERS` in `extract.py`): null, patient, non-inclusion, key, main, general,
+  major, other, clinical, for patients, for all participants, for all patients. Why: "key" alone heads 9,432
+  sections and "main" 1,682 (`reports/audit_flatten.json`, `heading_qualifiers_top`); a strict rule would send
+  them all to `cohort_specific`.
+- Non-patient keywords (`NON_PATIENT_KEYWORDS`): caregiver, carer, donor, healthy, volunteer, control, partner,
+  parent, spouse, family, relative, sibling (whole words, checked first).
+- `review.confidence_threshold` is 0.7 (starting value, not tuned). Rules from `low_confidence` lines are kept in
+  `rules.parquet` with `line_category`; matching uses `line_category = 'rule'` only.
+- A replay cache miss is the category `not_recorded`, so the stage still reports honest coverage.
+- The real run reads only `extract.nct_ids` in `params.yaml` (empty until the disease-area sample is chosen:
+  0 lines in, balanced).
+- `rules.parquet` splits `value` into `value_number` and `value_text`, because Parquet needs one type per column.
+- `config.py` is unchanged: it is a dependency of every stage, `acquire` included, so `extract.py` resolves its
+  own fixture output path.
+- Known limit: cohort labels written inline in a line's text are not detected (for example NCT05367635 line 3,
+  "Ia&Ib(monotherapy):1) ...", qualifier null), so such lines go to the LLM.
+- `dvc.lock` has no `extract` stage yet. Someone with working AWS access must run `dvc pull data/flat && dvc repro`
+  (the AWS key in use on 2 December 2026 fails with SignatureDoesNotMatch).
+
 ## 3. In progress
 
 | Who | What |
@@ -62,8 +93,9 @@ LLM client decisions:
 ## 4. Next
 
 1. Choose the disease area from the recruiting trials (64,893 in `reports/audit_flatten.json`).
-2. Part 4: the extraction step on a sample (with a `--record` flag); record v1 responses, then run every
-   response through `validate_output`. (The contract, prompt v1 and the record/replay client are built.)
+2. Part 4: record the fixture cache (`python src/eligo/extract.py --fixture --record`, 82 lines to record).
+   Then add `extract` to `tests/test_pipeline_fixture.py` with an assert that `not_recorded == 0`. Then choose
+   the sample and set `extract.nct_ids`.
 3. Part 4: crosscheck against `min_age_years`, `max_age_years`, `max_age_unbounded` and `sex`.
 4. Part 5: Synthea patients at a fixed seed; matching SQL with three test patients (pass, fail, unknown).
 5. Part 8 lite: demo page; Part 11: README proposal sections, Codelab, video, by 4 December.
