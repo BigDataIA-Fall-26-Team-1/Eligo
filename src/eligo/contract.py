@@ -66,14 +66,15 @@ CATALOG = {
     "pregnancy": {"ops": frozenset({"present", "absent"}), "value": None, "units": None,
                   "item": False, "window": False},
     "lab_range": {"ops": COMPARE_OPS, "value": "number", "units": ANY_UNIT, "item": True, "window": False},
-    "medication_absent_within": {"ops": frozenset({"absent"}), "value": "text", "units": TIME_UNITS,
-                                 "item": False, "window": True},
-    "procedure_absent_within": {"ops": frozenset({"absent"}), "value": "text", "units": TIME_UNITS,
-                                "item": False, "window": True},
+    # present: "Received X within N days"; absent: "No X within N days" (polarity stays literal)
+    "medication_within": {"ops": frozenset({"present", "absent"}), "value": "text", "units": TIME_UNITS,
+                          "item": False, "window": True},
+    "procedure_within": {"ops": frozenset({"present", "absent"}), "value": "text", "units": TIME_UNITS,
+                         "item": False, "window": True},
 }
 
 FieldName = Literal["age", "sex", "condition_present", "condition_absent", "pregnancy", "lab_range",
-                    "medication_absent_within", "procedure_absent_within"]
+                    "medication_within", "procedure_within"]
 Op = Literal["gte", "lte", "gt", "lt", "eq", "present", "absent"]
 assert set(get_args(FieldName)) == set(CATALOG), "FieldName and CATALOG must list the same fields"
 DeclineReason = Literal["out_of_catalog", "subjective", "administrative", "not_patient_criterion",

@@ -100,3 +100,23 @@ def test_malformed_truncated_json():
 def test_malformed_no_rules_and_no_decline():
     res = _run({"rules": [], "decline": None}, _clean("NCT05367635", 7))
     assert isinstance(res, Refused) and res.code == "malformed"
+
+
+def test_medication_within_is_literal_present():
+    # A real exclusion line that states receipt: encoded literally as present, not inverted.
+    text = _clean("NCT05367635", 22)
+    assert text.startswith("Received systemic use of corticosteroids")
+    rule = {"field": "medication_within", "op": "present", "value": "systemic corticosteroids",
+            "unit": "days", "window": 14, "confidence": 0.8,
+            "source_span": "Received systemic use of corticosteroids or other immunosuppressants for "
+                           "immunosuppressive effects within 14 days"}
+    res = _run({"rules": [rule], "decline": None}, text)
+    assert isinstance(res, Accepted) and res.rules[0].window == 14.0
+
+
+def test_old_absent_within_name_is_unknown_field():
+    text = _clean("NCT05367635", 22)
+    rule = {"field": "medication_absent_within", "op": "absent", "value": "corticosteroids",
+            "unit": "days", "window": 14, "confidence": 0.8, "source_span": "within 14 days"}
+    res = _run({"rules": [rule], "decline": None}, text)
+    assert isinstance(res, Refused) and res.code == "unknown_field"

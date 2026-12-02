@@ -21,16 +21,35 @@ check GitHub).
 | `dvc.yaml` pipeline, committed fixture, CI | Reproducibility: dvc.yaml pipeline, fixture, CI | fixture of 7 trials, 87,930 bytes (`tests/fixtures/reports/manifest.json`) |
 | One `params.yaml`, acquire as a stage, `metrics` | Pipeline to CS2B standard | heading coverage 0.969615 (`reports/metrics.json`); 14 tests pass (from the PR description; rerun `pytest -q`) |
 | README reproduction section, `.env.example` | README reproduction section and .env.example | n/a |
-| Rule contract (`src/eligo/contract.py`), Part 4 step 1 | not yet merged | 7 contract tests on real fixture lines; 21 tests pass in total (`pytest -q`, run 2 December 2026) |
+| Rule contract (`src/eligo/contract.py`), Part 4 step 1 | not yet merged | 9 contract tests on real fixture lines |
+| Prompt v1 (`prompts/extract_v1.md`) and record/replay client (`src/eligo/llm_client.py`), Part 4 step 2 | not yet merged | 11 client tests with a fake API, no network; 34 tests pass in total (`pytest -q`, run 2 December 2026); 0 responses recorded (`outputs/cache/` is empty) |
 
 Rule contract decisions:
 - Output per line: `{"rules": [...], "decline": null}` or `{"rules": [], "decline": {...}}`.
 - Closed field catalog: `age`, `sex`, `condition_present`, `condition_absent`, `pregnancy`, `lab_range`,
-  `medication_absent_within` and `procedure_absent_within`. Operators: `gte lte gt lt eq present absent`, with no
+  `medication_within` and `procedure_within`. Operators: `gte lte gt lt eq present absent`, with no
   `between` (a range becomes two rules).
 - Five refusal codes: `unknown_field`, `bad_unit`, `span_not_found`, `both_rule_and_decline`, `malformed`.
 - `confidence` (0 to 1) is required on every rule; the review threshold is not set yet.
 - Known limit: `lab_range` requires a unit but does not yet check it against a list.
+
+LLM client decisions:
+- Provider Anthropic, model `claude-haiku-5-5`, effort `low`, SDK `anthropic==2.16.0`; settings in `params.yaml`
+  `llm`.
+- The output is forced with a single tool (`record_line_output`) whose input schema is
+  `LineOutput.model_json_schema(mode="validation")`. `strict` is off, because the schema uses `minLength`,
+  `minimum` and `maximum`; `validate_output` is the guard.
+- One cache file per key in `outputs/cache/` (committed). Key = SHA-256 of prompt version, model, effort,
+  `clean_text`, `parent_text`. Replay is the permanent default and needs no key; recording will be a `--record`
+  flag on the extraction step.
+- A cached entry is refused if the prompt file, tool schema or user message changed without a version bump.
+- Known limit: a mixed line (part in the catalog, part outside it) is declined whole, so its in-catalog rules are
+  lost. Age and sex are still covered by the structured-field crosscheck.
+- Renamed (2 December 2026, before any recording, so `prompt_version` stays v1): `medication_absent_within` and
+  `procedure_absent_within` became `medication_within` and `procedure_within`, with ops `present` or `absent`
+  (like `pregnancy`). Why: polarity is literal, so an absent-only field could not encode "Received X within N
+  days", a common exclusion wording (for example NCT05367635 line 22 in the fixture). Those lines were declined as
+  `out_of_catalog`. Now "Received X within N days" is `present` and "No X within N days" is `absent`.
 
 ## 3. In progress
 
@@ -43,8 +62,8 @@ Rule contract decisions:
 ## 4. Next
 
 1. Choose the disease area from the recruiting trials (64,893 in `reports/audit_flatten.json`).
-2. Part 4: prompt v1, record and replay. (The Pydantic rule contract and its quote check against `clean_text`
-   are built; they still need to be wired into extraction.)
+2. Part 4: the extraction step on a sample (with a `--record` flag); record v1 responses, then run every
+   response through `validate_output`. (The contract, prompt v1 and the record/replay client are built.)
 3. Part 4: crosscheck against `min_age_years`, `max_age_years`, `max_age_unbounded` and `sex`.
 4. Part 5: Synthea patients at a fixed seed; matching SQL with three test patients (pass, fail, unknown).
 5. Part 8 lite: demo page; Part 11: README proposal sections, Codelab, video, by 4 December.
@@ -52,7 +71,7 @@ Rule contract decisions:
 ## 5. Blockers
 
 - UMLS licence requested 1 December 2026; approval not yet received (blocks Part 3 ontology only, not the prototype).
-- LLM provider not chosen (blocks Part 4 recording).
+- Recording not yet run: a person records v1 after review (needs `ANTHROPIC_API_KEY` in `.env`).
 
 ## 6. Open decisions
 
@@ -60,11 +79,12 @@ Rule contract decisions:
 |---|---|---|---|---|
 | Final delivery date | 18 or 19 December | Plan for 18 | | |
 | Disease area | from recruiting trials | | | before Part 4 |
-| LLM provider | Gemini, Claude | | | before Part 4 |
 | Spark/EMR | keep out, or add for a slow stage | Keep out: flatten runs in about two minutes on one machine (`reports/flatten_stats.json`) | | |
 | Airflow location | MWAA, one EC2 instance | Price both first | | |
 | On-demand rules | provisional or blocked until review | | | |
 | Where team notes live | in repo `docs/`, or outside the repo | | | |
+
+Decided: LLM provider Anthropic, model `claude-haiku-5-5` (was: Gemini or Claude, due before Part 4).
 
 ## 7. Not started
 
