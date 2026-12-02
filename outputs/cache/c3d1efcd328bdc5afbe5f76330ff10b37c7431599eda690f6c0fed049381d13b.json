@@ -1,0 +1,21 @@
+{
+  "key": "c3d1efcd328bdc5afbe5f76330ff10b37c7431599eda690f6c0fed049381d13b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Have a BMI of =25<30kg/m2(overweight).",
+    "parent_text": null,
+    "user_message": "<line>Have a BMI of =25<30kg/m2(overweight).</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"eq\", \"value\": 25, \"unit\": \"kg/m2\", \"item\": \"BMI\", \"source_span\": \"BMI of =25<30kg/m2\", \"confidence\": 0.5}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4008,
+    "output_tokens": 126
+  },
+  "latency_ms": 782,
+  "recorded_at": "2026-12-02T22:21:53+00:00"
+}

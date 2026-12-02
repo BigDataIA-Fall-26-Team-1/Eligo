@@ -1,0 +1,21 @@
+{
+  "key": "c59426c9f6e1f11db4e1733b763848d9d1fa8168cb124f9ae91564d7d9d96f9b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Resides in Southeastern New England",
+    "parent_text": null,
+    "user_message": "<line>Resides in Southeastern New England</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Resides in Southeastern New England\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3998,
+    "output_tokens": 82
+  },
+  "latency_ms": 57137,
+  "recorded_at": "2026-12-02T12:50:32+00:00"
+}

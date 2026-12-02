@@ -1,0 +1,21 @@
+{
+  "key": "6804d75ba0c5b75ebff95c48000e28a759a9070f1642f16a35a5c51598694110",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "use of antibiotics within 3-months of the study start",
+    "parent_text": null,
+    "user_message": "<line>use of antibiotics within 3-months of the study start</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"antibiotics\", \"unit\": \"months\", \"window\": 3, \"source_span\": \"use of antibiotics within 3-months of the study start\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4003,
+    "output_tokens": 126
+  },
+  "latency_ms": 727,
+  "recorded_at": "2026-12-02T22:19:54+00:00"
+}

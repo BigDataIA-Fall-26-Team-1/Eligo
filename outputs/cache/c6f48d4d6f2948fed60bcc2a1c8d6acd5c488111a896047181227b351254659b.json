@@ -1,0 +1,21 @@
+{
+  "key": "c6f48d4d6f2948fed60bcc2a1c8d6acd5c488111a896047181227b351254659b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "History/family history of medullary thyroid cancer or multiple endocrine neoplasia type 2",
+    "parent_text": null,
+    "user_message": "<line>History/family history of medullary thyroid cancer or multiple endocrine neoplasia type 2</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"medullary thyroid cancer\", \"unit\": null, \"source_span\": \"History/family history of medullary thyroid cancer\", \"confidence\": 0.5}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"multiple endocrine neoplasia type 2\", \"unit\": null, \"source_span\": \"multiple endocrine neoplasia type 2\", \"confidence\": 0.5}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"History/family history of medullary thyroid cancer or multiple endocrine neoplasia type 2\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4018,
+    "output_tokens": 248
+  },
+  "latency_ms": 1194,
+  "recorded_at": "2026-12-02T22:24:12+00:00"
+}

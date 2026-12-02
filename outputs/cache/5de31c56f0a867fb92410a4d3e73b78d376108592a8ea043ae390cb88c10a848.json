@@ -1,0 +1,21 @@
+{
+  "key": "5de31c56f0a867fb92410a4d3e73b78d376108592a8ea043ae390cb88c10a848",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "intraoperative ketamine at a dose > 0.25 mg.kg-1; > 0.25 mg/kg or or intravenous electric syringe",
+    "parent_text": null,
+    "user_message": "<line>intraoperative ketamine at a dose > 0.25 mg.kg-1; > 0.25 mg/kg or or intravenous electric syringe</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"intraoperative ketamine at a dose > 0.25 mg.kg-1\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4036,
+    "output_tokens": 101
+  },
+  "latency_ms": 715,
+  "recorded_at": "2026-12-02T13:48:22+00:00"
+}

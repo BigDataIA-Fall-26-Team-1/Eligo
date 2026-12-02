@@ -1,0 +1,21 @@
+{
+  "key": "d033b724fa319771a89d17fac40db47ed8257f10f49cf7b53f4de71226f57ede",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Obesity (BMI and waist circumference using sex and ethnic-specific thresholds for obesity and significant abdominal adiposity)",
+    "parent_text": null,
+    "user_message": "<line>Obesity (BMI and waist circumference using sex and ethnic-specific thresholds for obesity and significant abdominal adiposity)</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"BMI and waist circumference using sex and ethnic-specific thresholds for obesity and significant abdominal adiposity\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4032,
+    "output_tokens": 114
+  },
+  "latency_ms": 784,
+  "recorded_at": "2026-12-02T22:19:24+00:00"
+}

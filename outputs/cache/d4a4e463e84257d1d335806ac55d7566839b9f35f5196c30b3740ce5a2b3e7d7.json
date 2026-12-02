@@ -1,0 +1,21 @@
+{
+  "key": "d4a4e463e84257d1d335806ac55d7566839b9f35f5196c30b3740ce5a2b3e7d7",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "eGFR (estimated glomerular filtration rate)> 60 ml/min/1.73m2",
+    "parent_text": null,
+    "user_message": "<line>eGFR (estimated glomerular filtration rate)> 60 ml/min/1.73m2</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gt\", \"value\": 60, \"unit\": \"ml/min/1.73m2\", \"item\": \"eGFR\", \"source_span\": \"eGFR (estimated glomerular filtration rate)> 60 ml/min/1.73m2\", \"confidence\": 0.9}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4019,
+    "output_tokens": 151
+  },
+  "latency_ms": 866,
+  "recorded_at": "2026-12-02T22:20:00+00:00"
+}

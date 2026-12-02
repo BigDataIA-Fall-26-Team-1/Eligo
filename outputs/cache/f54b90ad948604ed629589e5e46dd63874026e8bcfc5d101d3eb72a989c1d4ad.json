@@ -1,0 +1,21 @@
+{
+  "key": "f54b90ad948604ed629589e5e46dd63874026e8bcfc5d101d3eb72a989c1d4ad",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "50% living with type 2 diabetes, HbA1c 6.5-9.0%",
+    "parent_text": null,
+    "user_message": "<line>50% living with type 2 diabetes, HbA1c 6.5-9.0%</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"type 2 diabetes\", \"unit\": null, \"source_span\": \"living with type 2 diabetes\", \"confidence\": 0.6}, {\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 6.5, \"unit\": \"%\", \"item\": \"HbA1c\", \"source_span\": \"HbA1c 6.5-9.0%\", \"confidence\": 0.9}, {\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 9.0, \"unit\": \"%\", \"item\": \"HbA1c\", \"source_span\": \"HbA1c 6.5-9.0%\", \"confidence\": 0.9}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4014,
+    "output_tokens": 264
+  },
+  "latency_ms": 1370,
+  "recorded_at": "2026-12-02T22:19:32+00:00"
+}

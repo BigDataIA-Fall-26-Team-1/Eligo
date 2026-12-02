@@ -1,0 +1,21 @@
+{
+  "key": "a44b01543511de7e14899cfe53c70aabba8dcce78a1fd2667b7f8396f8e13ec6",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "decompensated heart failure;",
+    "parent_text": null,
+    "user_message": "<line>decompensated heart failure;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"decompensated heart failure\", \"unit\": null, \"source_span\": \"decompensated heart failure\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3996,
+    "output_tokens": 114
+  },
+  "latency_ms": 781,
+  "recorded_at": "2026-12-02T22:16:09+00:00"
+}

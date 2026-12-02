@@ -1,0 +1,21 @@
+{
+  "key": "a407e8a98e4e08a94ef0a3d9c9d77424bfc0a105a451aa77a4bc80016d0eaa20",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "History of acute metabolic complications of diabetes (including but not limited to diabetic ketoacidosis [DKA], hyperosmolar hyperglycemic state [HHS] requiring hospitalization, hyperosmolar coma, lactic acidosis, etc.) or diabetic foot within 6 months prior to screening;",
+    "parent_text": null,
+    "user_message": "<line>History of acute metabolic complications of diabetes (including but not limited to diabetic ketoacidosis [DKA], hyperosmolar hyperglycemic state [HHS] requiring hospitalization, hyperosmolar coma, lactic acidosis, etc.) or diabetic foot within 6 months prior to screening;</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"History of acute metabolic complications of diabetes (including but not limited to diabetic ketoacidosis [DKA], hyperosmolar hyperglycemic state [HHS] requiring hospitalization, hyperosmolar coma, lactic acidosis, etc.) or diabetic foot within 6 months prior to screening\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4094,
+    "output_tokens": 181
+  },
+  "latency_ms": 1366,
+  "recorded_at": "2026-12-02T22:23:51+00:00"
+}

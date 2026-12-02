@@ -1,0 +1,21 @@
+{
+  "key": "c2f97a795777b9f995852aecc6e923a99944b0065df4a962be389b65451fa570",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Lugol staining showed \"speckled\" (>10 small lugol-unstained lesions) pattern of background mucosa.",
+    "parent_text": null,
+    "user_message": "<line>Lugol staining showed \"speckled\" (>10 small lugol-unstained lesions) pattern of background mucosa.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Lugol staining showed \\\"speckled\\\" (>10 small lugol-unstained lesions) pattern of background mucosa.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4026,
+    "output_tokens": 115
+  },
+  "latency_ms": 831,
+  "recorded_at": "2026-12-02T12:50:36+00:00"
+}

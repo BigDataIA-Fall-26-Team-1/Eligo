@@ -1,0 +1,21 @@
+{
+  "key": "62692f28aa24a8af45f3aa947c70085d5ff37cb164df0f2323f7f51377928655",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "coronary artery revascularization",
+    "parent_text": "Have had within 90 days prior to screening:",
+    "user_message": "<parent_line>Have had within 90 days prior to screening:</parent_line>\n<line>coronary artery revascularization</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"procedure_within\", \"op\": \"present\", \"value\": \"coronary artery revascularization\", \"unit\": \"days\", \"window\": 90, \"item\": null, \"source_span\": \"coronary artery revascularization\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4023,
+    "output_tokens": 129
+  },
+  "latency_ms": 808,
+  "recorded_at": "2026-12-02T22:25:15+00:00"
+}

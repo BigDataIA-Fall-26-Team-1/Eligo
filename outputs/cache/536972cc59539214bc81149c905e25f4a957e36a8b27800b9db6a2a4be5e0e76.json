@@ -1,0 +1,21 @@
+{
+  "key": "536972cc59539214bc81149c905e25f4a957e36a8b27800b9db6a2a4be5e0e76",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Stable daily dose of antidiabetic medication",
+    "parent_text": null,
+    "user_message": "<line>Stable daily dose of antidiabetic medication</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Stable daily dose of antidiabetic medication\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4003,
+    "output_tokens": 89
+  },
+  "latency_ms": 674,
+  "recorded_at": "2026-12-02T22:24:33+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "c314ed332ee43a40e8a40c4db2630150eb05425699dd3f42ea614aef6b2cf7ca",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "8）Subjects who cannot take oral medications, require enteral nutrition to maintain feeding, or have Malabsorption syndrome or other conditions affecting gastrointestinal Malabsorption.",
+    "parent_text": null,
+    "user_message": "<line>8）Subjects who cannot take oral medications, require enteral nutrition to maintain feeding, or have Malabsorption syndrome or other conditions affecting gastrointestinal Malabsorption.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Subjects who cannot take oral medications, require enteral nutrition to maintain feeding\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4053,
+    "output_tokens": 100
+  },
+  "latency_ms": 796,
+  "recorded_at": "2026-12-02T13:49:01+00:00"
+}

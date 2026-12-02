@@ -1,0 +1,21 @@
+{
+  "key": "916ac8b221a2a1cbe2f50ab53dea4e4ac9e24e5853e8aa8d251f50f6c977c850",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Informed consent:",
+    "parent_text": null,
+    "user_message": "<line>Informed consent:</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Informed consent:\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3993,
+    "output_tokens": 79
+  },
+  "latency_ms": 610,
+  "recorded_at": "2026-12-02T22:17:46+00:00"
+}

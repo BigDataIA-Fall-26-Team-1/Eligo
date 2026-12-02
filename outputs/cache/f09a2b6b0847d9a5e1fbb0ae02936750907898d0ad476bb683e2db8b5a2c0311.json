@@ -1,0 +1,21 @@
+{
+  "key": "f09a2b6b0847d9a5e1fbb0ae02936750907898d0ad476bb683e2db8b5a2c0311",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Baseline HbA1c ≥ 7.5%",
+    "parent_text": null,
+    "user_message": "<line>Baseline HbA1c ≥ 7.5%</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 7.5, \"unit\": \"%\", \"item\": \"HbA1c\", \"source_span\": \"Baseline HbA1c ≥ 7.5%\", \"confidence\": 0.9}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4005,
+    "output_tokens": 131
+  },
+  "latency_ms": 844,
+  "recorded_at": "2026-12-02T22:19:06+00:00"
+}

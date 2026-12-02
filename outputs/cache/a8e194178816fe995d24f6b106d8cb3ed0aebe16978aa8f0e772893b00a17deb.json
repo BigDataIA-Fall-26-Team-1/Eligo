@@ -1,0 +1,21 @@
+{
+  "key": "a8e194178816fe995d24f6b106d8cb3ed0aebe16978aa8f0e772893b00a17deb",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Patients may be disqualified for study inclusion for any condition determined by the PI that places patient at undue risk.",
+    "parent_text": null,
+    "user_message": "<line>Patients may be disqualified for study inclusion for any condition determined by the PI that places patient at undue risk.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"any condition determined by the PI that places patient at undue risk\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4022,
+    "output_tokens": 89
+  },
+  "latency_ms": 611,
+  "recorded_at": "2026-12-02T22:15:32+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "48f2865c3a51284812d76d6cf288c622936b7a78a621fb8dbc37fc9676096d53",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "chronic respiratory failure;",
+    "parent_text": "patients over 75 years of age with at least one of the following postoperative risk factors:",
+    "user_message": "<parent_line>patients over 75 years of age with at least one of the following postoperative risk factors:</parent_line>\n<line>chronic respiratory failure;</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"chronic respiratory failure;\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4035,
+    "output_tokens": 83
+  },
+  "latency_ms": 727,
+  "recorded_at": "2026-12-02T12:54:22+00:00"
+}

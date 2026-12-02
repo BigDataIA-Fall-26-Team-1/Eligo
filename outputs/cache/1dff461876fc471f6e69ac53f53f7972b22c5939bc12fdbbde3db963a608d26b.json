@@ -1,0 +1,21 @@
+{
+  "key": "1dff461876fc471f6e69ac53f53f7972b22c5939bc12fdbbde3db963a608d26b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Urinary system conditions such as nephrotic syndrome, uremia, polycystic kidney disease, kidney transplantation, unilateral nephrectomy/congenital solitary kidney, renal atrophy, renal tumor;",
+    "parent_text": null,
+    "user_message": "<line>Urinary system conditions such as nephrotic syndrome, uremia, polycystic kidney disease, kidney transplantation, unilateral nephrectomy/congenital solitary kidney, renal atrophy, renal tumor;</line>"
+  },
+  "raw_response": "{\"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Urinary system conditions such as nephrotic syndrome, uremia, polycystic kidney disease, kidney transplantation, unilateral nephrectomy/congenital solitary kidney, renal atrophy, renal tumor\"}, \"rules\": []}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4063,
+    "output_tokens": 150
+  },
+  "latency_ms": 902,
+  "recorded_at": "2026-12-02T22:20:49+00:00"
+}

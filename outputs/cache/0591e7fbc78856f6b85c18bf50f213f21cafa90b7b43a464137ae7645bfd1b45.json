@@ -1,0 +1,21 @@
+{
+  "key": "0591e7fbc78856f6b85c18bf50f213f21cafa90b7b43a464137ae7645bfd1b45",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Have a significant active and medically-diagnosed acute or chronic co-existing illness including: metabolic, psychiatric, cardiovascular, endocrinological, immunological condition, gastrointestinal disease or any other condition which contraindicates, in the investigator's judgement, entry to the study (such as, diarrhoea, Crohn's disease, ulcerative colitis, IBS, diverticulosis, stomach or duodenal ulcers, hepatitis A/B/C, HIV, cancer, diabetes etc) or a significant history of such diseases.",
+    "parent_text": null,
+    "user_message": "<line>Have a significant active and medically-diagnosed acute or chronic co-existing illness including: metabolic, psychiatric, cardiovascular, endocrinological, immunological condition, gastrointestinal disease or any other condition which contraindicates, in the investigator's judgement, entry to the study (such as, diarrhoea, Crohn's disease, ulcerative colitis, IBS, diverticulosis, stomach or duodenal ulcers, hepatitis A/B/C, HIV, cancer, diabetes etc) or a significant history of such diseases.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"any other condition which contraindicates, in the investigator's judgement, entry to the study\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4171,
+    "output_tokens": 97
+  },
+  "latency_ms": 934,
+  "recorded_at": "2026-12-02T22:22:17+00:00"
+}

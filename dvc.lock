@@ -199,3 +199,165 @@ stages:
       hash: md5
       md5: 5e7ac316dae3758d9aafe356b0327253
       size: 532
+  extract:
+    cmd: python src/eligo/extract.py
+    deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
+    - path: outputs/cache
+      hash: md5
+      md5: 5a3702aea77bc188e1229d6fa82a776a.dir
+      size: 670204
+      nfiles: 625
+    - path: prompts
+      hash: md5
+      md5: 3257f388ec2dd60ee7af52cedf965026.dir
+      size: 7326
+      nfiles: 2
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: reports/sample.json
+      hash: md5
+      md5: 8651cdca4da0439ecbc6894063832244
+      size: 1093
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
+    - path: src/eligo/contract.py
+      hash: md5
+      md5: bd026dbde675aacbdfcac051ffed1f99
+      size: 10475
+    - path: src/eligo/extract.py
+      hash: md5
+      md5: 63708a4dd44dbdd83d0d5226ba1b6343
+      size: 13204
+    - path: src/eligo/flatten.py
+      hash: md5
+      md5: 6ad16b98e75c941f152697c67e8f8e57
+      size: 12276
+    - path: src/eligo/llm_client.py
+      hash: md5
+      md5: dc906ed7f929ec71aeb835d8a552b0e9
+      size: 8788
+    params:
+      params.yaml:
+        llm:
+          provider: anthropic
+          model: claude-haiku-5-5
+          prompt_version: v1
+          effort: low
+          max_tokens: 4096
+          max_retries: 5
+          request_delay_s: 0.5
+          cache_dir: outputs/cache
+          mode: replay
+        paths.flat: data/flat
+        paths.rules: data/rules
+        review:
+          confidence_threshold: 0.7
+    outs:
+    - path: data/rules
+      hash: md5
+      md5: 9b74b7a2a06518cf289bbd346d81a44b.dir
+      size: 27338
+      nfiles: 1
+    - path: reports/coverage.csv
+      hash: md5
+      md5: fcf36cc41c9ce9095d50da4b532434b3
+      size: 96961
+    - path: reports/extract_stats.json
+      hash: md5
+      md5: dec03ffafefeab7251746ada901b556e
+      size: 949
+  crosscheck:
+    cmd: python src/eligo/crosscheck.py
+    deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
+    - path: data/rules
+      hash: md5
+      md5: 9b74b7a2a06518cf289bbd346d81a44b.dir
+      size: 27338
+      nfiles: 1
+    - path: reports/coverage.csv
+      hash: md5
+      md5: fcf36cc41c9ce9095d50da4b532434b3
+      size: 96961
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
+    - path: src/eligo/contract.py
+      hash: md5
+      md5: bd026dbde675aacbdfcac051ffed1f99
+      size: 10475
+    - path: src/eligo/crosscheck.py
+      hash: md5
+      md5: 989a3caea1019f990ec22f27cab698ea
+      size: 12519
+    - path: src/eligo/flatten.py
+      hash: md5
+      md5: 6ad16b98e75c941f152697c67e8f8e57
+      size: 12276
+    params:
+      params.yaml:
+        llm.prompt_version: v1
+    outs:
+    - path: reports/agreement.csv
+      hash: md5
+      md5: 5eada40aebb6d399b15bb283494f3871
+      size: 6459
+    - path: reports/agreement.md
+      hash: md5
+      md5: 3232c1ad7d99052b74213000b22f680a
+      size: 1498
+  sample:
+    cmd: python src/eligo/sample.py
+    deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
+    - path: src/eligo/sample.py
+      hash: md5
+      md5: 0b759bbfaa44e50a9c8df4cf56a97cf7
+      size: 4398
+    params:
+      params.yaml:
+        sample:
+          area_name: Type 2 diabetes
+          mesh_term: Diabetes Mellitus, Type 2
+          status: RECRUITING
+          n: 30
+          selection: ORDER BY md5(nct_id) LIMIT n
+    outs:
+    - path: reports/disease_area_candidates.csv
+      hash: md5
+      md5: 76693ca025a4d4e8e67d95fa351f21ca
+      size: 2335
+    - path: reports/sample.json
+      hash: md5
+      md5: 8651cdca4da0439ecbc6894063832244
+      size: 1093

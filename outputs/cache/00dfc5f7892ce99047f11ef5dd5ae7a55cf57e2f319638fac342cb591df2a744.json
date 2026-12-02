@@ -1,0 +1,21 @@
+{
+  "key": "00dfc5f7892ce99047f11ef5dd5ae7a55cf57e2f319638fac342cb591df2a744",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "BMI ≥91st centile (+2 SD) for age and sex (UK90 growth reference data).",
+    "parent_text": null,
+    "user_message": "<line>BMI ≥91st centile (+2 SD) for age and sex (UK90 growth reference data).</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"BMI ≥91st centile (+2 SD) for age and sex (UK90 growth reference data).\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4020,
+    "output_tokens": 108
+  },
+  "latency_ms": 715,
+  "recorded_at": "2026-12-02T22:18:04+00:00"
+}

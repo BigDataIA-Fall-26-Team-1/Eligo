@@ -1,0 +1,21 @@
+{
+  "key": "cffe0f8681eb39681b123c873506a1159f43c491647aca9ab66efe8a83e90aa8",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Be able and willing to provide personal information and biological samples needed for the study",
+    "parent_text": null,
+    "user_message": "<line>Be able and willing to provide personal information and biological samples needed for the study</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Be able and willing to provide personal information and biological samples needed for the study\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4009,
+    "output_tokens": 93
+  },
+  "latency_ms": 718,
+  "recorded_at": "2026-12-02T22:15:52+00:00"
+}

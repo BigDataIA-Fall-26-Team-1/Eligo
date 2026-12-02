@@ -1,0 +1,21 @@
+{
+  "key": "cb276d50ed9dceeda014f02a85cdb161c1b5b2f1bfd4850814bf1898397256a0",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "History of preterm birth before 34 weeks, or any condition that places the participant or fetus at undue risk in the Investigator's judgment.",
+    "parent_text": null,
+    "user_message": "<line>History of preterm birth before 34 weeks, or any condition that places the participant or fetus at undue risk in the Investigator's judgment.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"item\": null, \"value\": \"preterm birth before 34 weeks\", \"unit\": null, \"source_span\": \"History of preterm birth before 34 weeks\", \"confidence\": 0.6}], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"any condition that places the participant or fetus at undue risk in the Investigator's judgment\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4031,
+    "output_tokens": 173
+  },
+  "latency_ms": 1029,
+  "recorded_at": "2026-12-02T22:25:48+00:00"
+}

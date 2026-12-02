@@ -1,0 +1,21 @@
+{
+  "key": "feb93a5fe9a2162a8e840718153b86fce83de45e3eb7fd3950498766bfef4d8a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Hypoglycemia and/or DKA/HHNK in the last 6 months requiring 3rd party assistance.",
+    "parent_text": null,
+    "user_message": "<line>Hypoglycemia and/or DKA/HHNK in the last 6 months requiring 3rd party assistance.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Hypoglycemia and/or DKA/HHNK in the last 6 months requiring 3rd party assistance\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4025,
+    "output_tokens": 112
+  },
+  "latency_ms": 825,
+  "recorded_at": "2026-12-02T22:14:57+00:00"
+}

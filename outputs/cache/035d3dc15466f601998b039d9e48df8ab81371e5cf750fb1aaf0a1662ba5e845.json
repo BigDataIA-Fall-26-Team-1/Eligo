@@ -1,0 +1,21 @@
+{
+  "key": "035d3dc15466f601998b039d9e48df8ab81371e5cf750fb1aaf0a1662ba5e845",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Absence of atypical symptoms such as: i) early postural instability, freezing episodes, cognitive decline, hallucinations, pathological involuntary movements, vertical gaze palsy; ii) confirmed causes of secondary parkinsonism (focal lesions, medications, toxic substances); Documented response to L-dopa or dopamine agonists (or lack of an adequate therapeutic trial with L-dopa or dopamine agonists).",
+    "parent_text": null,
+    "user_message": "<line>Absence of atypical symptoms such as: i) early postural instability, freezing episodes, cognitive decline, hallucinations, pathological involuntary movements, vertical gaze palsy; ii) confirmed causes of secondary parkinsonism (focal lesions, medications, toxic substances); Documented response to L-dopa or dopamine agonists (or lack of an adequate therapeutic trial with L-dopa or dopamine agonists).</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Absence of atypical symptoms such as: i) early postural instability, freezing episodes, cognitive decline, hallucinations, pathological involuntary movements, vertical gaze palsy\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4133,
+    "output_tokens": 136
+  },
+  "latency_ms": 887,
+  "recorded_at": "2026-12-02T22:22:34+00:00"
+}

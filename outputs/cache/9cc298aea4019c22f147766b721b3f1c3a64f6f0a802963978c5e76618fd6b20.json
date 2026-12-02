@@ -1,0 +1,21 @@
+{
+  "key": "9cc298aea4019c22f147766b721b3f1c3a64f6f0a802963978c5e76618fd6b20",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Received from young person's parent/carer, with patient assent (age 12-15).",
+    "parent_text": "Informed consent:",
+    "user_message": "<parent_line>Informed consent:</parent_line>\n<line>Received from young person's parent/carer, with patient assent (age 12-15).</line>"
+  },
+  "raw_response": "{\"decline\": {\"reason\": \"administrative\", \"source_span\": \"Received from young person's parent/carer, with patient assent\"}, \"rules\": []}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4030,
+    "output_tokens": 88
+  },
+  "latency_ms": 698,
+  "recorded_at": "2026-12-02T22:17:49+00:00"
+}

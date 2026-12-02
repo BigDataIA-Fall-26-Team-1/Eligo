@@ -1,0 +1,21 @@
+{
+  "key": "4852ab4f24b6157b20e1165a8d0ecfad8d310c800b03d8b8d3abc46830abd21a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "renal insufficiency, defined by a creatinine > 175 µmol.l-1 (2 mg.dl-1);",
+    "parent_text": "patients over 75 years of age with at least one of the following postoperative risk factors:",
+    "user_message": "<parent_line>patients over 75 years of age with at least one of the following postoperative risk factors:</parent_line>\n<line>renal insufficiency, defined by a creatinine > 175 µmol.l-1 (2 mg.dl-1);</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gt\", \"value\": 175, \"unit\": \"µmol.l-1\", \"item\": \"creatinine\", \"source_span\": \"creatinine > 175 µmol.l-1\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4064,
+    "output_tokens": 131
+  },
+  "latency_ms": 7794,
+  "recorded_at": "2026-12-02T12:54:30+00:00"
+}

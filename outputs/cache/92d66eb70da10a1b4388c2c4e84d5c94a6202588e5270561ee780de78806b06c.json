@@ -1,0 +1,21 @@
+{
+  "key": "92d66eb70da10a1b4388c2c4e84d5c94a6202588e5270561ee780de78806b06c",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Women with diagnosed pregestational type 2 diabetes or HbA1c >6.5% in the 1st trimester (ADA, PTD)",
+    "parent_text": null,
+    "user_message": "<line>Women with diagnosed pregestational type 2 diabetes or HbA1c >6.5% in the 1st trimester (ADA, PTD)</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"sex\", \"op\": \"eq\", \"value\": \"female\", \"unit\": null, \"item\": null, \"window\": null, \"source_span\": \"Women\", \"confidence\": 0.85}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"pregestational type 2 diabetes\", \"unit\": null, \"item\": null, \"window\": null, \"source_span\": \"diagnosed pregestational type 2 diabetes\", \"confidence\": 0.7}, {\"field\": \"lab_range\", \"op\": \"gt\", \"value\": 6.5, \"unit\": \"%\", \"item\": \"HbA1c\", \"window\": null, \"source_span\": \"HbA1c >6.5% in the 1st trimester\", \"confidence\": 0.7}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4035,
+    "output_tokens": 277
+  },
+  "latency_ms": 1178,
+  "recorded_at": "2026-12-02T22:22:58+00:00"
+}

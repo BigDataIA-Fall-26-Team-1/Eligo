@@ -1,0 +1,21 @@
+{
+  "key": "4cc6accc7fa6485117fb8354c305da7542bdc7a98854bbc9aeb78abd66296355",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Unability to understand the design and aims of the study or to communicate with the investigator",
+    "parent_text": null,
+    "user_message": "<line>Unability to understand the design and aims of the study or to communicate with the investigator</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Unability to understand the design and aims of the study or to communicate with the investigator\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4011,
+    "output_tokens": 95
+  },
+  "latency_ms": 721,
+  "recorded_at": "2026-12-02T22:14:22+00:00"
+}

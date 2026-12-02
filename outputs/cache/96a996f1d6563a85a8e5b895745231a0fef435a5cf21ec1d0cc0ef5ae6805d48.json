@@ -1,0 +1,21 @@
+{
+  "key": "96a996f1d6563a85a8e5b895745231a0fef435a5cf21ec1d0cc0ef5ae6805d48",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Type 1 diabetes, History of recurrent urinary tract infection (UTI), fungal infection, renal and/or hepatic dysfunctions, where RFT and Urine R/E is abnormal, Diabetic Ketoacidosis and/or hyperosmolar hyperglycemic state, severe hypoglycemia, Pregnant or lactating women, Pancreatitis, any serious complications or hypersensitivity.",
+    "parent_text": null,
+    "user_message": "<line>Type 1 diabetes, History of recurrent urinary tract infection (UTI), fungal infection, renal and/or hepatic dysfunctions, where RFT and Urine R/E is abnormal, Diabetic Ketoacidosis and/or hyperosmolar hyperglycemic state, severe hypoglycemia, Pregnant or lactating women, Pancreatitis, any serious complications or hypersensitivity.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"renal and/or hepatic dysfunctions, where RFT and Urine R/E is abnormal\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4129,
+    "output_tokens": 107
+  },
+  "latency_ms": 745,
+  "recorded_at": "2026-12-02T22:16:02+00:00"
+}

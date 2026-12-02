@@ -1,0 +1,21 @@
+{
+  "key": "8ab621bc18206797a2dd497a283eac242c31d0bbe2a6c10a1a33830f24fd5cef",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Diagnosis of type 1 diabetes mellitus or having any history of ketoacidosis",
+    "parent_text": null,
+    "user_message": "<line>Diagnosis of type 1 diabetes mellitus or having any history of ketoacidosis</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"type 1 diabetes mellitus\", \"unit\": null, \"source_span\": \"Diagnosis of type 1 diabetes mellitus\", \"confidence\": 0.85}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"ketoacidosis\", \"unit\": null, \"source_span\": \"any history of ketoacidosis\", \"confidence\": 0.7}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4018,
+    "output_tokens": 191
+  },
+  "latency_ms": 2798,
+  "recorded_at": "2026-12-02T22:15:05+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "c9b7a4fba914033870d522ab70b91de73739213f602d0b5de2d35140a0ed17bc",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "History of malignancy; 4.Blood loss ≥400 mL (including trauma, blood draw, blood donation) within 3 months before screening, or receipt of blood or blood component transfusion; 5.Lactating women or pregnant women;",
+    "parent_text": null,
+    "user_message": "<line>History of malignancy; 4.Blood loss ≥400 mL (including trauma, blood draw, blood donation) within 3 months before screening, or receipt of blood or blood component transfusion; 5.Lactating women or pregnant women;</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"History of malignancy; 4.Blood loss ≥400 mL (including trauma, blood draw, blood donation) within 3 months before screening, or receipt of blood or blood component transfusion; 5.Lactating women or pregnant women;\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4065,
+    "output_tokens": 151
+  },
+  "latency_ms": 832,
+  "recorded_at": "2026-12-02T22:23:52+00:00"
+}

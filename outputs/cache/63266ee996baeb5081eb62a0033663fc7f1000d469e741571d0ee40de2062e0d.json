@@ -1,0 +1,21 @@
+{
+  "key": "63266ee996baeb5081eb62a0033663fc7f1000d469e741571d0ee40de2062e0d",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Part 3 (participants with obesity)",
+    "parent_text": null,
+    "user_message": "<line>Part 3 (participants with obesity)</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Part 3 (participants with obesity)\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4000,
+    "output_tokens": 86
+  },
+  "latency_ms": 613,
+  "recorded_at": "2026-12-02T22:24:24+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "b08590096701da50ea3b65eb1a662d032b6ae67120852a26bd12175eed0072b4",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Subject qualified for bariatric surgery (sleeve gastrectomy or gastric bypass)",
+    "parent_text": null,
+    "user_message": "<line>Subject qualified for bariatric surgery (sleeve gastrectomy or gastric bypass)</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"procedure_within\", \"op\": \"present\", \"value\": \"bariatric surgery\", \"unit\": \"years\", \"window\": null, \"item\": null, \"source_span\": \"qualified for bariatric surgery (sleeve gastrectomy or gastric bypass)\", \"confidence\": 0.3}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Subject qualified for bariatric surgery (sleeve gastrectomy or gastric bypass)\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4020,
+    "output_tokens": 199
+  },
+  "latency_ms": 1048,
+  "recorded_at": "2026-12-02T22:14:13+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "656b66a6022e3e69ed2ccb47d2b1de1075f59dd71a3dfe63d4a3e08d42bae3a5",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "LVEF on ultrasound ≤ 40%",
+    "parent_text": null,
+    "user_message": "<line>LVEF on ultrasound ≤ 40%</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 40, \"unit\": \"%\", \"item\": \"LVEF on ultrasound\", \"source_span\": \"LVEF on ultrasound ≤ 40%\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4004,
+    "output_tokens": 133
+  },
+  "latency_ms": 786,
+  "recorded_at": "2026-12-02T22:17:06+00:00"
+}

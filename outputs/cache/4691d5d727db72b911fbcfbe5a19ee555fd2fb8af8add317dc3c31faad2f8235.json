@@ -1,0 +1,21 @@
+{
+  "key": "4691d5d727db72b911fbcfbe5a19ee555fd2fb8af8add317dc3c31faad2f8235",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Use of antihypertensive or lipid-lowering medications that have not reached a stable dosage before screening;",
+    "parent_text": null,
+    "user_message": "<line>Use of antihypertensive or lipid-lowering medications that have not reached a stable dosage before screening;</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"medications that have not reached a stable dosage before screening\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4021,
+    "output_tokens": 91
+  },
+  "latency_ms": 801,
+  "recorded_at": "2026-12-02T22:20:37+00:00"
+}

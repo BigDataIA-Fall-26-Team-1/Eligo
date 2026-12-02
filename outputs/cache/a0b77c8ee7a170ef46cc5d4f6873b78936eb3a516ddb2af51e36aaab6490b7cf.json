@@ -1,0 +1,21 @@
+{
+  "key": "a0b77c8ee7a170ef46cc5d4f6873b78936eb3a516ddb2af51e36aaab6490b7cf",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Trial participants (including their partners) have no plan for pregnancy from screening to 6 months after trial completion, and are willing to comply with the contraceptive measures specified in the trial, and have no plan for sperm or egg donation within 6 months after trial completion;",
+    "parent_text": null,
+    "user_message": "<line>Trial participants (including their partners) have no plan for pregnancy from screening to 6 months after trial completion, and are willing to comply with the contraceptive measures specified in the trial, and have no plan for sperm or egg donation within 6 months after trial completion;</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"are willing to comply with the contraceptive measures specified in the trial\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4070,
+    "output_tokens": 92
+  },
+  "latency_ms": 605,
+  "recorded_at": "2026-12-02T22:23:32+00:00"
+}

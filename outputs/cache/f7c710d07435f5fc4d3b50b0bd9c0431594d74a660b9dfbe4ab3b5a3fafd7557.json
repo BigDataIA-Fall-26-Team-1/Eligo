@@ -1,0 +1,21 @@
+{
+  "key": "f7c710d07435f5fc4d3b50b0bd9c0431594d74a660b9dfbe4ab3b5a3fafd7557",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "LED Intervention Interviews",
+    "parent_text": null,
+    "user_message": "<line>LED Intervention Interviews</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"LED Intervention Interviews\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3997,
+    "output_tokens": 83
+  },
+  "latency_ms": 765,
+  "recorded_at": "2026-12-02T22:17:51+00:00"
+}

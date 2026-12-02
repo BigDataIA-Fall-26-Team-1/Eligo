@@ -1,0 +1,21 @@
+{
+  "key": "52338c17ba305fc5e8bef4ae40d3d33ba9b9fc73b15313cc182ab166fed33899",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Concomitant use of steroids or NSAI or use in the 8 days before surgery",
+    "parent_text": null,
+    "user_message": "<line>Concomitant use of steroids or NSAI or use in the 8 days before surgery</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"absent\", \"value\": \"steroids\", \"unit\": \"days\", \"window\": 8, \"source_span\": \"Concomitant use of steroids or NSAI or use in the 8 days before surgery\", \"confidence\": 0.4}, {\"field\": \"medication_within\", \"op\": \"absent\", \"value\": \"NSAI\", \"unit\": \"days\", \"window\": 8, \"source_span\": \"Concomitant use of steroids or NSAI or use in the 8 days before surgery\", \"confidence\": 0.4}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Concomitant use of steroids or NSAI or use in the 8 days before surgery\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4014,
+    "output_tokens": 266
+  },
+  "latency_ms": 1134,
+  "recorded_at": "2026-12-02T22:14:32+00:00"
+}

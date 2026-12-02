@@ -1,0 +1,21 @@
+{
+  "key": "ec7da20d000ba72afed95ba4381d2493ad45b94a42b96e95ca4dcee087f42440",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Has an active autoimmune disease or a history of autoimmune disease.",
+    "parent_text": null,
+    "user_message": "<line>Has an active autoimmune disease or a history of autoimmune disease.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"active autoimmune disease\", \"unit\": null, \"source_span\": \"Has an active autoimmune disease\", \"confidence\": 0.8}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"history of autoimmune disease\", \"unit\": null, \"source_span\": \"a history of autoimmune disease\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4010,
+    "output_tokens": 181
+  },
+  "latency_ms": 1136,
+  "recorded_at": "2026-12-02T12:53:26+00:00"
+}

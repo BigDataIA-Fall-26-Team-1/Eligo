@@ -1,0 +1,21 @@
+{
+  "key": "69c5f291a00dc9ae3aa97bbaf162566e13b37e135b6d7cb6c36b53590b92aff7",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Diagnosis of type 1 diabetes or type 2 diabetes or other specific type of diabetes",
+    "parent_text": null,
+    "user_message": "<line>Diagnosis of type 1 diabetes or type 2 diabetes or other specific type of diabetes</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"type 1 diabetes\", \"unit\": null, \"source_span\": \"Diagnosis of type 1 diabetes\", \"confidence\": 0.7}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"type 2 diabetes\", \"unit\": null, \"source_span\": \"type 2 diabetes\", \"confidence\": 0.7}], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"or other specific type of diabetes\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4021,
+    "output_tokens": 213
+  },
+  "latency_ms": 971,
+  "recorded_at": "2026-12-02T22:21:33+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "9bff5f7326e9861e296a1b7c3a06b7a3559d606a22b535cb2b0e454890a93f2a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Cancelled bariatric surgery",
+    "parent_text": null,
+    "user_message": "<line>Cancelled bariatric surgery</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"procedure_within\", \"op\": \"present\", \"value\": \"bariatric surgery\", \"unit\": \"years\", \"window\": null, \"item\": null, \"source_span\": \"Cancelled bariatric surgery\", \"confidence\": 0.2}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Cancelled bariatric surgery\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3999,
+    "output_tokens": 160
+  },
+  "latency_ms": 820,
+  "recorded_at": "2026-12-02T22:14:37+00:00"
+}

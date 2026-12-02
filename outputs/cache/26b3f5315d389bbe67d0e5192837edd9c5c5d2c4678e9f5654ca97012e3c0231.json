@@ -1,0 +1,21 @@
+{
+  "key": "26b3f5315d389bbe67d0e5192837edd9c5c5d2c4678e9f5654ca97012e3c0231",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "included lumbar",
+    "parent_text": null,
+    "user_message": "<line>included lumbar</line>"
+  },
+  "raw_response": "{\"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"included lumbar\"}, \"rules\": []}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3992,
+    "output_tokens": 78
+  },
+  "latency_ms": 827,
+  "recorded_at": "2026-12-02T13:48:43+00:00"
+}

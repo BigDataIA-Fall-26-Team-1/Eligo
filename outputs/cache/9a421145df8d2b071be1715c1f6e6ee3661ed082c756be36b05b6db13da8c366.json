@@ -1,0 +1,21 @@
+{
+  "key": "9a421145df8d2b071be1715c1f6e6ee3661ed082c756be36b05b6db13da8c366",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "17）Diseases determined by researchers to be unsuitable for participation.",
+    "parent_text": null,
+    "user_message": "<line>17）Diseases determined by researchers to be unsuitable for participation.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Diseases determined by researchers to be unsuitable for participation\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4010,
+    "output_tokens": 91
+  },
+  "latency_ms": 847,
+  "recorded_at": "2026-12-02T13:49:08+00:00"
+}

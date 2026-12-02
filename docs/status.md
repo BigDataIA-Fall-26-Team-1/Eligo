@@ -5,8 +5,8 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
-2 December 2026. Latest merged PR: "README reproduction section and .env.example" (PR number: **unconfirmed**,
-check GitHub).
+2 December 2026. Part 4 is complete on branch `part-4-extraction` (last commit 4587338, which records the sample).
+Latest merged PR: "README reproduction section and .env.example" (PR numbers: **unconfirmed**, check GitHub).
 
 ## 2. Built
 
@@ -21,41 +21,221 @@ check GitHub).
 | `dvc.yaml` pipeline, committed fixture, CI | Reproducibility: dvc.yaml pipeline, fixture, CI | fixture of 7 trials, 87,930 bytes (`tests/fixtures/reports/manifest.json`) |
 | One `params.yaml`, acquire as a stage, `metrics` | Pipeline to CS2B standard | heading coverage 0.969615 (`reports/metrics.json`); 14 tests pass (from the PR description; rerun `pytest -q`) |
 | README reproduction section, `.env.example` | README reproduction section and .env.example | n/a |
+| Rule contract (`src/eligo/contract.py`), Part 4 step 1 | not yet merged | 9 contract tests on real fixture lines |
+| Prompt v1 (`prompts/extract_v1.md`) and record/replay client (`src/eligo/llm_client.py`), Part 4 step 2 | not yet merged | 13 client tests with a fake API, no network; 82 fixture responses recorded (`outputs/cache/`, commit d3d7100); cache writes are atomic (temp file, then a no-overwrite hard link) |
+| `extract` stage (`src/eligo/extract.py`), Part 4 steps 3 and 4 | not yet merged | fixture replay: 150 lines in, 150 accounted for; not_a_criterion 57, rule 11, decline 56 (out_of_catalog 18, ambiguous 18, administrative 11, subjective 8, not_patient_criterion 1), inclusion_disjunction 12, non_patient_population 7, cohort_specific 3, schema_refused:both_rule_and_decline 3, none_declared 1, not_recorded 0; 70 lines reach the LLM; 18 rules written; 282,354 input and 8,798 output tokens across the cache entries used (`tests/fixtures/reports/extract_stats.json`, regenerate with `python src/eligo/extract.py --fixture`); in the fixture pipeline test with not_recorded == 0 and an identical rules.parquet hash across two runs; 37 extract tests |
+| `crosscheck` stage (`src/eligo/crosscheck.py`), Part 4 step 5 | not yet merged | fixture: 7 trials x 3 fields = 21 rows; age_min agree 2, boundary 1, disagree 1, structured_only 3; age_max agree 1, both_unrestricted 3, structured_only 3; sex both_unrestricted 7; agreement rate 3/5 = 0.600 over rows where the LLM produced a rule (`tests/fixtures/reports/agreement.md`, regenerate with `python src/eligo/crosscheck.py --fixture`); 22 crosscheck tests |
+| `sample` stage (`src/eligo/sample.py`), disease-area sample | not yet merged | real snapshot: 720 recruiting trials with MeSH condition term "Diabetes Mellitus, Type 2", 30 selected by md5(nct_id) (`reports/sample.json`); recorded and replayed: see "Part 4 results on the real sample" below; 5 sample tests; 105 tests pass in total (`pytest -q`, run 2 December 2026) |
+
+Part 4 is complete: built, recorded and run on the real 30-trial Type 2 diabetes sample.
+
+Part 4 results on the real sample (snapshot 20261201T0531Z, prompt v1, `claude-haiku-5-5`):
+- Coverage (`reports/extract_stats.json`): 30 trials, 795 lines in, 795 accounted for (balanced).
+  - Before the LLM: not_a_criterion 218, no_section_heading 5.
+  - 572 lines reached the LLM: rule 114, low_confidence 60, declines 349 (out_of_catalog 121, ambiguous 86,
+    administrative 75, subjective 56, not_patient_criterion 11), schema_refused 49 (both_rule_and_decline 37,
+    malformed 9, bad_unit 3).
+  - not_recorded 0. 274 rules were written: 172 from `rule` lines and 102 from `low_confidence` lines
+    (`data/rules/20261201T0531Z/rules.parquet`).
+- Tokens (`reports/extract_stats.json`): 2,181,530 input and 70,811 output over 542 unique calls (542 cache keys;
+  `outputs/cache/` holds 624 entries with the fixture's 82).
+- Cost: about $0.25. This is an estimate, computed from the tokens above at Anthropic's published Claude Haiku 5.5
+  prices ($0.10 input and $0.50 output per million tokens, publisher-reported, for prompts up to 100K tokens):
+  $0.218 + $0.035. The user confirmed a similar charge in the Anthropic Console.
+- Matchable rules (`line_category = 'rule'`, `data/rules/20261201T0531Z/rules.parquet`): 172 rules in 27 of the
+  30 trials.
+
+  | field | rules | trials |
+  |---|---|---|
+  | lab_range | 53 | 16 |
+  | condition_present | 52 | 20 |
+  | age | 42 | 20 |
+  | pregnancy | 12 | 11 |
+  | medication_within | 6 | 4 |
+  | condition_absent | 4 | 2 |
+  | sex | 2 | 2 |
+  | procedure_within | 1 | 1 |
+
+- Crosscheck (`reports/agreement.md`, 30 trials, so a small base): agreement 32/36 = 0.889 over rows where the
+  LLM produced a rule (age_min 19/20, age_max 12/14, sex 1/2). structured_only 16 and both_unrestricted 38 are
+  separate counts. The 3 disagreements and the 1 boundary, with their causes:
+  - NCT07083336 age_max (disagree): line 4 says "Age between 18 and 75 years.", but the registry max is
+    unbounded. The registry is less complete than the text.
+  - NCT07702890 age_max and sex (disagree): the inclusion section has four parts written as plain-text labels
+    (lines 3, 10, 16, 22: "Part 1", "Part 2", "Part 3 (participants with obesity)", "Part 3 (participants with
+    T2D)"), aged 18 to 55 in Parts 1 and 2 and 18 to 75 in both Part 3 cohorts, with Part 2 male only (line 13,
+    "Male participants"). The tightest-bound rule merged them into "<= 55 years" and "MALE". This is the
+    inline-cohort known limit, caught by the crosscheck.
+  - NCT07911007 age_min (boundary): line 5 "age at diabetes diagnosis >30years" was encoded as age, which is a
+    semantic error, flagged `low_confidence` and so excluded from matching. Line 16 "age >30 years" (`rule`) gives
+    the same strict bound against the registry's inclusive 30.
+- Contract v2 candidates (after 4 December; evidence from `reports/coverage.csv`):
+  - medication or procedure with no time window (7 of the 9 `malformed`). 6 are current or ongoing medication use
+    ("currently taking", "current treatment with insulin", "ongoing chemotherapy", "stable dose"; NCT04101669
+    line 31, NCT06694155 lines 22 and 23, NCT06907862 line 15, NCT07053293 line 14, NCT07911007 line 28). The 7th
+    is a lifetime procedure history (NCT07659574 line 19, "pancreatic surgery").
+  - condition recency (2 `malformed`): conditions within a window given by the parent line (NCT07881458 lines
+    21 and 23, under line 18 "Have had within 90 days prior to screening:"). `condition_present` takes no window.
+  - no unit written (3 `bad_unit`):
+    - 2 labs, NCT02861781 line 10 "HOMA-IR criteria ≥ 3" and NCT07053293 line 23 "eGFR < 60";
+    - 1 procedure history with no window, NCT07083336 line 24 "History of carotid artery stenting".
+  - mixed lines (37 `both_rule_and_decline`): part in the catalog, part outside it.
+  - The earlier prompt v2 candidate: bare condition lines declined as `ambiguous` (below).
+
+Rule contract decisions:
+- Output per line: `{"rules": [...], "decline": null}` or `{"rules": [], "decline": {...}}`.
+- Closed field catalog: `age`, `sex`, `condition_present`, `condition_absent`, `pregnancy`, `lab_range`,
+  `medication_within` and `procedure_within`. Operators: `gte lte gt lt eq present absent`, with no
+  `between` (a range becomes two rules).
+- Five refusal codes: `unknown_field`, `bad_unit`, `span_not_found`, `both_rule_and_decline`, `malformed`.
+- `confidence` (0 to 1) is required on every rule; the review threshold is `review.confidence_threshold`
+  (starting value 0.7).
+- Known limit: `lab_range` requires a unit but does not yet check it against a list.
+
+LLM client decisions:
+- Provider Anthropic, model `claude-haiku-5-5`, effort `low`, SDK `anthropic==2.16.0`; settings in `params.yaml`
+  `llm`.
+- The output is forced with a single tool (`record_line_output`) whose input schema is
+  `LineOutput.model_json_schema(mode="validation")`. `strict` is off, because the schema uses `minLength`,
+  `minimum` and `maximum`; `validate_output` is the guard.
+- One cache file per key in `outputs/cache/` (committed). Key = SHA-256 of prompt version, model, effort,
+  `clean_text`, `parent_text`. Replay is the permanent default and needs no key; recording will be a `--record`
+  flag on the extraction step.
+- A cached entry is refused if the prompt file, tool schema or user message changed without a version bump.
+- Known limit: a mixed line (part in the catalog, part outside it) is declined whole, so its in-catalog rules are
+  lost. Age and sex are still covered by the structured-field crosscheck.
+- Renamed (2 December 2026, before any recording, so `prompt_version` stays v1): `medication_absent_within` and
+  `procedure_absent_within` became `medication_within` and `procedure_within`, with ops `present` or `absent`
+  (like `pregnancy`). Why: polarity is literal, so an absent-only field could not encode "Received X within N
+  days", a common exclusion wording (for example NCT05367635 line 22 in the fixture). Those lines were declined as
+  `out_of_catalog`. Now "Received X within N days" is `present` and "No X within N days" is `absent`.
+
+Extraction stage decisions:
+- Every line gets one category, in this order (no LLM call before step 7):
+  1. blank -> `not_a_criterion`;
+  2. qualifier `none_declared` -> `none_declared`;
+  3. heading -> `not_a_criterion`;
+  4. section `none` -> `no_section_heading`;
+  5. a non-patient qualifier -> `non_patient_population`, and any other qualifier outside the patient allowlist ->
+     `cohort_specific`;
+  6. a nested (depth 1) inclusion line whose parent's clean_text has a disjunction marker ->
+     `inclusion_disjunction`;
+  7. the LLM line gets `not_recorded`, `schema_refused:<code>`, `decline:<reason>`, `low_confidence` or `rule`.
+- `inclusion_disjunction` (added in step 4): items under an inclusion parent such as "at least one of the
+  following" are alternatives, so any one of them satisfies the criterion. Matching treats every inclusion rule as
+  required, so extracting them one by one would wrongly fail a patient who meets a different item. They are
+  triaged until matching supports OR-groups. Under exclusion nothing changes, because each item excludes on its
+  own. Markers are `DISJUNCTION_MARKERS` in `extract.py`: at least one of, at least 1 of, any of, any one of, one
+  or more of, one of the following, either. Fixture effect: NCT05893030 lines 8 to 19 (12 lines) no longer reach
+  the LLM, and their 12 recorded entries stay in the cache, unused.
+- `none_declared` is checked before headings: the statement "No exclusion criteria" is itself a heading row
+  (NCT06610045 line 13).
+- Patient allowlist (`PATIENT_QUALIFIERS` in `extract.py`): null, patient, non-inclusion, key, main, general,
+  major, other, clinical, for patients, for all participants, for all patients. Why: "key" alone heads 9,432
+  sections and "main" 1,682 (`reports/audit_flatten.json`, `heading_qualifiers_top`); a strict rule would send
+  them all to `cohort_specific`.
+- Non-patient keywords (`NON_PATIENT_KEYWORDS`): caregiver, carer, donor, healthy, volunteer, control, partner,
+  parent, spouse, family, relative, sibling (whole words, checked first).
+- `review.confidence_threshold` is 0.7 (starting value, not tuned). Rules from `low_confidence` lines are kept in
+  `rules.parquet` with `line_category`; matching uses `line_category = 'rule'` only.
+- A replay cache miss is the category `not_recorded`, so the stage still reports honest coverage.
+- The real run reads its trials from `reports/sample.json` (the sample stage); `--fixture` runs every fixture
+  trial. `extract.nct_ids` was removed from `params.yaml`.
+- Stage CSVs (`coverage.csv`, `agreement.csv`, `disease_area_candidates.csv`) are written with LF line endings.
+  Git stores LF, so CRLF output made the `dvc.lock` hashes fail on teammates' checkouts. `cleaning_log.csv` still
+  uses the csv default CRLF and was committed that way, so it is consistent and left unchanged.
+- `rules.parquet` splits `value` into `value_number` and `value_text`, because Parquet needs one type per column.
+- `config.py` is unchanged: it is a dependency of every stage, `acquire` included, so `extract.py` resolves its
+  own fixture output path.
+- Known limit: cohort labels written inline in a line's text are not detected (for example NCT05367635 line 3,
+  "Ia&Ib(monotherapy):1) ...", qualifier null), so such lines go to the LLM.
+- Known limit: multi-criterion lines. One line holding several criteria (for example NCT05367635 line 3, with 10
+  numbered criteria) is declined whole or refused; 3 fixture lines are `schema_refused:both_rule_and_decline`.
+- Known limit: disjunctions are detected only through the parent link (depth 1). If the items under "at least one
+  of the following:" are written as depth-0 lines (as NCT05893030 lines 25 to 36 are under line 24, which is
+  exclusion and therefore safe), they are not caught and would become AND rules. Planned fix after 4 December:
+  detect a depth-0 line ending in ":" with a disjunction marker, and route the items after it until the next
+  heading or blank line.
+- Known limit: "without any of the following" also matches "any of", so those inclusion items (required
+  absences) are triaged instead of extracted. This is conservative: coverage is lost, but no wrong match results.
+- Prompt v2 candidate (no prompt change before 4 December): bare condition lines are declined as `ambiguous`
+  instead of `condition_present`, for example NCT05893030 lines 27 to 29 ("acute respiratory failure or
+  pneumonia;", "septic shock;", "acute stroke;"); lines 30 and 31 likewise.
+- `dvc.lock` records `sample`, `extract` and `crosscheck` on the real snapshot (2 December 2026, run with
+  `dvc repro -s <stage>` one stage at a time). On a machine without `data/raw` pulled, `dvc status` lists acquire,
+  reconcile and flatten as changed: that is the missing local raw data, not a change. Do not run a plain
+  `dvc repro` there, because it would try to re-run flatten.
+
+Crosscheck decisions:
+- Compares rules with `line_category` rule and low_confidence (the category is shown) against `min_age_years`,
+  `max_age_years`, `max_age_unbounded` and `sex`, for the trials extract processed.
+- Polarity: an inclusion gte or gt is a lower bound, and an inclusion lte or lt an upper bound. Exclusion flips
+  both side and strictness: exclusion lt 18 means a lower bound of 18 (inclusive), and exclusion gte 65 means an
+  upper bound below 65 (strict). An inclusion eq gives both bounds. An exclusion eq is a hole, not a bound: it is
+  listed in agreement.md and not compared.
+- Several bounds on one side are ANDed, so the tightest one is compared and every contributing line is listed.
+- Registry minimumAge and maximumAge are inclusive.
+- Six outcomes:
+  - `agree`: the LLM produced a bound, and it matches.
+  - `boundary`: strictness differs at the same value, or the values are one unit apart in the equivalent
+    direction ("> 17 years" vs 18). Not a conflict.
+  - `disagree`: any other difference. Also an unbounded registry max plus an LLM upper bound, and registry sex
+    ALL plus any LLM sex rule.
+  - `structured_only`: the registry has a limit and the LLM has none. Not a conflict.
+  - `llm_only`: the LLM has a bound and the registry has no limit on that side.
+  - `both_unrestricted`: the registry has no limit and the LLM has no rule. Not agree.
+- The agreement rate is agree / (agree + boundary + disagree + llm_only): only rows where the LLM produced a rule.
+  structured_only and both_unrestricted are reported as separate counts.
+- The fixture disagreement is real and explainable. NCT00052104's registry minimum of 18 covers its caregivers,
+  while the patient criterion (line 5) says 50 or older.
+
+Disease-area decision (2 December 2026): Type 2 diabetes.
+- Sample: `sample.mesh_term` "Diabetes Mellitus, Type 2" (MeSH condition term), status RECRUITING, n 30, selected
+  by `ORDER BY md5(nct_id) LIMIT n` (deterministic). The query text and its bound parameter values are in
+  `reports/sample.json`.
+- Measured (`reports/disease_area_candidates.csv`, `reports/sample.json`): 720 recruiting trials carry the term,
+  ranking 12th among MeSH condition terms of recruiting trials (Breast Neoplasms is 1st with 1,781). The broader
+  "Diabetes Mellitus" ranks 24th with 520, and free-text "type 2 diabetes" 26th with 248. The 30 selected trials
+  have 795 criteria lines.
+- Why:
+  - a large recruiting pool (720, measured);
+  - expected: eligibility leans on age, sex and labs (HbA1c, BMI, eGFR) that the catalog can encode with `age`,
+    `sex` and `lab_range`. This is to be measured from coverage after recording;
+  - Synthea, checked by hand on 2 December 2026: 4 living patients in the seed-42 population have active
+    44054006 "Diabetes mellitus type 2", plus complication codes naming type 2 diabetes. Part 5 will report this
+    from a script.
 
 ## 3. In progress
 
 | Who | What |
 |---|---|
-| **unconfirmed** | Part 4 sample rule extraction and crosscheck |
 | **unconfirmed** | Part 5 Synthea patients and matching |
 | **unconfirmed** | Part 11 README proposal, Codelab, video |
 
 ## 4. Next
 
-1. Choose the disease area from the recruiting trials (64,893 in `reports/audit_flatten.json`).
-2. Part 4: Pydantic rule contract, prompt v1, record and replay, quote check against `clean_text`.
-3. Part 4: crosscheck against `min_age_years`, `max_age_years`, `max_age_unbounded` and `sex`.
-4. Part 5: Synthea patients at a fixed seed; matching SQL with three test patients (pass, fail, unknown).
-5. Part 8 lite: demo page; Part 11: README proposal sections, Codelab, video, by 4 December.
+1. Part 5 on branch `part-5-matching`: Synthea patients at a fixed seed; matching SQL over `line_category =
+   'rule'` with three test patients (pass, fail, unknown). (Part 4 is complete.)
+2. Part 8 lite: demo page; Part 11: README proposal sections, Codelab, video, by 4 December.
 
 ## 5. Blockers
 
 - UMLS licence requested 1 December 2026; approval not yet received (blocks Part 3 ontology only, not the prototype).
-- LLM provider not chosen (blocks Part 4 recording).
 
 ## 6. Open decisions
 
 | Decision | Options | Recommendation | Owner | Due |
 |---|---|---|---|---|
 | Final delivery date | 18 or 19 December | Plan for 18 | | |
-| Disease area | from recruiting trials | | | before Part 4 |
-| LLM provider | Gemini, Claude | | | before Part 4 |
 | Spark/EMR | keep out, or add for a slow stage | Keep out: flatten runs in about two minutes on one machine (`reports/flatten_stats.json`) | | |
 | Airflow location | MWAA, one EC2 instance | Price both first | | |
 | On-demand rules | provisional or blocked until review | | | |
 | Where team notes live | in repo `docs/`, or outside the repo | | | |
 
+Decided: LLM provider Anthropic, model `claude-haiku-5-5` (was: Gemini or Claude, due before Part 4).
+Decided: disease area Type 2 diabetes (see the disease-area decision above).
+
 ## 7. Not started
 
-Ontology (MeSH, SNOMED CT, UMLS crosswalk), rule extraction, crosscheck, coverage and triage, patients, matching,
-MCP server, agent, API, app, cloud deployment.
+Ontology (MeSH, SNOMED CT, UMLS crosswalk), patients, matching, MCP server, agent, API, app, cloud deployment.
+(Rule extraction, crosscheck, and coverage and triage were built in Part 4.)

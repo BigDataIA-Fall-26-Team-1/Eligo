@@ -1,0 +1,21 @@
+{
+  "key": "d01a4af1e91d0f6b4088ccb2a419808a43d7604b18012d34703a22418797be34",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Males and female participants, aged between 18-55 years",
+    "parent_text": null,
+    "user_message": "<line>Males and female participants, aged between 18-55 years</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"age\", \"op\": \"gte\", \"value\": 18, \"unit\": \"years\", \"item\": null, \"window\": null, \"source_span\": \"aged between 18-55 years\", \"confidence\": 0.93}, {\"field\": \"age\", \"op\": \"lte\", \"value\": 55, \"unit\": \"years\", \"item\": null, \"window\": null, \"source_span\": \"aged between 18-55 years\", \"confidence\": 0.93}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4003,
+    "output_tokens": 181
+  },
+  "latency_ms": 952,
+  "recorded_at": "2026-12-02T22:24:15+00:00"
+}

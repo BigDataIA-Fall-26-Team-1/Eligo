@@ -1,0 +1,21 @@
+{
+  "key": "a06e97b1201997f40390963d4ff764b629b817a7fc41a7d3252f301cf4f5a680",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Age ≥18 years (including), male and female. 3)Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1. 4）Expected survival period ≥3 months.",
+    "parent_text": null,
+    "user_message": "<line>Age ≥18 years (including), male and female. 3)Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1. 4）Expected survival period ≥3 months.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"age\", \"op\": \"gte\", \"value\": 18, \"unit\": \"years\", \"item\": null, \"window\": null, \"source_span\": \"Age ≥18 years\", \"confidence\": 0.9}], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4053,
+    "output_tokens": 168
+  },
+  "latency_ms": 941,
+  "recorded_at": "2026-12-02T13:48:52+00:00"
+}

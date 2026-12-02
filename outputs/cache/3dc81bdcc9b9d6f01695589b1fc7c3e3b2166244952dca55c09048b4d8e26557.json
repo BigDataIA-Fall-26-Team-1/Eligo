@@ -1,0 +1,21 @@
+{
+  "key": "3dc81bdcc9b9d6f01695589b1fc7c3e3b2166244952dca55c09048b4d8e26557",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Hemoglobin below 11.0 g/dL in the first or third trimester, or below 10.5 g/dL in the second trimester, at screening.",
+    "parent_text": null,
+    "user_message": "<line>Hemoglobin below 11.0 g/dL in the first or third trimester, or below 10.5 g/dL in the second trimester, at screening.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"lt\", \"value\": 11.0, \"unit\": \"g/dL\", \"item\": \"hemoglobin\", \"source_span\": \"Hemoglobin below 11.0 g/dL in the first or third trimester\", \"confidence\": 0.5}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Hemoglobin below 11.0 g/dL in the first or third trimester, or below 10.5 g/dL in the second trimester\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4035,
+    "output_tokens": 204
+  },
+  "latency_ms": 1001,
+  "recorded_at": "2026-12-02T22:25:36+00:00"
+}

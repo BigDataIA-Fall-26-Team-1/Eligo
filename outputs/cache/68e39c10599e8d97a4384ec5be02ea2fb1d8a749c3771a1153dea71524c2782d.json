@@ -1,0 +1,21 @@
+{
+  "key": "68e39c10599e8d97a4384ec5be02ea2fb1d8a749c3771a1153dea71524c2782d",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Major fetal congenital defects",
+    "parent_text": null,
+    "user_message": "<line>Major fetal congenital defects</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Major fetal congenital defects\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3997,
+    "output_tokens": 85
+  },
+  "latency_ms": 759,
+  "recorded_at": "2026-12-02T22:23:09+00:00"
+}

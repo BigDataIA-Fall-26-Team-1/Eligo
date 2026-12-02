@@ -1,0 +1,21 @@
+{
+  "key": "e13c992b10a43830916331f443bb775ed5685910f895b087d5c2ac9f64c5f0df",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "HbA1c value of ≥ 7% to ≤ 10.5% (53 to 91.3 mmol/mol)",
+    "parent_text": null,
+    "user_message": "<line>HbA1c value of ≥ 7% to ≤ 10.5% (53 to 91.3 mmol/mol)</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 7, \"unit\": \"%\", \"item\": \"HbA1c\", \"source_span\": \"HbA1c value of ≥ 7%\", \"confidence\": 0.85}, {\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 10.5, \"unit\": \"%\", \"item\": \"HbA1c\", \"source_span\": \"≤ 10.5%\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4027,
+    "output_tokens": 193
+  },
+  "latency_ms": 1014,
+  "recorded_at": "2026-12-02T22:23:57+00:00"
+}

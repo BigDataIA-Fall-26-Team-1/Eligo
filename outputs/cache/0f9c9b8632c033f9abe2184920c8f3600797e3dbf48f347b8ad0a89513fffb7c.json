@@ -1,0 +1,21 @@
+{
+  "key": "0f9c9b8632c033f9abe2184920c8f3600797e3dbf48f347b8ad0a89513fffb7c",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Patients able to provide informed consent for participation in the study.",
+    "parent_text": null,
+    "user_message": "<line>Patients able to provide informed consent for participation in the study.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"able to provide informed consent for participation in the study\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4005,
+    "output_tokens": 85
+  },
+  "latency_ms": 682,
+  "recorded_at": "2026-12-02T22:23:15+00:00"
+}

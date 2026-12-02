@@ -1,0 +1,21 @@
+{
+  "key": "d19dc076c06111a5e8a86044d7b0f69327cf3ce9d03f6ac837fd0ce4b97470c8",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Having history of systemic chemotherapy or radiation therapy for esophagus or post esophagectomy.",
+    "parent_text": null,
+    "user_message": "<line>Having history of systemic chemotherapy or radiation therapy for esophagus or post esophagectomy.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"history of systemic chemotherapy or radiation therapy for esophagus or post esophagectomy\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4021,
+    "output_tokens": 106
+  },
+  "latency_ms": 8203,
+  "recorded_at": "2026-12-02T12:50:46+00:00"
+}

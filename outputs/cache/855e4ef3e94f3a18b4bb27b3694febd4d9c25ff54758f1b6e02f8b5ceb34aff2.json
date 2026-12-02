@@ -1,0 +1,21 @@
+{
+  "key": "855e4ef3e94f3a18b4bb27b3694febd4d9c25ff54758f1b6e02f8b5ceb34aff2",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Currently taking the following medications (within 30 days prior to randomization) and/or there is a need or expected need to use these medications during the trial 12 months post index procedure: Restricted Medications/Supplements Systemic corticosteroids Proton Pump Inhibitor (PPI) Drugs known to affect GI motility (e.g.metoclopramide) Prescription or over-the-counter weight loss medication(s) Non-Steroidal Anti-Inflammatory Drugs (NSAIDs), aspirin, ibuprofen, and other anti-inflammatory medication for study duration Medications known to cause significant weight gain or weight loss (e.g. chemotherapeutics) Supplements that are known or suspected to increase bleeding risk including but not limited to: Gingko biloba Ginseng Vitamins C & E Turmeric St. John's wort Evening primrose oil Feverfew Green Tea Extract",
+    "parent_text": null,
+    "user_message": "<line>Currently taking the following medications (within 30 days prior to randomization) and/or there is a need or expected need to use these medications during the trial 12 months post index procedure: Restricted Medications/Supplements Systemic corticosteroids Proton Pump Inhibitor (PPI) Drugs known to affect GI motility (e.g.metoclopramide) Prescription or over-the-counter weight loss medication(s) Non-Steroidal Anti-Inflammatory Drugs (NSAIDs), aspirin, ibuprofen, and other anti-inflammatory medication for study duration Medications known to cause significant weight gain or weight loss (e.g. chemotherapeutics) Supplements that are known or suspected to increase bleeding risk including but not limited to: Gingko biloba Ginseng Vitamins C & E Turmeric St. John's wort Evening primrose oil Feverfew Green Tea Extract</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Systemic corticosteroids Proton Pump Inhibitor (PPI) Drugs known to affect GI motility (e.g.metoclopramide) Prescription or over-the-counter weight loss medication(s) Non-Steroidal Anti-Inflammatory Drugs (NSAIDs), aspirin, ibuprofen, and other anti-inflammatory medication for study duration Medications known to cause significant weight gain or weight loss (e.g. chemotherapeutics) Supplements that are known or suspected to increase bleeding risk\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4291,
+    "output_tokens": 256
+  },
+  "latency_ms": 1153,
+  "recorded_at": "2026-12-02T22:15:27+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "9053c87549645ee71fb70a41897a03a5b6d09dc2c84eef5445ddd673d807fa49",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Currently suffering from lower extremity arteriosclerotic occlusive disease; History of severe infection or severe trauma within the past 1 month;",
+    "parent_text": null,
+    "user_message": "<line>Currently suffering from lower extremity arteriosclerotic occlusive disease; History of severe infection or severe trauma within the past 1 month;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"lower extremity arteriosclerotic occlusive disease\", \"unit\": null, \"item\": null, \"window\": null, \"source_span\": \"Currently suffering from lower extremity arteriosclerotic occlusive disease\", \"confidence\": 0.85}], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"History of severe infection or severe trauma within the past 1 month\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4034,
+    "output_tokens": 193
+  },
+  "latency_ms": 987,
+  "recorded_at": "2026-12-02T22:21:02+00:00"
+}

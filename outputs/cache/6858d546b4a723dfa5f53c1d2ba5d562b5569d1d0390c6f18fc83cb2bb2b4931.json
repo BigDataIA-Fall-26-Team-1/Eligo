@@ -1,0 +1,21 @@
+{
+  "key": "6858d546b4a723dfa5f53c1d2ba5d562b5569d1d0390c6f18fc83cb2bb2b4931",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Infectious disease, including AIDS, HIV, hepatitis B, or hepatitis C infection.",
+    "parent_text": null,
+    "user_message": "<line>Infectious disease, including AIDS, HIV, hepatitis B, or hepatitis C infection.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"infectious disease\", \"unit\": null, \"source_span\": \"Infectious disease, including AIDS, HIV, hepatitis B, or hepatitis C infection.\", \"confidence\": 0.3}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Infectious disease, including AIDS, HIV, hepatitis B, or hepatitis C infection.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4021,
+    "output_tokens": 189
+  },
+  "latency_ms": 979,
+  "recorded_at": "2026-12-02T22:25:55+00:00"
+}

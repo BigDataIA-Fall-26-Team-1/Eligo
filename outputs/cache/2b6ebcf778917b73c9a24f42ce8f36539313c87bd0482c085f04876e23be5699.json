@@ -1,0 +1,21 @@
+{
+  "key": "2b6ebcf778917b73c9a24f42ce8f36539313c87bd0482c085f04876e23be5699",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Be in general good health as determined by the investigator through interview and vital signs (blood pressure, pulse, temperature). Systolic blood pressure less than 160mm Hg and diastolic blood pressure less than 100 mm Hg (defined as Hypertension stage 2).",
+    "parent_text": null,
+    "user_message": "<line>Be in general good health as determined by the investigator through interview and vital signs (blood pressure, pulse, temperature). Systolic blood pressure less than 160mm Hg and diastolic blood pressure less than 100 mm Hg (defined as Hypertension stage 2).</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Be in general good health as determined by the investigator through interview and vital signs\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4076,
+    "output_tokens": 93
+  },
+  "latency_ms": 722,
+  "recorded_at": "2026-12-02T22:21:56+00:00"
+}

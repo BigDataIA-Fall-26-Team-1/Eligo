@@ -1,0 +1,21 @@
+{
+  "key": "28f4261611bec2f9f53600847aa2a91c487a78c1b5e5f85631eb722027d491ef",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Previous GI surgery that could preclude the ability to place the RESET Liner or affect the function of the RESET Liner, or abnormal GI anatomical finding that could preclude the ability to place the RESET Liner or affect the function of the RESET Liner",
+    "parent_text": null,
+    "user_message": "<line>Previous GI surgery that could preclude the ability to place the RESET Liner or affect the function of the RESET Liner, or abnormal GI anatomical finding that could preclude the ability to place the RESET Liner or affect the function of the RESET Liner</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"that could preclude the ability to place the RESET Liner or affect the function of the RESET Liner\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4069,
+    "output_tokens": 101
+  },
+  "latency_ms": 1184,
+  "recorded_at": "2026-12-02T22:14:55+00:00"
+}

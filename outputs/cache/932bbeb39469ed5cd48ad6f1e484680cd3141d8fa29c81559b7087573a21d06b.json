@@ -1,0 +1,21 @@
+{
+  "key": "932bbeb39469ed5cd48ad6f1e484680cd3141d8fa29c81559b7087573a21d06b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Critical illness or a medical or psychiatric history that, in the Investigator's opinion, poses a participation risk or interferes with study compliance.",
+    "parent_text": null,
+    "user_message": "<line>Critical illness or a medical or psychiatric history that, in the Investigator's opinion, poses a participation risk or interferes with study compliance.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"in the Investigator's opinion, poses a participation risk or interferes with study compliance\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4033,
+    "output_tokens": 98
+  },
+  "latency_ms": 712,
+  "recorded_at": "2026-12-02T22:25:52+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "9e85e570cbe36f8815241398a97dc519e18e2ffca700c4a8d3490bc8dd15c92a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Absence of diabetes or presence of another type of diabetes than T2D",
+    "parent_text": null,
+    "user_message": "<line>Absence of diabetes or presence of another type of diabetes than T2D</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Absence of diabetes or presence of another type of diabetes than T2D\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4010,
+    "output_tokens": 96
+  },
+  "latency_ms": 705,
+  "recorded_at": "2026-12-02T22:17:05+00:00"
+}

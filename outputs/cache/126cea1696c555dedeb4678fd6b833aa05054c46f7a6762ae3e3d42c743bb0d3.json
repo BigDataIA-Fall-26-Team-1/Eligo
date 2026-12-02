@@ -1,0 +1,21 @@
+{
+  "key": "126cea1696c555dedeb4678fd6b833aa05054c46f7a6762ae3e3d42c743bb0d3",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Be willing to avoid vigorous physical activities on the interventional days (defined as any physical activity that is planned to achieve a fitness goal).",
+    "parent_text": null,
+    "user_message": "<line>Be willing to avoid vigorous physical activities on the interventional days (defined as any physical activity that is planned to achieve a fitness goal).</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Be willing to avoid vigorous physical activities on the interventional days\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4033,
+    "output_tokens": 93
+  },
+  "latency_ms": 729,
+  "recorded_at": "2026-12-02T22:21:59+00:00"
+}

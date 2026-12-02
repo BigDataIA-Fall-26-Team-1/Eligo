@@ -1,0 +1,21 @@
+{
+  "key": "7ee2a85e9ad257bc76286831cbf310861146d30eadbeb4b1e31feed6bfbf569f",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Malignancies within 5 years prior to inclusion or not considered as treated curatively",
+    "parent_text": null,
+    "user_message": "<line>Malignancies within 5 years prior to inclusion or not considered as treated curatively</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Malignancies within 5 years prior to inclusion or not considered as treated curatively\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4014,
+    "output_tokens": 102
+  },
+  "latency_ms": 720,
+  "recorded_at": "2026-12-02T22:14:31+00:00"
+}

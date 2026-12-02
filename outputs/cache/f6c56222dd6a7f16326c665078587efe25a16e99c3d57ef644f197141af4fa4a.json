@@ -1,0 +1,21 @@
+{
+  "key": "f6c56222dd6a7f16326c665078587efe25a16e99c3d57ef644f197141af4fa4a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Hypoglycemia unawareness within 6 months before screening, defined as inability to perceive or recognize symptoms of low blood glucose.",
+    "parent_text": null,
+    "user_message": "<line>Hypoglycemia unawareness within 6 months before screening, defined as inability to perceive or recognize symptoms of low blood glucose.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Hypoglycemia unawareness within 6 months before screening\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4033,
+    "output_tokens": 95
+  },
+  "latency_ms": 774,
+  "recorded_at": "2026-12-02T22:26:01+00:00"
+}

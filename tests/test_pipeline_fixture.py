@@ -17,7 +17,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 FX_REPORTS = ROOT / "tests" / "fixtures" / "reports"
 FX_OUT = ROOT / "tests" / "fixtures" / "out"
-STAGES = ["reconcile", "flatten", "audit_flatten", "cleaning_log", "metrics"]
+STAGES = ["reconcile", "flatten", "audit_flatten", "cleaning_log", "metrics", "sample", "extract",
+          "crosscheck"]
+RULES = FX_OUT / "rules" / "FIXTURE" / "rules.parquet"
 FIXTURE_TRIALS = 7
 
 
@@ -75,3 +77,57 @@ def test_metrics_summarise_the_run(fixture_run):
     assert m["audit_checks_passed"] == m["audit_checks_total"]
     assert m["lossless_failures"] == 0
     assert m["cleaning_rules_with_verified_example"] == m["cleaning_rules"] == 8
+
+
+def test_extract_replays_the_committed_cache(fixture_run):
+    # Replay only: outputs/cache/ is committed, so this needs no API key and no network.
+    s = _load("extract_stats.json")
+    assert s["mode"] == "replay" and s["balanced"]
+    assert s["lines_in"] == s["lines_accounted"] == 150
+    assert s["not_recorded_unique_keys"] == 0 and "not_recorded" not in s["categories"]
+
+
+def test_extract_is_deterministic(fixture_run):
+    first = hashlib.sha256(RULES.read_bytes()).hexdigest()
+    p = subprocess.run([sys.executable, "src/eligo/extract.py", "--fixture"], cwd=ROOT,
+                       capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr
+    assert hashlib.sha256(RULES.read_bytes()).hexdigest() == first
+
+
+def test_crosscheck_outcomes(fixture_run):
+    with open(FX_REPORTS / "agreement.csv") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == FIXTURE_TRIALS * 3
+    six = {"agree", "boundary", "disagree", "llm_only", "structured_only", "both_unrestricted"}
+    assert {r["outcome"] for r in rows} <= six
+
+    def counts(field):
+        out = {}
+        for r in rows:
+            if r["field"] == field:
+                out[r["outcome"]] = out.get(r["outcome"], 0) + 1
+        return out
+
+    assert counts("age_min") == {"agree": 2, "boundary": 1, "disagree": 1, "structured_only": 3}
+    assert counts("age_max") == {"agree": 1, "both_unrestricted": 3, "structured_only": 3}
+    assert counts("sex") == {"both_unrestricted": 7}
+    md = (FX_REPORTS / "agreement.md").read_text()
+    assert "| age_min | 2 | 1 | 1 | 0 | 3 | 0 | 2/4 = 0.500 |" in md
+    assert "| age_max | 1 | 0 | 0 | 0 | 3 | 3 | 1/1 = 1.000 |" in md
+    assert "| sex | 0 | 0 | 0 | 0 | 0 | 7 | n/a |" in md
+    disagree, boundary = md.split("## disagree")[1].split("## boundary")
+    assert "NCT00052104" in disagree and "NCT05893030" in boundary
+
+
+def test_sample_on_the_fixture(fixture_run):
+    s = _load("sample.json")
+    assert s["mesh_term"] == "Diabetes Mellitus, Type 2" and s["eligible"] == 0 and s["selected"] == 0
+    assert s["query"].count("?") == len(s["query_params"]) == 3
+    with open(FX_REPORTS / "disease_area_candidates.csv") as f:
+        assert len(list(csv.DictReader(f))) > 0
+
+
+def test_stage_csvs_use_lf(fixture_run):
+    for name in ("coverage.csv", "agreement.csv", "disease_area_candidates.csv"):
+        assert b"\r" not in (FX_REPORTS / name).read_bytes(), name

@@ -1,0 +1,21 @@
+{
+  "key": "3276345881bde62a74b1c339584714adfe3f20656310ec8bb45be67b0e5af805",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Protected adult or unability to give consent according to article L1121-8 of the Public Health Code",
+    "parent_text": null,
+    "user_message": "<line>Protected adult or unability to give consent according to article L1121-8 of the Public Health Code</line>"
+  },
+  "raw_response": "{\"decline\": {\"reason\": \"administrative\", \"source_span\": \"Protected adult or unability to give consent according to article L1121-8 of the Public Health Code\"}, \"rules\": []}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4016,
+    "output_tokens": 100
+  },
+  "latency_ms": 718,
+  "recorded_at": "2026-12-02T22:14:21+00:00"
+}

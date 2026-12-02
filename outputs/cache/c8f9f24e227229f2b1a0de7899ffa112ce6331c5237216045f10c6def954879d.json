@@ -1,0 +1,21 @@
+{
+  "key": "c8f9f24e227229f2b1a0de7899ffa112ce6331c5237216045f10c6def954879d",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Subjects with evidence of proliferative retinopathy or estimated glomerular filtration rate (eGFR) < 60 are excluded",
+    "parent_text": null,
+    "user_message": "<line>Subjects with evidence of proliferative retinopathy or estimated glomerular filtration rate (eGFR) < 60 are excluded</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"proliferative retinopathy\", \"unit\": null, \"source_span\": \"evidence of proliferative retinopathy\", \"confidence\": 0.85}, {\"field\": \"lab_range\", \"op\": \"lt\", \"value\": 60, \"unit\": null, \"item\": \"estimated glomerular filtration rate (eGFR)\", \"source_span\": \"estimated glomerular filtration rate (eGFR) < 60\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4032,
+    "output_tokens": 211
+  },
+  "latency_ms": 1122,
+  "recorded_at": "2026-12-02T22:20:16+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "5e0b0f8c8b8ce8394c4b4b39ab3afc7ed9253d5c778e804f078175269144cfbf",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Are taking a medication that the investigator believes would interfere with the objectives of the study, pose a safety risk, or confound the interpretation of study results; to include anti-inflammatory drugs, H2 blockers, antacids, proton pump inhibitors, anti-hypertensive medications, corticosteroids, laxatives, enemas, antibiotics, anti-coagulants, and immunosuppressant medication. Participants should have a wash-out period of at least two weeks for each of these medications except for antibiotics, which should not have been taken in the previous three months. Participants taking proton pump inhibitors and medications for chronic conditions (e.g., anti-hypertensive medication) will be allowed into the study if the dose has been stable for at least two months before the study baseline visit.",
+    "parent_text": null,
+    "user_message": "<line>Are taking a medication that the investigator believes would interfere with the objectives of the study, pose a safety risk, or confound the interpretation of study results; to include anti-inflammatory drugs, H2 blockers, antacids, proton pump inhibitors, anti-hypertensive medications, corticosteroids, laxatives, enemas, antibiotics, anti-coagulants, and immunosuppressant medication. Participants should have a wash-out period of at least two weeks for each of these medications except for antibiotics, which should not have been taken in the previous three months. Participants taking proton pump inhibitors and medications for chronic conditions (e.g., anti-hypertensive medication) will be allowed into the study if the dose has been stable for at least two months before the study baseline visit.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"that the investigator believes would interfere with the objectives of the study, pose a safety risk, or confound the interpretation of study results\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4237,
+    "output_tokens": 110
+  },
+  "latency_ms": 903,
+  "recorded_at": "2026-12-02T22:22:04+00:00"
+}

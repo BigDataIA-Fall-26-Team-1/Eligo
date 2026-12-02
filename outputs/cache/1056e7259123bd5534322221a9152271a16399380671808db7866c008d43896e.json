@@ -1,0 +1,21 @@
+{
+  "key": "1056e7259123bd5534322221a9152271a16399380671808db7866c008d43896e",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Ages 30-75",
+    "parent_text": null,
+    "user_message": "<line>Ages 30-75</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"age\", \"op\": \"gte\", \"value\": 30, \"unit\": \"years\", \"source_span\": \"Ages 30-75\", \"confidence\": 0.9}, {\"field\": \"age\", \"op\": \"lte\", \"value\": 75, \"unit\": \"years\", \"source_span\": \"Ages 30-75\", \"confidence\": 0.9}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3994,
+    "output_tokens": 157
+  },
+  "latency_ms": 817,
+  "recorded_at": "2026-12-02T22:19:56+00:00"
+}

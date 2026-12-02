@@ -1,0 +1,21 @@
+{
+  "key": "c2b89cf58d5f332884893a4af7f3fa510c6f0ffc3cb822913e4f4e32dca906c2",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Terminal illness",
+    "parent_text": null,
+    "user_message": "<line>Terminal illness</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Terminal illness\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3993,
+    "output_tokens": 77
+  },
+  "latency_ms": 936,
+  "recorded_at": "2026-12-02T22:21:42+00:00"
+}

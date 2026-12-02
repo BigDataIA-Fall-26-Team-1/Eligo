@@ -1,0 +1,21 @@
+{
+  "key": "319d23246da00b255fdd856edaf56221da06470636e1f4537f258bc854a2f53f",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Diagnosed with type 2 diabetes mellitus, HbA1c ≤ 69.0 mmol/mol (≤ 8.5%)",
+    "parent_text": null,
+    "user_message": "<line>Diagnosed with type 2 diabetes mellitus, HbA1c ≤ 69.0 mmol/mol (≤ 8.5%)</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"type 2 diabetes mellitus\", \"unit\": null, \"source_span\": \"Diagnosed with type 2 diabetes mellitus\", \"confidence\": 0.9}, {\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 69.0, \"unit\": \"mmol/mol\", \"item\": \"HbA1c\", \"source_span\": \"HbA1c ≤ 69.0 mmol/mol\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4037,
+    "output_tokens": 214
+  },
+  "latency_ms": 1081,
+  "recorded_at": "2026-12-02T22:24:32+00:00"
+}

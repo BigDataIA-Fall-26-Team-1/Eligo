@@ -1,0 +1,21 @@
+{
+  "key": "e50513efcea99b1a514ba2837dbf00f4387f802793bd2ff5e91ee82b73656cfd",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Dietary avoidance (including, but not limited to, due to allergies, intolerances, religious reasons and lifestyle choices) to any ingredients in the meal replacement products, including lactose.",
+    "parent_text": null,
+    "user_message": "<line>Dietary avoidance (including, but not limited to, due to allergies, intolerances, religious reasons and lifestyle choices) to any ingredients in the meal replacement products, including lactose.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Dietary avoidance (including, but not limited to, due to allergies, intolerances, religious reasons and lifestyle choices) to any ingredients in the meal replacement products, including lactose.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4049,
+    "output_tokens": 136
+  },
+  "latency_ms": 846,
+  "recorded_at": "2026-12-02T22:18:24+00:00"
+}

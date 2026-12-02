@@ -1,0 +1,21 @@
+{
+  "key": "54addc7662a9646605000be197cf97c3a6209b86572cf796699b5dda3a607b3b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Adolescents (age 14-17 years old with sex- and race-specific BMI percentile ≥85th) and young adults with overweight and obesity (age 18 to 30 years old with BMI ≥25 kg/m2)",
+    "parent_text": null,
+    "user_message": "<line>Adolescents (age 14-17 years old with sex- and race-specific BMI percentile ≥85th) and young adults with overweight and obesity (age 18 to 30 years old with BMI ≥25 kg/m2)</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"age\", \"op\": \"gte\", \"value\": 14, \"unit\": \"years\", \"item\": null, \"window\": null, \"source_span\": \"age 14-17 years old\", \"confidence\": 0.6}, {\"field\": \"age\", \"op\": \"lte\", \"value\": 17, \"unit\": \"years\", \"item\": null, \"window\": null, \"source_span\": \"age 14-17 years old\", \"confidence\": 0.6}], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"sex- and race-specific BMI percentile ≥85th\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4060,
+    "output_tokens": 219
+  },
+  "latency_ms": 1065,
+  "recorded_at": "2026-12-02T22:21:45+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "e2e8424b9a2b5b04f4c671a94d30b1178eabe2d08b2cf0b9a8a66fdb3a2f9187",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Patient attending a scheduled cardiology or endocrinology follow-up visit",
+    "parent_text": null,
+    "user_message": "<line>Patient attending a scheduled cardiology or endocrinology follow-up visit</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Patient attending a scheduled cardiology or endocrinology follow-up visit\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4013,
+    "output_tokens": 97
+  },
+  "latency_ms": 717,
+  "recorded_at": "2026-12-02T22:16:25+00:00"
+}

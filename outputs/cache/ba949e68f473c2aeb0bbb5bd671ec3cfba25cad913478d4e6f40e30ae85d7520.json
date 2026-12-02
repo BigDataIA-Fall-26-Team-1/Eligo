@@ -1,0 +1,21 @@
+{
+  "key": "ba949e68f473c2aeb0bbb5bd671ec3cfba25cad913478d4e6f40e30ae85d7520",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Presence of diabetes-related autoantibodies, as per local centre guidelines.",
+    "parent_text": null,
+    "user_message": "<line>Presence of diabetes-related autoantibodies, as per local centre guidelines.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"as per local centre guidelines\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4014,
+    "output_tokens": 80
+  },
+  "latency_ms": 631,
+  "recorded_at": "2026-12-02T22:18:13+00:00"
+}

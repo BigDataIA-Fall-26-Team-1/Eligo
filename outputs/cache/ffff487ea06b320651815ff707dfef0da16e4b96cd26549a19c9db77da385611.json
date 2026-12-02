@@ -1,0 +1,21 @@
+{
+  "key": "ffff487ea06b320651815ff707dfef0da16e4b96cd26549a19c9db77da385611",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Women of childbearing potential not intending to become pregnant (continue to be on an approved form of birth control) for the duration of their trial participation, including post explant period. Women of child-bearing age without known sterilization will be placed on 1 form of birth-control to prevent unwanted pregnancies",
+    "parent_text": null,
+    "user_message": "<line>Women of childbearing potential not intending to become pregnant (continue to be on an approved form of birth control) for the duration of their trial participation, including post explant period. Women of child-bearing age without known sterilization will be placed on 1 form of birth-control to prevent unwanted pregnancies</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"continue to be on an approved form of birth control\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4079,
+    "output_tokens": 84
+  },
+  "latency_ms": 668,
+  "recorded_at": "2026-12-02T22:14:50+00:00"
+}

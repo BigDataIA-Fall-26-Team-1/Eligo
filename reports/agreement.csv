@@ -1,0 +1,91 @@
+nct_id,field,outcome,registry_value,registry_raw,llm_bound,llm_value_years,line_nos,source_spans,line_categories
+NCT02861781,age_min,agree,18 years,18 Years,>= 18 years,18.0,4,Age 18 - 65 years,rule
+NCT02861781,age_max,agree,65 years,65 Years,<= 65 years,65.0,4,Age 18 - 65 years,rule
+NCT02861781,sex,both_unrestricted,ALL,ALL,,,,,
+NCT04101669,age_min,agree,22 years,22 Years,>= 22 years,22.0,3,Age ≥22 years,rule
+NCT04101669,age_max,agree,65 years,65 Years,<= 65 years,65.0,3,≤ 65 years,rule
+NCT04101669,sex,both_unrestricted,ALL,ALL,,,,,
+NCT05000996,age_min,structured_only,21 years,21 Years,,,,,
+NCT05000996,age_max,structured_only,65 years,65 Years,,,,,
+NCT05000996,sex,both_unrestricted,ALL,ALL,,,,,
+NCT05164263,age_min,structured_only,18 years,18 Years,,,,,
+NCT05164263,age_max,structured_only,65 years,65 Years,,,,,
+NCT05164263,sex,both_unrestricted,ALL,ALL,,,,,
+NCT05427084,age_min,structured_only,18 years,18 Years,,,,,
+NCT05427084,age_max,both_unrestricted,unbounded,,,,,,
+NCT05427084,sex,both_unrestricted,ALL,ALL,,,,,
+NCT05651919,age_min,agree,40 years,40 Years,>= 40 years,40.0,7,aged 40 to 85 years,rule
+NCT05651919,age_max,structured_only,85 years,85 Years,,,,,
+NCT05651919,sex,both_unrestricted,ALL,ALL,,,,,
+NCT06180837,age_min,agree,18 years,18 Years,>= 18 years,18.0,3,Age: 18-45 years old,rule
+NCT06180837,age_max,agree,45 years,45 Years,<= 45 years,45.0,3,Age: 18-45 years old,rule
+NCT06180837,sex,both_unrestricted,ALL,ALL,,,,,
+NCT06329375,age_min,structured_only,18 years,18 Years,,,,,
+NCT06329375,age_max,both_unrestricted,unbounded,,,,,,
+NCT06329375,sex,both_unrestricted,ALL,ALL,,,,,
+NCT06572345,age_min,agree,12 years,12 Years,>= 12 years,12.0,7 | 37,Aged 12 to 17 years | Aged 12 to 17 years,rule | rule
+NCT06572345,age_max,agree,17 years,17 Years,<= 17 years,17.0,7 | 37,Aged 12 to 17 years | Aged 12 to 17 years,rule | rule
+NCT06572345,sex,both_unrestricted,ALL,ALL,,,,,
+NCT06694155,age_min,agree,50 years,50 Years,>= 50 years,50.0,3,ages 50-70 years,rule
+NCT06694155,age_max,agree,70 years,70 Years,<= 70 years,70.0,3,ages 50-70 years,rule
+NCT06694155,sex,both_unrestricted,ALL,ALL,,,,,
+NCT06805786,age_min,agree,18 years,18 Years,>= 18 years,18.0,3 | 4,18 years or older | ≥ one year,rule | low_confidence
+NCT06805786,age_max,both_unrestricted,unbounded,,,,,,
+NCT06805786,sex,both_unrestricted,ALL,ALL,,,,,
+NCT06907862,age_min,agree,18 years,18 Years,>= 18 years,18.0,4,adults (≥18years),rule
+NCT06907862,age_max,both_unrestricted,unbounded,,,,,,
+NCT06907862,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07053293,age_min,agree,30 years,30 Years,>= 30 years,30.0,5,Ages 30-75,rule
+NCT07053293,age_max,agree,75 years,75 Years,<= 75 years,75.0,5,Ages 30-75,rule
+NCT07053293,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07083336,age_min,agree,18 years,18 Years,>= 18 years,18.0,4,Age between 18 and 75 years,rule
+NCT07083336,age_max,disagree,unbounded,,<= 75 years,75.0,4,Age between 18 and 75 years,rule
+NCT07083336,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07146347,age_min,structured_only,18 years,18 Years,,,,,
+NCT07146347,age_max,structured_only,70 years,70 Years,,,,,
+NCT07146347,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07212075,age_min,agree,18 years,18 Years,>= 18 years,18.0,3,18 to 80 years of age,rule
+NCT07212075,age_max,agree,80 years,80 Years,<= 80 years,80.0,3,18 to 80 years of age,rule
+NCT07212075,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07215533,age_min,structured_only,14 years,14 Years,,,,,
+NCT07215533,age_max,structured_only,30 years,30 Years,,,,,
+NCT07215533,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07420023,age_min,agree,18 years,18 Years,>= 18 years,18.0,4,Be between 18 and 45 years of age,rule
+NCT07420023,age_max,agree,45 years,45 Years,<= 45 years,45.0,4,Be between 18 and 45 years of age,rule
+NCT07420023,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07467460,age_min,structured_only,18 years,18 Years,,,,,
+NCT07467460,age_max,both_unrestricted,unbounded,,,,,,
+NCT07467460,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07542834,age_min,structured_only,18 years,18 Years,,,,,
+NCT07542834,age_max,both_unrestricted,unbounded,,,,,,
+NCT07542834,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07549373,age_min,agree,25 years,25 Years,>= 25 years,25.0,5,between the ages of 25 years and 60 years,rule
+NCT07549373,age_max,agree,60 years,60 Years,<= 60 years,60.0,5,between the ages of 25 years and 60 years,rule
+NCT07549373,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07602036,age_min,agree,18 years,18 Years,>= 18 years,18.0,4,Age 18-45 years,rule
+NCT07602036,age_max,agree,45 years,45 Years,<= 45 years,45.0,4,Age 18-45 years,rule
+NCT07602036,sex,agree,FEMALE,FEMALE,FEMALE,,3,Women,rule
+NCT07605572,age_min,agree,18 years,18 Years,>= 18 years,18.0,3,Age ≥18 years,rule
+NCT07605572,age_max,both_unrestricted,unbounded,,,,,,
+NCT07605572,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07659574,age_min,agree,18 years,18 Years,>= 18 years,18.0,3,Aged 18-75 years,rule
+NCT07659574,age_max,agree,75 years,75 Years,<= 75 years,75.0,3,Aged 18-75 years,rule
+NCT07659574,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07662213,age_min,structured_only,18 years,18 Years,,,,,
+NCT07662213,age_max,both_unrestricted,unbounded,,,,,,
+NCT07662213,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07702890,age_min,agree,18 years,18 Years,>= 18 years,18.0,6 | 13 | 19 | 25,aged between 18-55 years | aged between 18-55 years | aged between 18-75 years | aged between 18-75 years,rule | rule | rule | rule
+NCT07702890,age_max,disagree,75 years,75 Years,<= 55 years,55.0,6 | 13 | 19 | 25,aged between 18-55 years | aged between 18-55 years | aged between 18-75 years | aged between 18-75 years,rule | rule | rule | rule
+NCT07702890,sex,disagree,ALL,ALL,MALE,,13,Male participants,rule
+NCT07827625,age_min,agree,50 years,50 Years,>= 50 years,50.0,3,aged 50-70 years,rule
+NCT07827625,age_max,agree,70 years,70 Years,<= 70 years,70.0,3,aged 50-70 years,rule
+NCT07827625,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07881458,age_min,structured_only,18 years,18 Years,,,,,
+NCT07881458,age_max,both_unrestricted,unbounded,,,,,,
+NCT07881458,sex,both_unrestricted,ALL,ALL,,,,,
+NCT07889388,age_min,agree,18 years,18 Years,>= 18 years,18.0,3,Age 18 years or older,rule
+NCT07889388,age_max,both_unrestricted,unbounded,,,,,,
+NCT07889388,sex,structured_only,FEMALE,FEMALE,,,,,
+NCT07911007,age_min,boundary,30 years,30 Years,> 30 years,30.0,5 | 16,age at diabetes diagnosis >30years | age >30 years,low_confidence | rule
+NCT07911007,age_max,both_unrestricted,unbounded,,,,,,
+NCT07911007,sex,both_unrestricted,ALL,ALL,,,,,

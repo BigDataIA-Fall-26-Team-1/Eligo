@@ -1,0 +1,21 @@
+{
+  "key": "5971644beec3bcbd63171a6a1b9853f33d268dda9f70bc532bb468a9ca891e28",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Would like to switch from a FreeStyle Libre® 2 isCGM device to a Dexcom® G7 rtCGM device (rtCGM switch cohort) as of the study start date",
+    "parent_text": null,
+    "user_message": "<line>Would like to switch from a FreeStyle Libre® 2 isCGM device to a Dexcom® G7 rtCGM device (rtCGM switch cohort) as of the study start date</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Would like to switch from a FreeStyle Libre® 2 isCGM device to a Dexcom® G7 rtCGM device (rtCGM switch cohort) as of the study start date\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4048,
+    "output_tokens": 132
+  },
+  "latency_ms": 771,
+  "recorded_at": "2026-12-02T22:19:05+00:00"
+}

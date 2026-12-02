@@ -1,0 +1,21 @@
+{
+  "key": "4eca27700bd01262469f523289056b412885dad2efb3d3776440bdd01643f6cc",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Any condition that increases red cell turnover, such as thalassemia",
+    "parent_text": null,
+    "user_message": "<line>Any condition that increases red cell turnover, such as thalassemia</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Any condition that increases red cell turnover, such as thalassemia\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4008,
+    "output_tokens": 96
+  },
+  "latency_ms": 754,
+  "recorded_at": "2026-12-02T22:15:45+00:00"
+}

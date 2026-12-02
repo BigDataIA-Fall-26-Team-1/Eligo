@@ -1,0 +1,21 @@
+{
+  "key": "06f00b5135e755701fbb9fae031e2ab143070f0a2c69c385ecfa69239af0a811",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Have taken any heart, pulmonary, thyroid, anti-hyperlipidemic, hypoglycemic, anti- hypertensive, endocrinologic (e.g., thyroid, insulin, etc.), emotional/psychotropic (e.g., Prednisone, Ritalin, Adderall), neuromuscular/neurological, or androgenic medications (anabolic steroids).",
+    "parent_text": null,
+    "user_message": "<line>Have taken any heart, pulmonary, thyroid, anti-hyperlipidemic, hypoglycemic, anti- hypertensive, endocrinologic (e.g., thyroid, insulin, etc.), emotional/psychotropic (e.g., Prednisone, Ritalin, Adderall), neuromuscular/neurological, or androgenic medications (anabolic steroids).</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"heart, pulmonary, thyroid, anti-hyperlipidemic, hypoglycemic, anti- hypertensive, endocrinologic (e.g., thyroid, insulin, etc.), emotional/psychotropic (e.g., Prednisone, Ritalin, Adderall), neuromuscular/neurological, or androgenic medications (anabolic steroids)\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4117,
+    "output_tokens": 200
+  },
+  "latency_ms": 1066,
+  "recorded_at": "2026-12-02T22:21:48+00:00"
+}

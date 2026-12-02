@@ -1,0 +1,21 @@
+{
+  "key": "5b79b43581b5c564c6a9a5044e0c6af2ab5e64e536add3bf58bab4f2f09c4c01",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Pregnant or breastfeeding patients.",
+    "parent_text": null,
+    "user_message": "<line>Pregnant or breastfeeding patients.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"pregnancy\", \"op\": \"present\", \"value\": null, \"unit\": null, \"source_span\": \"Pregnant\", \"confidence\": 0.9}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4002,
+    "output_tokens": 104
+  },
+  "latency_ms": 764,
+  "recorded_at": "2026-12-02T22:23:16+00:00"
+}

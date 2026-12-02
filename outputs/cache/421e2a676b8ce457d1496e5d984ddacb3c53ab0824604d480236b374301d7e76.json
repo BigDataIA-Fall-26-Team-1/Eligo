@@ -1,0 +1,21 @@
+{
+  "key": "421e2a676b8ce457d1496e5d984ddacb3c53ab0824604d480236b374301d7e76",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "medications with direct amylin, glucagon-like peptide-1 (GLP-1) or glucagon-dependent insulinotropic polypeptide (GIP) receptor activity, including compounded therapies",
+    "parent_text": "Have taken any of the following within 90 days prior to screening",
+    "user_message": "<parent_line>Have taken any of the following within 90 days prior to screening</parent_line>\n<line>medications with direct amylin, glucagon-like peptide-1 (GLP-1) or glucagon-dependent insulinotropic polypeptide (GIP) receptor activity, including compounded therapies</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"medications with direct amylin, glucagon-like peptide-1 (GLP-1) or glucagon-dependent insulinotropic polypeptide (GIP) receptor activity, including compounded therapies\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4084,
+    "output_tokens": 141
+  },
+  "latency_ms": 788,
+  "recorded_at": "2026-12-02T22:25:07+00:00"
+}

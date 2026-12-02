@@ -1,0 +1,21 @@
+{
+  "key": "296251122741664a04eab3901575da3df45ef7c4989cdfdafd25b148298197db",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Ankle dorsiflexion range of motion ≤10° on goniometric assessment",
+    "parent_text": null,
+    "user_message": "<line>Ankle dorsiflexion range of motion ≤10° on goniometric assessment</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Ankle dorsiflexion range of motion ≤10° on goniometric assessment\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4015,
+    "output_tokens": 103
+  },
+  "latency_ms": 671,
+  "recorded_at": "2026-12-02T22:24:47+00:00"
+}

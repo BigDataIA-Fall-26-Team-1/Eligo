@@ -1,0 +1,21 @@
+{
+  "key": "3cd8fd422ae4543ab8039d1a6bf058a04d5db8b2f2e9af08d9a3197125767e56",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "unstable angina, or",
+    "parent_text": "Have had within 90 days prior to screening:",
+    "user_message": "<parent_line>Have had within 90 days prior to screening:</parent_line>\n<line>unstable angina, or</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"unstable angina\", \"unit\": null, \"source_span\": \"unstable angina\", \"confidence\": 0.6, \"item\": null, \"window\": 90}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4021,
+    "output_tokens": 119
+  },
+  "latency_ms": 811,
+  "recorded_at": "2026-12-02T22:25:16+00:00"
+}

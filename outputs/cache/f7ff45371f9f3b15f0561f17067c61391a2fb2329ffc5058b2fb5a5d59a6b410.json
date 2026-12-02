@@ -1,0 +1,21 @@
+{
+  "key": "f7ff45371f9f3b15f0561f17067c61391a2fb2329ffc5058b2fb5a5d59a6b410",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Chronic kidney disease (eGFR <30 mL/min/1.73 m²)",
+    "parent_text": null,
+    "user_message": "<line>Chronic kidney disease (eGFR <30 mL/min/1.73 m²)</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"lt\", \"value\": 30, \"unit\": \"mL/min/1.73 m²\", \"item\": \"eGFR\", \"source_span\": \"eGFR <30 mL/min/1.73 m²\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4016,
+    "output_tokens": 138
+  },
+  "latency_ms": 777,
+  "recorded_at": "2026-12-02T22:16:57+00:00"
+}

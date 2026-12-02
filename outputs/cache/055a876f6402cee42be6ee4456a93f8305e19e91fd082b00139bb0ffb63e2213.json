@@ -1,0 +1,21 @@
+{
+  "key": "055a876f6402cee42be6ee4456a93f8305e19e91fd082b00139bb0ffb63e2213",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "History of severe hepatic or renal disease;",
+    "parent_text": null,
+    "user_message": "<line>History of severe hepatic or renal disease;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"severe hepatic disease\", \"unit\": null, \"source_span\": \"History of severe hepatic or renal disease\", \"confidence\": 0.5}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"severe renal disease\", \"unit\": null, \"source_span\": \"History of severe hepatic or renal disease\", \"confidence\": 0.5}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4001,
+    "output_tokens": 183
+  },
+  "latency_ms": 871,
+  "recorded_at": "2026-12-02T22:21:11+00:00"
+}

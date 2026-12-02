@@ -1,0 +1,21 @@
+{
+  "key": "0c500d4c6b13e947f6fb02677db6c3aeefc0352008f8fe186d08145a2ef7086e",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "2) Diabetes",
+    "parent_text": null,
+    "user_message": "<line>2) Diabetes</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"2) Diabetes\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3994,
+    "output_tokens": 80
+  },
+  "latency_ms": 789,
+  "recorded_at": "2026-12-02T22:16:05+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "25cf019a028dbf962d1cded8b3528d3a8994eb296ce9338e9d2760fa68a4b3a4",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "History of malignant tumor within the past 5 years, or currently under evaluation for potential malignancy;",
+    "parent_text": null,
+    "user_message": "<line>History of malignant tumor within the past 5 years, or currently under evaluation for potential malignancy;</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"currently under evaluation for potential malignancy\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4019,
+    "output_tokens": 89
+  },
+  "latency_ms": 642,
+  "recorded_at": "2026-12-02T22:20:58+00:00"
+}

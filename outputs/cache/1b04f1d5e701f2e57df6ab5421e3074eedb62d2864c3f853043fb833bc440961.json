@@ -1,0 +1,21 @@
+{
+  "key": "1b04f1d5e701f2e57df6ab5421e3074eedb62d2864c3f853043fb833bc440961",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Patients taking medications other than Sulfonylureas/Metformin (SU/MET), stable dose of GLP1-RA and DPP4i known to affect glucose metabolism are excluded. Patients taking SGLT2i within 2 months of screening visit will be excluded from participating in this study, however they may be asked whether they would agree to discontinue the medication for two months to become eligible. (Please see clarification below.) *",
+    "parent_text": null,
+    "user_message": "<line>Patients taking medications other than Sulfonylureas/Metformin (SU/MET), stable dose of GLP1-RA and DPP4i known to affect glucose metabolism are excluded. Patients taking SGLT2i within 2 months of screening visit will be excluded from participating in this study, however they may be asked whether they would agree to discontinue the medication for two months to become eligible. (Please see clarification below.) *</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"SGLT2i\", \"unit\": \"months\", \"window\": 2, \"source_span\": \"Patients taking SGLT2i within 2 months of screening visit\", \"confidence\": 0.6}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Patients taking medications other than Sulfonylureas/Metformin (SU/MET), stable dose of GLP1-RA and DPP4i known to affect glucose metabolism are excluded.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4123,
+    "output_tokens": 213
+  },
+  "latency_ms": 934,
+  "recorded_at": "2026-12-02T22:20:15+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "c96eacf82689ed8b9e52e29898a225bb319bb3b0af192b34b3d684184952000e",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Patient diagnosed with T2D+MS",
+    "parent_text": null,
+    "user_message": "<line>Patient diagnosed with T2D+MS</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"T2D\", \"unit\": null, \"source_span\": \"Patient diagnosed with T2D+MS\", \"confidence\": 0.5}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"MS\", \"unit\": null, \"source_span\": \"Patient diagnosed with T2D+MS\", \"confidence\": 0.5}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4002,
+    "output_tokens": 178
+  },
+  "latency_ms": 930,
+  "recorded_at": "2026-12-02T22:16:38+00:00"
+}

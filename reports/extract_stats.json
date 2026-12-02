@@ -1,0 +1,36 @@
+{
+  "snapshot_id": "20261201T0531Z",
+  "mode": "replay",
+  "scope": "sample.json",
+  "prompt_version": "v1",
+  "model_id": "claude-haiku-5-5",
+  "confidence_threshold": 0.7,
+  "confidence_threshold_label": "starting value, not tuned",
+  "trials_in": 30,
+  "lines_in": 795,
+  "lines_accounted": 795,
+  "balanced": true,
+  "categories": {
+    "decline:administrative": 75,
+    "decline:ambiguous": 86,
+    "decline:not_patient_criterion": 11,
+    "decline:out_of_catalog": 121,
+    "decline:subjective": 56,
+    "low_confidence": 60,
+    "no_section_heading": 5,
+    "not_a_criterion": 218,
+    "rule": 114,
+    "schema_refused:bad_unit": 3,
+    "schema_refused:both_rule_and_decline": 37,
+    "schema_refused:malformed": 9
+  },
+  "llm_lines": 572,
+  "rules_written": 274,
+  "unique_cache_keys_used": 542,
+  "not_recorded_unique_keys": 0,
+  "not_recorded_keys_first_50": [],
+  "tokens": {
+    "input_tokens": 2181530,
+    "output_tokens": 70811
+  }
+}

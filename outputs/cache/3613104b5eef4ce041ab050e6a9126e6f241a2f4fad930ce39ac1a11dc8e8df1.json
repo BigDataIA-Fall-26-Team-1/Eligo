@@ -1,0 +1,21 @@
+{
+  "key": "3613104b5eef4ce041ab050e6a9126e6f241a2f4fad930ce39ac1a11dc8e8df1",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Failed to achieve adequate HbA1c reduction (<7.5%) after dual therapy for at least 3-month stable dosage of diabetes medication(s), including insulin, metformin, SGLT-2 inhibitor, GLP-1 RA, Dual GLP-1/GIPR agonist or, other medications including meglitinides, sulfonylureas, thiazolidinediones, or DPP-4s.",
+    "parent_text": null,
+    "user_message": "<line>Failed to achieve adequate HbA1c reduction (<7.5%) after dual therapy for at least 3-month stable dosage of diabetes medication(s), including insulin, metformin, SGLT-2 inhibitor, GLP-1 RA, Dual GLP-1/GIPR agonist or, other medications including meglitinides, sulfonylureas, thiazolidinediones, or DPP-4s.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Failed to achieve adequate HbA1c reduction (<7.5%) after dual therapy\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4124,
+    "output_tokens": 106
+  },
+  "latency_ms": 818,
+  "recorded_at": "2026-12-02T22:14:52+00:00"
+}

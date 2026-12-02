@@ -1,0 +1,21 @@
+{
+  "key": "711ec92748ee7bb16f8f6ab4dc2182986a32a5ed8db624d5be154e8d9b12375f",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Mental incapacity, unwillingness or language barriers precluding adequate understanding or co-operation. 33. Committed to an institution by virtue of an order issued either by the judicial or the administrative authorities. 34. If female, pregnancy or breast-feeding. 35. Women of childbearing potential who are not using a highly effective contraceptive method.",
+    "parent_text": null,
+    "user_message": "<line>Mental incapacity, unwillingness or language barriers precluding adequate understanding or co-operation. 33. Committed to an institution by virtue of an order issued either by the judicial or the administrative authorities. 34. If female, pregnancy or breast-feeding. 35. Women of childbearing potential who are not using a highly effective contraceptive method.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Mental incapacity, unwillingness or language barriers precluding adequate understanding or co-operation. 33. Committed to an institution by virtue of an order issued either by the judicial or the administrative authorities. 34. If female, pregnancy or breast-feeding. 35. Women of childbearing potential who are not using a highly effective contraceptive method.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4101,
+    "output_tokens": 186
+  },
+  "latency_ms": 843,
+  "recorded_at": "2026-12-02T22:21:29+00:00"
+}

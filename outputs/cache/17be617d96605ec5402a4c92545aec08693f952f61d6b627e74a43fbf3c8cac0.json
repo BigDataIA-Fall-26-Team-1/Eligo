@@ -1,0 +1,21 @@
+{
+  "key": "17be617d96605ec5402a4c92545aec08693f952f61d6b627e74a43fbf3c8cac0",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "gastrointestinal and malabsorption disorders (i.e. inflammatory bowel disease, celiac), pancreatitis, chronic kidney or liver disease, cardiac condition that compromises normal function (e.g. mitral valve disease, heart failure), major disability or disorder requiring continuous medical attention.",
+    "parent_text": null,
+    "user_message": "<line>gastrointestinal and malabsorption disorders (i.e. inflammatory bowel disease, celiac), pancreatitis, chronic kidney or liver disease, cardiac condition that compromises normal function (e.g. mitral valve disease, heart failure), major disability or disorder requiring continuous medical attention.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"cardiac condition that compromises normal function\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4091,
+    "output_tokens": 84
+  },
+  "latency_ms": 628,
+  "recorded_at": "2026-12-02T22:19:45+00:00"
+}

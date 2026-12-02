@@ -1,0 +1,21 @@
+{
+  "key": "e39b4cb0fa97caf303896a465a1c3648366b27a1b224d76ac12ab7b6d990e945",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Experience alarm features such as sudden weight loss, rectal bleeding, a recent change in bowel habits, or significant abdominal pain within three months before baseline.",
+    "parent_text": null,
+    "user_message": "<line>Experience alarm features such as sudden weight loss, rectal bleeding, a recent change in bowel habits, or significant abdominal pain within three months before baseline.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Experience alarm features such as sudden weight loss, rectal bleeding, a recent change in bowel habits, or significant abdominal pain\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4040,
+    "output_tokens": 120
+  },
+  "latency_ms": 821,
+  "recorded_at": "2026-12-02T22:22:22+00:00"
+}

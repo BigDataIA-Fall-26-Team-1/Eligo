@@ -1,0 +1,21 @@
+{
+  "key": "7209b3739a3e22cd20231da3bd30f30a33c7c1c7a6379b0fc63b8afdc81a11d3",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Diagnosis of T2DM (defined as an HbA1C ≥48mmol/mol, in the absence of features of type 1 or monogenic/syndromic diabetes).",
+    "parent_text": null,
+    "user_message": "<line>Diagnosis of T2DM (defined as an HbA1C ≥48mmol/mol, in the absence of features of type 1 or monogenic/syndromic diabetes).</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"type 2 diabetes mellitus\", \"unit\": null, \"item\": null, \"window\": null, \"source_span\": \"Diagnosis of T2DM\", \"confidence\": 0.8}, {\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 48, \"unit\": \"mmol/mol\", \"item\": \"HbA1C\", \"source_span\": \"HbA1C ≥48mmol/mol\", \"confidence\": 0.8}, {\"field\": \"condition_absent\", \"op\": \"absent\", \"value\": \"type 1 diabetes\", \"unit\": null, \"item\": null, \"window\": null, \"source_span\": \"in the absence of features of type 1 or monogenic/syndromic diabetes\", \"confidence\": 0.5}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4045,
+    "output_tokens": 299
+  },
+  "latency_ms": 1249,
+  "recorded_at": "2026-12-02T22:17:41+00:00"
+}

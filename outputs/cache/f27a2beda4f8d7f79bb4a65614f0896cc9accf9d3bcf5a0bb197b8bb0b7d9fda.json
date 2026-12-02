@@ -1,0 +1,21 @@
+{
+  "key": "f27a2beda4f8d7f79bb4a65614f0896cc9accf9d3bcf5a0bb197b8bb0b7d9fda",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Vulnerability according to article L1121-6 of the Public Health Code",
+    "parent_text": null,
+    "user_message": "<line>Vulnerability according to article L1121-6 of the Public Health Code</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Vulnerability according to article L1121-6 of the Public Health Code\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4010,
+    "output_tokens": 94
+  },
+  "latency_ms": 1034,
+  "recorded_at": "2026-12-02T22:14:20+00:00"
+}

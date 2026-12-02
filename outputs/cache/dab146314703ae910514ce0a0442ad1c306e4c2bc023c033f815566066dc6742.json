@@ -1,0 +1,21 @@
+{
+  "key": "dab146314703ae910514ce0a0442ad1c306e4c2bc023c033f815566066dc6742",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Diabetes Mellitus > 5 years' duration",
+    "parent_text": null,
+    "user_message": "<line>Diabetes Mellitus > 5 years' duration</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"diabetes mellitus\", \"unit\": null, \"source_span\": \"Diabetes Mellitus > 5 years' duration\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4005,
+    "output_tokens": 124
+  },
+  "latency_ms": 968,
+  "recorded_at": "2026-12-02T22:24:43+00:00"
+}

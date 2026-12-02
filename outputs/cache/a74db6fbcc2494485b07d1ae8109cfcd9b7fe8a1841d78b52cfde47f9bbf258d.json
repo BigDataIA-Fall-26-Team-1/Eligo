@@ -1,0 +1,21 @@
+{
+  "key": "a74db6fbcc2494485b07d1ae8109cfcd9b7fe8a1841d78b52cfde47f9bbf258d",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "A fasting blood sugar level of 126 mg/dl and a random blood sugar level of less than 200 mg/dl",
+    "parent_text": null,
+    "user_message": "<line>A fasting blood sugar level of 126 mg/dl and a random blood sugar level of less than 200 mg/dl</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 126, \"unit\": \"mg/dl\", \"item\": \"fasting blood sugar\", \"source_span\": \"A fasting blood sugar level of 126 mg/dl\", \"confidence\": 0.8}, {\"field\": \"lab_range\", \"op\": \"lt\", \"value\": 200, \"unit\": \"mg/dl\", \"item\": \"random blood sugar\", \"source_span\": \"a random blood sugar level of less than 200 mg/dl\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4026,
+    "output_tokens": 219
+  },
+  "latency_ms": 1110,
+  "recorded_at": "2026-12-02T22:22:47+00:00"
+}

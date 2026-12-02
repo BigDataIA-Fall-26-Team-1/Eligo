@@ -1,0 +1,21 @@
+{
+  "key": "b78a3d8b1216b6e506bd774bd5cf7c16fff61f3a06b18bfac97382f9eea0c2db",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "-Inclusion criteria forAD patients. For the University of Campania, patients will be selected at the Department of Advanced Medical and Surgical Sciences of the University of Campania \"L. Vanvitelli,\" located at Piazza Miraglia 2, Naples. The Department will establish a collaboration with the Alzheimer's day centers of ASL NA1 (Geriatric Facility \"Villa Walpole\" - Via Ponti Rossi, 118 - Naples, and Geriatric Facility \"Frullone\" - Via Comunale del Principe, 16/A - Naples) to identify potential subjects for screening to verify the parameters required for recruitment. The Geriatrics and Internal Medicine Unit (UOC), AOU University of Campania, will also be involved.",
+    "parent_text": null,
+    "user_message": "<line>-Inclusion criteria forAD patients. For the University of Campania, patients will be selected at the Department of Advanced Medical and Surgical Sciences of the University of Campania \"L. Vanvitelli,\" located at Piazza Miraglia 2, Naples. The Department will establish a collaboration with the Alzheimer's day centers of ASL NA1 (Geriatric Facility \"Villa Walpole\" - Via Ponti Rossi, 118 - Naples, and Geriatric Facility \"Frullone\" - Via Comunale del Principe, 16/A - Naples) to identify potential subjects for screening to verify the parameters required for recruitment. The Geriatrics and Internal Medicine Unit (UOC), AOU University of Campania, will also be involved.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"patients will be selected at the Department of Advanced Medical and Surgical Sciences of the University of Campania \\\"L. Vanvitelli,\\\" located at Piazza Miraglia 2, Naples\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4241,
+    "output_tokens": 136
+  },
+  "latency_ms": 782,
+  "recorded_at": "2026-12-02T22:22:35+00:00"
+}

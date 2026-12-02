@@ -1,0 +1,21 @@
+{
+  "key": "8f2e39d0a80eff44263fe31707143e015f8a48f85369e6f6f82a57f698424a0b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Have a prior or planned surgical treatment for obesity (liposuction, cryolipolysis, or abdominoplasty allowed if performed >1 year before screening)",
+    "parent_text": null,
+    "user_message": "<line>Have a prior or planned surgical treatment for obesity (liposuction, cryolipolysis, or abdominoplasty allowed if performed >1 year before screening)</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"procedure_within\", \"op\": \"present\", \"value\": \"surgical treatment for obesity\", \"unit\": \"years\", \"window\": null, \"item\": null, \"source_span\": \"Have a prior or planned surgical treatment for obesity\", \"confidence\": 0.3}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"liposuction, cryolipolysis, or abdominoplasty allowed if performed >1 year before screening\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4041,
+    "output_tokens": 191
+  },
+  "latency_ms": 1431,
+  "recorded_at": "2026-12-02T22:25:02+00:00"
+}

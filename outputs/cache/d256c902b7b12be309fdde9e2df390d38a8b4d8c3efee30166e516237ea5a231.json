@@ -1,0 +1,21 @@
+{
+  "key": "d256c902b7b12be309fdde9e2df390d38a8b4d8c3efee30166e516237ea5a231",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Participants must be in general good health based on medical history, physical exam, screening blood chemistries, CBC (Complete Blood Count), TSH/T4 (thyroid/thyroxine hormone), EKG (electrocardiogram), and urinalysis (UA)",
+    "parent_text": null,
+    "user_message": "<line>Participants must be in general good health based on medical history, physical exam, screening blood chemistries, CBC (Complete Blood Count), TSH/T4 (thyroid/thyroxine hormone), EKG (electrocardiogram), and urinalysis (UA)</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Participants must be in general good health based on medical history\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4073,
+    "output_tokens": 85
+  },
+  "latency_ms": 798,
+  "recorded_at": "2026-12-02T22:20:03+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "32ed543cf88b60e525a6f4365acd781c6df2a25b8f8cd0d8dba24233104b01e7",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "LED intervention",
+    "parent_text": null,
+    "user_message": "<line>LED intervention</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"LED intervention\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3992,
+    "output_tokens": 78
+  },
+  "latency_ms": 607,
+  "recorded_at": "2026-12-02T22:17:39+00:00"
+}

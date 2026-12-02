@@ -1,0 +1,21 @@
+{
+  "key": "3185b343c67a3fc8b77dac3f8facb565fd8db8d153b081b202366d42ecdbde02",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Placenta previa, placental abruption, preterm premature rupture of membranes, cervical insufficiency or short cervix, preeclampsia/eclampsia, or fetal growth restriction with abnormal Doppler flow.",
+    "parent_text": null,
+    "user_message": "<line>Placenta previa, placental abruption, preterm premature rupture of membranes, cervical insufficiency or short cervix, preeclampsia/eclampsia, or fetal growth restriction with abnormal Doppler flow.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Placenta previa, placental abruption, preterm premature rupture of membranes, cervical insufficiency or short cervix, preeclampsia/eclampsia, or fetal growth restriction with abnormal Doppler flow.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4061,
+    "output_tokens": 148
+  },
+  "latency_ms": 1100,
+  "recorded_at": "2026-12-02T22:25:46+00:00"
+}

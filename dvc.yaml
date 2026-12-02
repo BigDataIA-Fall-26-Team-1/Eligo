@@ -91,3 +91,66 @@ stages:
     metrics:
       - reports/metrics.json:
           cache: false
+
+  sample:
+    # The disease-area sample: top candidate terms, then a deterministic md5(nct_id) selection.
+    cmd: python src/eligo/sample.py
+    deps:
+      - src/eligo/sample.py
+      - src/eligo/config.py
+      - data/flat
+      - reports/manifest.json
+    params:
+      - sample
+    outs:
+      - reports/disease_area_candidates.csv:
+          cache: false
+      - reports/sample.json:
+          cache: false
+
+  extract:
+    # Real run: the trials in reports/sample.json (written by the sample stage).
+    # Replay from the committed outputs/cache; recording is a manual --record run, never dvc repro.
+    cmd: python src/eligo/extract.py
+    deps:
+      - src/eligo/extract.py
+      - src/eligo/contract.py
+      - src/eligo/llm_client.py
+      - src/eligo/flatten.py
+      - src/eligo/config.py
+      - prompts
+      - outputs/cache
+      - data/flat
+      - reports/manifest.json
+      - reports/sample.json
+    params:
+      - llm
+      - review
+      - paths.flat
+      - paths.rules
+    outs:
+      - data/rules
+      - reports/coverage.csv:
+          cache: false
+      - reports/extract_stats.json:
+          cache: false
+
+  crosscheck:
+    # Compares the LLM's age and sex rules with the registry fields for the trials extract processed.
+    cmd: python src/eligo/crosscheck.py
+    deps:
+      - src/eligo/crosscheck.py
+      - src/eligo/contract.py
+      - src/eligo/flatten.py
+      - src/eligo/config.py
+      - data/rules
+      - data/flat
+      - reports/coverage.csv
+      - reports/manifest.json
+    params:
+      - llm.prompt_version
+    outs:
+      - reports/agreement.csv:
+          cache: false
+      - reports/agreement.md:
+          cache: false

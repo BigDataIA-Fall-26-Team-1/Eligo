@@ -1,0 +1,21 @@
+{
+  "key": "7f07241a0a5ff5432f1d2bc76b3118e3be28e94de66d7db7628c4228060fefe5",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Chemotherapy or radiotherapy for cancer within 2 years",
+    "parent_text": null,
+    "user_message": "<line>Chemotherapy or radiotherapy for cancer within 2 years</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"procedure_within\", \"op\": \"present\", \"value\": \"radiotherapy for cancer\", \"unit\": \"years\", \"window\": 2, \"source_span\": \"radiotherapy for cancer within 2 years\", \"confidence\": 0.5}, {\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"chemotherapy for cancer\", \"unit\": \"years\", \"window\": 2, \"source_span\": \"Chemotherapy or radiotherapy for cancer within 2 years\", \"confidence\": 0.5}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Chemotherapy or radiotherapy for cancer within 2 years\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4010,
+    "output_tokens": 258
+  },
+  "latency_ms": 1141,
+  "recorded_at": "2026-12-02T22:15:57+00:00"
+}

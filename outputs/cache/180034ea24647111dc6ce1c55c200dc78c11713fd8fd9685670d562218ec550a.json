@@ -1,0 +1,21 @@
+{
+  "key": "180034ea24647111dc6ce1c55c200dc78c11713fd8fd9685670d562218ec550a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "T2DM inadequately managed with lifestyle management alone or on stable treatment with other background glucose-lowering medication(s)",
+    "parent_text": null,
+    "user_message": "<line>T2DM inadequately managed with lifestyle management alone or on stable treatment with other background glucose-lowering medication(s)</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"T2DM inadequately managed with lifestyle management alone or on stable treatment with other background glucose-lowering medication(s)\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4028,
+    "output_tokens": 114
+  },
+  "latency_ms": 779,
+  "recorded_at": "2026-12-02T22:23:55+00:00"
+}

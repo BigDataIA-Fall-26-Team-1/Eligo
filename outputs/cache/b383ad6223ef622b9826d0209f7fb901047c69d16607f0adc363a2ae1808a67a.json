@@ -1,0 +1,21 @@
+{
+  "key": "b383ad6223ef622b9826d0209f7fb901047c69d16607f0adc363a2ae1808a67a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "A viable pregnancy at the recruitment",
+    "parent_text": null,
+    "user_message": "<line>A viable pregnancy at the recruitment</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"pregnancy\", \"op\": \"present\", \"value\": null, \"unit\": null, \"source_span\": \"A viable pregnancy\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4001,
+    "output_tokens": 107
+  },
+  "latency_ms": 710,
+  "recorded_at": "2026-12-02T22:23:05+00:00"
+}

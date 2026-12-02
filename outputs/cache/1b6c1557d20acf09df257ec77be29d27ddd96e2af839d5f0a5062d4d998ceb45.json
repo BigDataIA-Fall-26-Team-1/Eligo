@@ -1,0 +1,21 @@
+{
+  "key": "1b6c1557d20acf09df257ec77be29d27ddd96e2af839d5f0a5062d4d998ceb45",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Are receiving treatment involving experimental drugs.",
+    "parent_text": null,
+    "user_message": "<line>Are receiving treatment involving experimental drugs.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"receiving treatment involving experimental drugs\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4004,
+    "output_tokens": 89
+  },
+  "latency_ms": 630,
+  "recorded_at": "2026-12-02T22:22:24+00:00"
+}

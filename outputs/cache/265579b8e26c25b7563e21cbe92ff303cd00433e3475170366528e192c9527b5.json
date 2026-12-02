@@ -1,0 +1,21 @@
+{
+  "key": "265579b8e26c25b7563e21cbe92ff303cd00433e3475170366528e192c9527b5",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "History or observation of psychological disorder or behavior which could preclude compliance to the treatment and follow up plan",
+    "parent_text": null,
+    "user_message": "<line>History or observation of psychological disorder or behavior which could preclude compliance to the treatment and follow up plan</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"which could preclude compliance to the treatment and follow up plan\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4021,
+    "output_tokens": 90
+  },
+  "latency_ms": 687,
+  "recorded_at": "2026-12-02T22:15:40+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "8a8f1157882104e73e321a4df5ea985b3d4bb0f417da2991581d9a502f9933ac",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Other types of diabetes including T1D and Monogenic diabetes",
+    "parent_text": null,
+    "user_message": "<line>Other types of diabetes including T1D and Monogenic diabetes</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"other types of diabetes\", \"unit\": null, \"source_span\": \"Other types of diabetes including T1D and Monogenic diabetes\", \"confidence\": 0.5}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Other types of diabetes including T1D and Monogenic diabetes\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4009,
+    "output_tokens": 168
+  },
+  "latency_ms": 892,
+  "recorded_at": "2026-12-02T22:23:08+00:00"
+}

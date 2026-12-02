@@ -1,0 +1,21 @@
+{
+  "key": "516eb6c92d8d5780d383754da5c825fbe0a7635b6c5075b3eee42baf50c4cb03",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "A history of immunodeficiency, including a positive HIV test; Presence of active hepatitis B or hepatitis C.",
+    "parent_text": null,
+    "user_message": "<line>A history of immunodeficiency, including a positive HIV test; Presence of active hepatitis B or hepatitis C.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"item\": null, \"value\": \"immunodeficiency\", \"unit\": null, \"window\": null, \"source_span\": \"A history of immunodeficiency\", \"confidence\": 0.8}, {\"field\": \"condition_present\", \"op\": \"present\", \"item\": null, \"value\": \"HIV\", \"unit\": null, \"window\": null, \"source_span\": \"a positive HIV test\", \"confidence\": 0.7}, {\"field\": \"condition_present\", \"op\": \"present\", \"item\": null, \"value\": \"active hepatitis B\", \"unit\": null, \"window\": null, \"source_span\": \"Presence of active hepatitis B\", \"confidence\": 0.85}, {\"field\": \"condition_present\", \"op\": \"present\", \"item\": null, \"value\": \"active hepatitis C\", \"unit\": null, \"window\": null, \"source_span\": \"or hepatitis C\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4026,
+    "output_tokens": 332
+  },
+  "latency_ms": 1361,
+  "recorded_at": "2026-12-02T12:53:29+00:00"
+}

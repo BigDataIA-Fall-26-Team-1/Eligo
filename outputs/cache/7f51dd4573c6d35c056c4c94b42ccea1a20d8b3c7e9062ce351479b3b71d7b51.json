@@ -1,0 +1,21 @@
+{
+  "key": "7f51dd4573c6d35c056c4c94b42ccea1a20d8b3c7e9062ce351479b3b71d7b51",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "diagnosed with disc herniation with doctor's diagnosis",
+    "parent_text": null,
+    "user_message": "<line>diagnosed with disc herniation with doctor's diagnosis</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"diagnosed with disc herniation with doctor's diagnosis\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4008,
+    "output_tokens": 92
+  },
+  "latency_ms": 753,
+  "recorded_at": "2026-12-02T13:48:45+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "c01192dd6b7a4302ce7ea7ef171d38290ce8cf19e76b5dc956fda9a04e26d850",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Do not meet the screening criteria for Fibroscan (i.e., Fibroscan unsafe, or Fibroscan conditional but not appropriate for the region of interest 38. History of myocardial infarction, stroke, or hospitalization for heart failure 39. History Afib and/or cardiac arrythmias 40. History of unstable angina 41.History of new or worsening signs or symptoms of CAD within the last 3 months 42.Any contraindication to general anesthesia or high risk for general anesthesia as determined by anesthesiologist (e.g., ASA score 4 or higher)",
+    "parent_text": null,
+    "user_message": "<line>Do not meet the screening criteria for Fibroscan (i.e., Fibroscan unsafe, or Fibroscan conditional but not appropriate for the region of interest 38. History of myocardial infarction, stroke, or hospitalization for heart failure 39. History Afib and/or cardiac arrythmias 40. History of unstable angina 41.History of new or worsening signs or symptoms of CAD within the last 3 months 42.Any contraindication to general anesthesia or high risk for general anesthesia as determined by anesthesiologist (e.g., ASA score 4 or higher)</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Fibroscan unsafe\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4182,
+    "output_tokens": 85
+  },
+  "latency_ms": 857,
+  "recorded_at": "2026-12-02T22:15:48+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "3d6cd502b0873184160adc89a2381c1832fdc7db29cce891fa1797f0099ddfca",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Managed solely through diet and exercise intervention (without the use of any glucose-lowering medications) for at least 3 months prior to screening;",
+    "parent_text": null,
+    "user_message": "<line>Managed solely through diet and exercise intervention (without the use of any glucose-lowering medications) for at least 3 months prior to screening;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"absent\", \"value\": \"glucose-lowering medications\", \"unit\": \"months\", \"window\": 3, \"source_span\": \"without the use of any glucose-lowering medications) for at least 3 months prior to screening\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4031,
+    "output_tokens": 142
+  },
+  "latency_ms": 812,
+  "recorded_at": "2026-12-02T22:23:28+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "2484bece01773a765a34954119e040100b2603cb5f237862f787fe24a3aea00d",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Patients treated with diet, Sulfonylureas, Metformin, or Sulfonylureas/Metformin (Sulfo/MET)",
+    "parent_text": null,
+    "user_message": "<line>Patients treated with diet, Sulfonylureas, Metformin, or Sulfonylureas/Metformin (Sulfo/MET)</line>"
+  },
+  "raw_response": "{\"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Patients treated with diet, Sulfonylureas, Metformin, or Sulfonylureas/Metformin (Sulfo/MET)\"}, \"rules\": []}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4034,
+    "output_tokens": 120
+  },
+  "latency_ms": 819,
+  "recorded_at": "2026-12-02T22:20:06+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "e57cb7ed1320a0d47b789189467d30bad022e4fc3b7d02cd3d2a2435292ce08b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Women of childbearing potential who are not using highly effective contraception",
+    "parent_text": null,
+    "user_message": "<line>Women of childbearing potential who are not using highly effective contraception</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"not using highly effective contraception\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4007,
+    "output_tokens": 84
+  },
+  "latency_ms": 624,
+  "recorded_at": "2026-12-02T22:24:39+00:00"
+}

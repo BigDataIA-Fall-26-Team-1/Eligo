@@ -1,0 +1,21 @@
+{
+  "key": "9d2f10a5114628cbbbd00e6d163ac1bb37e7943d72a8debc6e524a71ff59eab3",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "A history of coronary artery disease, stroke, heart failure, HIV infection, or untreated viral hepatitis",
+    "parent_text": null,
+    "user_message": "<line>A history of coronary artery disease, stroke, heart failure, HIV infection, or untreated viral hepatitis</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"coronary artery disease\", \"unit\": null, \"source_span\": \"A history of coronary artery disease\", \"confidence\": 0.7}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"stroke\", \"unit\": null, \"source_span\": \"stroke\", \"confidence\": 0.7}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"heart failure\", \"unit\": null, \"source_span\": \"heart failure\", \"confidence\": 0.7}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"HIV infection\", \"unit\": null, \"source_span\": \"HIV infection\", \"confidence\": 0.7}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"untreated viral hepatitis\", \"unit\": null, \"source_span\": \"untreated viral hepatitis\", \"confidence\": 0.7}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4024,
+    "output_tokens": 339
+  },
+  "latency_ms": 1495,
+  "recorded_at": "2026-12-02T22:15:55+00:00"
+}

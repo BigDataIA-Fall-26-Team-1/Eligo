@@ -1,0 +1,21 @@
+{
+  "key": "4ffc859be489b40ea6780ba414b5b7d3885b004bd2e12bb8032e1d1703c2cfe1",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "active neoplastic disease on ongoing chemotherapy or chest radiotherapy",
+    "parent_text": null,
+    "user_message": "<line>active neoplastic disease on ongoing chemotherapy or chest radiotherapy</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"active neoplastic disease\", \"unit\": null, \"source_span\": \"active neoplastic disease\", \"confidence\": 0.85}, {\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"chemotherapy\", \"unit\": \"days\", \"window\": null, \"source_span\": \"ongoing chemotherapy\", \"confidence\": 0.4}, {\"field\": \"procedure_within\", \"op\": \"present\", \"value\": \"chest radiotherapy\", \"unit\": \"days\", \"window\": null, \"source_span\": \"chest radiotherapy\", \"confidence\": 0.4}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4015,
+    "output_tokens": 249
+  },
+  "latency_ms": 1698,
+  "recorded_at": "2026-12-02T22:26:29+00:00"
+}

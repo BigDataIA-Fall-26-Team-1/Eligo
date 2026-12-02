@@ -1,0 +1,21 @@
+{
+  "key": "6bb2839e47a5a4d2beeb23e4eb2194a9d286b975e5ab6c40aa03c85a8b6abb68",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "No access to refrigerator.",
+    "parent_text": null,
+    "user_message": "<line>No access to refrigerator.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"No access to refrigerator.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3996,
+    "output_tokens": 79
+  },
+  "latency_ms": 587,
+  "recorded_at": "2026-12-02T22:17:38+00:00"
+}

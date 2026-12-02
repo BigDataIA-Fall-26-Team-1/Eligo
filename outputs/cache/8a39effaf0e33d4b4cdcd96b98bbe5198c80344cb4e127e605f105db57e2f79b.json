@@ -1,0 +1,21 @@
+{
+  "key": "8a39effaf0e33d4b4cdcd96b98bbe5198c80344cb4e127e605f105db57e2f79b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Have understood and signed the approved informed consent form",
+    "parent_text": null,
+    "user_message": "<line>Have understood and signed the approved informed consent form</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Have understood and signed the approved informed consent form\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4002,
+    "output_tokens": 86
+  },
+  "latency_ms": 721,
+  "recorded_at": "2026-12-02T22:14:42+00:00"
+}

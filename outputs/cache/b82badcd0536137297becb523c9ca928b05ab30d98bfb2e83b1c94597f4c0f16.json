@@ -1,0 +1,21 @@
+{
+  "key": "b82badcd0536137297becb523c9ca928b05ab30d98bfb2e83b1c94597f4c0f16",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Use of progesterone for preterm birth prevention, including 17-hydroxyprogesterone caproate or vaginal progesterone.",
+    "parent_text": null,
+    "user_message": "<line>Use of progesterone for preterm birth prevention, including 17-hydroxyprogesterone caproate or vaginal progesterone.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Use of progesterone for preterm birth prevention, including 17-hydroxyprogesterone caproate or vaginal progesterone.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4031,
+    "output_tokens": 118
+  },
+  "latency_ms": 1166,
+  "recorded_at": "2026-12-02T22:25:45+00:00"
+}

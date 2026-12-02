@@ -1,0 +1,21 @@
+{
+  "key": "623ef8d6004351993ebb5d138d3212d055fd479381834b0f4e78d169d3e6440e",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "HER2 expression in tumor tissue is positive.",
+    "parent_text": null,
+    "user_message": "<line>HER2 expression in tumor tissue is positive.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"HER2 expression in tumor tissue is positive.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4004,
+    "output_tokens": 91
+  },
+  "latency_ms": 726,
+  "recorded_at": "2026-12-02T12:53:08+00:00"
+}

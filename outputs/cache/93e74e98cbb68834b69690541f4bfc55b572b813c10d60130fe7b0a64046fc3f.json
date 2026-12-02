@@ -1,0 +1,21 @@
+{
+  "key": "93e74e98cbb68834b69690541f4bfc55b572b813c10d60130fe7b0a64046fc3f",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Diagnosis of other types of diabetes: such as type 1 diabetes mellitus (T1DM), other specific types of diabetes (e.g., genetic defects in beta-cell function, genetic defects in insulin action, diseases of the exocrine pancreas, etc.);",
+    "parent_text": null,
+    "user_message": "<line>Diagnosis of other types of diabetes: such as type 1 diabetes mellitus (T1DM), other specific types of diabetes (e.g., genetic defects in beta-cell function, genetic defects in insulin action, diseases of the exocrine pancreas, etc.);</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"type 1 diabetes mellitus\", \"unit\": null, \"source_span\": \"Diagnosis of other types of diabetes: such as type 1 diabetes mellitus (T1DM)\", \"confidence\": 0.6}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Diagnosis of other types of diabetes: such as type 1 diabetes mellitus (T1DM), other specific types of diabetes (e.g., genetic defects in beta-cell function, genetic defects in insulin action, diseases of the exocrine pancreas, etc.);\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4078,
+    "output_tokens": 255
+  },
+  "latency_ms": 1271,
+  "recorded_at": "2026-12-02T22:23:39+00:00"
+}

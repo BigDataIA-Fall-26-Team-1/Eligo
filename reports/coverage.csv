@@ -1,0 +1,796 @@
+nct_id,line_no,category,detail,cache_key
+NCT02861781,1,not_a_criterion,,
+NCT02861781,2,not_a_criterion,,
+NCT02861781,3,decline:administrative,Written informed consent,68ee232574238fa5e78391dbe247ed4447eedbd3a4f4306041d3acf7ff8aed08
+NCT02861781,4,rule,,fe03df4b67018a69e9a999cc688bd5cf6266ebbd58c661d7a06b35eca2f3d070
+NCT02861781,5,low_confidence,,fa8043a86a552969d2a91e6793751a6b84f5e1534533619b5e2d626bd8af4f52
+NCT02861781,6,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,b08590096701da50ea3b65eb1a662d032b6ae67120852a26bd12175eed0072b4
+NCT02861781,7,decline:ambiguous,Specific criteria :,e2c2d3deebc722d4090542706059976d34e8f8b3bfc75a2e2867cc4831f7c3cc
+NCT02861781,8,not_a_criterion,,
+NCT02861781,9,low_confidence,,9b19b22f279da7d3306ee6c70b64422697c61f623f7374c1da5057b6e224bbc8
+NCT02861781,10,schema_refused:bad_unit,rules.0: unit None is not allowed for field 'lab_range',aeb47f4f8d8bf6d0f7d0b06b5b74ebdf71a7f074834ae50f0383c5c95ca9241d
+NCT02861781,11,decline:out_of_catalog,N1.HOMA-IR criteria < 3,f5898017d964867a3d4e427b7c904c5519828261dd3279e2a95b4793f878e96e
+NCT02861781,12,not_a_criterion,,
+NCT02861781,13,not_a_criterion,,
+NCT02861781,14,not_a_criterion,,
+NCT02861781,15,decline:administrative,Vulnerability according to article L1121-6 of the Public Health Code,f27a2beda4f8d7f79bb4a65614f0896cc9accf9d3bcf5a0bb197b8bb0b7d9fda
+NCT02861781,16,decline:administrative,Protected adult or unability to give consent according to article L1121-8 of the Public Health Code,3276345881bde62a74b1c339584714adfe3f20656310ec8bb45be67b0e5af805
+NCT02861781,17,decline:subjective,Unability to understand the design and aims of the study or to communicate with the investigator,4cc6accc7fa6485117fb8354c305da7542bdc7a98854bbc9aeb78abd66296355
+NCT02861781,18,decline:administrative,Non affiliation to a social security system,68f32adf9681150295ce1d82ad5cb96f6655426d45d329cf97e8932a02556f9a
+NCT02861781,19,decline:out_of_catalog,Prior bariatric surgery (except lap-band procedure),b4439d17f53c113ab0cdc0bf21835ec98e31917a8e758d5e0ee7ade34325c6b0
+NCT02861781,20,low_confidence,,b7c6421ed3aabbb08b6f27a76efa209a49476da1ad0a7120c0a98dd13bf257fb
+NCT02861781,21,decline:out_of_catalog,"Inflammatory, infectious or autoimmune disease (current or in the previous 3 month)",22ee0ceec0e2d67dce274d0a4b69a9fc21493a848871ef8d9e76be02909c5558
+NCT02861781,22,decline:out_of_catalog,Malignancies within 5 years prior to inclusion or not considered as treated curatively,7ee2a85e9ad257bc76286831cbf310861146d30eadbeb4b1e31feed6bfbf569f
+NCT02861781,23,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,52338c17ba305fc5e8bef4ae40d3d33ba9b9fc73b15313cc182ab166fed33899
+NCT02861781,24,decline:ambiguous,alcohol abuse/addiction,3138d79f9ea13b4a1cf06ab9c2d472d99a1f04719fe64fd1739be288a7cd9aa4
+NCT02861781,25,decline:administrative,Anticipated poor compliance to study procedures,b6de042d60668bb8e77f9413d84f2640ee9eb2d5267a42c2b2bc2feb166bd7d8
+NCT02861781,26,low_confidence,,a4467221ac183932b1dc7e0436692ef6877077f78de4000a35b01d0ee6b49aeb
+NCT02861781,27,not_a_criterion,,
+NCT02861781,28,not_a_criterion,,
+NCT02861781,29,not_a_criterion,,
+NCT02861781,30,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,9bff5f7326e9861e296a1b7c3a06b7a3559d606a22b535cb2b0e454890a93f2a
+NCT02861781,31,decline:out_of_catalog,Tissue collection not possible during the bariatric surgery,06012b99e0741b0370c754925dff85abe387d33ad3e9dc547fc22b05c99318ef
+NCT04101669,1,not_a_criterion,,
+NCT04101669,2,not_a_criterion,,
+NCT04101669,3,rule,,af5019e1cb2f95a94f81adecef995b990712cc2a40892e1a972fe415413c4b19
+NCT04101669,4,decline:administrative,Have understood and signed the approved informed consent form,8a39effaf0e33d4b4cdcd96b98bbe5198c80344cb4e127e605f105db57e2f79b
+NCT04101669,5,rule,,8761cd51e0b1879f35080ca1694a6043254d72fc3c778fe1f017d137d7a7ec78
+NCT04101669,6,rule,,1ff027ed68776d8b081060de38ac5cf1b0da55ff6cf81ab4cee2c5f31fd976ae
+NCT04101669,7,rule,,558171aa1c91feeb1c418838294d73c4ee2a0bb32f4bf5f04f7a968beaf29487
+NCT04101669,8,decline:administrative,Willing and able to comply with study requirements,d1f8ca7ebefcab38cdded2d759e131d460d6fc78d8ee5e70ad2ca3c3d1c27bdd
+NCT04101669,9,decline:administrative,Documented negative pregnancy test in women of childbearing potential,60101b7c66141a838a756e4b50d55fd5135fd9b1ae2886d579943ae9cabd1383
+NCT04101669,10,decline:administrative,continue to be on an approved form of birth control,ffff487ea06b320651815ff707dfef0da16e4b96cd26549a19c9db77da385611
+NCT04101669,11,decline:administrative,"At least one year of medical records available, including detailed medical therapy and dosing information",2562e6112decfa08a22688a03a0c443b14c2399d2c122f4fc423c1e381a8c86e
+NCT04101669,12,decline:out_of_catalog,Failed to achieve adequate HbA1c reduction (<7.5%) after dual therapy,3613104b5eef4ce041ab050e6a9126e6f241a2f4fad930ce39ac1a11dc8e8df1
+NCT04101669,13,not_a_criterion,,
+NCT04101669,14,not_a_criterion,,
+NCT04101669,15,not_a_criterion,,
+NCT04101669,16,decline:out_of_catalog,Previous treatment with the RESET System,3085b5d704389e2cfef7e9e1d04800accce423353963b16013dd32bda1622f2e
+NCT04101669,17,decline:subjective,that could preclude the ability to place the RESET Liner or affect the function of the RESET Liner,28f4261611bec2f9f53600847aa2a91c487a78c1b5e5f85631eb722027d491ef
+NCT04101669,18,decline:out_of_catalog,Hypoglycemia and/or DKA/HHNK in the last 6 months requiring 3rd party assistance,feb93a5fe9a2162a8e840718153b86fce83de45e3eb7fd3950498766bfef4d8a
+NCT04101669,19,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,f79053bff35096d97ed6b4208e6b757d41d29eacfa5b23390427abc4ce4098c8
+NCT04101669,20,rule,,ec45372d0076f11142357afd7d9a3d68a982c7265ecc9884bf53c2607f2f80f0
+NCT04101669,21,decline:out_of_catalog,"Prior history of an abscess requiring hospitalization, intravenous antibiotics or drainage",ab2ab6042fffb2f51bbd5051be292f87000d5a1834af6b06be76769c1ffe6d17
+NCT04101669,22,decline:out_of_catalog,"Previous treatment for severe liver disease and/or biliary tract disease, including but not limited to, surgery, bile duct dilatation, and stent placement",5895cf0b9ed236264f4b33c69b6c4057b7484fa0d1a87ba2909f502d8a8b39fc
+NCT04101669,23,rule,,8ab621bc18206797a2dd497a283eac242c31d0bbe2a6c10a1a33830f24fd5cef
+NCT04101669,24,rule,,0e0976fe835ed9a48a8eb0c3f36831a5c952acf354f1d85b9499c104cf22890a
+NCT04101669,25,rule,,e8e0ba907c19307baa6247dab809c3b2fdb82e48446f60136d121b9440ba991e
+NCT04101669,26,rule,,5b709c89d3af62b4053699acc93475c97c02d1f68a780bb16075cc5ed8170ed4
+NCT04101669,27,decline:out_of_catalog,"Uncorrectable bleeding diathesis, platelet dysfunction, thrombocytopenia with platelet count less than 100,000/microliter, or known coagulopathy",c70dcbed57c0af0903b3548840837ba28a1034d41d5c3053778ba435e9fd28f7
+NCT04101669,28,low_confidence,,e72d0d0407aeb2ccc51824004f85138980c4da5883c6c40214e7643f5913ae7b
+NCT04101669,29,low_confidence,,ad9c518eae6d865536cea90e69e677921d01a15e06bfe39e2da175f3943a6867
+NCT04101669,30,low_confidence,,ea3cdd28c19e9f14a0118b884b35d27da6bfa26b2df58c41dbe1e644060f9df0
+NCT04101669,31,schema_refused:malformed,rules.2: window is required for field 'medication_within',9cf1bd7ecf5302d83494d83e930be12d0cfbc928aac2ecfddaefd5b768d7e82d
+NCT04101669,32,low_confidence,,dad31aa3fd5c4ee932bb228ed23228a38bc841ce954f3b85e2181af98b7c547f
+NCT04101669,33,decline:ambiguous,unless treated with H2Ras not PPI,d924690e4766358af6ec4b84380263eb53a33935f6059b96324f56ac1525e4c2
+NCT04101669,34,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,9a86607cc188a96bcbf0caffa9ae488c7f6c45c954e6cc64242a909b0731f8f1
+NCT04101669,35,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,66fffeedc6f0069d6f7c94ad3376af41a51fdc3784e2860f26915cce692a5b0b
+NCT04101669,36,decline:out_of_catalog,"Systemic corticosteroids Proton Pump Inhibitor (PPI) Drugs known to affect GI motility (e.g.metoclopramide) Prescription or over-the-counter weight loss medication(s) Non-Steroidal Anti-Inflammatory Drugs (NSAIDs), aspirin, ibuprofen, and other anti-inflammatory medication for study duration Medications known to cause significant weight gain or weight loss (e.g. chemotherapeutics) Supplements that are known or suspected to increase bleeding risk",855e4ef3e94f3a18b4bb27b3694febd4d9c25ff54758f1b6e02f8b5ceb34aff2
+NCT04101669,37,rule,,1563d98d1a6366df9bae4af78932d0ce213cc89debe3b0875716cbcfcb5c431d
+NCT04101669,38,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,afa9e42be221e56924d9769cb71e3f9b0c5e9e268442b08b31a4299986c8d7a1
+NCT04101669,39,decline:out_of_catalog,Abnormal pathologies or conditions of the gastrointestinal tract,6badf3440166b341f273fd050c945f2662a8af833221f9aecb905412bd85fcfc
+NCT04101669,40,decline:subjective,any condition determined by the PI that places patient at undue risk,a8e194178816fe995d24f6b106d8cb3ed0aebe16978aa8f0e772893b00a17deb
+NCT04101669,41,decline:subjective,Poor dentition not allowing complete chewing of food,5f80aeefae1a8039f8ee5a61bca4d58f08c7850640152fc4c9fd2b272f0269c9
+NCT04101669,42,low_confidence,,3761340121af2f5f4249d92e67697c10cb84b9d96f1f8a0c21d5ac98becab251
+NCT04101669,43,decline:administrative,Residing in a location without ready access to study site medical resources,b3af483a9186efe95198d63e4c281681748e4c2a733257a78a8c44f863fa5e89
+NCT04101669,44,decline:out_of_catalog,Documented weight loss of 5% total body weight (TBW),d6414f442cc3490ddcbae01d6af994284b4bb53c4321bc7f4621ead07400d968
+NCT04101669,45,decline:out_of_catalog,Positive Fecal Immunochemical Test (FIT),19b60de5d1d4a3c23da8e282fb0194e83029fe8b687f4a8ee719c3c801885593
+NCT04101669,46,decline:subjective,which could preclude compliance to the treatment and follow up plan,265579b8e26c25b7563e21cbe92ff303cd00433e3475170366528e192c9527b5
+NCT04101669,47,decline:administrative,No access to an active telephone and internet service for provision of Follow Up Schedule calls and electronic diary,f7de685b251d1e5cb2feef995469f87a070ce2116a20f8570022a71202c11378
+NCT04101669,48,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,5e1bba45704d990b24a2d1e6c2c54d41f59263eb93fc1fd494124d2533d2ead7
+NCT04101669,49,decline:out_of_catalog,"Any condition that increases red cell turnover, such as thalassemia",4eca27700bd01262469f523289056b412885dad2efb3d3776440bdd01643f6cc
+NCT04101669,50,decline:out_of_catalog,"Existence of (>5 cm string test) Pseudomonas aeruginosa, Stenotrophomonas maltophilia and/or Klebsiella pneumoniae serotype K1 and K36",656b42be13fb19aed4a7c319d546f356e9e0d090c3b51cdc20dfe27495bd969b
+NCT04101669,51,not_a_criterion,,
+NCT04101669,52,decline:out_of_catalog,Fibroscan unsafe,c01192dd6b7a4302ce7ea7ef171d38290ce8cf19e76b5dc956fda9a04e26d850
+NCT05000996,1,not_a_criterion,,
+NCT05000996,2,not_a_criterion,,
+NCT05000996,3,decline:administrative,Be approved and scheduled for metabolic surgery at the Vanderbilt University Medical Center,619f5b7d559d039443431e844fb3507c6d12f0373226b6edba69f899169181eb
+NCT05000996,4,low_confidence,,b077c550c11ab8371d1923eb7d79d71aba7f3ece5e287952831f485a91369b00
+NCT05000996,5,decline:administrative,Be able and willing to provide personal information and biological samples needed for the study,cffe0f8681eb39681b123c873506a1159f43c491647aca9ab66efe8a83e90aa8
+NCT05000996,6,not_a_criterion,,
+NCT05000996,7,not_a_criterion,,
+NCT05000996,8,not_a_criterion,,
+NCT05000996,9,decline:out_of_catalog,Prior gastric operations,0f075565eae877cad6e52bb31bff72efc3732d8bfe25a75d4ae9421ee9e1cc65
+NCT05000996,10,rule,,9d2f10a5114628cbbbd00e6d163ac1bb37e7943d72a8debc6e524a71ff59eab3
+NCT05000996,11,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,7f07241a0a5ff5432f1d2bc76b3118e3be28e94de66d7db7628c4228060fefe5
+NCT05000996,12,rule,,5ea3b4392227ab572bf3e92165397b358c8190a21c3fdf5494ab5ca0bd9ffc03
+NCT05000996,13,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,6a5d3ac3cf27247f98350358c0a594f3d100d47adfd903b076ce718836697329
+NCT05164263,1,not_a_criterion,,
+NCT05164263,2,not_a_criterion,,
+NCT05164263,3,decline:ambiguous,"Patient with T2DM between 18 to 65 years with HbA1C 7% - 10%, who can give informed consent. Patient uncontrolled on oral antidiabetics and lifestyle modification for at least 3 months. Patient who are empagliflozin naive. eGFR ˃60 mL/min/1.73m2.",0c541306ff586dadb8638844acd467ef56d28831d4e70735e7d2f87c16bac1e6
+NCT05164263,4,not_a_criterion,,
+NCT05164263,5,not_a_criterion,,
+NCT05164263,6,not_a_criterion,,
+NCT05164263,7,decline:out_of_catalog,"renal and/or hepatic dysfunctions, where RFT and Urine R/E is abnormal",96a996f1d6563a85a8e5b895745231a0fef435a5cf21ec1d0cc0ef5ae6805d48
+NCT05427084,1,not_a_criterion,,
+NCT05427084,2,not_a_criterion,,
+NCT05427084,3,low_confidence,,8c16c493ab4c8a84651b75c4c9849040fd44b5a53d6dcb44dcc9f0b3e3e3bd43
+NCT05427084,4,decline:ambiguous,2) Diabetes,0c500d4c6b13e947f6fb02677db6c3aeefc0352008f8fe186d08145a2ef7086e
+NCT05427084,5,decline:administrative,given informed consent,0ffed3b1c04556728f332edb2c76d4ebde7cd248c96edde19fb09ce1f33c94a0
+NCT05427084,6,not_a_criterion,,
+NCT05427084,7,not_a_criterion,,
+NCT05427084,8,not_a_criterion,,
+NCT05427084,9,decline:out_of_catalog,severe LV dysfunction (EF<50%);,c6b483f12c94b04538d71b5c27f0f578f4898685bb7cf51db59bc3b8fbe7a100
+NCT05427084,10,rule,,a44b01543511de7e14899cfe53c70aabba8dcce78a1fd2667b7f8396f8e13ec6
+NCT05427084,11,low_confidence,,d68d2c93b8d546dad0f81326796e3421cb9ebcbbce61e363792311941a7a49d0
+NCT05427084,12,decline:out_of_catalog,"active inflammatory conditions (e.g. rheumatoid arthritis, chronic inflammatory bowel disease, SLE, systemic anti-inflammatory therapy (e.g. prednisone, methotrexate))",b5765ade099abbf6b3cd983ad988ddbad44ac768f68980791abbece1d3609c8a
+NCT05427084,13,decline:ambiguous,pregnancy (all women of child bearing potential will have a negative BHCG test;,a2000b71cb57253e0b6c9bf04e5d9bf123e2a558a5115ca4f651e657e0930b8f
+NCT05427084,14,decline:out_of_catalog,breastfeeding,1f35e344f59916f7351bae73893daff5b5bbf0f34dc73e020533bedefa08ba1c
+NCT05427084,15,decline:administrative,who refuse to use two forms of contraception,1cfc5ecb6c661ec0c30be3bc56397202a580f850878dd365b08c2bb03ea6dba7
+NCT05427084,16,rule,,e503503e501162018f49a8963bf07cdfc5d876bd31e6bc1f4aedf6aa34f4cb4c
+NCT05427084,17,decline:out_of_catalog,"Use of p-glycoprotein inhibitor (e.g. cyclosporine, verapamil, or quinidine) or a strong CYP3A4 inhibitor (e.g. ritonavir, clarithromycin, or ketoconazole)",456e6ef96af959937ac8ee8db30b79e43b6d2d396e823f107036e41950f07913
+NCT05427084,18,low_confidence,,f724bc6fb1b99f5aa9d69d25a3dc65d439ad0e25a4e0426bcf158a5598b7e460
+NCT05427084,19,rule,,2f5cebff1d498b371d500342df33e64184e6e836ef1fb8705635cfe4f2d439bc
+NCT05427084,20,decline:administrative,unable to give informed consent,a4978e285d8ffb251e89d35e69a592e837d82fe1a59983f2327f73036736374c
+NCT05651919,1,not_a_criterion,,
+NCT05651919,2,not_a_criterion,,
+NCT05651919,3,decline:ambiguous,Inclusion criteria common to the 4 groups:,b0e3150ff0b229087269fb28b41ba3748a8c45b6ff788a2b59fa73c521222fb9
+NCT05651919,4,not_a_criterion,,
+NCT05651919,5,decline:administrative,Patient attending a scheduled cardiology or endocrinology follow-up visit,e2e8424b9a2b5b04f4c671a94d30b1178eabe2d08b2cf0b9a8a66fdb3a2f9187
+NCT05651919,6,decline:administrative,Patient fasting for blood sampling,6a5d970e4ddbd152c284baba0f6a5803f4bcf2eceb80d116a81bc80c8bb332dd
+NCT05651919,7,rule,,16ff7dd06be5cfec37abdedb12f116797eb896c81d0a53c40bf0a76eb6508e48
+NCT05651919,8,decline:administrative,Patient not opposing participation in this research,add2a8ecdbdf1367b25928b42c0f41786aca7343f6c42c09e3d344e34012e44e
+NCT05651919,9,decline:administrative,Patient agreeing to the storage of biological samples and to genetic analyses,7a6cb47c6c10b0fb0227558d1886f54e3f82639df47c9791bb7bd24e22fbe54d
+NCT05651919,10,not_a_criterion,,
+NCT05651919,11,decline:ambiguous,Group 1: No-T2D +MS / No-HF (control group),97af2926eb2cb2ad8f8e9f4066487304c217ce30228155cca7439e47fd411a05
+NCT05651919,12,not_a_criterion,,
+NCT05651919,13,decline:administrative,coming to a consultation or day hospital for another reason,165b54f960b6eba7bff22ff9b61bb91f88eb904bfc40537c75ec25175550a035
+NCT05651919,14,not_a_criterion,,
+NCT05651919,15,decline:ambiguous,Group 2: No-T2D +MS / HFpEF or HFmrEF,b2c54cbebd6c56bb2cf9e98bf9a4a03b77e81c05e581322bb0c1e82deb6de6b2
+NCT05651919,16,not_a_criterion,,
+NCT05651919,17,rule,,27d7c356707a34cad2ceac4e7e02da147f898fe4a892f38113aba854b275ab92
+NCT05651919,18,decline:ambiguous,HFpEF or HFmrEF. diagnosed,f1a9c2241834e3c7d52ca5ee1c3ae330f11a99ac83e36d4b4e19136678eea9f3
+NCT05651919,19,not_a_criterion,,
+NCT05651919,20,decline:ambiguous,Group 3: T2D+MS / no-HF,933baf8be6360579c3cf48f76cda4792b2f1e552805d85004f4e22464aac2447
+NCT05651919,21,not_a_criterion,,
+NCT05651919,22,low_confidence,,c96eacf82689ed8b9e52e29898a225bb319bb3b0af192b34b3d684184952000e
+NCT05651919,23,rule,,4ef1c605241ff4f393939cc3192cdc45e042e2024dd34cb8583ec54a42f6838d
+NCT05651919,24,not_a_criterion,,
+NCT05651919,25,decline:ambiguous,Group 4: T2D +MS / HFpEF or HFmrEF,7071c417cc4f4b744b3d86d9982b07cb35b53042711f9b9dcd226d249e067e18
+NCT05651919,26,not_a_criterion,,
+NCT05651919,27,rule,,23334845d993b3d9706dbb269e156195fed674d0ab0c287acfdf58dd94f5a20e
+NCT05651919,28,decline:ambiguous,HFpEF or HFmrEF. diagnosed,f1a9c2241834e3c7d52ca5ee1c3ae330f11a99ac83e36d4b4e19136678eea9f3
+NCT05651919,29,not_a_criterion,,
+NCT05651919,30,not_a_criterion,,
+NCT05651919,31,not_a_criterion,,
+NCT05651919,32,decline:ambiguous,Non-inclusion criteria common to the 4 groups:,86fdb10d9f101fd87f0af63dcd7716a906382a9d175131c7434897c6fd73f275
+NCT05651919,33,not_a_criterion,,
+NCT05651919,34,decline:out_of_catalog,"History of cardiovascular disease (valvular disease [greater than moderate severity], radiation-induced, post-cardiotoxic chemotherapy, amyloidosis, etc.) other than HFpEF or HFmrEF",51b2ce931c1e7a02e032c72896b102a0acd38065a1e851717feaac8f11049b03
+NCT05651919,35,decline:subjective,Acute or ongoing systemic inflammatory or infectious disease,08b163ea21e6fdd53b4d34223303c9f1a50daff55f63c4a09431f6540c1a9c81
+NCT05651919,36,rule,,e0b91df77d87276aa0a2d1c612c82c175223e6367ec78480546ddf3c42b57838
+NCT05651919,37,decline:out_of_catalog,Uncontrolled hypertension (>160/100 mmHg),5e74f5b707e127d44d69a33929472e69b9decb247360606468146a6216c50154
+NCT05651919,38,rule,,501aa49d1d79736486b5e8b0c591c9743918a414936495d7427e420d1eadb7e4
+NCT05651919,39,decline:out_of_catalog,Persons deprived of liberty by judicial or administrative decision,69e0c06e0d45f99d8df38ff59f79077f3da9fc393089fd64d0f3a5110e5bc547
+NCT05651919,40,decline:out_of_catalog,Persons undergoing psychiatric care,728dc638a621e5a0ea3a4e2413cfe831f9d3938f5bf6fa13d27c32ba27f60f0b
+NCT05651919,41,decline:administrative,Patient under legal protection (guardianship or curatorship),1843af7bf5405b83cc3fff9fff07bc890885f327e7e11dfe4f63658ba8d15555
+NCT05651919,42,decline:out_of_catalog,Subject participating in another interventional study with an ongoing exclusion period,50de270b2b601cdb7197eb97b9e3428d8dfb365754069f90fe44650d105304da
+NCT05651919,43,rule,,f7ff45371f9f3b15f0561f17067c61391a2fb2329ffc5058b2fb5a5d59a6b410
+NCT05651919,44,not_a_criterion,,
+NCT05651919,45,decline:ambiguous,Group 1: No-T2D +MS / No-HF (control group),97af2926eb2cb2ad8f8e9f4066487304c217ce30228155cca7439e47fd411a05
+NCT05651919,46,not_a_criterion,,
+NCT05651919,47,low_confidence,,7eed1375be9403c1d5302b358fece01e4d283af8e8447fc3933179c2354fe05d
+NCT05651919,48,rule,,46bfd6e2b00fe23b53e6a280f15fa4282de2b74ec4d71b980565d3fb388404b9
+NCT05651919,49,not_a_criterion,,
+NCT05651919,50,decline:ambiguous,Group 2: No-T2D +MS / HFpEF or HFmrEF,b2c54cbebd6c56bb2cf9e98bf9a4a03b77e81c05e581322bb0c1e82deb6de6b2
+NCT05651919,51,not_a_criterion,,
+NCT05651919,52,low_confidence,,7eed1375be9403c1d5302b358fece01e4d283af8e8447fc3933179c2354fe05d
+NCT05651919,53,rule,,284f7f77b86de3ba640c71b14194788b094fc64a58be41ec7f683e35c24ea2f2
+NCT05651919,54,not_a_criterion,,
+NCT05651919,55,decline:ambiguous,Group 3: T2D+MS / no-HF,933baf8be6360579c3cf48f76cda4792b2f1e552805d85004f4e22464aac2447
+NCT05651919,56,not_a_criterion,,
+NCT05651919,57,low_confidence,,fb10e769d31e8b899626205588086e0aa307cc6d1a59c117845db7b871b38cfa
+NCT05651919,58,rule,,531da5e857cbf9df8413f443d60215b15de9030a43b408e82cea50ab9925df18
+NCT05651919,59,not_a_criterion,,
+NCT05651919,60,decline:ambiguous,Group 4: T2D +MS / HFpEF or HFmrEF,7071c417cc4f4b744b3d86d9982b07cb35b53042711f9b9dcd226d249e067e18
+NCT05651919,61,not_a_criterion,,
+NCT05651919,62,decline:ambiguous,Absence of diabetes or presence of another type of diabetes than T2D,9e85e570cbe36f8815241398a97dc519e18e2ffca700c4a8d3490bc8dd15c92a
+NCT05651919,63,rule,,656b66a6022e3e69ed2ccb47d2b1de1075f59dd71a3dfe63d4a3e08d42bae3a5
+NCT06180837,1,not_a_criterion,,
+NCT06180837,2,not_a_criterion,,
+NCT06180837,3,rule,,02d96e9e0b8ea26d0684c26d90d42b7967bf0116365434d0ebac5ef3c106c578
+NCT06180837,4,rule,,9940ab9de6f14467ce9def4ebd4ad549f932f79c1ee5343a4895b778811e5b60
+NCT06180837,5,low_confidence,,d193db648a3560e214073a2be662aacb192959b04df26c3e4a59131797faca19
+NCT06180837,6,not_a_criterion,,
+NCT06180837,7,not_a_criterion,,
+NCT06180837,8,not_a_criterion,,
+NCT06180837,9,low_confidence,,b92cc91bd93a668349c58031799ed0b928fe593311912421c92108ba5186ef63
+NCT06180837,10,decline:subjective,Evidence of significant organ dysfunction or disease,8c5405f54e9871a2bcc81db2d57ddfcf9cb158a6b7350f99aef1d46d30cbc421
+NCT06180837,11,rule,,dd8c5814d5b52a1145779ab4b65a94807eee46f421f93c9c813066cc77cca06e
+NCT06180837,12,decline:out_of_catalog,prescription drugs or substances known to influence sleep or glucose metabolism,890fd2b2c807e389a6daa599bdf8bbd56764135547dddcb20bc60fb330ddcab2
+NCT06180837,13,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,00283e773eaaf148e58035b00a3d9e65f4ecdec427b04c5e296159996f6189f4
+NCT06180837,14,rule,,519cb732350e536cf253cdedbde4434f9b35320130979e503656c0cbd090685c
+NCT06180837,15,decline:ambiguous,Shift-work: current or history of within last year,f83ffb2cc44ff3f68c5e659fea005ba0a4424ac40a2eeb4ae9f89560ceecaf04
+NCT06180837,16,decline:out_of_catalog,Weight change: >10% of body weight over prior six months,3b2caddad8d0c157f5696d198c5d69f7d10ea7ca13ed76a802ef68e5db8efd79
+NCT06180837,17,decline:administrative,Current enrollment in weight loss or physical activity program like the Diabetes Prevention Program,48e7f7dd07c468d9592521406fe87c52672e957a23702d11816be29c434ba411
+NCT06180837,18,decline:out_of_catalog,Currently smoking,a96f123587c4f2f87f9942b0a37c48f89051dcd99fb1fa5a2e15c81ef098da28
+NCT06180837,19,decline:out_of_catalog,14 drinks per week or >3 drinks per day,384b3dbae7c72ec8a53cbc2a1608fd9968dd89151824caefacfba9852ae2915a
+NCT06329375,1,not_a_criterion,,
+NCT06329375,2,not_a_criterion,,
+NCT06329375,3,low_confidence,,1f09b7f1f5254278aece374ba4c04567115cf09b40b84e1433653fb6ac618086
+NCT06329375,4,decline:administrative,Admitted to Stanford Healthcare inpatient unit,1e3188e1b7717937c78f3e2241c644958ff4b488b99339efe09cbe665f1ddb44
+NCT06329375,5,decline:administrative,Residence in California at time of enrollment,462d6d0a44ec8eb814f800edef2fe279b100d68b6ee8da06559aed9e8130f928
+NCT06329375,6,decline:ambiguous,Positive Screening for Food Insecurity,c2d77ffe4f9e914edb5978ae931adc24444f9f06b54b0993ffb37a021f5e053e
+NCT06329375,7,decline:administrative,On a Healthcare Plan covered by Mom's Meals,ee5247a7705a61b7d88e743f2f19473d631dbfbe8d2112f0e761841993df31ca
+NCT06329375,8,not_a_criterion,,
+NCT06329375,9,not_a_criterion,,
+NCT06329375,10,not_a_criterion,,
+NCT06329375,11,decline:not_patient_criterion,Plans to be discharged to a skilled nursing facility.,c1c42ea28fa56250ff4380dd9e1b6ab31da1808ead2fc26d66e5608f28ad2c5f
+NCT06329375,12,decline:administrative,Patients who prefer a language for which a short-form consent is not available.,1f732e3fe7b7e44d669bef0da0e39c7c5a7980d61ef91c7b318ea39d10904b5f
+NCT06329375,13,decline:administrative,No Home Address,ccdf532ad4ac98a0ddc745eabac0f1bc4c60edc52aa40f8b72e9e301ef069469
+NCT06329375,14,rule,,a6b15a0e6ae1421f1cc853c3883d8cc01600aa3eb8b776292407847c0c961c60
+NCT06329375,15,decline:administrative,No access to refrigerator.,6bb2839e47a5a4d2beeb23e4eb2194a9d286b975e5ab6c40aa03c85a8b6abb68
+NCT06572345,1,not_a_criterion,,
+NCT06572345,2,not_a_criterion,,
+NCT06572345,3,decline:ambiguous,LED intervention,32ed543cf88b60e525a6f4365acd781c6df2a25b8f8cd0d8dba24233104b01e7
+NCT06572345,4,not_a_criterion,,
+NCT06572345,5,low_confidence,,7209b3739a3e22cd20231da3bd30f30a33c7c1c7a6379b0fc63b8afdc81a11d3
+NCT06572345,6,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,6581d8598a32b6658140ba8ec86b5c1c9e6c9878333b4a8ebbd408a3a7e7e3e8
+NCT06572345,7,rule,,6f8059aae403d7ccaceb65b62f82cdb79deca12f008b0537e9099c52e4e6b611
+NCT06572345,8,decline:out_of_catalog,BMI ≥981st centile (+2 SD) for age and sex (UK90 growth reference data).,667972764c5da8c647830d10129a5a4d9a0886e19ba759d6ff881c6bb75e70fd
+NCT06572345,9,decline:ambiguous,Informed consent:,916ac8b221a2a1cbe2f50ab53dea4e4ac9e24e5853e8aa8d251f50f6c977c850
+NCT06572345,10,not_a_criterion,,
+NCT06572345,11,decline:administrative,Received from the young person (age 16-17) OR,23068c2ed49717660e4985b837ab8f4077fdee44fb1e91ffcd86d30d355b3793
+NCT06572345,12,decline:administrative,"Received from young person's parent/carer, with patient assent",9cc298aea4019c22f147766b721b3f1c3a64f6f0a802963978c5e76618fd6b20
+NCT06572345,13,decline:administrative,"Willing to engage in and commit to low energy diet, FR and weight management phases including follow-up and attending study visits",7064d0184861cc7768105e4b39123d46126c3940fc792ea203172d0de5096321
+NCT06572345,14,not_a_criterion,,
+NCT06572345,15,decline:ambiguous,LED Intervention Interviews,f7c710d07435f5fc4d3b50b0bd9c0431594d74a660b9dfbe4ab3b5a3fafd7557
+NCT06572345,16,not_a_criterion,,
+NCT06572345,17,decline:not_patient_criterion,"The same interview inclusion criteria for LED intervention, with the following additional requirements:",9732ddd1650215ddc6d6138dedf5ae6f4a1414077b56d5bc6c55c3af5c2eddb6
+NCT06572345,18,not_a_criterion,,
+NCT06572345,19,decline:ambiguous,Patients:,2083015cf861aac70e5de1879d5a16d9c7137f659e0dcbc7cbc625bd5261f453
+NCT06572345,20,not_a_criterion,,
+NCT06572345,21,decline:ambiguous,Informed consent:,916ac8b221a2a1cbe2f50ab53dea4e4ac9e24e5853e8aa8d251f50f6c977c850
+NCT06572345,22,not_a_criterion,,
+NCT06572345,23,decline:administrative,Received from the young person (age 16-17) OR,23068c2ed49717660e4985b837ab8f4077fdee44fb1e91ffcd86d30d355b3793
+NCT06572345,24,decline:administrative,"Received from young person's parent/carer, with patient assent",9cc298aea4019c22f147766b721b3f1c3a64f6f0a802963978c5e76618fd6b20
+NCT06572345,25,decline:administrative,Willing to take part in a qualitative interview alongside a parent/carer.,4f1a2f755a6744e1527f76c01ae2df2c9af6ed34930dccbeaed228da8f0fd398
+NCT06572345,26,not_a_criterion,,
+NCT06572345,27,decline:not_patient_criterion,Relative/Carer:,9bddb2c11c5099054cea52416c9bb7ca3518f7f92656febe7f483d1b4b9fa7d0
+NCT06572345,28,not_a_criterion,,
+NCT06572345,29,decline:not_patient_criterion,A relative/carer for a young person,e3dcfc9c29dcae91921b854705b23d5d56e84531d2504171db410967cad7330a
+NCT06572345,30,decline:not_patient_criterion,Informed consent from the relative/carer to participate in the interview.,bab7930093dda3af9de1239ec2ca6f70fd5963fc3532ef9416ca8642f82555ec
+NCT06572345,31,decline:administrative,Willing to take part in a qualitative interview alongside the young person.,54312af1713f1b688c8ed84085b5537363993d48e9811fb431dd1801b2eab1b9
+NCT06572345,32,not_a_criterion,,
+NCT06572345,33,decline:administrative,Non-LED Qualitative Interview only participants,05ce24cab7ff3c750af54d78f7c3838d6d500b5c9bb5823d80a477856e323d91
+NCT06572345,34,not_a_criterion,,
+NCT06572345,35,low_confidence,,7209b3739a3e22cd20231da3bd30f30a33c7c1c7a6379b0fc63b8afdc81a11d3
+NCT06572345,36,low_confidence,,cf01cb3a2d94f2dc9f6017ba624b61231ca911f6dc60149bbc2fbd1c437cba49
+NCT06572345,37,rule,,6f8059aae403d7ccaceb65b62f82cdb79deca12f008b0537e9099c52e4e6b611
+NCT06572345,38,decline:out_of_catalog,BMI ≥91st centile (+2 SD) for age and sex (UK90 growth reference data).,00dfc5f7892ce99047f11ef5dd5ae7a55cf57e2f319638fac342cb591df2a744
+NCT06572345,39,decline:ambiguous,Informed consent:,916ac8b221a2a1cbe2f50ab53dea4e4ac9e24e5853e8aa8d251f50f6c977c850
+NCT06572345,40,not_a_criterion,,
+NCT06572345,41,decline:administrative,Received from the young person (age 16-17) OR,23068c2ed49717660e4985b837ab8f4077fdee44fb1e91ffcd86d30d355b3793
+NCT06572345,42,decline:administrative,"Received from young person's parent/carer, with patient assent",9cc298aea4019c22f147766b721b3f1c3a64f6f0a802963978c5e76618fd6b20
+NCT06572345,43,decline:administrative,Willing to take part in a qualitative interview alongside a parent/carer only.,b7cca58e9f2cc9fab079402c5409de013eb2b8c7d7aa3e66f029b2e45b59880c
+NCT06572345,44,not_a_criterion,,
+NCT06572345,45,decline:ambiguous,HCPs,779b8799755e02edd48c29de5e2f20ab98b9deda62519a0b3fb3de607f51eaf4
+NCT06572345,46,not_a_criterion,,
+NCT06572345,47,decline:not_patient_criterion,Registered HCP.,af9735407538fdfcf3325c02a7c5c4fc24bba49727159ac2ee5de8f0f29b5d18
+NCT06572345,48,decline:not_patient_criterion,Experience of delivering this trial to the adolescents,41aa5e1fefa3c4f218963e3ba58e31e00841b10882772bc9112225592e372d83
+NCT06572345,49,decline:administrative,Willing to take part in a qualitative interview,99b6fdd0e3e8fb4551690ce0a019b0ab5734659f0ef73e13c782b5470eb0118c
+NCT06572345,50,not_a_criterion,,
+NCT06572345,51,not_a_criterion,,
+NCT06572345,52,not_a_criterion,,
+NCT06572345,53,decline:ambiguous,LED intervention,32ed543cf88b60e525a6f4365acd781c6df2a25b8f8cd0d8dba24233104b01e7
+NCT06572345,54,not_a_criterion,,
+NCT06572345,55,rule,,d4d290f9e201fa0fe5dde75e21d84d94bd05956bb7b62cae88487957e0523602
+NCT06572345,56,decline:subjective,as per local centre guidelines,ba949e68f473c2aeb0bbb5bd671ec3cfba25cad913478d4e6f40e30ae85d7520
+NCT06572345,57,decline:out_of_catalog,"Confirmed mono-genetic cause of obesity (e.g. SIM1 mutation) or diabetes-associated syndrome such as Prader-Willi syndrome, Bardet-Biedl or Wolfram's syndrome",aa3a6bece7f3b71649a1fff88fcc7e3031dc3da216f0ab921965ba6468173fd4
+NCT06572345,58,decline:ambiguous,Secondary diabetes (post bone marrow transplant/chemotherapy).,6945df2cde8740a998493b07a114841a97832f14badda6d700360aa7b866947b
+NCT06572345,59,decline:subjective,Significant psychiatric co-morbidity.,24f883c8a456ecad4625a608f121b1edb43ea38d254e08912ab40f69c76d8bec
+NCT06572345,60,rule,,1bfae78f6b8a2dd5f4c1a77c56d9516e416037eb74de0294aca3468904c1f9ac
+NCT06572345,61,decline:subjective,"in the opinion of the study investigator, would make it inappropriate to undertake a period of LED",9da39ddb7184da448d5d02eabbf8bfee947c1802c2ec7f8b4f72cff47ebf229f
+NCT06572345,62,decline:out_of_catalog,Participation in another interventional trial within 6 months,143405e62808dbdd1a3989fded5be3cf3a905bfb0677d9c0938d9f87e93da335
+NCT06572345,63,decline:administrative,Informed consent and/or assent not received.,a0da3702a14a6326c0143c9a023141d110692dcd53c1850076ba0cd28ed830af
+NCT06572345,64,rule,,a60cc7f18620118df2c57e421ff4f5ab4ef90d7b65f45938cf09cb982acdea1d
+NCT06572345,65,decline:out_of_catalog,"Dietary avoidance (including, but not limited to, due to allergies, intolerances, religious reasons and lifestyle choices) to any ingredients in the meal replacement products, including lactose.",e50513efcea99b1a514ba2837dbf00f4387f802793bd2ff5e91ee82b73656cfd
+NCT06572345,66,decline:out_of_catalog,Previous scoliosis repair.,b679f93816365f154a8c78dec64b6c9452a3ef460a57cf60972ad2e21ea505be
+NCT06572345,67,not_a_criterion,,
+NCT06572345,68,decline:administrative,Non-LED Qualitative Interview only participants,05ce24cab7ff3c750af54d78f7c3838d6d500b5c9bb5823d80a477856e323d91
+NCT06572345,69,not_a_criterion,,
+NCT06572345,70,rule,,794c8f34a96e9e3fb78b9c28225745d555151d4477fa6fe29465160f2fe02990
+NCT06572345,71,decline:subjective,as per local centre guidelines,ba949e68f473c2aeb0bbb5bd671ec3cfba25cad913478d4e6f40e30ae85d7520
+NCT06572345,72,decline:out_of_catalog,"Confirmed mono-genetic cause of obesity (e.g. SIM1 mutation) or diabetes-associated syndrome such as Prader-Willi syndrome, Bardet-Biedl or Wolfram's syndrome",aa3a6bece7f3b71649a1fff88fcc7e3031dc3da216f0ab921965ba6468173fd4
+NCT06572345,73,decline:ambiguous,Secondary diabetes (post bone marrow transplant/chemotherapy).,6945df2cde8740a998493b07a114841a97832f14badda6d700360aa7b866947b
+NCT06572345,74,decline:subjective,Significant psychiatric co-morbidity.,24f883c8a456ecad4625a608f121b1edb43ea38d254e08912ab40f69c76d8bec
+NCT06572345,75,rule,,1bfae78f6b8a2dd5f4c1a77c56d9516e416037eb74de0294aca3468904c1f9ac
+NCT06572345,76,decline:subjective,in the opinion of the study investigator,ed661081bf0a644635e8e901aea72cb2726059e78d46190b11ff94b38610dd56
+NCT06572345,77,decline:out_of_catalog,Participation in another interventional trial within 6 months,143405e62808dbdd1a3989fded5be3cf3a905bfb0677d9c0938d9f87e93da335
+NCT06572345,78,decline:administrative,Informed consent and/or assent not received.,a0da3702a14a6326c0143c9a023141d110692dcd53c1850076ba0cd28ed830af
+NCT06572345,79,rule,,a60cc7f18620118df2c57e421ff4f5ab4ef90d7b65f45938cf09cb982acdea1d
+NCT06572345,80,decline:out_of_catalog,"Dietary avoidance (including, but not limited to, due to allergies, intolerances, religious reasons and lifestyle choices) to any ingredients in the meal replacement products, including lactose.",e50513efcea99b1a514ba2837dbf00f4387f802793bd2ff5e91ee82b73656cfd
+NCT06572345,81,decline:out_of_catalog,Previous scoliosis repair.,b679f93816365f154a8c78dec64b6c9452a3ef460a57cf60972ad2e21ea505be
+NCT06572345,82,not_a_criterion,,
+NCT06572345,83,decline:ambiguous,HCPs,779b8799755e02edd48c29de5e2f20ab98b9deda62519a0b3fb3de607f51eaf4
+NCT06572345,84,not_a_criterion,,
+NCT06572345,85,decline:ambiguous,None.,899e3b4202844eb0dae1f81a50db0fc5df586a429fe9838cb64166dcbcbfdd43
+NCT06694155,1,not_a_criterion,,
+NCT06694155,2,not_a_criterion,,
+NCT06694155,3,rule,,b86fb5e5a78ec14759fc4fdeddf3168b3ef8283e54d21bfbf549bb5c35b87d92
+NCT06694155,4,rule,,05eaa07949c69dc98a3e4a358b02990c58a3f3674762db919b4e156e7214d221
+NCT06694155,5,decline:administrative,Capable of providing informed consent.,06ab7f2ab8b17c02452e332f14f9a9f867883199318784838a0c880156e3addf
+NCT06694155,6,decline:ambiguous,COVID-19 negative and/or asymptomatic.,08fd9e36cc3d0da5fd50f200b4f945c9b6a873041a546e7103a86b1da8799bd4
+NCT06694155,7,decline:subjective,Willing to abstain from drinking alcohol or consuming marijuana and CBD products during the 7-day study meal period on two occasions.,430213759418f4f50cd6d94372c03f37b2bde9fdf358441d19e33317094b9e28
+NCT06694155,8,low_confidence,,7649365b7a439a68ecfa59674aaa721b364d87ec07a6bce6893d2997bb9bbefd
+NCT06694155,9,not_a_criterion,,
+NCT06694155,10,not_a_criterion,,
+NCT06694155,11,not_a_criterion,,
+NCT06694155,12,decline:out_of_catalog,does not/will not eat dairy protein sources,3f41b812580a083fd7adf7124ee9da9bf266a59d5989145a7698c1264e371e0c
+NCT06694155,13,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,6f5ebf11a4702b1c5c11988bb85d2a171f040dc4fbc7e8b270f74b30e0336afa
+NCT06694155,14,decline:administrative,Unwilling to keep a detailed 7 day food journal on two occasions,60501b11a8dd34c4614e3d1ea052329746c4db00746b36a5cb5c6e47e14c8e7a
+NCT06694155,15,decline:administrative,Unwilling to wear a CGM for 7 days on two occasions and share the data with the research team,37087b92a019fa9b3ab7ea21546b1556341df79394f925a54fdb48064dde1a42
+NCT06694155,16,decline:ambiguous,Lactose intolerance.,9fd7facebd08ba5582d3d17568e08374fa051b0989f022337c12bc81d779aba3
+NCT06694155,17,rule,,21af23463526b3d9844c8d7f030fd1a1917a3b45d899220b791888974616e682
+NCT06694155,18,low_confidence,,06eaa114b3c3927df3f68610ee61ca6bdcaf57a4cf63b6469f9f3840a68a22fc
+NCT06694155,19,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,395076d6f0959ad17552f131dbe541ec951131bd354c9ef3ba362b71f1861826
+NCT06694155,20,rule,,9a21e1e5355315c844e5160f65ae0f26a9c4bcbe259ca192c0b80a1638fef681
+NCT06694155,21,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,92e6c2e7721daffd6cad4dd8b0f1fcfdcd97c12b6e86e6fddb45358ff340c516
+NCT06694155,22,schema_refused:malformed,rules.0: window is required for field 'medication_within',13a3c30ae158fd712f2f5bbba56c197b9059345c20b605cebc2be9527f9077d0
+NCT06694155,23,schema_refused:malformed,rules.0: window is required for field 'medication_within',7708c9d3f503da85a9fd5f30fa502847b7f24ff8a399f216c6d029bdc4c78fc8
+NCT06694155,24,decline:subjective,Unwilling to avoid using protein or amino-acid supplements during participation,3eca40c7291c7ab2fe8495ba3155486be85368bc875312aca6578d856ab46f21
+NCT06694155,25,decline:out_of_catalog,Unwilling to fast overnight.,53bd6f268d8f11c9631de456cbc68bb1527a207c4695dfe7ae680d970fbff527
+NCT06694155,26,decline:subjective,Any medical condition or medication that the PI or clinical study staff finds contradictory to this study.,d65df2ec572be8db3c0752599c0d0ed78a23eadb731f0e62f00034dc6b9eaa60
+NCT06805786,1,not_a_criterion,,
+NCT06805786,2,not_a_criterion,,
+NCT06805786,3,rule,,e14fc96df2e4bd66c52866ca1396a2d99b110d7fdfbfcaf0b2ecf40b1162acd9
+NCT06805786,4,low_confidence,,d5820e4e1f379d460c5b907028bc91f58b66228d3ea5a6dfa209ec02e793c3e6
+NCT06805786,5,low_confidence,,fe245f87de024baa60144bcd102c8040a515dcbb94434a1bea446c3930173fca
+NCT06805786,6,decline:out_of_catalog,Continued FreeStyle Libre® 2 isCGM device,daa06780ae0d4b63a0407187f9d564fef791c719b2c1ec09b4e688303c998c04
+NCT06805786,7,decline:administrative,Would like to switch from a FreeStyle Libre® 2 isCGM device to a Dexcom® G7 rtCGM device (rtCGM switch cohort) as of the study start date,5971644beec3bcbd63171a6a1b9853f33d268dda9f70bc532bb468a9ca891e28
+NCT06805786,8,rule,,f09a2b6b0847d9a5e1fbb0ae02936750907898d0ad476bb683e2db8b5a2c0311
+NCT06805786,9,decline:ambiguous,Known rtCGM/isCGM start date (month and year),906f8f29db81eb5aba5d1678058ab74c2a96716213e53fe5cace1a9408124665
+NCT06805786,10,decline:out_of_catalog,Exclusive use of isCGM for ≥ 3 months,5b582926523c5725154a2cca5ac5009cae9a178ccbf08839c38ccc0879a48787
+NCT06805786,11,decline:out_of_catalog,Data on LibreView platforms have percent sensor capture ≥ 70% for 14 days of available data,5b5f23026afd8ebc65410f2be543e61a28a80f64335d72cae61398dd0c6c2c33
+NCT06805786,12,decline:out_of_catalog,≥ 1 value for TIR (%) up to 6 months (± 6 weeks) prior to index date,bf94a60f1824d7fdcd01a00e21991538c26b53bd966979ee8e3b9443d3b46b8e
+NCT06805786,13,low_confidence,,10780fb1b201a2f15338024d3c06ae131619b9d70d068ad43ea28f1a912b1c64
+NCT06805786,14,decline:administrative,Data consent,424b71d976a6b20bec85aa47f223b198461af6f75617ffec5cf5032588218748
+NCT06805786,15,not_a_criterion,,
+NCT06805786,16,not_a_criterion,,
+NCT06805786,17,not_a_criterion,,
+NCT06805786,18,low_confidence,,03b7b442a720e9ed368341bf276ddef6ce9958a36d4ad5f36d789ade2688f54c
+NCT06805786,19,low_confidence,,0c3b91f0884bdf1cd6fe5c0169ae6a669a9b9adaea309e2c9d5f242ebeef9dd1
+NCT06805786,20,decline:out_of_catalog,Recent or expectant titration of insulin dose ≥ 20% within 30 days of index date,422e675974bc5d01e6c8f685d18adea54573b594543237b62dccc291c42d54d9
+NCT06805786,21,rule,,3632a3ced97b48918ad893c1687dbfb571bbe2762f4a09b7a6c307e64a30b24b
+NCT06805786,22,decline:out_of_catalog,Used the isCGM or rtCGM for < 3 months,18849820c3971d89826cb596463ebcee0bcb5887fa7315b2d70681c0578235f2
+NCT06805786,23,decline:out_of_catalog,Using continuous subcutaneous insulin infusion,ee2dd3a60609a5b0b98432086fa913a71cb83a4f56aac23cfa7f45a20100e0bb
+NCT06907862,1,not_a_criterion,,
+NCT06907862,2,not_a_criterion,,
+NCT06907862,3,decline:out_of_catalog,BMI and waist circumference using sex and ethnic-specific thresholds for obesity and significant abdominal adiposity,d033b724fa319771a89d17fac40db47ed8257f10f49cf7b53f4de71226f57ede
+NCT06907862,4,rule,,144e7d167ecd2c4a51448c5b49a4f13695d5e0555a1125fa87f250910147c149
+NCT06907862,5,low_confidence,,763b0d6e7af64fd877c8d7fc1a4968a12d61d6c16d4c3a52aacf596db8fba978
+NCT06907862,6,decline:ambiguous,"on stable antihypertensive, antihyperglycemic, antihyperlipidemic, or anti-obesity medications (≥3-months)",1ce0ccdf679673107bbc761e278956f5faa3b824102e1da7d7db66e02d5a7800
+NCT06907862,7,decline:out_of_catalog,not planning new weight loss for the duration of the trial,4feb0bac8cb95ef8cb786db812b57799b64f1dad866546bfc997fd45f8545ea4
+NCT06907862,8,low_confidence,,f54b90ad948604ed629589e5e46dd63874026e8bcfc5d101d3eb72a989c1d4ad
+NCT06907862,9,not_a_criterion,,
+NCT06907862,10,not_a_criterion,,
+NCT06907862,11,not_a_criterion,,
+NCT06907862,12,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,ad479760c637696ce73e2cffc4d7f20e1354a09dc97634296664cf3e3afb762e
+NCT06907862,13,rule,,493cde597ab60521dabca64e3c77e0957dd7d5f1030f5176a4a6f4fa7d64169c
+NCT06907862,14,decline:out_of_catalog,recent weight loss or weight gain (≥5% over <6 months),74ac104e9e8edf9b777f37e6ac54df4fcaea8d096085bea2f4dee6217f52416a
+NCT06907862,15,schema_refused:malformed,rules.0: window is required for field 'medication_within',1171584175ab5e897d1d09006607dc43ad340ee9d3ff80f07910973c02edc2cc
+NCT06907862,16,decline:ambiguous,eating disorders; substance abuse disorders,5abe7a6b198b15c7c87d8dc77f095a6686949ed0754d8a5264150d73ae56c25c
+NCT06907862,17,decline:subjective,serious depression or psychiatric disorders,61533f26aba9f0d1e54bc3aa8c4c42cb6ad287d3c484d24d6881829e2b48c2d6
+NCT06907862,18,decline:out_of_catalog,bariatric or recent surgery (<6 months),2ca16ccedb7bef87a0e1ce14726614e68c8e0501885345cbc15493c6520f09bd
+NCT06907862,19,low_confidence,,e992e7af2fc875df0351cf3217008364b84970aba8350765a8a223f6e3eedbd6
+NCT06907862,20,decline:ambiguous,angina pectoris,d3ae6432950fd3fc3f9de5371d5147e8379ab4a3f3a3c61f55454592327244ff
+NCT06907862,21,decline:subjective,cardiac condition that compromises normal function,17be617d96605ec5402a4c92545aec08693f952f61d6b627e74a43fbf3c8cac0
+NCT06907862,22,decline:out_of_catalog,herb or supplement use that may affect primary outcome,e03262af3822739273576bdf2bd16eb52730b164fee142a8b2d51019faa7cbf4
+NCT06907862,23,decline:out_of_catalog,alcohol use >3 drinks/day,868d878e1ff9039697d4a73e78590cce79a3f408f024cf4e4471000d73e9a4aa
+NCT06907862,24,decline:out_of_catalog,allergies/intolerances to soy,1c38aa23051d757c3b9ea23409f2032319a17f061e78c205b2390fa16f82facf
+NCT06907862,25,decline:ambiguous,"chronic or prescribed use of certain medications including prescription high dose NSAIDs, antacids, warfarin, medications affecting NO synthesis (i.e. sildenafil, organic nitrates, etc.)",32d99d4ad0fe163b8f1a94980374b989805a23bad8eebd92431313aa7938b952
+NCT06907862,26,decline:out_of_catalog,"acute or chronic infection (e.g. active HIV, TB, COVID-19, chronic inflammatory infections)",eaa81eeb3e087dc49ffc2c75e7e353598724a8018244db29982a49469c453a8a
+NCT06907862,27,decline:ambiguous,chronic inflammatory condition (such as rheumatoid arthritis),16c920e9f2f5a5a0fb830ba389922ed10f4287684699643bf7029f1832acbf05
+NCT06907862,28,low_confidence,,6804d75ba0c5b75ebff95c48000e28a759a9070f1642f16a35a5c51598694110
+NCT07053293,1,no_section_heading,,
+NCT07053293,2,not_a_criterion,,
+NCT07053293,3,not_a_criterion,,
+NCT07053293,4,not_a_criterion,,
+NCT07053293,5,rule,,1056e7259123bd5534322221a9152271a16399380671808db7866c008d43896e
+NCT07053293,6,rule,,f8ebebd41ad90f2db877ead589e9e4cbb3317b53f378f981d0f8dc153e26a6b2
+NCT07053293,7,rule,,64a58d7f9f8e2fae719a2e52928928570918d134c27de30a548dd7dd00873db3
+NCT07053293,8,rule,,d4a4e463e84257d1d335806ac55d7566839b9f35f5196c30b3740ce5a2b3e7d7
+NCT07053293,9,low_confidence,,5cc0912de323eadb8f598850a77530420e2761398445ffd0da2fb14c29182c77
+NCT07053293,10,decline:subjective,Participants must be in general good health based on medical history,d256c902b7b12be309fdde9e2df390d38a8b4d8c3efee30166e516237ea5a231
+NCT07053293,11,decline:out_of_catalog,Stable body weight (±1.5 kg) over the last 3 months,4a32e532c4b791c97fd8e560a4c0334627a94a06a5a93e91b215bc18ddaf10ce
+NCT07053293,12,decline:ambiguous,"Patients treated with diet, Sulfonylureas, Metformin, or Sulfonylureas/Metformin (Sulfo/MET)",2484bece01773a765a34954119e040100b2603cb5f237862f787fe24a3aea00d
+NCT07053293,13,low_confidence,,253bc69c59bb9294878bc8a17526f153dea68adc8ebb9cef2dfb2352c3f68e01
+NCT07053293,14,schema_refused:malformed,rules.0: window is required for field 'medication_within',42c1b495a072d22cf58e8f608ff8e37e6f27db4b0309173c3fb53d70a0a6cc8a
+NCT07053293,15,rule,,f5cbfea8721c33199a276627459cf29736d50c9f4d2ded0ea9c02b0f18f34460
+NCT07053293,16,not_a_criterion,,
+NCT07053293,17,not_a_criterion,,
+NCT07053293,18,not_a_criterion,,
+NCT07053293,19,decline:not_patient_criterion,An individual who meets any of the following criteria will be excluded from participation in this study:,d5063742bf5a8db341c8f844a7275b209e148eeb952fcde89344f61411820e13
+NCT07053293,20,not_a_criterion,,
+NCT07053293,21,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,3fe9419278e61f0c9f36a2e306915b66f10067bff7cd11cf387e90e5766a39e8
+NCT07053293,22,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,1b04f1d5e701f2e57df6ab5421e3074eedb62d2864c3f853043fb833bc440961
+NCT07053293,23,schema_refused:bad_unit,rules.1: unit None is not allowed for field 'lab_range',c8f9f24e227229f2b1a0de7899ffa112ce6331c5237216045f10c6def954879d
+NCT07053293,24,decline:ambiguous,Women of childbearing potential are excluded unless they are taking/using appropriate contractive medications/devices,bc91ad551e0d6ddf4c10c6cd1a9c55971640b9e28d56567f9bf3da1993dc2a64
+NCT07053293,25,not_a_criterion,,
+NCT07053293,26,decline:not_patient_criterion,"If their HbA1c rises to greater than 10%, treatment will be initiated with either metformin, a DPP-4 inhibitor, or a sulfonylurea.",53fea465453a1be6e6af626f4362d75c04b21f1eea777f0721799a049f01a575
+NCT07053293,27,not_a_criterion,,
+NCT07053293,28,decline:not_patient_criterion,No compensation will be provided during this phase.,708a08f59eeafa351da1fd44235be33da7ad7b374706a45e6540bf4619cc7d83
+NCT07053293,29,not_a_criterion,,
+NCT07053293,30,decline:administrative,"participants will return for a screening visit. If they meet all eligibility criteria, they will be enrolled in the study and payment done by protocol.",6cd0eb0ea7eac6a4bdbbba7783aed3fd26ab277a91c2116e796480642b31e114
+NCT07083336,1,not_a_criterion,,
+NCT07083336,2,not_a_criterion,,
+NCT07083336,3,rule,,e14ecdf0b1489476c24b84312ad8397311a52e66f64ec2c636394e8003d8c91d
+NCT07083336,4,rule,,f97b3f950b43cb84aca995d69b5c94b33593bca8ed6dd64249f43ea15d119b13
+NCT07083336,5,rule,,a5b6704706f0cbb32ccb9f3d779e671bdfff053325431ae29c168db4ba8bed67
+NCT07083336,6,decline:out_of_catalog,Weight stable for at least 3 months prior to the study (gain or loss <4kg),83d657924c2ac2da9edde53b6441d085ec87fcc4138eaddc511bd3b17e2ef77c
+NCT07083336,7,decline:ambiguous,Stable treatment for at least 3 months with 1-3 oral,d375e35841db0e84148d3524e8c48d7356f0d1f93260f0b2a42a6df2906b8159
+NCT07083336,8,decline:ambiguous,"antidiabetic medications (with or without insulin therapy), or not yet receiving antidiabetic medication prior to the beginning of the study.",843fa972a05fb7a350df00c400467d0819b6c0a0fbb82092e5b5fd97eab387ef
+NCT07083336,9,decline:administrative,Able to give written informed consent.,357a19471b7d8b1ee4d5abb3b158dd36d39b7249fcb85ee910f55f8ff696ddd3
+NCT07083336,10,not_a_criterion,,
+NCT07083336,11,not_a_criterion,,
+NCT07083336,12,not_a_criterion,,
+NCT07083336,13,decline:not_patient_criterion,Participants meeting any of the following criteria will not be allowed to participate in the trial:,a9679a7dfbfab9f566d8bccbdb03c0bd6516e3d7080ffdb5bdd1c4ca1d9c9976
+NCT07083336,14,decline:ambiguous,Use of any of the following medications or treatments:,4fe3807438c29edb85888a2e70a8ac68bba22938077883f89e45c5882df64cb1
+NCT07083336,15,decline:out_of_catalog,"Use of other medications that may affect glucose metabolism within the past 2 months, including systemic glucocorticoids (excluding inhaled or topical use), growth hormones, etc.",07aa3d0b598b66f160b0238be3eb5f19bf1fd274c216f1343ef4473dc926d6cb
+NCT07083336,16,decline:out_of_catalog,medications that have not reached a stable dosage before screening,4691d5d727db72b911fbcfbe5a19ee555fd2fb8af8add317dc3c31faad2f8235
+NCT07083336,17,decline:ambiguous,Presence of any of the following medical histories or conditions:,8efe26749157f4d04f0bc2c5b396033e994325cf4bbe0898a1b36f734f002742
+NCT07083336,18,low_confidence,,0365484bd254d934f57f51e8366ea4301f2966bd6ff3dcc06df6d620f8a62f91
+NCT07083336,19,decline:out_of_catalog,NYHA Class III or IV,527f2729985f4299107f4c150a6e94c61142accc35506f54077071ea6a652451
+NCT07083336,20,decline:out_of_catalog,"Unstable angina, myocardial infarction, coronary artery bypass grafting, or coronary stenting",adf8d207a647f389d5f18724e33b87de96c84017b1a60e9eeb33c1add3b56b1d
+NCT07083336,21,decline:subjective,as assessed by the investigator as unsuitable for trial participation,4662548a5593dc46ec9493100033a18118e9c5f51b7b07815f169f9d6ad02a12
+NCT07083336,22,decline:subjective,as assessed by the investigator as unsuitable for trial participation,0f306ce11b172588470c6f98cab4bb0e94eea683f9e6e860772ca531a60b444c
+NCT07083336,23,low_confidence,,bb50f120a7d22025d31ea3fb90f769783a23bfbd1d29faa6dde91c2a1bb75f37
+NCT07083336,24,schema_refused:bad_unit,rules.0: unit None is not allowed for field 'procedure_within',529ab7344211d9ab023473910ab5d038a34cfda93ab079861f0e3ca81c079e4f
+NCT07083336,25,decline:out_of_catalog,"Urinary system conditions such as nephrotic syndrome, uremia, polycystic kidney disease, kidney transplantation, unilateral nephrectomy/congenital solitary kidney, renal atrophy, renal tumor",1dff461876fc471f6e69ac53f53f7972b22c5939bc12fdbbde3db963a608d26b
+NCT07083336,26,decline:out_of_catalog,"Digestive system conditions such as ascites, liver cirrhosis, liver fluke infection, severe hepatitis, gastric varices",07f234c1dfbc68778919e1e9b2c3a4877ccbd3d88bdb76d3b59f03cb7dc0faec
+NCT07083336,27,decline:ambiguous,"Nervous system conditions such as cerebellar atrophy, demyelinating diseases, cerebral palsy, Parkinson's disease, mania, schizophrenia;",d57edb5a449a27650cc27a75cac78a6a343665bc1457509c131c9bfb2c596a72
+NCT07083336,28,decline:ambiguous,"Respiratory system conditions such as pulmonary embolism, cor pulmonale;",a16b43f3b25976f952f9c1ab1077f89b9b1324ec0e555c6f4467979fdbe20d1b
+NCT07083336,29,decline:ambiguous,"Musculoskeletal system conditions such as arterial rupture, myeloma;",db2cca977bc122fa566978f41a8888d5af3dc18175c4fa3dba5fa7d30bb87f7f
+NCT07083336,30,decline:ambiguous,"Immune system conditions such as Behçet's disease, lupus erythematosus;",923b0bf302faa2cdfd80ef8827f3a5c07230ef6a17e1a14fa3d68e7c71514b8f
+NCT07083336,31,decline:ambiguous,"Conditions such as chondrosarcoma, liposarcoma, brucellosis, leukemia;",8a9b22af6218dadf4bd4993c75fa865e0850a579f4a874c50a28fd8bcbdf0f0b
+NCT07083336,32,decline:out_of_catalog,currently under evaluation for potential malignancy,25cf019a028dbf962d1cded8b3528d3a8994eb296ce9338e9d2760fa68a4b3a4
+NCT07083336,33,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,8014bd6aa863ea0b91423392bd6202897174cf1dfb7362cb9b00d90d0b397c03
+NCT07083336,34,low_confidence,,c834250559d700f2ad09594b464bbd26930e4c05f31165e538f9f8e7b4dba1a8
+NCT07083336,35,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,9053c87549645ee71fb70a41897a03a5b6d09dc2c84eef5445ddd673d807fa49
+NCT07083336,36,low_confidence,,61f0345a5554a036a3849b5cab5c907d94dc9458ced9cda0dd4abc00add61680
+NCT07083336,37,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,11b073d5a99dfac7a2f2099c37ca615f9340789123d8b8ce3540ea0254e6ce89
+NCT07083336,38,low_confidence,,166fd2ceb244fb5f410858302b8b34f6ef188c1b2a93b544815d86a214d570cd
+NCT07083336,39,rule,,fca2a8df33393408114364faaf899c6a1c3f446526474d1d2b1452b62e9b8e3d
+NCT07083336,40,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,276d447ea7c57389bbaab4593fbb8fa691a19c41c86ae3f6dc5690dc199eed57
+NCT07083336,41,low_confidence,,055a876f6402cee42be6ee4456a93f8305e19e91fd082b00139bb0ffb63e2213
+NCT07083336,42,decline:subjective,Suspected or confirmed history of alcohol or drug abuse,e416fb630d752cbec73559b577fe13f8c6df1dbdf876b179270c2a1ee8790814
+NCT07083336,43,decline:out_of_catalog,Blood donation or blood loss ≥400 mL within the past 3 months,4df3979cccd43a74469b592a464c98a0085372902317e1554d1c66d17de3d97b
+NCT07083336,44,decline:subjective,"Presence of severe psychiatric disorders or language barriers, unwillingness or inability to fully understand and cooperate",072e35e88a79652c92c1dd5931ebeeefabbb8afe2455c3620fce657b7afbe7be
+NCT07083336,45,rule,,835c6e12cb28cc5cbc242be63c4944498be8323d412367ef2069b672f1522924
+NCT07083336,46,decline:subjective,Any other conditions deemed unsuitable for trial participation by the investigator.,369551d36568dc1fc750a725cd1c80efa7acf45fc9b2cebb1d6a061f11fdf5bd
+NCT07146347,1,not_a_criterion,,
+NCT07146347,2,not_a_criterion,,
+NCT07146347,3,decline:ambiguous,"Signed and dated informed consent obtained before any trial-related activities. Trial-related activities are any procedures that would not have been done during normal management of the participant. 2. Male or female person with type 2 diabetes mellitus. 3. Age between 18 and 70 years, both inclusive. 4. Body Mass Index (BMI) between 27.0 and 38.0 kg/m^2, both inclusive. 5. Diabetes duration of at least 12 months. 6. Stable basal insulin regimen for at least 3 months. 7. Total daily basal insulin dose between 0.2-0.7 (I)U/kg/day, both inclusive. 8. HbA1c <= 9.0%. 9. Have venous access sufficient to allow cannulation for blood sampling as required by the protocol.",68a235506ec37484feff81bf8957922c88ca9320367d4b61bbf9e61041227d95
+NCT07146347,4,not_a_criterion,,
+NCT07146347,5,not_a_criterion,,
+NCT07146347,6,not_a_criterion,,
+NCT07146347,7,decline:ambiguous,Known or suspected hypersensitivity to IMPs or any of the excipients or to any component of the IMP formulations. 2. Previous participation in this trial. Participation is defined as randomized at Visit 2.,564c1016e5607e64d29f51cb88d9131823c4dd5375dc1e8adef42db5936db2bb
+NCT07146347,8,not_a_criterion,,
+NCT07146347,9,decline:ambiguous,"Receipt of any medicinal product in clinical development within 30 days or at least 5 half-lives of the related substances and their metabolites (whichever is longer) before randomization in this trial. 4. Use of insulin icodec as basal insulin. 5. History of multiple and/or severe allergies to drugs or foods or a history of severe anaphylactic reaction. 6. Any history or presence of cancer except basal cell skin cancer or squamous cell skin cancer as judged by the investigator during the last 5 years prior to screening. 7. Clinically relevant comorbidity, capable of constituting a risk for the participant when participating in the trial or of interfering with the interpretation of data. Signs of acute illness as judged by the investigator. 9. Any serious systemic infectious disease during four weeks before randomization in this trial, as judged by the investigator. 10. Clinically significant abnormal values for hematology, biochemistry, coagulation, or urinalysis as judged by the investigator. 11. Estimated glomerular filtration rate (eGFR) < 60.0 mL/min/1.73m2. 12. Systolic blood pressure < 90 mmHg or >159 mmHg and/or diastolic blood pressure < 50 mmHg or > 99 mmHg at screening (one repeat test will be acceptable in case of suspected white-coat hypertension). 13. Heart rate at rest (as measured in vital sign assessment at screening) outside the range of 50-90 beats per minute at screening. This exclusion criterion also applies to participants who are on anti-hypertensives. 14. Clinically significant abnormal standard 12-lead electrocardiogram (ECG) after 5 minutes resting in a supine position at screening, as judged by the investigator. 15. Proliferative retinopathy or maculopathy as judged by the investigator based on a recent (<1.5 years) ophthalmologic examination. 16. Severe neuropathy, in particular autonomic neuropathy, as judged by the investigator.",5bdf9a605959f9ac8930a4417c599b21359e1dae7bfcc8212e216084ea318fe4
+NCT07146347,10,not_a_criterion,,
+NCT07146347,11,decline:ambiguous,"Recurrent severe hypoglycemia (more than 1 severe hypoglycemic episode requiring assistance from another person within 180 days before screening). 18. Hypoglycemic unawareness as judged by the investigator. 19. Hospitalization for diabetic ketoacidosis during the previous 6 months. 20. Use of oral antidiabetic drugs (OADs) within 1 month or 5 half-times (whichever is longer) prior to screening with the exception of stable doses (for at least 3 months prior to screening) of metformin, DPP4, SGLT2 inhibitors and GLP-1 receptor agonists. 21. Increased risk of thrombosis, e.g. participants with a history of deep leg vein thrombosis or family history of deep leg vein thrombosis, as judged by the investigator. 22. Significant history of alcoholism or drug abuse as judged by the investigator or consuming more than 24.0 grams alcohol/day (for males), 12.0 grams alcohol/day (for females) on average. 23. A positive result in the alcohol and/or urine drug screen at the screening visit.",cdc960b4b37157a683dd386b3913c42fabc4029d199763e5565360013a3fcc24
+NCT07146347,12,not_a_criterion,,
+NCT07146347,13,decline:ambiguous,"Smoking more than 5 cigarettes or the equivalent per day. 25. Inability or unwillingness to refrain from smoking and use of nicotine substitute products during the inpatient period Tested positive for hepatitis Bs antigen. 27. Tested positive for hepatitis C antibodies. (Presence of hepatitis C antibodies will not lead to exclusion if liver function tests are normal, and a hepatitis C polymerase chain reaction is negative). 28. Positive result to the test for HIV-1/2 antibodies or HIV-1 antigen. 29. Current treatment with systemically effective corticosteroids, monoamine oxidase inhibitors, systemic non-selective beta-blockers, growth hormone, non-routine vitamins or herbal products. 30. Use of non-prescription medication, including herbal products and non-routine vitamins, within 2 weeks prior screening that will interfere with PK of GZR4, insulin degludec or insulin icodec, as judged by the investigator. 31. Blood donation or blood loss of more than 500 mL within the last 3 months before screening.",5e49fe8f115d287a2b8bf59824b290b284efdeb497d9a5c1916c29fa05f8098b
+NCT07146347,14,not_a_criterion,,
+NCT07146347,15,decline:ambiguous,"Mental incapacity, unwillingness or language barriers precluding adequate understanding or co-operation. 33. Committed to an institution by virtue of an order issued either by the judicial or the administrative authorities. 34. If female, pregnancy or breast-feeding. 35. Women of childbearing potential who are not using a highly effective contraceptive method.",711ec92748ee7bb16f8f6ab4dc2182986a32a5ed8db624d5be154e8d9b12375f
+NCT07146347,16,not_a_criterion,,
+NCT07146347,17,decline:ambiguous,Men with non-pregnant partner(s) of childbearing potential not willing to use male contraception (condom) in addition to a highly effective contraceptive method during trial participation.,22811c5c5843cf840bd0184da6491dbddaa942f48f677d051699ffd484d3994a
+NCT07212075,1,not_a_criterion,,
+NCT07212075,2,not_a_criterion,,
+NCT07212075,3,rule,,2b4a3d66764d0fb576911e722d2a52f9bf110d1d8c9d179a17f7a2ead5c9c6cd
+NCT07212075,4,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,69c5f291a00dc9ae3aa97bbaf162566e13b37e135b6d7cb6c36b53590b92aff7
+NCT07212075,5,low_confidence,,d398dc52eb81b2d248397981ac333147f46616e1438c361af22f827b8ac56b04
+NCT07212075,6,decline:administrative,Sufficient German language skills,49287ab041d5db9e4da9cf2608c8e0f2c344edee671f8cc0ecdf02bc447fdf1d
+NCT07212075,7,decline:administrative,Informed consent,163f53afa8b313adb109efd13d3fc13ee2cdca8ecd334f453790f5eb38daa048
+NCT07212075,8,not_a_criterion,,
+NCT07212075,9,not_a_criterion,,
+NCT07212075,10,not_a_criterion,,
+NCT07212075,11,decline:administrative,Inability to consent,44b591f88c9a64173c25cb2eb581724f88ab0229326fbbb3d1e2372b2b3f1c9f
+NCT07212075,12,decline:subjective,Significant cognitive impairment (e.g. dementia),36c736c33d05c6cbad645d98d46d7391ed2f64aa434d188700c8836d4fcd983d
+NCT07212075,13,decline:subjective,Severe disorder or condition impacting the person's ability to participate in the study or likely to confound results,ebdd7a242cd2eaba717436741549b7f116006b68462524c3a77c4c9dd12223db
+NCT07212075,14,decline:subjective,Terminal illness,c2b89cf58d5f332884893a4af7f3fa510c6f0ffc3cb822913e4f4e32dca906c2
+NCT07212075,15,decline:out_of_catalog,Being bedridden,16c80a7ccac71424944f9aea9f3169b9b388b2d068bc9112702ac91fe8276522
+NCT07215533,1,not_a_criterion,,
+NCT07215533,2,not_a_criterion,,
+NCT07215533,3,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,54addc7662a9646605000be197cf97c3a6209b86572cf796699b5dda3a607b3b
+NCT07215533,4,not_a_criterion,,
+NCT07215533,5,not_a_criterion,,
+NCT07215533,6,not_a_criterion,,
+NCT07215533,7,decline:ambiguous,"Chronic medical conditions: heart disease, arrhythmias, diabetes, thyroid disease, bleeding disorder, history of pulmonary disease, hypertension, hepatorenal disease, musculoskeletal disorder, neuromuscular/neurological disease, autoimmune disease, cancer, peptic ulcers, anemia, or chronic infection (HIV).",87e17a8b73ad7d6313ffc46971a3c1e3f48655712e0a4e925d4a7d970dcb571f
+NCT07215533,8,decline:out_of_catalog,"heart, pulmonary, thyroid, anti-hyperlipidemic, hypoglycemic, anti- hypertensive, endocrinologic (e.g., thyroid, insulin, etc.), emotional/psychotropic (e.g., Prednisone, Ritalin, Adderall), neuromuscular/neurological, or androgenic medications (anabolic steroids)",06f00b5135e755701fbb9fae031e2ab143070f0a2c69c385ecfa69239af0a811
+NCT07215533,9,rule,,edf372ed57376d7a817d005a4a6d0fba9cd0ffdc75eff3f03d6f389e5966f196
+NCT07420023,1,not_a_criterion,,
+NCT07420023,2,not_a_criterion,,
+NCT07420023,3,decline:administrative,Be willing and able to give written informed consent.,d9dd706ca51973be1bec8708166b5351dc268a5105c873e3ee1aa914be4aea37
+NCT07420023,4,rule,,830e65537a69be2042fe5efc54df24ec279f5ab550c2e5fb4936bc217b44c2c1
+NCT07420023,5,low_confidence,,c3d1efcd328bdc5afbe5f76330ff10b37c7431599eda690f6c0fed049381d13b
+NCT07420023,6,decline:out_of_catalog,"Have a waist circumference of >94cm for a male, >80cm for a female",a8ca6149b3eccc5503cfd8328d861ca42f80c5a7dcbebbb7d0bf8c9078d2f090
+NCT07420023,7,decline:out_of_catalog,Have had a stable body weight (<5% change over the past three months),1fe4f1710846d9c2bf8e49280dc913bb05321000e04773c3cbfcde2ac947626c
+NCT07420023,8,decline:subjective,Be in general good health as determined by the investigator through interview and vital signs,2b6ebcf778917b73c9a24f42ce8f36539313c87bd0482c085f04876e23be5699
+NCT07420023,9,decline:subjective,at the discretion of the investigator,f978ee0f0a89d3c1cdaa8f56715de41e7ff9ae64642759b7021bc0a9b1f6fc4e
+NCT07420023,10,decline:subjective,Be willing to avoid vigorous physical activities on the interventional days,126cea1696c555dedeb4678fd6b833aa05054c46f7a6762ae3e3d42c743bb0d3
+NCT07420023,11,decline:administrative,Be willing to consume the investigational food products and menu plan daily for the duration of the study,a3d7a8b55906e64ae818390f06f4b87c3974d23aa825213631b9a2a8ac9faa76
+NCT07420023,12,not_a_criterion,,
+NCT07420023,13,not_a_criterion,,
+NCT07420023,14,not_a_criterion,,
+NCT07420023,15,rule,,40cbf9e82ca4764e8e4c3bddc120c7ac07e284424f311feab8ebea565e0a9533
+NCT07420023,16,rule,,040a6d12cfa7066ceb8a1a0dfb1ca0e90245824c8e88e775aaff26989d4466f8
+NCT07420023,17,decline:subjective,"that the investigator believes would interfere with the objectives of the study, pose a safety risk, or confound the interpretation of study results",5e0b0f8c8b8ce8394c4b4b39ab3afc7ed9253d5c778e804f078175269144cfbf
+NCT07420023,18,decline:subjective,Have a history or indication of drug and/or alcohol abuse at the time of enrolment.,12239427e66b82440be71b4f9db694260ab0d195fa967e8bd79332c3818d7059
+NCT07420023,19,decline:out_of_catalog,habitual alcohol consumption of >2 alcoholic beverages/day (>28g ethanol daily),63880cecb4c6d0ce712518362832468f3b70a6f04db999572181302eee01e9f2
+NCT07420023,20,decline:out_of_catalog,Follow a vegetarian or vegan diet.,9bfa1987fd31afab47b1a87a86c4af13401522eb72c14b18083cc735860fc41e
+NCT07420023,21,decline:out_of_catalog,typical fibre intake of >30g per day,f8333f609e62f7801ed88cf3ef7dee0117a3f5a3d44f3555acbb9bb8d6e24f2f
+NCT07420023,22,decline:out_of_catalog,Have experienced major dietary changes within three months before the study baseline,5a527b4829fcca240921f87aa36ab15a15aab5af26820c9a431e5c97342650af
+NCT07420023,23,decline:subjective,"Plan major lifestyle changes (diet, physical activity, or travel) during the study period.",925267c304947c08bb297a92419d5f3782252e6a128b04e5781cef7be17bd5c2
+NCT07420023,24,rule,,d9b89ae23caba3c0aed5403d00ce239561cff6c0dce13fcb282dc6dc503513f6
+NCT07420023,25,decline:out_of_catalog,Have a food allergy or intolerance that would preclude study product intake,4c089de0f9a088b86473cda03385493d02ce982ceebf897a34910078c990e0c6
+NCT07420023,26,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,40adeeaa7daaf06e8ccbd83b51248b71451de4605c7ebf69ba483415a58851f9
+NCT07420023,27,decline:subjective,"any other condition which contraindicates, in the investigator's judgement, entry to the study",0591e7fbc78856f6b85c18bf50f213f21cafa90b7b43a464137ae7645bfd1b45
+NCT07420023,28,decline:subjective,Are severely immunocompromised,c4010746870fa121f2d30a6eb7b694842af3cf31d2a3be250b5a48918a818253
+NCT07420023,29,rule,,4d357bd4bc1e7d84fd1d794c8d636a31c2a2c86f40d92198d0d2c1039e8b7d8b
+NCT07420023,30,decline:subjective,Have symptomatic respiratory or cardiac illness.,36e958b96601b5b94cc99d8559082ea8e510ae494538fbc3a59573da1778a09e
+NCT07420023,31,decline:out_of_catalog,"Experience alarm features such as sudden weight loss, rectal bleeding, a recent change in bowel habits, or significant abdominal pain",e39b4cb0fa97caf303896a465a1c3648366b27a1b224d76ac12ab7b6d990e945
+NCT07420023,32,decline:subjective,"in the opinion of the investigator, are poor attendees or unlikely for any reason to be able to comply with the study protocol",459b2cb078e69956cdf72ab8ac0aa467ed9738b94c1f298a3a3e522ba4540844
+NCT07420023,33,decline:out_of_catalog,receiving treatment involving experimental drugs,1b6c1557d20acf09df257ec77be29d27ddd96e2af839d5f0a5062d4d998ceb45
+NCT07420023,34,decline:out_of_catalog,these must have been completed not less than 30 days before this study,f382c0b79a07313d5da784fcb5f3c39045a82f69c64f72fc9c91adbee3a8d359
+NCT07420023,35,decline:subjective,Individuals who regularly undertake rigorous exercise.,a19b0b7abe61af59993dfaa57da84832241fb08c654d187a360eb4f96206326c
+NCT07420023,36,decline:out_of_catalog,Individuals who smoke or vape.,3cce064cd7733b7675ba2071074ac3f4787cf84b85844630921f9175a32f1298
+NCT07467460,1,not_a_criterion,,
+NCT07467460,2,not_a_criterion,,
+NCT07467460,3,decline:ambiguous,-Inclusion Criteria:,2086785c8d95c14b94be2803873cbc29093cb1f659ce1b792bd38355f8358806
+NCT07467460,4,decline:administrative,patients will be recruited from those affiliated with the Center for the Study and Treatment of Parkinson's Disease of the Neuromed Institute of Pozzilli,9aa950e143efba9018f99281bc215b861521c2b50101096d2db3d60a286d2828
+NCT07467460,5,not_a_criterion,,
+NCT07467460,6,decline:subjective,"Presence of at least 2 of the 4 cardinal signs (tremor, rigidity, bradykinesia, asymmetric onset), one of which must be tremor or bradykinesia",00ce70a8e94af9a923258ae80f3c258a6e90f0311a69a9f3d7d9b7f383449f97
+NCT07467460,7,not_a_criterion,,
+NCT07467460,8,decline:out_of_catalog,"Absence of atypical symptoms such as: i) early postural instability, freezing episodes, cognitive decline, hallucinations, pathological involuntary movements, vertical gaze palsy",035d3dc15466f601998b039d9e48df8ab81371e5cf750fb1aaf0a1662ba5e845
+NCT07467460,9,not_a_criterion,,
+NCT07467460,10,decline:administrative,"patients will be selected at the Department of Advanced Medical and Surgical Sciences of the University of Campania ""L. Vanvitelli,"" located at Piazza Miraglia 2, Naples",b78a3d8b1216b6e506bd774bd5cf7c16fff61f3a06b18bfac97382f9eea0c2db
+NCT07467460,11,not_a_criterion,,
+NCT07467460,12,rule,,ef2364124124b8f8f6385a163ce6cbd221b9493b971391a2f4b0883d1381efd0
+NCT07467460,13,not_a_criterion,,
+NCT07467460,14,not_a_criterion,,
+NCT07467460,15,not_a_criterion,,
+NCT07467460,16,decline:ambiguous,Pre-existing psychiatric disorders;,12ce1d4b5200666f58d02a387596db1a5f6cdb7dcc114abcc3a4367974513751
+NCT07467460,17,decline:ambiguous,"Neurodegenerative neurological diseases such as multiple sclerosis, amyotrophic lateral sclerosis, Alzheimer's disease, neuromuscular disorders, epilepsy;",0d410b4159c417b0d78e8608b92c02978f46a6610eb142ab4d8c67232125980f
+NCT07467460,18,decline:ambiguous,Diagnosis of dementia.,5e8dcf197f8dc8289044ee42c97e0ac847f70cd9300ec3d6363c601e457b11ad
+NCT07542834,1,no_section_heading,,
+NCT07542834,2,not_a_criterion,,
+NCT07542834,3,no_section_heading,,
+NCT07542834,4,not_a_criterion,,
+NCT07542834,5,no_section_heading,,
+NCT07542834,6,not_a_criterion,,
+NCT07542834,7,no_section_heading,,
+NCT07549373,1,not_a_criterion,,
+NCT07549373,2,not_a_criterion,,
+NCT07549373,3,decline:out_of_catalog,"Using radiographs, intraoral periapical radiographs (RVG) primary endodontic infection will be selected.",eabcf5af8a025246417338801b073730b99eec3b5b20bd71204eeb630d4de3f8
+NCT07549373,4,decline:out_of_catalog,"Multirooted teeth , root with periapical lesion will be selected",6d10582ed9a5516e943b3db018ff5b8774bdf576b10f6cfc97b9c0c90a74777b
+NCT07549373,5,rule,,46d6ef85deee1bea34e38b3aa0edc3592f2efa0202ac79c73c7d8728547abb74
+NCT07549373,6,rule,,a74db6fbcc2494485b07d1ae8109cfcd9b7fe8a1841d78b52cfde47f9bbf258d
+NCT07549373,7,rule,,e586e980c74eadbac91e6cb94d309dd905095465c8d4426f0ccd4e7d3e80a16c
+NCT07549373,8,not_a_criterion,,
+NCT07549373,9,not_a_criterion,,
+NCT07549373,10,not_a_criterion,,
+NCT07549373,11,decline:out_of_catalog,Patients with systemic conditions other than type 2 diabetes,c6698003f86786a1e57c86781f2d3722dfa01549d8e9ac3896cd9731659b5333
+NCT07549373,12,rule,,cac5090b711d3a89c3bef387bc6583b2d3e6d1d399c4d559e0226663f3314d6f
+NCT07549373,13,rule,,28ef288d480d5455db1b5b2a7928fc00194b522b893c6fa90c777a73e89b1859
+NCT07549373,14,decline:ambiguous,"Those patients that have teeth with developmental defects, calcified canals,",e40e98b527850b25a411b6e73099d6d17c1fc1a9ea41758cee83a113a1b31431
+NCT07549373,15,decline:out_of_catalog,Teeth that cannot be isolated with rubber dams,9f2469c99fc4fb8d4a42d77f5ad642d8b53940af141605ff41742baf1ecfe2b3
+NCT07549373,16,decline:ambiguous,Tortuous canals,59c7c8082e3f600115142ab1e05d8e376a8d0f837eb106e523829885ec131492
+NCT07549373,17,decline:out_of_catalog,Roots that are fractured,e264c091d65e9f75c7af4ba2cfb4d5817f91c9a7581fee19e23091664e93a2dc
+NCT07602036,1,not_a_criterion,,
+NCT07602036,2,not_a_criterion,,
+NCT07602036,3,rule,,92d66eb70da10a1b4388c2c4e84d5c94a6202588e5270561ee780de78806b06c
+NCT07602036,4,rule,,c6881f244ca917108b68405aeac9c79cfc892d00025e0529f076c0fbef69df52
+NCT07602036,5,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,3c7dac274494df1e2afb883920905fcdb9fe9b23d2b8e5cd80bcae834f1dfa99
+NCT07602036,6,low_confidence,,1111058a32b1abbad9c770cfb94e038e81c19040020eef7f7c073bbe43474582
+NCT07602036,7,rule,,61273e160b9d99bc7e3a7f2d18a1bf9d3f36c168e7f79cefe22420312562a44e
+NCT07602036,8,rule,,b383ad6223ef622b9826d0209f7fb901047c69d16607f0adc363a2ae1808a67a
+NCT07602036,9,decline:administrative,Willingness to continue the treatment until delivery in the clinic,5326a3f097b375bc4783dcd734550c7da35445d341f2b4d6fc93df80859cad4f
+NCT07602036,10,not_a_criterion,,
+NCT07602036,11,not_a_criterion,,
+NCT07602036,12,not_a_criterion,,
+NCT07602036,13,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,8a8f1157882104e73e321a4df5ea985b3d4bb0f417da2991581d9a502f9933ac
+NCT07602036,14,decline:out_of_catalog,Major fetal congenital defects,68e39c10599e8d97a4384ec5be02ea2fb1d8a749c3771a1153dea71524c2782d
+NCT07602036,15,decline:subjective,in the judgment of the investigator could affect completion of the trial,7b8cdea879def101551b557e90900b24630cae5b66e01456694b96bed792efb7
+NCT07602036,16,decline:ambiguous,Pump therapy before pregnancy,7e11b9ff2f2ba4ea85ba03aeae6204944f845514dc4d32237edd64e174179990
+NCT07605572,1,not_a_criterion,,
+NCT07605572,2,not_a_criterion,,
+NCT07605572,3,rule,,e0603c11574a86eb23d44c221d3f8fddd4d85d187ff61d0a501c3afffd225041
+NCT07605572,4,decline:out_of_catalog,have not previously received GLP-1 receptor agonists (GLP-1 RAs),72988e6fe73ef828df534d27e68b7da4b2e726ae5862e0e3fa37cc5e08a42673
+NCT07605572,5,decline:administrative,able to provide informed consent for participation in the study,0f9c9b8632c033f9abe2184920c8f3600797e3dbf48f347b8ad0a89513fffb7c
+NCT07605572,6,not_a_criterion,,
+NCT07605572,7,not_a_criterion,,
+NCT07605572,8,not_a_criterion,,
+NCT07605572,9,rule,,5b79b43581b5c564c6a9a5044e0c6af2ab5e64e536add3bf58bab4f2f09c4c01
+NCT07605572,10,low_confidence,,b4cf1da9578df99dd79d0daf52c81304e71df846f4f0b693da08c6a9f5c9fb71
+NCT07605572,11,rule,,57e190155b7ad0a295bcbf17e4a002068777243a735c5a16718d00fd82f2d740
+NCT07605572,12,low_confidence,,18630e055ae78620176971a3e6b370f5ff70124d1f53a8d9badf216d61d85da6
+NCT07605572,13,rule,,ee1303c1dd5da12a62fef0a6f948bff9bc55fdc733ea5e3dde4d1f8bb58fbfcb
+NCT07605572,14,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,a45c95adf8d19399a885d6c77f8d392500a8aec0c08063d99645ef1b8d0be88d
+NCT07659574,1,not_a_criterion,,
+NCT07659574,2,not_a_criterion,,
+NCT07659574,3,rule,,4bd789e02f53b8ce725d82688cc7b5a9b57f0d4cb1e7ce275c375cd6b9979c7f
+NCT07659574,4,rule,,57c9475e7802e6016bfed8c31dc257bf7a69c08d6ebf26e22c6e49a5c8df9516
+NCT07659574,5,low_confidence,,3d6cd502b0873184160adc89a2381c1832fdc7db29cce891fa1797f0099ddfca
+NCT07659574,6,rule,,e997d725542993c86ce10433179f549135998b1f92d06dc6824d5c68527aa9e4
+NCT07659574,7,rule,,b0ab6ada359537a9e099a7e1fcef9b44c3f815cbd4e9ef0dee419fe1abc8b5ad
+NCT07659574,8,decline:administrative,are willing to comply with the contraceptive measures specified in the trial,a0b77c8ee7a170ef46cc5d4f6873b78936eb3a516ddb2af51e36aaab6490b7cf
+NCT07659574,9,decline:administrative,voluntarily sign a written informed consent form,71e83750bd30ebc1205e368d132e8410ef87a65325f68a79e66e3340991e721c
+NCT07659574,10,not_a_criterion,,
+NCT07659574,11,not_a_criterion,,
+NCT07659574,12,not_a_criterion,,
+NCT07659574,13,decline:out_of_catalog,"Known history of hypersensitivity to this study drug, its drug product excipients, or other similar active drugs",315f7cba53e202922d8c3000a0e107605dffb9588c282d8299bb75f63e2e7852
+NCT07659574,14,decline:ambiguous,History of medication use within 3 months prior to screening that meets any of the following conditions:,0d0375af45fd776bb34cc8b5a182c98e0d7f4c96e540f62eb9594f0c2720ea73
+NCT07659574,15,not_a_criterion,,
+NCT07659574,16,decline:out_of_catalog,"Use of any glucose-lowering medications, including glucagon-like peptide-1 (GLP-1) analogues, oral antidiabetic drugs (OADs)",750edb03b1c0be89b4223d3160b3819be68bf7175d1ffb5df456ea33e63e1cba
+NCT07659574,17,not_a_criterion,,
+NCT07659574,18,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,93e74e98cbb68834b69690541f4bfc55b572b813c10d60130fe7b0a64046fc3f
+NCT07659574,19,schema_refused:malformed,rules.1: window is required for field 'procedure_within',715d00b8cd120b82f41c0834c8b95a2e7369295c8fcf033bcd5fab9d024d5896
+NCT07659574,20,decline:out_of_catalog,abdominal ultrasound at screening indicating large gallstones (diameter ≥2 cm),2eedbff927beccaf420a47f4db11aedbb69db22359c82b4284d2fa93b759f299
+NCT07659574,21,decline:out_of_catalog,"Personal or family history (within first-degree relatives, i.e., parents, children, or siblings) of medullary thyroid carcinoma (MTC) or multiple endocrine neoplasia type 2 (MEN2)",baa9c49bb43637341c831f14a7621fc1089030756384ce9d5acb5e1e2cdeb827
+NCT07659574,22,decline:subjective,History of hematological disorders that may affect HbA1c test results or increase the risk to trial participants,7489f38a41bac1f6aa0bad68ee7438ad47ac4882a573e5398bb131467c101c2b
+NCT07659574,23,decline:subjective,History of moderate to severe depression or severe psychiatric disorders,5b2d04ffdaa375ea34c39ac8ae4f5658e8da9f27d7ab52bb6d4667d198687713
+NCT07659574,24,decline:subjective,clinically significant cardiovascular or cerebrovascular disease,7bb8510991e2f271be03d9477cc0bc4c894baf607a8b2ff2ef9271fa90a64ec8
+NCT07659574,25,decline:subjective,requiring urgent treatment as determined by the study physician,32d130f588a4aa9d7e4bc1c8b9185d2c0234d56b03c1a273ddc47caef03d442e
+NCT07659574,26,decline:out_of_catalog,Severe hypoglycemia (hypoglycemia accompanied by severe cognitive impairment requiring assistance from others to recover),057712ea1bd25714765dec669ab79f6cc781cd95142a73d6576cc9ffd7c473b4
+NCT07659574,27,decline:out_of_catalog,"History of acute metabolic complications of diabetes (including but not limited to diabetic ketoacidosis [DKA], hyperosmolar hyperglycemic state [HHS] requiring hospitalization, hyperosmolar coma, lactic acidosis, etc.) or diabetic foot within 6 months prior to screening",a407e8a98e4e08a94ef0a3d9c9d77424bfc0a105a451aa77a4bc80016d0eaa20
+NCT07659574,28,decline:ambiguous,"History of malignancy; 4.Blood loss ≥400 mL (including trauma, blood draw, blood donation) within 3 months before screening, or receipt of blood or blood component transfusion; 5.Lactating women or pregnant women;",c9b7a4fba914033870d522ab70b91de73739213f602d0b5de2d35140a0ed17bc
+NCT07662213,1,not_a_criterion,,
+NCT07662213,2,not_a_criterion,,
+NCT07662213,3,low_confidence,,ee8a38171c304fa33ee8f69440ce43337a65a5fcd35f048d2ceeaed00243a644
+NCT07662213,4,decline:ambiguous,T2DM inadequately managed with lifestyle management alone or on stable treatment with other background glucose-lowering medication(s),180034ea24647111dc6ce1c55c200dc78c11713fd8fd9685670d562218ec550a
+NCT07662213,5,rule,,e13c992b10a43830916331f443bb775ed5685910f895b087d5c2ac9f64c5f0df
+NCT07662213,6,decline:out_of_catalog,"documented coronary heart disease, peripheral arterial disease, ischemic cerebrovascular disease, or heart failure (NYHA II-III); or ≥2 CV risk factors",b6dce868e4f327d90296f2cdea62c32297b8ee86fe34f683b40904d28107a91c
+NCT07662213,7,rule,,55b76ed248abb3d6fdb1f1a5abd15a27c7eda2a145d1eb1d9fa47944b027d088
+NCT07662213,8,decline:out_of_catalog,Stable body weight (self-reported or documented) for 90 days prior to screening,7ebe297b4b703c0951440513f34e5251286bdf390c891e63d04dade0679be06c
+NCT07662213,9,not_a_criterion,,
+NCT07662213,10,not_a_criterion,,
+NCT07662213,11,not_a_criterion,,
+NCT07662213,12,rule,,de09d9143b6e110dec7ef228594d9abf39f57f7087a57f877196eb40e113a838
+NCT07662213,13,decline:out_of_catalog,"Currently receiving or anticipated to receive, therapeutic intervention for diabetic retinopathy and/or macular edema",0e3d5950ae78fbff48b95e5b9245ddd759d7041877e5d41b3dc8d333716dc786
+NCT07662213,14,decline:out_of_catalog,more than one episode of severe hypoglycemia within 180 days prior to screening,5746a8a3494b79dea2f4848ea4918aa82592f984ad45bd3b8949d26bef9c4a8b
+NCT07662213,15,decline:subjective,Clinically significant condition affecting the upper Gastrointestinal (GI) tract,7ffb8a277ff565fc6c4ee00a28a38f3a25859281728e8664387bd4d99a271688
+NCT07662213,16,rule,,caf8b61eb24791687a4da8c3f34f2ebff6a470224899fcf74f0ed05efe6a214e
+NCT07662213,17,decline:out_of_catalog,Severe congestive heart failure (NYHA IV),ddca3ed0064b5514ce3f1a1209c1a6cbd63468bef85102912cb9d3a064a4a8f2
+NCT07662213,18,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,c6f48d4d6f2948fed60bcc2a1c8d6acd5c488111a896047181227b351254659b
+NCT07702890,1,not_a_criterion,,
+NCT07702890,2,not_a_criterion,,
+NCT07702890,3,decline:ambiguous,Part 1,a8e297138a6e15cfde477a20b1ef8307420a6e65b6ff66693d97b994151bbfa5
+NCT07702890,4,not_a_criterion,,
+NCT07702890,5,decline:administrative,Signed and dated informed consent obtained before any trial-related activities,8528b71a5ab7a7c6673df272740f12fa111af0b71d5c7cc0eb3436b6b037eebd
+NCT07702890,6,rule,,d01a4af1e91d0f6b4088ccb2a419808a43d7604b18012d34703a22418797be34
+NCT07702890,7,rule,,c4c6bdf25fecd78eacbeb93bbf9b67cfb8b314209bf0bcd9ea70be8436f2425a
+NCT07702890,8,decline:subjective,Considered generally healthy upon completion of medical history and screening safety assessments,a7e8de38ab901ae8eb822b2e8e5497af14808c38e243101b19004831db7c8fc2
+NCT07702890,9,not_a_criterion,,
+NCT07702890,10,decline:ambiguous,Part 2,7ba216ea953047a2693c4cd2db87d197270e495e5774f7938ff4b4cf95ee84b4
+NCT07702890,11,not_a_criterion,,
+NCT07702890,12,decline:administrative,Signed and dated informed consent obtained before any trial-related activities,8528b71a5ab7a7c6673df272740f12fa111af0b71d5c7cc0eb3436b6b037eebd
+NCT07702890,13,rule,,3acbdf20ae6f27db22b8fef62c9817965168fa88ab9d3612671d1dce03cf4cf1
+NCT07702890,14,rule,,fd00391b8899c62d857215abd10c0b3bbfb7c372284bd7d65a4e24cdef41546c
+NCT07702890,15,not_a_criterion,,
+NCT07702890,16,decline:ambiguous,Part 3 (participants with obesity),63266ee996baeb5081eb62a0033663fc7f1000d469e741571d0ee40de2062e0d
+NCT07702890,17,not_a_criterion,,
+NCT07702890,18,decline:administrative,Signed and dated informed consent obtained before any trial-related activities,8528b71a5ab7a7c6673df272740f12fa111af0b71d5c7cc0eb3436b6b037eebd
+NCT07702890,19,rule,,101f5dbd55207966c7cb41d5ec30688a1358e7a41778f0a7e76bec9b7d8617a8
+NCT07702890,20,rule,,f844427484794cc63630bdb48824b282bb4e0ae09e59cda3e7492b41b45fd99d
+NCT07702890,21,not_a_criterion,,
+NCT07702890,22,decline:ambiguous,Part 3 (participants with T2D),51f022e2eb34ae5b409244484eeeb48230d9d4be9df5a9eeafb81cb4abb744f5
+NCT07702890,23,not_a_criterion,,
+NCT07702890,24,decline:administrative,Signed and dated informed consent obtained before any trial-related activities,8528b71a5ab7a7c6673df272740f12fa111af0b71d5c7cc0eb3436b6b037eebd
+NCT07702890,25,rule,,62ae807d3a5a8169a041ce7b676d5bc61a499a226501de6edf5867a4f7348750
+NCT07702890,26,rule,,441fd099bdced4078dc2ed9bc0218325025bb2081f9eacf88f9e811d1badd26f
+NCT07702890,27,rule,,319d23246da00b255fdd856edaf56221da06470636e1f4537f258bc854a2f53f
+NCT07702890,28,decline:ambiguous,Stable daily dose of antidiabetic medication,536972cc59539214bc81149c905e25f4a957e36a8b27800b9db6a2a4be5e0e76
+NCT07702890,29,not_a_criterion,,
+NCT07702890,30,not_a_criterion,,
+NCT07702890,31,not_a_criterion,,
+NCT07702890,32,decline:out_of_catalog,Known history of serious adverse reactions or serious hypersensitivity to drug or formulation excipients,479fd34f0cedd9e067b8e1c3e08f5e531fbe609ad491f28270e5de525c339ed5
+NCT07702890,33,decline:subjective,clinically significant,04a25bce4707ca25655a9b00e176e900826e313d5e18d5169817d23c65dd6add
+NCT07702890,34,decline:subjective,Use or planned use of concomitant medication impacting the assessment of trial endpoints,9d0167e38e6772a130fe2812d01fb75f6e32be20464acf61cfa5416566a18294
+NCT07702890,35,decline:subjective,Clinically significant abnormal laboratory parameters,0959d35f559b4aa49f78d60e6d13c5293f732d237ee0d5af40850342c3eb9f8c
+NCT07702890,36,decline:out_of_catalog,not using highly effective contraception,e57cb7ed1320a0d47b789189467d30bad022e4fc3b7d02cd3d2a2435292ce08b
+NCT07827625,1,not_a_criterion,,
+NCT07827625,2,not_a_criterion,,
+NCT07827625,3,rule,,d7eadb8448bde21530ce08df10cd87dda2a1b69a2d2534a1b83aed506e1baaf6
+NCT07827625,4,decline:ambiguous,Both male and female,a71419a5719cca52e2e5120a79973a35c14d5d9e1c057c62f53b2212de9aaae3
+NCT07827625,5,low_confidence,,dab146314703ae910514ce0a0442ad1c306e4c2bc023c033f815566066dc6742
+NCT07827625,6,decline:administrative,Willing to participate and provide informed consent,39855e92b0a4f8dbb04f09b92d63cee551f4740001babceedf5aa2e41c6c25fe
+NCT07827625,7,decline:out_of_catalog,Pain rated between 3-7 on the Numeric Pain Rating Scale (NPRS),f5aec4b1001d94667a694ba49efcc7f22130ad70f468408db218a025c9faba57
+NCT07827625,8,decline:out_of_catalog,Ankle dorsiflexion range of motion ≤10° on goniometric assessment,296251122741664a04eab3901575da3df45ef7c4989cdfdafd25b148298197db
+NCT07827625,9,not_a_criterion,,
+NCT07827625,10,not_a_criterion,,
+NCT07827625,11,not_a_criterion,,
+NCT07827625,12,decline:ambiguous,"History of recent lower-limb surgery, fracture, or dislocation (<6 months)",cba71bbd822d044d51b722a2e5eee1310ddae0cc79b3a1c9de66b9759e6613a8
+NCT07827625,13,rule,,c87cc62d86ea6b0a254cad20c690ba423c510086da11342cd83581b9203d9093
+NCT07827625,14,low_confidence,,9c3e48fc9be4ee074f3734cd665fcd1855fd705149ad99415f386b2d257c7329
+NCT07827625,15,decline:ambiguous,Congenital foot deformity,f94fce3a618bddfbefe95bf5cc740948c58a77aac9cc3b3ad90bc3e8e02cac56
+NCT07827625,16,rule,,78bcb3196d06ba1f19d890667b3193c6d56ca3cd33afedfa03edd52caa4704fa
+NCT07881458,1,not_a_criterion,,
+NCT07881458,2,not_a_criterion,,
+NCT07881458,3,rule,,4e10a507fe1ed988d892ad5f5a6e8f7d088af2914007933e06f3b62b8107ed6f
+NCT07881458,4,decline:out_of_catalog,stable self-reported body weight (<5% body weight change) for 90 days prior to screening,d8348ab0df604f427f15f42297d85a2c241588738b22157cd9ef732254c5b59e
+NCT07881458,5,rule,,0cdadc1179e27b8f58c81521ffdd25ffe7cc0ee8c4751de8a63bc3fdd8500129
+NCT07881458,6,decline:subjective,self-reported unsuccessful dietary effort to reduce body weight,2fbe57123836158daa85309b55d1108a833a4f573925df5f90a3186862fcc71c
+NCT07881458,7,not_a_criterion,,
+NCT07881458,8,not_a_criterion,,
+NCT07881458,9,not_a_criterion,,
+NCT07881458,10,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,8f2e39d0a80eff44263fe31707143e015f8a48f85369e6f6f82a57f698424a0b
+NCT07881458,11,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,26ae6365a3080a297a73ad6cf0899860805b3ad4c8684efafb12bf43992ef500
+NCT07881458,12,rule,,8ef3af2814665ab540a14cbf2a5ec6f1edcc04e8ab55a442c2a43cc2c9ac0d2b
+NCT07881458,13,decline:ambiguous,Have taken any of the following within 90 days prior to screening,3f845dfc151b7756fad4f5c4f17102a37e8cecaeacdf4cde4b68a8ac714bf858
+NCT07881458,14,not_a_criterion,,
+NCT07881458,15,decline:out_of_catalog,"medications with direct amylin, glucagon-like peptide-1 (GLP-1) or glucagon-dependent insulinotropic polypeptide (GIP) receptor activity, including compounded therapies",421e2a676b8ce457d1496e5d984ddacb3c53ab0824604d480236b374301d7e76
+NCT07881458,16,rule,,e4ec1d061a7cfeb3f4b18585a37640e23b639fa9db753ad4a331a75a265aa69c
+NCT07881458,17,rule,,fb3f65f9fe206bebde3b96d96adb436ee05f9dc5c0b7116ee2b9b59a381fb066
+NCT07881458,18,decline:ambiguous,Have had within 90 days prior to screening:,e2925fb1dcaf2a29d07593b6d0c2e949f9ba56f9a59bcf840ca82d1948ac2d4f
+NCT07881458,19,not_a_criterion,,
+NCT07881458,20,low_confidence,,6e43486c1b5d5867ddd6689697b903626da0adf1e9734511450afb3484887d0b
+NCT07881458,21,schema_refused:malformed,rules.0: window is not allowed for field 'condition_present',836b8ed7a6a734bc6f6ed91c05aca295112f853902287a0bf8ca56072803e499
+NCT07881458,22,rule,,62692f28aa24a8af45f3aa947c70085d5ff37cb164df0f2323f7f51377928655
+NCT07881458,23,schema_refused:malformed,rules.0: window is not allowed for field 'condition_present',3cd8fd422ae4543ab8039d1a6bf058a04d5db8b2f2e9af08d9a3197125767e56
+NCT07881458,24,low_confidence,,148557e563e19bf3d86e6997d09f104d9c8caa7f82c8283c38dbce9000a04738
+NCT07881458,25,decline:out_of_catalog,New York Heart Association Functional Classification Class IV congestive heart failure,751b42b300253a831c748d1d706c02385355bd99e62e4f11c1b3d5089ab236a5
+NCT07881458,26,rule,,7789ffbd41a07fc936e90cc1e08fc30b25c4beddbd1ab1bf7e23b2edd41e6581
+NCT07889388,1,not_a_criterion,,
+NCT07889388,2,not_a_criterion,,
+NCT07889388,3,rule,,9b191fd2560a5358b260bb13b4e3af38bcf50079d096b3b1397aaad29d20cd76
+NCT07889388,4,low_confidence,,e2d81c4af632e007706b9b1da9805c082c180d676c1467732a38b25f54cc6db3
+NCT07889388,5,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,b4cba7d4bf610682419d69bb0215e01da51df08d083c3f9f7122ea8ae3a8b5df
+NCT07889388,6,low_confidence,,6b7b838ff7fc1cfffde79659c8ecf5557a460dedef0da4e5f4f4555464e9f50d
+NCT07889388,7,decline:administrative,Willing to wear one sensor on each upper arm simultaneously,8a2906c9c941672014cc464d7dc4d7759c817e572d3504e58375dcff75a66d19
+NCT07889388,8,decline:administrative,Able to follow study-site instructions and complete all protocol-required tasks,c6c54c06951d08ea99338d8ead920108e33dceef0355b7ff88448f355b8bbecb
+NCT07889388,9,decline:administrative,Willing and able to provide signed written informed consent.,732f8f04c617374d82872ac3d11c9e2becbe43e4ce0ccdd0038e26c60496ac95
+NCT07889388,10,decline:administrative,"Able to speak, read, and write German or Mandarin.",6acdfe05915f8e3425858c8582b1a7d20e99aa9c96becf6d7280c02bf3df8b41
+NCT07889388,11,not_a_criterion,,
+NCT07889388,12,not_a_criterion,,
+NCT07889388,13,not_a_criterion,,
+NCT07889388,14,decline:out_of_catalog,"Known allergy to, or inability to tolerate, medical-grade adhesive tape",312ac73c18aae843c91df46ab5e5d95a4d45a5e386ce7815f91c14746078f702
+NCT07889388,15,decline:subjective,Extensive unresolved skin changes or diseases at sensor wear sites that prevent sensor placement,80ac6c28459fba58844d3a69629608d50bed3a99530ca7b90237417f1187d41a
+NCT07889388,16,rule,,4de1a620506f7e62297399d89e79357f222b2b7e114f4ef8970f94b5056d53db
+NCT07889388,17,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,3dc81bdcc9b9d6f01695589b1fc7c3e3b2166244952dca55c09048b4d8e26557
+NCT07889388,18,rule,,764e990a6979a128d0ca8d85b35f365d85a820af400b05fd4c0864a70020cdee
+NCT07889388,19,decline:out_of_catalog,Inadequate venous access in the arms.,3cc611cc9e6d9f8978b9023a86e757955a24a6d69d9cd793edea0e7dd9397fe6
+NCT07889388,20,decline:out_of_catalog,Stage 3 or higher renal insufficiency (eGFR below 60 mL/min/1.73 m²),5b112d37a9d77058c95c4a8f5311feb0bc57c90550b49144aa5d80abd2cf5fe5
+NCT07889388,21,decline:ambiguous,"Prescribed medication for preterm labor or high-risk complications in the current pregnancy, including:",f135474fc9c4b4628a58c92f82312619f2184425d2049514a093d5e9de6e6e71
+NCT07889388,22,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,9a23c92e2f0b04a79f760ec2d7b89f2f77a606442347084304f9ce2856f44c89
+NCT07889388,23,decline:out_of_catalog,"Use of progesterone for preterm birth prevention, including 17-hydroxyprogesterone caproate or vaginal progesterone.",b82badcd0536137297becb523c9ca928b05ab30d98bfb2e83b1c94597f4c0f16
+NCT07889388,24,decline:out_of_catalog,"Placenta previa, placental abruption, preterm premature rupture of membranes, cervical insufficiency or short cervix, preeclampsia/eclampsia, or fetal growth restriction with abnormal Doppler flow.",3185b343c67a3fc8b77dac3f8facb565fd8db8d153b081b202366d42ecdbde02
+NCT07889388,25,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,cb276d50ed9dceeda014f02a85cdb161c1b5b2f1bfd4850814bf1898397256a0
+NCT07889388,26,low_confidence,,a003544c28c2e7206256f595e6e97a095e1b6f563e77c28db7457088698bf202
+NCT07889388,27,decline:out_of_catalog,"Preeclampsia or eclampsia, including HELLP syndrome; severe cardiovascular disease; malignancy; severe liver dysfunction, including intrahepatic cholestasis of pregnancy or acute hepatic steatosis; known coagulation disorders; uncontrolled thyroid dysfunction; severe neurological disorders; or severe psychiatric disorders.",711cf240026bb345c178f1e25682d94ae3dc0a4e26b6620a9a7a661a13f1c2f8
+NCT07889388,28,decline:subjective,"in the Investigator's opinion, poses a participation risk or interferes with study compliance",932bbeb39469ed5cd48ad6f1e484680cd3141d8fa29c81559b7087573a21d06b
+NCT07889388,29,decline:subjective,Any condition that interferes with participation or poses excessive risk to study staff,4f07927e72dcafa90cd6aae8142919f9b3a872ccdd9727c2af264621e4281827
+NCT07889388,30,schema_refused:both_rule_and_decline,output has rules and a decline; it must have one or the other,6858d546b4a723dfa5f53c1d2ba5d562b5569d1d0390c6f18fc83cb2bb2b4931
+NCT07889388,31,decline:out_of_catalog,"A condition requiring or likely to require MRI, CT, positron emission tomography, angiography, X-ray, phototherapy, or diathermy during the study.",894943d14f7a72d62b0b193b279b451ac66116766cb741e9177621ce0bc15fc2
+NCT07889388,32,decline:out_of_catalog,Participation in another clinical trial within 2 weeks before screening,27b517dd03d7ea93d3e5e0526dd27c21dff84013ef9a0638d402a5fd13a3dcc9
+NCT07889388,33,decline:subjective,Any other reason making participation unsuitable in the Investigator's judgment,1a328d15d0089bf35220142f4cd1eb4cdce078bf8ae0f8aba2adcf6cb124c4cc
+NCT07889388,34,decline:out_of_catalog,Severe hypoglycemia associated with seizure or loss of consciousness within 6 months before screening,03262cd966817a3cd6181424d4a9f448988380d683890683c1bb1beb99e4f2b3
+NCT07889388,35,decline:out_of_catalog,Hypoglycemia unawareness within 6 months before screening,f6c56222dd6a7f16326c665078587efe25a16e99c3d57ef644f197141af4fa4a
+NCT07889388,36,decline:administrative,Inability to independently read the product Instructions for Use or required user training materials.,bf3265ec0b713d6e3fda1de35eb909c25c855b063071606848bbf19a942691fb
+NCT07911007,1,not_a_criterion,,
+NCT07911007,2,not_a_criterion,,
+NCT07911007,3,decline:ambiguous,for people with LADA:,f346b54d82c15de2247c878c6483208b83f3523fa4f780be9a9294a7116b97e3
+NCT07911007,4,not_a_criterion,,
+NCT07911007,5,low_confidence,,b358a54ec208973ad6cf43d2b8accf1c06dca0ee29cae8c30263f7ec815df15f
+NCT07911007,6,decline:out_of_catalog,insulin independence for at least 6 months after DM diagnosis,1e9a8dfa7bb65a5653b73fdd50e70fc0b67a37aa196ef4908a11c8566cbcdc41
+NCT07911007,7,low_confidence,,f49ce5e312b8e815913aa666c1ce9ca8d6d84b901cdacd1bc2642d3e1e6c4834
+NCT07911007,8,decline:administrative,willingness to participate in the study,664badf84c92db23b70c8c501163a00f05388de26cfa3c0a3b1e53828c815803
+NCT07911007,9,decline:ambiguous,for participants with T2D:,3e2aa231d1d2d2d8d439102933d3f54d692d171efc21d58a9e7127f87333eda0
+NCT07911007,10,not_a_criterion,,
+NCT07911007,11,low_confidence,,35782a2e7e963d3949737977714490943f8ea03023bb04198feaf0092a328f53
+NCT07911007,12,low_confidence,,62b9dac21d712977c7d223959b510d71e38715d78e1d65a8c31875ac69b243b6
+NCT07911007,13,decline:subjective,willingness to participate in the study,5b56fb5dfbbe8e62bfaf30841c0e6d3dcbe8cb82b3d94c09696f354bf51812f0
+NCT07911007,14,decline:ambiguous,for healthy controls:,571ab3e3b5f64f1937a38e23e31bd1613ffebb8e41f71db89066055bfd7c7356
+NCT07911007,15,not_a_criterion,,
+NCT07911007,16,rule,,b4a879fab4ee892110cb5aae6f4d235e114ebfaf6d3a78818be261e7dcf54a79
+NCT07911007,17,rule,,9a26711c04179cc962c70c1ba279a9a67424d4e856abe7032b02eedf3cc9a6e6
+NCT07911007,18,decline:administrative,willingness to participate in the study,18e6b89e35ebebf50682f9b08eafa79e44c40af9ae4b464f35ab9928c303489f
+NCT07911007,19,not_a_criterion,,
+NCT07911007,20,not_a_criterion,,
+NCT07911007,21,not_a_criterion,,
+NCT07911007,22,decline:ambiguous,cardiac magnetic resonance contraindications,47281c5dc54bab6c30c0fcf178e06284fd20e5776fae9c533a990b519b195e0b
+NCT07911007,23,rule,,43575e40935939b5de3e963470c3e41258f71d9be0d4ab70bcef00dc517c5269
+NCT07911007,24,decline:out_of_catalog,cardiomyopathies other than diabetic cardiomyopathy,08550de4edacf75481af305cfc758516e207d572ea39a3cd06dcb36270e773a2
+NCT07911007,25,rule,,199b77c1ab247a81acc776695edf174d98c83e17014485b7385a087bc05f92f3
+NCT07911007,26,decline:ambiguous,cardiac tumor,d1c96aaa81e7ec140f17a06865dd95190a5408c9777399dc0d6485f0e13f4ebd
+NCT07911007,27,decline:subjective,severe valve disease,847311cb45a1be70f2b5aca8d17983591bdb3f1913dab722c2d5f77cb5a3ff9e
+NCT07911007,28,schema_refused:malformed,rules.1: window is required for field 'medication_within',4ffc859be489b40ea6780ba414b5b7d3885b004bd2e12bb8032e1d1703c2cfe1

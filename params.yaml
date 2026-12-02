@@ -19,8 +19,30 @@ paths:
   raw: data/raw
   sample: data/sample
   flat: data/flat
+  rules: data/rules
   reports: reports
   docs: docs
 
 reconcile:
   tolerance: 0.0         # counts captured in the same run; any gap must be explained
+
+llm:
+  provider: anthropic
+  model: claude-haiku-5-5
+  prompt_version: v1     # prompts/extract_v1.md; bump the version on any prompt change
+  effort: low
+  max_tokens: 4096       # starting value; a forced tool call returns no thinking block
+  max_retries: 5         # SDK retries 408, 409, 429, 5xx and connection errors with exponential backoff
+  request_delay_s: 0.5   # pause after each API call (record only); starting value
+  cache_dir: outputs/cache   # committed to Git; one JSON file per cache key
+  mode: replay           # permanent; recording is a --record flag on the extraction step
+
+review:
+  confidence_threshold: 0.7   # starting value, not tuned: a rule below this sends its line to low_confidence
+
+sample:                  # the disease-area sample; extract's real run reads reports/sample.json
+  area_name: Type 2 diabetes
+  mesh_term: "Diabetes Mellitus, Type 2"   # MeSH condition term (mesh.relation = 'condition')
+  status: RECRUITING
+  n: 30
+  selection: "ORDER BY md5(nct_id) LIMIT n"   # deterministic; the only value sample.py supports

@@ -1,0 +1,21 @@
+{
+  "key": "a16b43f3b25976f952f9c1ab1077f89b9b1324ec0e555c6f4467979fdbe20d1b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Respiratory system conditions such as pulmonary embolism, cor pulmonale;",
+    "parent_text": null,
+    "user_message": "<line>Respiratory system conditions such as pulmonary embolism, cor pulmonale;</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Respiratory system conditions such as pulmonary embolism, cor pulmonale;\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4015,
+    "output_tokens": 101
+  },
+  "latency_ms": 657,
+  "recorded_at": "2026-12-02T22:20:53+00:00"
+}

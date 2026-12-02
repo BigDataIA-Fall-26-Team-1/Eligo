@@ -1,0 +1,21 @@
+{
+  "key": "dd8c5814d5b52a1145779ab4b65a94807eee46f421f93c9c813066cc77cca06e",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Clinically diagnosed diabetes or fasting plasma glucose ≥126 mg/dL or HbA1c ≥6.5%",
+    "parent_text": null,
+    "user_message": "<line>Clinically diagnosed diabetes or fasting plasma glucose ≥126 mg/dL or HbA1c ≥6.5%</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"diabetes\", \"unit\": null, \"item\": null, \"source_span\": \"Clinically diagnosed diabetes\", \"confidence\": 0.7}, {\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 126, \"unit\": \"mg/dL\", \"item\": \"fasting plasma glucose\", \"source_span\": \"fasting plasma glucose ≥126 mg/dL\", \"confidence\": 0.85}, {\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 6.5, \"unit\": \"%\", \"item\": \"HbA1c\", \"source_span\": \"HbA1c ≥6.5%\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4033,
+    "output_tokens": 277
+  },
+  "latency_ms": 1203,
+  "recorded_at": "2026-12-02T22:17:16+00:00"
+}

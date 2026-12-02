@@ -1,0 +1,21 @@
+{
+  "key": "bf94a60f1824d7fdcd01a00e21991538c26b53bd966979ee8e3b9443d3b46b8e",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "≥ 1 value for TIR (%) up to 6 months (± 6 weeks) prior to index date",
+    "parent_text": null,
+    "user_message": "<line>≥ 1 value for TIR (%) up to 6 months (± 6 weeks) prior to index date</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"≥ 1 value for TIR (%) up to 6 months (± 6 weeks) prior to index date\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4021,
+    "output_tokens": 109
+  },
+  "latency_ms": 1292,
+  "recorded_at": "2026-12-02T22:19:12+00:00"
+}

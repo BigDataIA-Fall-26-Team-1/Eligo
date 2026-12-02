@@ -1,0 +1,21 @@
+{
+  "key": "18e6b89e35ebebf50682f9b08eafa79e44c40af9ae4b464f35ab9928c303489f",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "willingness to participate in the study",
+    "parent_text": "for healthy controls:",
+    "user_message": "<parent_line>for healthy controls:</parent_line>\n<line>willingness to participate in the study</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"willingness to participate in the study\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4016,
+    "output_tokens": 80
+  },
+  "latency_ms": 929,
+  "recorded_at": "2026-12-02T22:26:20+00:00"
+}

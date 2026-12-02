@@ -1,0 +1,21 @@
+{
+  "key": "715d00b8cd120b82f41c0834c8b95a2e7369295c8fcf033bcd5fab9d024d5896",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "History of acute or chronic pancreatitis, or pancreatic surgery;",
+    "parent_text": null,
+    "user_message": "<line>History of acute or chronic pancreatitis, or pancreatic surgery;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"acute or chronic pancreatitis\", \"unit\": null, \"source_span\": \"History of acute or chronic pancreatitis\", \"confidence\": 0.8}, {\"field\": \"procedure_within\", \"op\": \"present\", \"value\": \"pancreatic surgery\", \"unit\": \"years\", \"window\": null, \"source_span\": \"pancreatic surgery\", \"confidence\": 0.3}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4012,
+    "output_tokens": 192
+  },
+  "latency_ms": 1016,
+  "recorded_at": "2026-12-02T22:23:40+00:00"
+}

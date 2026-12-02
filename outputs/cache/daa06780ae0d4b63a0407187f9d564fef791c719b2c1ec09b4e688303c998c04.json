@@ -1,0 +1,21 @@
+{
+  "key": "daa06780ae0d4b63a0407187f9d564fef791c719b2c1ec09b4e688303c998c04",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Continued FreeStyle Libre® 2 isCGM device (isCGM cohort) as of the study start date",
+    "parent_text": null,
+    "user_message": "<line>Continued FreeStyle Libre® 2 isCGM device (isCGM cohort) as of the study start date</line>"
+  },
+  "raw_response": "{\"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Continued FreeStyle Libre® 2 isCGM device\"}, \"rules\": []}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4023,
+    "output_tokens": 96
+  },
+  "latency_ms": 684,
+  "recorded_at": "2026-12-02T22:19:04+00:00"
+}

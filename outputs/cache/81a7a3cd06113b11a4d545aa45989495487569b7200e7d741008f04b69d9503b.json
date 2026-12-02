@@ -1,0 +1,21 @@
+{
+  "key": "81a7a3cd06113b11a4d545aa45989495487569b7200e7d741008f04b69d9503b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "active cancer;",
+    "parent_text": "patients over 75 years of age with at least one of the following postoperative risk factors:",
+    "user_message": "<parent_line>patients over 75 years of age with at least one of the following postoperative risk factors:</parent_line>\n<line>active cancer;</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"active cancer;\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4030,
+    "output_tokens": 78
+  },
+  "latency_ms": 622,
+  "recorded_at": "2026-12-02T12:54:33+00:00"
+}

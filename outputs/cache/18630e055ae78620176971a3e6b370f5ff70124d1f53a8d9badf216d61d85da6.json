@@ -1,0 +1,21 @@
+{
+  "key": "18630e055ae78620176971a3e6b370f5ff70124d1f53a8d9badf216d61d85da6",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Patients who have undergone cataract surgery or vitrectomy within the past 6 months.",
+    "parent_text": null,
+    "user_message": "<line>Patients who have undergone cataract surgery or vitrectomy within the past 6 months.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"procedure_within\", \"op\": \"present\", \"value\": \"cataract surgery\", \"unit\": \"months\", \"window\": 6, \"source_span\": \"undergone cataract surgery or vitrectomy within the past 6 months\", \"confidence\": 0.6}, {\"field\": \"procedure_within\", \"op\": \"present\", \"value\": \"vitrectomy\", \"unit\": \"months\", \"window\": 6, \"source_span\": \"undergone cataract surgery or vitrectomy within the past 6 months\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4016,
+    "output_tokens": 217
+  },
+  "latency_ms": 1017,
+  "recorded_at": "2026-12-02T22:23:21+00:00"
+}

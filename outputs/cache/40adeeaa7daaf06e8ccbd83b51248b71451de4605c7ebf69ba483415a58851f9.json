@@ -1,0 +1,21 @@
+{
+  "key": "40adeeaa7daaf06e8ccbd83b51248b71451de4605c7ebf69ba483415a58851f9",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Have an active gastrointestinal disorder or previous gastrointestinal surgery.",
+    "parent_text": null,
+    "user_message": "<line>Have an active gastrointestinal disorder or previous gastrointestinal surgery.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"gastrointestinal disorder\", \"unit\": null, \"source_span\": \"Have an active gastrointestinal disorder\", \"confidence\": 0.7}, {\"field\": \"procedure_within\", \"op\": \"present\", \"value\": \"gastrointestinal surgery\", \"unit\": \"years\", \"window\": null, \"source_span\": \"previous gastrointestinal surgery\", \"confidence\": 0.3}], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"previous gastrointestinal surgery\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4015,
+    "output_tokens": 229
+  },
+  "latency_ms": 1220,
+  "recorded_at": "2026-12-02T22:22:15+00:00"
+}

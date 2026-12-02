@@ -1,0 +1,21 @@
+{
+  "key": "8761cd51e0b1879f35080ca1694a6043254d72fc3c778fe1f017d137d7a7ec78",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Diagnosis of type 2 diabetes",
+    "parent_text": null,
+    "user_message": "<line>Diagnosis of type 2 diabetes</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"type 2 diabetes\", \"unit\": null, \"source_span\": \"Diagnosis of type 2 diabetes\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4002,
+    "output_tokens": 121
+  },
+  "latency_ms": 719,
+  "recorded_at": "2026-12-02T22:14:43+00:00"
+}

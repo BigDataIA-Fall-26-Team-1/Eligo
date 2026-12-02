@@ -1,0 +1,21 @@
+{
+  "key": "80cf7ecb0a1f42f5821b3c9493b674d6b1efa3816776355e8cd19ff3e9e3297f",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "lidocaine or dexmedetomidine by continuous infusion;",
+    "parent_text": null,
+    "user_message": "<line>lidocaine or dexmedetomidine by continuous infusion;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"lidocaine or dexmedetomidine by continuous infusion\", \"unit\": \"days\", \"window\": null, \"item\": null, \"source_span\": \"lidocaine or dexmedetomidine by continuous infusion\", \"confidence\": 0.3}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"lidocaine or dexmedetomidine by continuous infusion;\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4009,
+    "output_tokens": 192
+  },
+  "latency_ms": 1819,
+  "recorded_at": "2026-12-02T13:48:24+00:00"
+}

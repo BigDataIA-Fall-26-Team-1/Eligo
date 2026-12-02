@@ -1,0 +1,21 @@
+{
+  "key": "e503503e501162018f49a8963bf07cdfc5d876bd31e6bc1f4aedf6aa34f4cb4c",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "glomerular filtration rate (GFR) <50 ml/min/1.72m2;",
+    "parent_text": null,
+    "user_message": "<line>glomerular filtration rate (GFR) <50 ml/min/1.72m2;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"lt\", \"value\": 50, \"unit\": \"ml/min/1.72m2\", \"item\": \"glomerular filtration rate (GFR)\", \"source_span\": \"glomerular filtration rate (GFR) <50 ml/min/1.72m2\", \"confidence\": 0.9}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4015,
+    "output_tokens": 156
+  },
+  "latency_ms": 944,
+  "recorded_at": "2026-12-02T22:16:16+00:00"
+}

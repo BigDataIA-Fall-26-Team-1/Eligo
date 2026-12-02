@@ -1,0 +1,21 @@
+{
+  "key": "b0e3150ff0b229087269fb28b41ba3748a8c45b6ff788a2b59fa73c521222fb9",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Inclusion criteria common to the 4 groups:",
+    "parent_text": null,
+    "user_message": "<line>Inclusion criteria common to the 4 groups:</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Inclusion criteria common to the 4 groups:\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4004,
+    "output_tokens": 90
+  },
+  "latency_ms": 682,
+  "recorded_at": "2026-12-02T22:16:24+00:00"
+}

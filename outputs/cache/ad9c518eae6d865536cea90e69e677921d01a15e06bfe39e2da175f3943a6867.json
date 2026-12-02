@@ -1,0 +1,21 @@
+{
+  "key": "ad9c518eae6d865536cea90e69e677921d01a15e06bfe39e2da175f3943a6867",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Current alcohol addiction, current drug addiction or usage, of drugs such as, narcotics, opiates, or benzodiazepines and other addictive tranquilizers",
+    "parent_text": null,
+    "user_message": "<line>Current alcohol addiction, current drug addiction or usage, of drugs such as, narcotics, opiates, or benzodiazepines and other addictive tranquilizers</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"alcohol addiction\", \"unit\": null, \"source_span\": \"Current alcohol addiction\", \"confidence\": 0.7}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"drug addiction\", \"unit\": null, \"source_span\": \"current drug addiction or usage, of drugs such as, narcotics, opiates, or benzodiazepines and other addictive tranquilizers\", \"confidence\": 0.5}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4042,
+    "output_tokens": 209
+  },
+  "latency_ms": 1335,
+  "recorded_at": "2026-12-02T22:15:16+00:00"
+}

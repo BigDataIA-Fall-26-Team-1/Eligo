@@ -1,0 +1,21 @@
+{
+  "key": "bc91ad551e0d6ddf4c10c6cd1a9c55971640b9e28d56567f9bf3da1993dc2a64",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Women of childbearing potential are excluded unless they are taking/using appropriate contractive medications/devices * Only participants who are taking SGLT2 inhibitors during the prescreening period will be asked to discontinue the medication at least two months prior to the screening visit. If they agree, they will return for an HbA1c measurement four weeks after stopping the SGLT2 inhibitor.",
+    "parent_text": null,
+    "user_message": "<line>Women of childbearing potential are excluded unless they are taking/using appropriate contractive medications/devices * Only participants who are taking SGLT2 inhibitors during the prescreening period will be asked to discontinue the medication at least two months prior to the screening visit. If they agree, they will return for an HbA1c measurement four weeks after stopping the SGLT2 inhibitor.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Women of childbearing potential are excluded unless they are taking/using appropriate contractive medications/devices\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4111,
+    "output_tokens": 106
+  },
+  "latency_ms": 731,
+  "recorded_at": "2026-12-02T22:20:18+00:00"
+}

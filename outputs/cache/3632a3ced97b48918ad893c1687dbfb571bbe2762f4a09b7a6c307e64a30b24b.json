@@ -1,0 +1,21 @@
+{
+  "key": "3632a3ced97b48918ad893c1687dbfb571bbe2762f4a09b7a6c307e64a30b24b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Are pregnant at the time of study enrollment or intending to become pregnant during the study",
+    "parent_text": null,
+    "user_message": "<line>Are pregnant at the time of study enrollment or intending to become pregnant during the study</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"pregnancy\", \"op\": \"present\", \"value\": null, \"unit\": null, \"source_span\": \"Are pregnant at the time of study enrollment\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4014,
+    "output_tokens": 114
+  },
+  "latency_ms": 779,
+  "recorded_at": "2026-12-02T22:19:21+00:00"
+}

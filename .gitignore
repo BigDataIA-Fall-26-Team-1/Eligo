@@ -229,6 +229,9 @@ __marimo__/
 /data/sample/
 /data/flat/
 /data/patients/
+/data/rules/
+# Temp files from an interrupted cache write (the committed cache is outputs/cache/<key>.json)
+/outputs/cache/.tmp-*
 # Fixture outputs (inputs in tests/fixtures/raw and the manifest are committed)
 /tests/fixtures/out/
 /tests/fixtures/reports/*

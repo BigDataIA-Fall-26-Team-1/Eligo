@@ -1,0 +1,21 @@
+{
+  "key": "e8e0ba907c19307baa6247dab809c3b2fdb82e48446f60136d121b9440ba991e",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Triglyceride level > 600 mg/dL",
+    "parent_text": null,
+    "user_message": "<line>Triglyceride level > 600 mg/dL</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gt\", \"value\": 600, \"unit\": \"mg/dL\", \"item\": \"triglyceride\", \"source_span\": \"Triglyceride level > 600 mg/dL\", \"confidence\": 0.9}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4003,
+    "output_tokens": 131
+  },
+  "latency_ms": 927,
+  "recorded_at": "2026-12-02T22:15:10+00:00"
+}

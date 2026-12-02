@@ -1,0 +1,21 @@
+{
+  "key": "af5019e1cb2f95a94f81adecef995b990712cc2a40892e1a972fe415413c4b19",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Age ≥22 years and ≤ 65 years",
+    "parent_text": null,
+    "user_message": "<line>Age ≥22 years and ≤ 65 years</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"age\", \"op\": \"gte\", \"value\": 22, \"unit\": \"years\", \"source_span\": \"Age ≥22 years\", \"confidence\": 0.95}, {\"field\": \"age\", \"op\": \"lte\", \"value\": 65, \"unit\": \"years\", \"source_span\": \"≤ 65 years\", \"confidence\": 0.95}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4004,
+    "output_tokens": 158
+  },
+  "latency_ms": 950,
+  "recorded_at": "2026-12-02T22:14:41+00:00"
+}

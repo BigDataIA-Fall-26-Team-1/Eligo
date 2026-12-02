@@ -1,0 +1,21 @@
+{
+  "key": "fcefe5775cbd415ba00aeb28b1a5c2604c944916523f6e6a086c523c76577f64",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "insulin therapy for diabetes;",
+    "parent_text": "patients over 75 years of age with at least one of the following postoperative risk factors:",
+    "user_message": "<parent_line>patients over 75 years of age with at least one of the following postoperative risk factors:</parent_line>\n<line>insulin therapy for diabetes;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"insulin therapy for diabetes\", \"unit\": \"days\", \"window\": null, \"item\": null, \"source_span\": \"insulin therapy for diabetes\", \"confidence\": 0.3}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"insulin therapy for diabetes\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4037,
+    "output_tokens": 161
+  },
+  "latency_ms": 931,
+  "recorded_at": "2026-12-02T12:54:32+00:00"
+}

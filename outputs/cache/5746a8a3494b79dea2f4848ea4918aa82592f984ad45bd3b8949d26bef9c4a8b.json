@@ -1,0 +1,21 @@
+{
+  "key": "5746a8a3494b79dea2f4848ea4918aa82592f984ad45bd3b8949d26bef9c4a8b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Have had more than one episode of severe hypoglycemia within 180 days prior to screening or has a history of hypoglycemia unawareness or poor recognition of hypoglycemic symptoms",
+    "parent_text": null,
+    "user_message": "<line>Have had more than one episode of severe hypoglycemia within 180 days prior to screening or has a history of hypoglycemia unawareness or poor recognition of hypoglycemic symptoms</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"more than one episode of severe hypoglycemia within 180 days prior to screening\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4049,
+    "output_tokens": 100
+  },
+  "latency_ms": 749,
+  "recorded_at": "2026-12-02T22:24:06+00:00"
+}

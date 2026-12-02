@@ -1,0 +1,21 @@
+{
+  "key": "88100f243b6acbc9308d4b7dad8678fe826b85bcc334ad95f4546d4b352b2728",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Identified as a current caregiver of a patient with MM at the time of participation.",
+    "parent_text": null,
+    "user_message": "<line>Identified as a current caregiver of a patient with MM at the time of participation.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"not_patient_criterion\", \"source_span\": \"Identified as a current caregiver of a patient with MM\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4011,
+    "output_tokens": 93
+  },
+  "latency_ms": 729,
+  "recorded_at": "2026-12-02T13:48:32+00:00"
+}

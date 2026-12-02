@@ -1,0 +1,21 @@
+{
+  "key": "83d657924c2ac2da9edde53b6441d085ec87fcc4138eaddc511bd3b17e2ef77c",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Weight stable for at least 3 months prior to the study (gain or loss <4kg).",
+    "parent_text": null,
+    "user_message": "<line>Weight stable for at least 3 months prior to the study (gain or loss <4kg).</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Weight stable for at least 3 months prior to the study (gain or loss <4kg)\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4015,
+    "output_tokens": 103
+  },
+  "latency_ms": 700,
+  "recorded_at": "2026-12-02T22:20:28+00:00"
+}

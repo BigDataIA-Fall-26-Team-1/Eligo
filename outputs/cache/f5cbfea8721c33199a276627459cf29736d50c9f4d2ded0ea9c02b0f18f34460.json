@@ -1,0 +1,21 @@
+{
+  "key": "f5cbfea8721c33199a276627459cf29736d50c9f4d2ded0ea9c02b0f18f34460",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "SGLT2 inhibitors must be discontinued at least two months prior to study enrollment.",
+    "parent_text": null,
+    "user_message": "<line>SGLT2 inhibitors must be discontinued at least two months prior to study enrollment.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"absent\", \"value\": \"SGLT2 inhibitors\", \"unit\": \"months\", \"window\": 2, \"source_span\": \"SGLT2 inhibitors must be discontinued at least two months prior to study enrollment\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4017,
+    "output_tokens": 146
+  },
+  "latency_ms": 856,
+  "recorded_at": "2026-12-02T22:20:10+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "e0b91df77d87276aa0a2d1c612c82c175223e6367ec78480546ddf3c42b57838",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "History of known coronary artery disease",
+    "parent_text": null,
+    "user_message": "<line>History of known coronary artery disease</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"coronary artery disease\", \"unit\": null, \"source_span\": \"History of known coronary artery disease\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3997,
+    "output_tokens": 115
+  },
+  "latency_ms": 855,
+  "recorded_at": "2026-12-02T22:16:48+00:00"
+}
