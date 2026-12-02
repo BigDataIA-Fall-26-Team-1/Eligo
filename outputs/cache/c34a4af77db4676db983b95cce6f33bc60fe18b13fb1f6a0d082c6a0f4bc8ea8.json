@@ -1,0 +1,21 @@
+{
+  "key": "c34a4af77db4676db983b95cce6f33bc60fe18b13fb1f6a0d082c6a0f4bc8ea8",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "painkillers during the treatment process",
+    "parent_text": null,
+    "user_message": "<line>painkillers during the treatment process</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"painkillers during the treatment process\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3997,
+    "output_tokens": 83
+  },
+  "latency_ms": 774,
+  "recorded_at": "2026-12-02T13:48:38+00:00"
+}

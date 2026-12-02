@@ -1,0 +1,21 @@
+{
+  "key": "efb10e2334bd1b1084d1661fbadec4b42c33c3e2ef5f1104913929f0325c50e8",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Received major surgery, live vaccine administration, or Drug therapy with other investigational medicinal products, or received radiotherapy within 2 weeks prior to randomization.",
+    "parent_text": null,
+    "user_message": "<line>Received major surgery, live vaccine administration, or Drug therapy with other investigational medicinal products, or received radiotherapy within 2 weeks prior to randomization.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Received major surgery, live vaccine administration, or Drug therapy with other investigational medicinal products\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4042,
+    "output_tokens": 107
+  },
+  "latency_ms": 827,
+  "recorded_at": "2026-12-02T13:48:56+00:00"
+}

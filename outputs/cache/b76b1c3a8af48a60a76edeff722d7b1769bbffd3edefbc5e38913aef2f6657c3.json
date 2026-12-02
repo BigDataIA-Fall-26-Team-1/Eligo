@@ -1,0 +1,21 @@
+{
+  "key": "b76b1c3a8af48a60a76edeff722d7b1769bbffd3edefbc5e38913aef2f6657c3",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "15）Known severe allergic reaction to any ingredient in the study drug formulation 16）Known active Hepatitis B, active Hepatitis C, human immunodeficiency (HIV) infection, or have undergone allogeneic stem cell or Solid organ transplant.",
+    "parent_text": null,
+    "user_message": "<line>15）Known severe allergic reaction to any ingredient in the study drug formulation 16）Known active Hepatitis B, active Hepatitis C, human immunodeficiency (HIV) infection, or have undergone allogeneic stem cell or Solid organ transplant.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"15）Known severe allergic reaction to any ingredient in the study drug formulation 16）Known active Hepatitis B, active Hepatitis C, human immunodeficiency (HIV) infection, or have undergone allogeneic stem cell or Solid organ transplant.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4076,
+    "output_tokens": 161
+  },
+  "latency_ms": 1010,
+  "recorded_at": "2026-12-02T13:49:06+00:00"
+}

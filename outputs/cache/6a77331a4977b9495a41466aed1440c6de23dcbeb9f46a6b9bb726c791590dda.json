@@ -1,0 +1,21 @@
+{
+  "key": "6a77331a4977b9495a41466aed1440c6de23dcbeb9f46a6b9bb726c791590dda",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "history of compensated or prior heart failure;",
+    "parent_text": "patients over 75 years of age with at least one of the following postoperative risk factors:",
+    "user_message": "<parent_line>patients over 75 years of age with at least one of the following postoperative risk factors:</parent_line>\n<line>history of compensated or prior heart failure;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"compensated heart failure\", \"unit\": null, \"source_span\": \"history of compensated or prior heart failure\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4038,
+    "output_tokens": 117
+  },
+  "latency_ms": 867,
+  "recorded_at": "2026-12-02T12:53:53+00:00"
+}

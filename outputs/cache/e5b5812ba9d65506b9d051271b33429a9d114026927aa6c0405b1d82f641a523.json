@@ -1,0 +1,21 @@
+{
+  "key": "e5b5812ba9d65506b9d051271b33429a9d114026927aa6c0405b1d82f641a523",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Decompensated cirrhosis (Child score B, C).",
+    "parent_text": null,
+    "user_message": "<line>Decompensated cirrhosis (Child score B, C).</line>"
+  },
+  "raw_response": "{\"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Child score B, C\"}, \"rules\": []}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4006,
+    "output_tokens": 81
+  },
+  "latency_ms": 726,
+  "recorded_at": "2026-12-02T12:50:56+00:00"
+}

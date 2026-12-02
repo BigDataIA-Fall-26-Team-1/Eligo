@@ -1,0 +1,21 @@
+{
+  "key": "1d26e676f54b3d3b8ee3d00ca0d747ba3e6f7c4cb68041307079d86b68c1d2dc",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "elective or emergency high-risk surgery under general anesthesia with a combination of hypnotic and opioid, and intubation or placement of a supraglottic airway control device",
+    "parent_text": null,
+    "user_message": "<line>elective or emergency high-risk surgery under general anesthesia with a combination of hypnotic and opioid, and intubation or placement of a supraglottic airway control device</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"elective or emergency high-risk surgery under general anesthesia with a combination of hypnotic and opioid, and intubation or placement of a supraglottic airway control device\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4040,
+    "output_tokens": 128
+  },
+  "latency_ms": 781,
+  "recorded_at": "2026-12-02T13:48:08+00:00"
+}

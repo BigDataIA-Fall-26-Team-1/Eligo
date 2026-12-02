@@ -1,0 +1,21 @@
+{
+  "key": "3bf5b9cc961d4663a08b3141f75583a594cccff974caf555c0767f7faaf493d2",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "patients over 75 years of age with at least one of the following postoperative risk factors:",
+    "parent_text": null,
+    "user_message": "<line>patients over 75 years of age with at least one of the following postoperative risk factors:</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"age\", \"op\": \"gt\", \"value\": 75, \"unit\": \"years\", \"item\": null, \"window\": null, \"source_span\": \"patients over 75 years of age\", \"confidence\": 0.9}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4012,
+    "output_tokens": 117
+  },
+  "latency_ms": 834,
+  "recorded_at": "2026-12-02T12:53:43+00:00"
+}

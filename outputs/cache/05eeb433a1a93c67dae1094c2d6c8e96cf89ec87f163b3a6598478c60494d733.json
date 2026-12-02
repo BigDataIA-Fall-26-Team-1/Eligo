@@ -1,0 +1,21 @@
+{
+  "key": "05eeb433a1a93c67dae1094c2d6c8e96cf89ec87f163b3a6598478c60494d733",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "50 years old or older",
+    "parent_text": null,
+    "user_message": "<line>50 years old or older</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"age\", \"op\": \"gte\", \"value\": 50, \"unit\": \"years\", \"item\": null, \"window\": null, \"source_span\": \"50 years old or older\", \"confidence\": 0.95}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3993,
+    "output_tokens": 114
+  },
+  "latency_ms": 931,
+  "recorded_at": "2026-12-02T12:49:35+00:00"
+}

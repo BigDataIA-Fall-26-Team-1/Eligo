@@ -1,0 +1,21 @@
+{
+  "key": "9bdadbf2bcffad5103cfa3a88a4a9153436d9e3cb58b66cec3e8f34f8c87758a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "7）There is a need for systemic antimicrobial or antiviral therapy for active infection.",
+    "parent_text": null,
+    "user_message": "<line>7）There is a need for systemic antimicrobial or antiviral therapy for active infection.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"There is a need for systemic antimicrobial or antiviral therapy for active infection.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4016,
+    "output_tokens": 97
+  },
+  "latency_ms": 744,
+  "recorded_at": "2026-12-02T13:49:00+00:00"
+}

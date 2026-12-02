@@ -1,0 +1,21 @@
+{
+  "key": "9f1995fb570de0e279f95f329a492d857f20c463f9850ec1305c7f63ec4f7a16",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "open chest surgery;",
+    "parent_text": null,
+    "user_message": "<line>open chest surgery;</line>"
+  },
+  "raw_response": "{\"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"open chest surgery;\"}, \"rules\": []}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3994,
+    "output_tokens": 80
+  },
+  "latency_ms": 724,
+  "recorded_at": "2026-12-02T13:48:19+00:00"
+}

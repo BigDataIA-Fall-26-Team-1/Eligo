@@ -1,0 +1,21 @@
+{
+  "key": "32c5bf5e955638d627d8a84fd7d6c96b00496bffd8a94023b298978ea71b4972",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Imaging shows cerebral tumor lesions (unless whole-brain radiotherapy or surgery, etc., local treatment has been completed, and imaging and clinical stability have been assessed according to the protocol) 4)Peripheral neuropathy ≥ Grade 2",
+    "parent_text": null,
+    "user_message": "<line>Imaging shows cerebral tumor lesions (unless whole-brain radiotherapy or surgery, etc., local treatment has been completed, and imaging and clinical stability have been assessed according to the protocol) 4)Peripheral neuropathy ≥ Grade 2</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Peripheral neuropathy ≥ Grade 2\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4078,
+    "output_tokens": 94
+  },
+  "latency_ms": 727,
+  "recorded_at": "2026-12-02T13:48:57+00:00"
+}

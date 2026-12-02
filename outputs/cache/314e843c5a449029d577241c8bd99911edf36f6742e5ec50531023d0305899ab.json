@@ -1,0 +1,21 @@
+{
+  "key": "314e843c5a449029d577241c8bd99911edf36f6742e5ec50531023d0305899ab",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "9）Presence of biliary or gastrointestinal obstruction, or persistent recurrent vomiting 10）Weight loss of >10% within the previous 2 months or severe Malnutrition, known prior to randomization.",
+    "parent_text": null,
+    "user_message": "<line>9）Presence of biliary or gastrointestinal obstruction, or persistent recurrent vomiting 10）Weight loss of >10% within the previous 2 months or severe Malnutrition, known prior to randomization.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"biliary obstruction\", \"unit\": null, \"source_span\": \"Presence of biliary or gastrointestinal obstruction\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"gastrointestinal obstruction\", \"unit\": null, \"source_span\": \"Presence of biliary or gastrointestinal obstruction\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"persistent recurrent vomiting\", \"unit\": null, \"source_span\": \"persistent recurrent vomiting\", \"confidence\": 0.6}], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Weight loss of >10% within the previous 2 months\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4059,
+    "output_tokens": 304
+  },
+  "latency_ms": 1339,
+  "recorded_at": "2026-12-02T13:49:03+00:00"
+}

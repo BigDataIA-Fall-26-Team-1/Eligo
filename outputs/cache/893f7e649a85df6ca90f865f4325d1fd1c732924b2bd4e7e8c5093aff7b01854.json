@@ -1,0 +1,21 @@
+{
+  "key": "893f7e649a85df6ca90f865f4325d1fd1c732924b2bd4e7e8c5093aff7b01854",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "ischemic coronary disease;",
+    "parent_text": "patients over 75 years of age with at least one of the following postoperative risk factors:",
+    "user_message": "<parent_line>patients over 75 years of age with at least one of the following postoperative risk factors:</parent_line>\n<line>ischemic coronary disease;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"ischemic coronary disease\", \"unit\": null, \"source_span\": \"ischemic coronary disease\", \"confidence\": 0.7}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4035,
+    "output_tokens": 116
+  },
+  "latency_ms": 7722,
+  "recorded_at": "2026-12-02T12:53:51+00:00"
+}
