@@ -1,0 +1,21 @@
+{
+  "key": "c87cc62d86ea6b0a254cad20c690ba423c510086da11342cd83581b9203d9093",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Active diabetic foot ulcer or Charcot foot",
+    "parent_text": null,
+    "user_message": "<line>Active diabetic foot ulcer or Charcot foot</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"diabetic foot ulcer\", \"unit\": null, \"source_span\": \"Active diabetic foot ulcer\", \"confidence\": 0.8}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"Charcot foot\", \"unit\": null, \"source_span\": \"Charcot foot\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4006,
+    "output_tokens": 177
+  },
+  "latency_ms": 910,
+  "recorded_at": "2026-12-02T22:24:50+00:00"
+}

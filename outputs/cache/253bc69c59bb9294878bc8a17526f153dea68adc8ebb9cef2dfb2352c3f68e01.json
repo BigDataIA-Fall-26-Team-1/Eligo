@@ -1,0 +1,21 @@
+{
+  "key": "253bc69c59bb9294878bc8a17526f153dea68adc8ebb9cef2dfb2352c3f68e01",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Participants receiving a Glucagon like peptide -1 receptor agonist (GLP1-RA) must be on a stable dose for at least three months prior to study enrollment.",
+    "parent_text": null,
+    "user_message": "<line>Participants receiving a Glucagon like peptide -1 receptor agonist (GLP1-RA) must be on a stable dose for at least three months prior to study enrollment.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"Glucagon like peptide -1 receptor agonist (GLP1-RA)\", \"unit\": \"months\", \"window\": 3, \"source_span\": \"Participants receiving a Glucagon like peptide -1 receptor agonist (GLP1-RA) must be on a stable dose for at least three months\", \"confidence\": 0.5}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4043,
+    "output_tokens": 179
+  },
+  "latency_ms": 905,
+  "recorded_at": "2026-12-02T22:20:07+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "0365484bd254d934f57f51e8366ea4301f2966bd6ff3dcc06df6d620f8a62f91",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "History or presence of any cardiac disease within the past 6 months;",
+    "parent_text": null,
+    "user_message": "<line>History or presence of any cardiac disease within the past 6 months;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"cardiac disease\", \"unit\": null, \"source_span\": \"History or presence of any cardiac disease within the past 6 months\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4007,
+    "output_tokens": 123
+  },
+  "latency_ms": 866,
+  "recorded_at": "2026-12-02T22:20:39+00:00"
+}

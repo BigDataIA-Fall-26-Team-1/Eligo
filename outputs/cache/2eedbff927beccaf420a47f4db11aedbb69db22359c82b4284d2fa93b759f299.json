@@ -1,0 +1,21 @@
+{
+  "key": "2eedbff927beccaf420a47f4db11aedbb69db22359c82b4284d2fa93b759f299",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "History of symptomatic gallbladder disease within 1 year before screening (excluding trial participants who have undergone cholecystectomy [completed at least 3 months before screening] without long-term complications), or abdominal ultrasound at screening indicating large gallstones (diameter ≥2 cm), gallbladder polyps (diameter ≥1 cm), or other gallbladder lesions that the study physician determines may affect trial participant safety;",
+    "parent_text": null,
+    "user_message": "<line>History of symptomatic gallbladder disease within 1 year before screening (excluding trial participants who have undergone cholecystectomy [completed at least 3 months before screening] without long-term complications), or abdominal ultrasound at screening indicating large gallstones (diameter ≥2 cm), gallbladder polyps (diameter ≥1 cm), or other gallbladder lesions that the study physician determines may affect trial participant safety;</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"abdominal ultrasound at screening indicating large gallstones (diameter ≥2 cm)\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4129,
+    "output_tokens": 107
+  },
+  "latency_ms": 837,
+  "recorded_at": "2026-12-02T22:23:42+00:00"
+}

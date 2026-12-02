@@ -1,0 +1,21 @@
+{
+  "key": "ed661081bf0a644635e8e901aea72cb2726059e78d46190b11ff94b38610dd56",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Any other condition which, in the opinion of the study investigator, would either make it inappropriate to undertake a period of LED. (All reasons for not approaching patients will be recorded and analysed anonymously. Cases can be discussed with the core study group if there is doubt).",
+    "parent_text": null,
+    "user_message": "<line>Any other condition which, in the opinion of the study investigator, would either make it inappropriate to undertake a period of LED. (All reasons for not approaching patients will be recorded and analysed anonymously. Cases can be discussed with the core study group if there is doubt).</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"in the opinion of the study investigator\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4071,
+    "output_tokens": 82
+  },
+  "latency_ms": 959,
+  "recorded_at": "2026-12-02T22:18:29+00:00"
+}

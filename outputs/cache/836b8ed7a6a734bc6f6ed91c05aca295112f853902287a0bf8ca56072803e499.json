@@ -1,0 +1,21 @@
+{
+  "key": "836b8ed7a6a734bc6f6ed91c05aca295112f853902287a0bf8ca56072803e499",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "stroke",
+    "parent_text": "Have had within 90 days prior to screening:",
+    "user_message": "<parent_line>Have had within 90 days prior to screening:</parent_line>\n<line>stroke</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"stroke\", \"unit\": null, \"item\": null, \"window\": 90, \"source_span\": \"stroke\", \"confidence\": 0.5}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4017,
+    "output_tokens": 115
+  },
+  "latency_ms": 751,
+  "recorded_at": "2026-12-02T22:25:14+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "c6b483f12c94b04538d71b5c27f0f578f4898685bb7cf51db59bc3b8fbe7a100",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "severe LV dysfunction (EF<50%);",
+    "parent_text": null,
+    "user_message": "<line>severe LV dysfunction (EF<50%);</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"severe LV dysfunction (EF<50%);\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4003,
+    "output_tokens": 91
+  },
+  "latency_ms": 784,
+  "recorded_at": "2026-12-02T22:16:07+00:00"
+}

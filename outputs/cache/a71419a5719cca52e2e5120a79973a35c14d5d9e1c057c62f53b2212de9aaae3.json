@@ -1,0 +1,21 @@
+{
+  "key": "a71419a5719cca52e2e5120a79973a35c14d5d9e1c057c62f53b2212de9aaae3",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Both male and female",
+    "parent_text": null,
+    "user_message": "<line>Both male and female</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Both male and female\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3992,
+    "output_tokens": 78
+  },
+  "latency_ms": 655,
+  "recorded_at": "2026-12-02T22:24:42+00:00"
+}

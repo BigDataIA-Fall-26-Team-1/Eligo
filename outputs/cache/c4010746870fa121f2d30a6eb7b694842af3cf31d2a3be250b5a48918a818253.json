@@ -1,0 +1,21 @@
+{
+  "key": "c4010746870fa121f2d30a6eb7b694842af3cf31d2a3be250b5a48918a818253",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Are severely immunocompromised (e.g., HIV positive, transplant patient, on anti-rejection medications, on a steroid for >30 days, or chemotherapy or radiotherapy within the last 12 months).",
+    "parent_text": null,
+    "user_message": "<line>Are severely immunocompromised (e.g., HIV positive, transplant patient, on anti-rejection medications, on a steroid for >30 days, or chemotherapy or radiotherapy within the last 12 months).</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Are severely immunocompromised\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4057,
+    "output_tokens": 81
+  },
+  "latency_ms": 642,
+  "recorded_at": "2026-12-02T22:22:18+00:00"
+}

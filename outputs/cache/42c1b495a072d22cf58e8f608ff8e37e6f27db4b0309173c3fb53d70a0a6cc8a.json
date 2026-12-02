@@ -1,0 +1,21 @@
+{
+  "key": "42c1b495a072d22cf58e8f608ff8e37e6f27db4b0309173c3fb53d70a0a6cc8a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Participants receiving a Dipeptidyl peptidase 4 inhibitors (DPP-4 inhibitor) must be on a stable dose for at least two months prior to study enrollment.",
+    "parent_text": null,
+    "user_message": "<line>Participants receiving a Dipeptidyl peptidase 4 inhibitors (DPP-4 inhibitor) must be on a stable dose for at least two months prior to study enrollment.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"Dipeptidyl peptidase 4 inhibitors (DPP-4 inhibitor)\", \"unit\": \"months\", \"window\": null, \"item\": null, \"source_span\": \"Participants receiving a Dipeptidyl peptidase 4 inhibitors (DPP-4 inhibitor)\", \"confidence\": 0.4}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4049,
+    "output_tokens": 182
+  },
+  "latency_ms": 1208,
+  "recorded_at": "2026-12-02T22:20:09+00:00"
+}

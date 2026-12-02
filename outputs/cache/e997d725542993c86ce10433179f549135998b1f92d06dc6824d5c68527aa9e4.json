@@ -1,0 +1,21 @@
+{
+  "key": "e997d725542993c86ce10433179f549135998b1f92d06dc6824d5c68527aa9e4",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Glycated hemoglobin (HbA1c) level ≥7.5% and ≤10.5% at screening;",
+    "parent_text": null,
+    "user_message": "<line>Glycated hemoglobin (HbA1c) level ≥7.5% and ≤10.5% at screening;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 7.5, \"unit\": \"%\", \"item\": \"Glycated hemoglobin (HbA1c)\", \"source_span\": \"Glycated hemoglobin (HbA1c) level ≥7.5%\", \"confidence\": 0.93}, {\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 10.5, \"unit\": \"%\", \"item\": \"Glycated hemoglobin (HbA1c)\", \"source_span\": \"≤10.5%\", \"confidence\": 0.93}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4024,
+    "output_tokens": 228
+  },
+  "latency_ms": 1112,
+  "recorded_at": "2026-12-02T22:23:30+00:00"
+}

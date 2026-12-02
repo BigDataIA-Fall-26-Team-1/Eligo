@@ -1,0 +1,21 @@
+{
+  "key": "ec45372d0076f11142357afd7d9a3d68a982c7265ecc9884bf53c2607f2f80f0",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "eGFR of less than 45 ml/min/1.73 m2",
+    "parent_text": null,
+    "user_message": "<line>eGFR of less than 45 ml/min/1.73 m2</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"lt\", \"value\": 45, \"unit\": \"ml/min/1.73 m2\", \"item\": \"eGFR\", \"source_span\": \"eGFR of less than 45 ml/min/1.73 m2\", \"confidence\": 0.9}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4008,
+    "output_tokens": 141
+  },
+  "latency_ms": 836,
+  "recorded_at": "2026-12-02T22:14:59+00:00"
+}

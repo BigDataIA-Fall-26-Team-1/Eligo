@@ -1,0 +1,21 @@
+{
+  "key": "456e6ef96af959937ac8ee8db30b79e43b6d2d396e823f107036e41950f07913",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Use of p-glycoprotein inhibitor (e.g. cyclosporine, verapamil, or quinidine) or a strong CYP3A4 inhibitor (e.g. ritonavir, clarithromycin, or ketoconazole);",
+    "parent_text": null,
+    "user_message": "<line>Use of p-glycoprotein inhibitor (e.g. cyclosporine, verapamil, or quinidine) or a strong CYP3A4 inhibitor (e.g. ritonavir, clarithromycin, or ketoconazole);</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Use of p-glycoprotein inhibitor (e.g. cyclosporine, verapamil, or quinidine) or a strong CYP3A4 inhibitor (e.g. ritonavir, clarithromycin, or ketoconazole)\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4068,
+    "output_tokens": 156
+  },
+  "latency_ms": 816,
+  "recorded_at": "2026-12-02T22:16:18+00:00"
+}

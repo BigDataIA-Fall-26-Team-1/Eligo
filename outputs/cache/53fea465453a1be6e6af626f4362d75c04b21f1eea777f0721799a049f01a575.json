@@ -1,0 +1,21 @@
+{
+  "key": "53fea465453a1be6e6af626f4362d75c04b21f1eea777f0721799a049f01a575",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "If their HbA1c rises to greater than 10%, treatment will be initiated with either metformin, a DPP-4 inhibitor, or a sulfonylurea. We do not anticipate any adverse effects during this initial period, provided the HbA1c remains below 10%.",
+    "parent_text": null,
+    "user_message": "<line>If their HbA1c rises to greater than 10%, treatment will be initiated with either metformin, a DPP-4 inhibitor, or a sulfonylurea. We do not anticipate any adverse effects during this initial period, provided the HbA1c remains below 10%.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"not_patient_criterion\", \"source_span\": \"If their HbA1c rises to greater than 10%, treatment will be initiated with either metformin, a DPP-4 inhibitor, or a sulfonylurea.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4075,
+    "output_tokens": 129
+  },
+  "latency_ms": 733,
+  "recorded_at": "2026-12-02T22:20:19+00:00"
+}

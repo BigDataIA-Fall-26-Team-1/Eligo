@@ -1,0 +1,21 @@
+{
+  "key": "c1c42ea28fa56250ff4380dd9e1b6ab31da1808ead2fc26d66e5608f28ad2c5f",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Plans to be discharged to a skilled nursing facility.",
+    "parent_text": null,
+    "user_message": "<line>Plans to be discharged to a skilled nursing facility.</line>"
+  },
+  "raw_response": "{\"decline\": {\"reason\": \"not_patient_criterion\", \"source_span\": \"Plans to be discharged to a skilled nursing facility.\"}, \"rules\": []}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4006,
+    "output_tokens": 94
+  },
+  "latency_ms": 633,
+  "recorded_at": "2026-12-02T22:17:33+00:00"
+}

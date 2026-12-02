@@ -1,0 +1,21 @@
+{
+  "key": "f83ffb2cc44ff3f68c5e659fea005ba0a4424ac40a2eeb4ae9f89560ceecaf04",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Shift-work: current or history of within last year",
+    "parent_text": null,
+    "user_message": "<line>Shift-work: current or history of within last year</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Shift-work: current or history of within last year\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4000,
+    "output_tokens": 86
+  },
+  "latency_ms": 653,
+  "recorded_at": "2026-12-02T22:17:21+00:00"
+}

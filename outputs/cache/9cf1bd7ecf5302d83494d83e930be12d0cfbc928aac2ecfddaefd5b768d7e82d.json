@@ -1,0 +1,21 @@
+{
+  "key": "9cf1bd7ecf5302d83494d83e930be12d0cfbc928aac2ecfddaefd5b768d7e82d",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Diagnosis of osteopenia or osteoporosis or currently taking denosumab, romosozumab-aqqg, bisphosphonates or teriparatide",
+    "parent_text": null,
+    "user_message": "<line>Diagnosis of osteopenia or osteoporosis or currently taking denosumab, romosozumab-aqqg, bisphosphonates or teriparatide</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"osteopenia\", \"unit\": null, \"source_span\": \"Diagnosis of osteopenia\", \"confidence\": 0.8}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"osteoporosis\", \"unit\": null, \"source_span\": \"osteoporosis\", \"confidence\": 0.8}, {\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"denosumab\", \"unit\": \"days\", \"window\": null, \"source_span\": \"currently taking denosumab\", \"confidence\": 0.5}, {\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"romosozumab-aqqg\", \"unit\": \"days\", \"window\": null, \"source_span\": \"romosozumab-aqqg\", \"confidence\": 0.5}, {\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"bisphosphonates\", \"unit\": \"days\", \"window\": null, \"source_span\": \"bisphosphonates\", \"confidence\": 0.5}, {\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"teriparatide\", \"unit\": \"days\", \"window\": null, \"source_span\": \"teriparatide\", \"confidence\": 0.5}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4040,
+    "output_tokens": 432
+  },
+  "latency_ms": 1678,
+  "recorded_at": "2026-12-02T22:15:19+00:00"
+}

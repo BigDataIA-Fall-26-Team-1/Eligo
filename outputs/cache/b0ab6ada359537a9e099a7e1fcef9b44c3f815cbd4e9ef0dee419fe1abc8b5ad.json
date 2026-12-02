@@ -1,0 +1,21 @@
+{
+  "key": "b0ab6ada359537a9e099a7e1fcef9b44c3f815cbd4e9ef0dee419fe1abc8b5ad",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Body mass index (BMI) ≥23.0 kg/m² at screening, and stable body weight (change <5%, which may be based on the participant's self-report) within 3 months prior to screening;",
+    "parent_text": null,
+    "user_message": "<line>Body mass index (BMI) ≥23.0 kg/m² at screening, and stable body weight (change <5%, which may be based on the participant's self-report) within 3 months prior to screening;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 23.0, \"unit\": \"kg/m²\", \"item\": \"body mass index (BMI)\", \"source_span\": \"Body mass index (BMI) ≥23.0 kg/m²\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4049,
+    "output_tokens": 143
+  },
+  "latency_ms": 814,
+  "recorded_at": "2026-12-02T22:23:31+00:00"
+}

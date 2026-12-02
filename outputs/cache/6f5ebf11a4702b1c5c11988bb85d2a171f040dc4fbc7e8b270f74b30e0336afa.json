@@ -1,0 +1,21 @@
+{
+  "key": "6f5ebf11a4702b1c5c11988bb85d2a171f040dc4fbc7e8b270f74b30e0336afa",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Subjects taking exogenous insulin injections or GLP /GIP injections or other appetite suppressants.",
+    "parent_text": null,
+    "user_message": "<line>Subjects taking exogenous insulin injections or GLP /GIP injections or other appetite suppressants.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"exogenous insulin injections\", \"unit\": \"days\", \"window\": null, \"item\": null, \"source_span\": \"Subjects taking exogenous insulin injections\", \"confidence\": 0.3}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Subjects taking exogenous insulin injections or GLP /GIP injections or other appetite suppressants.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4022,
+    "output_tokens": 186
+  },
+  "latency_ms": 974,
+  "recorded_at": "2026-12-02T22:18:41+00:00"
+}

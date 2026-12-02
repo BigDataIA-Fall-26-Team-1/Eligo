@@ -1,0 +1,21 @@
+{
+  "key": "ad479760c637696ce73e2cffc4d7f20e1354a09dc97634296664cf3e3afb762e",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Individuals with a history of major cardiovascular events in the last year (stroke or myocardial infarction)",
+    "parent_text": null,
+    "user_message": "<line>Individuals with a history of major cardiovascular events in the last year (stroke or myocardial infarction)</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"major cardiovascular events\", \"unit\": null, \"source_span\": \"history of major cardiovascular events in the last year (stroke or myocardial infarction)\", \"confidence\": 0.3}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"history of major cardiovascular events in the last year (stroke or myocardial infarction)\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4020,
+    "output_tokens": 179
+  },
+  "latency_ms": 1124,
+  "recorded_at": "2026-12-02T22:19:34+00:00"
+}

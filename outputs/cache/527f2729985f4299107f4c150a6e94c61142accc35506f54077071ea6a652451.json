@@ -1,0 +1,21 @@
+{
+  "key": "527f2729985f4299107f4c150a6e94c61142accc35506f54077071ea6a652451",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Decompensated heart failure (NYHA Class III or IV);",
+    "parent_text": null,
+    "user_message": "<line>Decompensated heart failure (NYHA Class III or IV);</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"NYHA Class III or IV\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4008,
+    "output_tokens": 85
+  },
+  "latency_ms": 695,
+  "recorded_at": "2026-12-02T22:20:40+00:00"
+}

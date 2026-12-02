@@ -1,0 +1,21 @@
+{
+  "key": "a3d7a8b55906e64ae818390f06f4b87c3974d23aa825213631b9a2a8ac9faa76",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Be willing to consume the investigational food products and menu plan daily for the duration of the study.",
+    "parent_text": null,
+    "user_message": "<line>Be willing to consume the investigational food products and menu plan daily for the duration of the study.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Be willing to consume the investigational food products and menu plan daily for the duration of the study\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4015,
+    "output_tokens": 98
+  },
+  "latency_ms": 887,
+  "recorded_at": "2026-12-02T22:22:00+00:00"
+}

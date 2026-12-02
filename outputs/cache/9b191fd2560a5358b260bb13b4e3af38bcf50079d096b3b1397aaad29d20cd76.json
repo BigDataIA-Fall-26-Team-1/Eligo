@@ -1,0 +1,21 @@
+{
+  "key": "9b191fd2560a5358b260bb13b4e3af38bcf50079d096b3b1397aaad29d20cd76",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Age 18 years or older at enrollment.",
+    "parent_text": null,
+    "user_message": "<line>Age 18 years or older at enrollment.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"age\", \"op\": \"gte\", \"value\": 18, \"unit\": \"years\", \"item\": null, \"window\": null, \"source_span\": \"Age 18 years or older\", \"confidence\": 0.95}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4001,
+    "output_tokens": 116
+  },
+  "latency_ms": 724,
+  "recorded_at": "2026-12-02T22:25:22+00:00"
+}

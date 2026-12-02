@@ -1,0 +1,21 @@
+{
+  "key": "fb3f65f9fe206bebde3b96d96adb436ee05f9dc5c0b7116ee2b9b59a381fb066",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "insulin",
+    "parent_text": "Have taken any of the following within 90 days prior to screening",
+    "user_message": "<parent_line>Have taken any of the following within 90 days prior to screening</parent_line>\n<line>insulin</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"present\", \"item\": null, \"value\": \"insulin\", \"unit\": \"days\", \"window\": 90, \"source_span\": \"insulin\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4021,
+    "output_tokens": 116
+  },
+  "latency_ms": 800,
+  "recorded_at": "2026-12-02T22:25:10+00:00"
+}

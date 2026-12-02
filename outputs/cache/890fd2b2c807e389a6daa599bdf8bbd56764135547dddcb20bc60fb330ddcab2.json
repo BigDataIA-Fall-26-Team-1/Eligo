@@ -1,0 +1,21 @@
+{
+  "key": "890fd2b2c807e389a6daa599bdf8bbd56764135547dddcb20bc60fb330ddcab2",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Use of prescription drugs or substances known to influence sleep or glucose metabolism, or anticoagulant medications.",
+    "parent_text": null,
+    "user_message": "<line>Use of prescription drugs or substances known to influence sleep or glucose metabolism, or anticoagulant medications.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"prescription drugs or substances known to influence sleep or glucose metabolism\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4025,
+    "output_tokens": 99
+  },
+  "latency_ms": 738,
+  "recorded_at": "2026-12-02T22:17:17+00:00"
+}

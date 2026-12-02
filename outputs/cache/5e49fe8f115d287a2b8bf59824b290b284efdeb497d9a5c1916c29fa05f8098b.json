@@ -1,0 +1,21 @@
+{
+  "key": "5e49fe8f115d287a2b8bf59824b290b284efdeb497d9a5c1916c29fa05f8098b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Smoking more than 5 cigarettes or the equivalent per day. 25. Inability or unwillingness to refrain from smoking and use of nicotine substitute products during the inpatient period Tested positive for hepatitis Bs antigen. 27. Tested positive for hepatitis C antibodies. (Presence of hepatitis C antibodies will not lead to exclusion if liver function tests are normal, and a hepatitis C polymerase chain reaction is negative). 28. Positive result to the test for HIV-1/2 antibodies or HIV-1 antigen. 29. Current treatment with systemically effective corticosteroids, monoamine oxidase inhibitors, systemic non-selective beta-blockers, growth hormone, non-routine vitamins or herbal products. 30. Use of non-prescription medication, including herbal products and non-routine vitamins, within 2 weeks prior screening that will interfere with PK of GZR4, insulin degludec or insulin icodec, as judged by the investigator. 31. Blood donation or blood loss of more than 500 mL within the last 3 months before screening.",
+    "parent_text": null,
+    "user_message": "<line>Smoking more than 5 cigarettes or the equivalent per day. 25. Inability or unwillingness to refrain from smoking and use of nicotine substitute products during the inpatient period Tested positive for hepatitis Bs antigen. 27. Tested positive for hepatitis C antibodies. (Presence of hepatitis C antibodies will not lead to exclusion if liver function tests are normal, and a hepatitis C polymerase chain reaction is negative). 28. Positive result to the test for HIV-1/2 antibodies or HIV-1 antigen. 29. Current treatment with systemically effective corticosteroids, monoamine oxidase inhibitors, systemic non-selective beta-blockers, growth hormone, non-routine vitamins or herbal products. 30. Use of non-prescription medication, including herbal products and non-routine vitamins, within 2 weeks prior screening that will interfere with PK of GZR4, insulin degludec or insulin icodec, as judged by the investigator. 31. Blood donation or blood loss of more than 500 mL within the last 3 months before screening.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Smoking more than 5 cigarettes or the equivalent per day. 25. Inability or unwillingness to refrain from smoking and use of nicotine substitute products during the inpatient period Tested positive for hepatitis Bs antigen. 27. Tested positive for hepatitis C antibodies. (Presence of hepatitis C antibodies will not lead to exclusion if liver function tests are normal, and a hepatitis C polymerase chain reaction is negative). 28. Positive result to the test for HIV-1/2 antibodies or HIV-1 antigen. 29. Current treatment with systemically effective corticosteroids, monoamine oxidase inhibitors, systemic non-selective beta-blockers, growth hormone, non-routine vitamins or herbal products. 30. Use of non-prescription medication, including herbal products and non-routine vitamins, within 2 weeks prior screening that will interfere with PK of GZR4, insulin degludec or insulin icodec, as judged by the investigator. 31. Blood donation or blood loss of more than 500 mL within the last 3 months before screening.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4353,
+    "output_tokens": 438
+  },
+  "latency_ms": 1592,
+  "recorded_at": "2026-12-02T22:21:28+00:00"
+}

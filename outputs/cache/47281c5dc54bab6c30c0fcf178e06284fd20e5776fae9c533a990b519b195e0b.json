@@ -1,0 +1,21 @@
+{
+  "key": "47281c5dc54bab6c30c0fcf178e06284fd20e5776fae9c533a990b519b195e0b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "cardiac magnetic resonance contraindications",
+    "parent_text": null,
+    "user_message": "<line>cardiac magnetic resonance contraindications</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"cardiac magnetic resonance contraindications\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4002,
+    "output_tokens": 88
+  },
+  "latency_ms": 606,
+  "recorded_at": "2026-12-02T22:26:21+00:00"
+}

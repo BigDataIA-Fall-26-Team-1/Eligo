@@ -1,0 +1,21 @@
+{
+  "key": "794c8f34a96e9e3fb78b9c28225745d555151d4477fa6fe29465160f2fe02990",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "HbA1C greater than 80mmol/mol.",
+    "parent_text": null,
+    "user_message": "<line>HbA1C greater than 80mmol/mol.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gt\", \"value\": 80, \"unit\": \"mmol/mol\", \"item\": \"HbA1C\", \"source_span\": \"HbA1C greater than 80mmol/mol\", \"confidence\": 0.9}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4004,
+    "output_tokens": 132
+  },
+  "latency_ms": 829,
+  "recorded_at": "2026-12-02T22:18:27+00:00"
+}

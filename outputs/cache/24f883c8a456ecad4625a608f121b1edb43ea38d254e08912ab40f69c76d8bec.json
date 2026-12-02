@@ -1,0 +1,21 @@
+{
+  "key": "24f883c8a456ecad4625a608f121b1edb43ea38d254e08912ab40f69c76d8bec",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Significant psychiatric co-morbidity.",
+    "parent_text": null,
+    "user_message": "<line>Significant psychiatric co-morbidity.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Significant psychiatric co-morbidity.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4002,
+    "output_tokens": 85
+  },
+  "latency_ms": 672,
+  "recorded_at": "2026-12-02T22:18:16+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "9f2469c99fc4fb8d4a42d77f5ad642d8b53940af141605ff41742baf1ecfe2b3",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Teeth that cannot be isolated with rubber dams,",
+    "parent_text": null,
+    "user_message": "<line>Teeth that cannot be isolated with rubber dams,</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Teeth that cannot be isolated with rubber dams\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4006,
+    "output_tokens": 93
+  },
+  "latency_ms": 630,
+  "recorded_at": "2026-12-02T22:22:54+00:00"
+}

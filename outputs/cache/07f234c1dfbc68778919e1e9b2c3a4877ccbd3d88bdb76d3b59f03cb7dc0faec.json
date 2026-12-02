@@ -1,0 +1,21 @@
+{
+  "key": "07f234c1dfbc68778919e1e9b2c3a4877ccbd3d88bdb76d3b59f03cb7dc0faec",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Digestive system conditions such as ascites, liver cirrhosis, liver fluke infection, severe hepatitis, gastric varices;",
+    "parent_text": null,
+    "user_message": "<line>Digestive system conditions such as ascites, liver cirrhosis, liver fluke infection, severe hepatitis, gastric varices;</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Digestive system conditions such as ascites, liver cirrhosis, liver fluke infection, severe hepatitis, gastric varices\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4032,
+    "output_tokens": 119
+  },
+  "latency_ms": 748,
+  "recorded_at": "2026-12-02T22:20:50+00:00"
+}

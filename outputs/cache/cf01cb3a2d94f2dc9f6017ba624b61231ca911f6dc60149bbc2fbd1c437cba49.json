@@ -1,0 +1,21 @@
+{
+  "key": "cf01cb3a2d94f2dc9f6017ba624b61231ca911f6dc60149bbc2fbd1c437cba49",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Current HbA1C ≥48 (or ≥42 on antidiabetic medication) and ≤80 mmol/mol.",
+    "parent_text": null,
+    "user_message": "<line>Current HbA1C ≥48 (or ≥42 on antidiabetic medication) and ≤80 mmol/mol.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 48, \"unit\": \"mmol/mol\", \"item\": \"HbA1C\", \"source_span\": \"Current HbA1C ≥48\", \"confidence\": 0.6}, {\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 80, \"unit\": \"mmol/mol\", \"item\": \"HbA1C\", \"source_span\": \"≤80 mmol/mol\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4029,
+    "output_tokens": 200
+  },
+  "latency_ms": 1178,
+  "recorded_at": "2026-12-02T22:18:03+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "7789ffbd41a07fc936e90cc1e08fc30b25c4beddbd1ab1bf7e23b2edd41e6581",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Have taken medications or alternative remedies intended for weight loss within 90 days of screening",
+    "parent_text": null,
+    "user_message": "<line>Have taken medications or alternative remedies intended for weight loss within 90 days of screening</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"weight loss medications or alternative remedies\", \"unit\": \"days\", \"window\": 90, \"source_span\": \"Have taken medications or alternative remedies intended for weight loss within 90 days of screening\", \"confidence\": 0.7}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4015,
+    "output_tokens": 146
+  },
+  "latency_ms": 815,
+  "recorded_at": "2026-12-02T22:25:20+00:00"
+}

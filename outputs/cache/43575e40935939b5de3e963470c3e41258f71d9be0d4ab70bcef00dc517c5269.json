@@ -1,0 +1,21 @@
+{
+  "key": "43575e40935939b5de3e963470c3e41258f71d9be0d4ab70bcef00dc517c5269",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "positive history of acute CV disease",
+    "parent_text": null,
+    "user_message": "<line>positive history of acute CV disease</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"acute CV disease\", \"unit\": null, \"source_span\": \"positive history of acute CV disease\", \"confidence\": 0.7}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3997,
+    "output_tokens": 114
+  },
+  "latency_ms": 794,
+  "recorded_at": "2026-12-02T22:26:22+00:00"
+}

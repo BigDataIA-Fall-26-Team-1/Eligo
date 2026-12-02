@@ -1,0 +1,21 @@
+{
+  "key": "03262cd966817a3cd6181424d4a9f448988380d683890683c1bb1beb99e4f2b3",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Severe hypoglycemia associated with seizure or loss of consciousness within 6 months before screening.",
+    "parent_text": null,
+    "user_message": "<line>Severe hypoglycemia associated with seizure or loss of consciousness within 6 months before screening.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Severe hypoglycemia associated with seizure or loss of consciousness within 6 months before screening\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4020,
+    "output_tokens": 107
+  },
+  "latency_ms": 948,
+  "recorded_at": "2026-12-02T22:26:00+00:00"
+}

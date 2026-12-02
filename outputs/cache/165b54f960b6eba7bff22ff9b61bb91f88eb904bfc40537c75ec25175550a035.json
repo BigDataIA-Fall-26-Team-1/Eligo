@@ -1,0 +1,21 @@
+{
+  "key": "165b54f960b6eba7bff22ff9b61bb91f88eb904bfc40537c75ec25175550a035",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Patient without T2D or MS and without heart failure coming to a consultation or day hospital for another reason (e.g. screening for atypical symptom, etc.)",
+    "parent_text": null,
+    "user_message": "<line>Patient without T2D or MS and without heart failure coming to a consultation or day hospital for another reason (e.g. screening for atypical symptom, etc.)</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"coming to a consultation or day hospital for another reason\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4038,
+    "output_tokens": 87
+  },
+  "latency_ms": 654,
+  "recorded_at": "2026-12-02T22:16:32+00:00"
+}

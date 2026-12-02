@@ -1,0 +1,21 @@
+{
+  "key": "6badf3440166b341f273fd050c945f2662a8af833221f9aecb905412bd85fcfc",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Abnormal pathologies or conditions of the gastrointestinal tract, including ulcers or upper gastrointestinal bleeding conditions within 3 months of randomization",
+    "parent_text": null,
+    "user_message": "<line>Abnormal pathologies or conditions of the gastrointestinal tract, including ulcers or upper gastrointestinal bleeding conditions within 3 months of randomization</line>"
+  },
+  "raw_response": "{\"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Abnormal pathologies or conditions of the gastrointestinal tract\"}, \"rules\": []}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4043,
+    "output_tokens": 99
+  },
+  "latency_ms": 823,
+  "recorded_at": "2026-12-02T22:15:31+00:00"
+}

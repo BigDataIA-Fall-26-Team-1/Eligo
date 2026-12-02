@@ -1,0 +1,21 @@
+{
+  "key": "5cc0912de323eadb8f598850a77530420e2761398445ffd0da2fb14c29182c77",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Blood Pressure (BP)≤160/90 mmHg",
+    "parent_text": null,
+    "user_message": "<line>Blood Pressure (BP)≤160/90 mmHg</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 160, \"unit\": \"mmHg\", \"item\": \"systolic blood pressure\", \"source_span\": \"Blood Pressure (BP)≤160/90 mmHg\", \"confidence\": 0.6}, {\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 90, \"unit\": \"mmHg\", \"item\": \"diastolic blood pressure\", \"source_span\": \"Blood Pressure (BP)≤160/90 mmHg\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4008,
+    "output_tokens": 224
+  },
+  "latency_ms": 1027,
+  "recorded_at": "2026-12-02T22:20:02+00:00"
+}

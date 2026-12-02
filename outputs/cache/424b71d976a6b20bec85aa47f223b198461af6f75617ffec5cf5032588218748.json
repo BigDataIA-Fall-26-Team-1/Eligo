@@ -1,0 +1,21 @@
+{
+  "key": "424b71d976a6b20bec85aa47f223b198461af6f75617ffec5cf5032588218748",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Data consent",
+    "parent_text": null,
+    "user_message": "<line>Data consent</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Data consent\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3991,
+    "output_tokens": 75
+  },
+  "latency_ms": 614,
+  "recorded_at": "2026-12-02T22:19:16+00:00"
+}

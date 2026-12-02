@@ -1,0 +1,21 @@
+{
+  "key": "eabcf5af8a025246417338801b073730b99eec3b5b20bd71204eeb630d4de3f8",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Using radiographs, intraoral periapical radiographs (RVG) primary endodontic infection will be selected.",
+    "parent_text": null,
+    "user_message": "<line>Using radiographs, intraoral periapical radiographs (RVG) primary endodontic infection will be selected.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Using radiographs, intraoral periapical radiographs (RVG) primary endodontic infection will be selected.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4023,
+    "output_tokens": 110
+  },
+  "latency_ms": 836,
+  "recorded_at": "2026-12-02T22:22:42+00:00"
+}

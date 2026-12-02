@@ -1,0 +1,21 @@
+{
+  "key": "5b5f23026afd8ebc65410f2be543e61a28a80f64335d72cae61398dd0c6c2c33",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Data on LibreView platforms have percent sensor capture ≥ 70% for 14 days of available data up to 6 months prior to index date",
+    "parent_text": null,
+    "user_message": "<line>Data on LibreView platforms have percent sensor capture ≥ 70% for 14 days of available data up to 6 months prior to index date</line>"
+  },
+  "raw_response": "{\"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Data on LibreView platforms have percent sensor capture ≥ 70% for 14 days of available data\"}, \"rules\": []}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4031,
+    "output_tokens": 108
+  },
+  "latency_ms": 772,
+  "recorded_at": "2026-12-02T22:19:10+00:00"
+}

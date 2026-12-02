@@ -1,0 +1,21 @@
+{
+  "key": "fe03df4b67018a69e9a999cc688bd5cf6266ebbd58c661d7a06b35eca2f3d070",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Age 18 - 65 years inclusive at surgery",
+    "parent_text": null,
+    "user_message": "<line>Age 18 - 65 years inclusive at surgery</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"age\", \"op\": \"gte\", \"value\": 18, \"unit\": \"years\", \"item\": null, \"window\": null, \"source_span\": \"Age 18 - 65 years\", \"confidence\": 0.93}, {\"field\": \"age\", \"op\": \"lte\", \"value\": 65, \"unit\": \"years\", \"item\": null, \"window\": null, \"source_span\": \"Age 18 - 65 years\", \"confidence\": 0.93}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4005,
+    "output_tokens": 183
+  },
+  "latency_ms": 953,
+  "recorded_at": "2026-12-02T22:14:10+00:00"
+}

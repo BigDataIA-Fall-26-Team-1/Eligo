@@ -1,0 +1,21 @@
+{
+  "key": "60501b11a8dd34c4614e3d1ea052329746c4db00746b36a5cb5c6e47e14c8e7a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Unwilling to keep a detailed 7 day food journal on two occasions",
+    "parent_text": null,
+    "user_message": "<line>Unwilling to keep a detailed 7 day food journal on two occasions</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Unwilling to keep a detailed 7 day food journal on two occasions\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4011,
+    "output_tokens": 95
+  },
+  "latency_ms": 678,
+  "recorded_at": "2026-12-02T22:18:42+00:00"
+}

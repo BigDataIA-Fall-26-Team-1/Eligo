@@ -1,0 +1,21 @@
+{
+  "key": "dad31aa3fd5c4ee932bb228ed23228a38bc841ce954f3b85e2181af98b7c547f",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Diagnosis of autoimmune connective tissue disorder (e.g. lupus erythematosus, scleroderma)",
+    "parent_text": null,
+    "user_message": "<line>Diagnosis of autoimmune connective tissue disorder (e.g. lupus erythematosus, scleroderma)</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"autoimmune connective tissue disorder\", \"unit\": null, \"source_span\": \"Diagnosis of autoimmune connective tissue disorder\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4027,
+    "output_tokens": 131
+  },
+  "latency_ms": 1008,
+  "recorded_at": "2026-12-02T22:15:21+00:00"
+}

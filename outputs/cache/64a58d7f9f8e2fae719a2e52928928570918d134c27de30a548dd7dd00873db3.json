@@ -1,0 +1,21 @@
+{
+  "key": "64a58d7f9f8e2fae719a2e52928928570918d134c27de30a548dd7dd00873db3",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "HbA1c = 7.0-11%",
+    "parent_text": null,
+    "user_message": "<line>HbA1c = 7.0-11%</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 7.0, \"unit\": \"%\", \"item\": \"HbA1c\", \"source_span\": \"HbA1c = 7.0-11%\", \"confidence\": 0.8}, {\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 11, \"unit\": \"%\", \"item\": \"HbA1c\", \"source_span\": \"HbA1c = 7.0-11%\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4000,
+    "output_tokens": 197
+  },
+  "latency_ms": 1044,
+  "recorded_at": "2026-12-02T22:19:59+00:00"
+}

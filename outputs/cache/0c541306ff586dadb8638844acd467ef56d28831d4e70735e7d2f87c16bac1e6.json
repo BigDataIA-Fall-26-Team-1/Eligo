@@ -1,0 +1,21 @@
+{
+  "key": "0c541306ff586dadb8638844acd467ef56d28831d4e70735e7d2f87c16bac1e6",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Patient with T2DM between 18 to 65 years with HbA1C 7% - 10%, who can give informed consent. Patient uncontrolled on oral antidiabetics and lifestyle modification for at least 3 months. Patient who are empagliflozin naive. eGFR ˃60 mL/min/1.73m2.",
+    "parent_text": null,
+    "user_message": "<line>Patient with T2DM between 18 to 65 years with HbA1C 7% - 10%, who can give informed consent. Patient uncontrolled on oral antidiabetics and lifestyle modification for at least 3 months. Patient who are empagliflozin naive. eGFR ˃60 mL/min/1.73m2.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Patient with T2DM between 18 to 65 years with HbA1C 7% - 10%, who can give informed consent. Patient uncontrolled on oral antidiabetics and lifestyle modification for at least 3 months. Patient who are empagliflozin naive. eGFR ˃60 mL/min/1.73m2.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4094,
+    "output_tokens": 179
+  },
+  "latency_ms": 921,
+  "recorded_at": "2026-12-02T22:16:01+00:00"
+}

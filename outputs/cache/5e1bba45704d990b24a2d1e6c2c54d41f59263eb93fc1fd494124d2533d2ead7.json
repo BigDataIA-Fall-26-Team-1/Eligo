@@ -1,0 +1,21 @@
+{
+  "key": "5e1bba45704d990b24a2d1e6c2c54d41f59263eb93fc1fd494124d2533d2ead7",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Having donated blood or received a blood transfusion in the 90 days prior to baseline labs. Patients should agree not to donate blood during the study",
+    "parent_text": null,
+    "user_message": "<line>Having donated blood or received a blood transfusion in the 90 days prior to baseline labs. Patients should agree not to donate blood during the study</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"procedure_within\", \"op\": \"present\", \"value\": \"blood donation\", \"unit\": \"days\", \"window\": 90, \"source_span\": \"Having donated blood\", \"confidence\": 0.8}, {\"field\": \"procedure_within\", \"op\": \"present\", \"value\": \"blood transfusion\", \"unit\": \"days\", \"window\": 90, \"source_span\": \"received a blood transfusion in the 90 days prior to baseline labs\", \"confidence\": 0.8}], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Patients should agree not to donate blood during the study\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4032,
+    "output_tokens": 229
+  },
+  "latency_ms": 1188,
+  "recorded_at": "2026-12-02T22:15:44+00:00"
+}

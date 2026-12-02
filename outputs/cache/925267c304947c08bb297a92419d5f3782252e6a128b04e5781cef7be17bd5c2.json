@@ -1,0 +1,21 @@
+{
+  "key": "925267c304947c08bb297a92419d5f3782252e6a128b04e5781cef7be17bd5c2",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Plan major lifestyle changes (diet, physical activity, or travel) during the study period.",
+    "parent_text": null,
+    "user_message": "<line>Plan major lifestyle changes (diet, physical activity, or travel) during the study period.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Plan major lifestyle changes (diet, physical activity, or travel) during the study period.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4016,
+    "output_tokens": 99
+  },
+  "latency_ms": 693,
+  "recorded_at": "2026-12-02T22:22:11+00:00"
+}

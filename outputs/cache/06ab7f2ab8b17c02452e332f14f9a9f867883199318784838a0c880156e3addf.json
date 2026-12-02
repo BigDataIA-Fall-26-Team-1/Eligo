@@ -1,0 +1,21 @@
+{
+  "key": "06ab7f2ab8b17c02452e332f14f9a9f867883199318784838a0c880156e3addf",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Capable of providing informed consent.",
+    "parent_text": null,
+    "user_message": "<line>Capable of providing informed consent.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Capable of providing informed consent.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3998,
+    "output_tokens": 81
+  },
+  "latency_ms": 670,
+  "recorded_at": "2026-12-02T22:18:34+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "9a86607cc188a96bcbf0caffa9ae488c7f6c45c954e6cc64242a909b0731f8f1",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Uncontrolled thyroid disease, including a history of thyroid cancer, hyperthyroidism, or taking thyroid hormone for any reason other than primary hypothyroidism (TSH level must be between 0.4-4)",
+    "parent_text": null,
+    "user_message": "<line>Uncontrolled thyroid disease, including a history of thyroid cancer, hyperthyroidism, or taking thyroid hormone for any reason other than primary hypothyroidism (TSH level must be between 0.4-4)</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_absent\", \"op\": \"absent\", \"value\": \"uncontrolled thyroid disease\", \"unit\": null, \"source_span\": \"Uncontrolled thyroid disease\", \"confidence\": 0.5}], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Uncontrolled thyroid disease\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4062,
+    "output_tokens": 155
+  },
+  "latency_ms": 922,
+  "recorded_at": "2026-12-02T22:15:24+00:00"
+}

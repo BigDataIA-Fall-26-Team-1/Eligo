@@ -1,0 +1,21 @@
+{
+  "key": "1ce0ccdf679673107bbc761e278956f5faa3b824102e1da7d7db66e02d5a7800",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "on stable antihypertensive, antihyperglycemic, antihyperlipidemic, or anti-obesity medications (≥3-months)",
+    "parent_text": null,
+    "user_message": "<line>on stable antihypertensive, antihyperglycemic, antihyperlipidemic, or anti-obesity medications (≥3-months)</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"on stable antihypertensive, antihyperglycemic, antihyperlipidemic, or anti-obesity medications (≥3-months)\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4032,
+    "output_tokens": 118
+  },
+  "latency_ms": 800,
+  "recorded_at": "2026-12-02T22:19:29+00:00"
+}

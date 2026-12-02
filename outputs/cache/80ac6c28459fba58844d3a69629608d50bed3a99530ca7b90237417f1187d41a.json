@@ -1,0 +1,21 @@
+{
+  "key": "80ac6c28459fba58844d3a69629608d50bed3a99530ca7b90237417f1187d41a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Extensive unresolved skin changes or diseases at sensor wear sites that prevent sensor placement, including extensive psoriasis, recent burns or severe sunburn, extensive eczema, scarring, tattoos, or dermatitis herpetiformis.",
+    "parent_text": null,
+    "user_message": "<line>Extensive unresolved skin changes or diseases at sensor wear sites that prevent sensor placement, including extensive psoriasis, recent burns or severe sunburn, extensive eczema, scarring, tattoos, or dermatitis herpetiformis.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Extensive unresolved skin changes or diseases at sensor wear sites that prevent sensor placement\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4072,
+    "output_tokens": 104
+  },
+  "latency_ms": 834,
+  "recorded_at": "2026-12-02T22:25:34+00:00"
+}

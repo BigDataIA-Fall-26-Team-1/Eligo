@@ -1,0 +1,21 @@
+{
+  "key": "7649365b7a439a68ecfa59674aaa721b364d87ec07a6bce6893d2997bb9bbefd",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "HbA1c: 5.7-6.4% or 6.5% to 7.5% or fasting glucose ≥100 mg/dL",
+    "parent_text": null,
+    "user_message": "<line>HbA1c: 5.7-6.4% or 6.5% to 7.5% or fasting glucose ≥100 mg/dL</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 5.7, \"unit\": \"%\", \"item\": \"HbA1c\", \"source_span\": \"HbA1c: 5.7-6.4%\", \"confidence\": 0.55}, {\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 6.4, \"unit\": \"%\", \"item\": \"HbA1c\", \"source_span\": \"HbA1c: 5.7-6.4%\", \"confidence\": 0.55}, {\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 6.5, \"unit\": \"%\", \"item\": \"HbA1c\", \"source_span\": \"6.5% to 7.5%\", \"confidence\": 0.55}, {\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 7.5, \"unit\": \"%\", \"item\": \"HbA1c\", \"source_span\": \"6.5% to 7.5%\", \"confidence\": 0.55}, {\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 100, \"unit\": \"mg/dL\", \"item\": \"fasting glucose\", \"source_span\": \"fasting glucose ≥100 mg/dL\", \"confidence\": 0.9}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4031,
+    "output_tokens": 422
+  },
+  "latency_ms": 1727,
+  "recorded_at": "2026-12-02T22:18:39+00:00"
+}

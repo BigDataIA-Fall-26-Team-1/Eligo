@@ -1,0 +1,21 @@
+{
+  "key": "edf372ed57376d7a817d005a4a6d0fba9cd0ffdc75eff3f03d6f389e5966f196",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Have a pacemaker.",
+    "parent_text": null,
+    "user_message": "<line>Have a pacemaker.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"pacemaker\", \"unit\": null, \"source_span\": \"Have a pacemaker\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3996,
+    "output_tokens": 111
+  },
+  "latency_ms": 771,
+  "recorded_at": "2026-12-02T22:21:49+00:00"
+}

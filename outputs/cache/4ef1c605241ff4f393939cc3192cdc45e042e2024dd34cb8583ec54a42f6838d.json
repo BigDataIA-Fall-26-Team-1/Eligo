@@ -1,0 +1,21 @@
+{
+  "key": "4ef1c605241ff4f393939cc3192cdc45e042e2024dd34cb8583ec54a42f6838d",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "- Absence of HF",
+    "parent_text": null,
+    "user_message": "<line>- Absence of HF</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_absent\", \"op\": \"absent\", \"value\": \"heart failure\", \"source_span\": \"Absence of HF\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3994,
+    "output_tokens": 104
+  },
+  "latency_ms": 762,
+  "recorded_at": "2026-12-02T22:16:40+00:00"
+}

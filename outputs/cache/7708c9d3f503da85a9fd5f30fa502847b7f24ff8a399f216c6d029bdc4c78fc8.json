@@ -1,0 +1,21 @@
+{
+  "key": "7708c9d3f503da85a9fd5f30fa502847b7f24ff8a399f216c6d029bdc4c78fc8",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Currently using corticosteroid medications (cortisone, hydrocortisone, prednisone, etc.).",
+    "parent_text": null,
+    "user_message": "<line>Currently using corticosteroid medications (cortisone, hydrocortisone, prednisone, etc.).</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"corticosteroid medications\", \"unit\": \"days\", \"window\": null, \"item\": null, \"source_span\": \"Currently using corticosteroid medications\", \"confidence\": 0.5}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4022,
+    "output_tokens": 129
+  },
+  "latency_ms": 801,
+  "recorded_at": "2026-12-02T22:18:55+00:00"
+}

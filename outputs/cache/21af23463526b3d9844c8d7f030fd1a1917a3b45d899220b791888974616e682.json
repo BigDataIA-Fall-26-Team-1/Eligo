@@ -1,0 +1,21 @@
+{
+  "key": "21af23463526b3d9844c8d7f030fd1a1917a3b45d899220b791888974616e682",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Hemoglobin <10g/dL at screening.",
+    "parent_text": null,
+    "user_message": "<line>Hemoglobin <10g/dL at screening.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"lt\", \"value\": 10, \"unit\": \"g/dL\", \"item\": \"hemoglobin\", \"source_span\": \"Hemoglobin <10g/dL\", \"confidence\": 0.9}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4004,
+    "output_tokens": 128
+  },
+  "latency_ms": 792,
+  "recorded_at": "2026-12-02T22:18:46+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "27d7c356707a34cad2ceac4e7e02da147f898fe4a892f38113aba854b275ab92",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Patient without T2D or MS",
+    "parent_text": null,
+    "user_message": "<line>Patient without T2D or MS</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_absent\", \"op\": \"absent\", \"value\": \"type 2 diabetes\", \"source_span\": \"without T2D\", \"confidence\": 0.8}, {\"field\": \"condition_absent\", \"op\": \"absent\", \"value\": \"multiple sclerosis\", \"source_span\": \"or MS\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3997,
+    "output_tokens": 158
+  },
+  "latency_ms": 870,
+  "recorded_at": "2026-12-02T22:16:35+00:00"
+}

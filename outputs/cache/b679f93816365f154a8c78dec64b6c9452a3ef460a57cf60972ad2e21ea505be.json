@@ -1,0 +1,21 @@
+{
+  "key": "b679f93816365f154a8c78dec64b6c9452a3ef460a57cf60972ad2e21ea505be",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Previous scoliosis repair.",
+    "parent_text": null,
+    "user_message": "<line>Previous scoliosis repair.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Previous scoliosis repair.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3998,
+    "output_tokens": 85
+  },
+  "latency_ms": 1116,
+  "recorded_at": "2026-12-02T22:18:26+00:00"
+}

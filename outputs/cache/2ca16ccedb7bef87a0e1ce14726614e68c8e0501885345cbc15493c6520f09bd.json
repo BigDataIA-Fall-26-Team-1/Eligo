@@ -1,0 +1,21 @@
+{
+  "key": "2ca16ccedb7bef87a0e1ce14726614e68c8e0501885345cbc15493c6520f09bd",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "bariatric or recent surgery (<6 months)",
+    "parent_text": null,
+    "user_message": "<line>bariatric or recent surgery (<6 months)</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"bariatric or recent surgery (<6 months)\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4003,
+    "output_tokens": 91
+  },
+  "latency_ms": 1011,
+  "recorded_at": "2026-12-02T22:19:41+00:00"
+}

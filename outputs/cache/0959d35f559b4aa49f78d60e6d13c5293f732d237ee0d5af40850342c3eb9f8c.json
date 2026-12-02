@@ -1,0 +1,21 @@
+{
+  "key": "0959d35f559b4aa49f78d60e6d13c5293f732d237ee0d5af40850342c3eb9f8c",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Clinically significant abnormal laboratory parameters",
+    "parent_text": null,
+    "user_message": "<line>Clinically significant abnormal laboratory parameters</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Clinically significant abnormal laboratory parameters\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4004,
+    "output_tokens": 88
+  },
+  "latency_ms": 623,
+  "recorded_at": "2026-12-02T22:24:38+00:00"
+}

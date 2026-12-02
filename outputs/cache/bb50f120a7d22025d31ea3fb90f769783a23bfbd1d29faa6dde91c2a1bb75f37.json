@@ -1,0 +1,21 @@
+{
+  "key": "bb50f120a7d22025d31ea3fb90f769783a23bfbd1d29faa6dde91c2a1bb75f37",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Medical history of cerebral thrombosis, cerebral vascular blockage, encephalic angioma, transient ischemic attack, cerebral hemorrhage, stroke, hydrocephalus, or malignant brain tumor;",
+    "parent_text": null,
+    "user_message": "<line>Medical history of cerebral thrombosis, cerebral vascular blockage, encephalic angioma, transient ischemic attack, cerebral hemorrhage, stroke, hydrocephalus, or malignant brain tumor;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"cerebral thrombosis\", \"unit\": null, \"source_span\": \"Medical history of cerebral thrombosis\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"cerebral vascular blockage\", \"unit\": null, \"source_span\": \"cerebral vascular blockage\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"encephalic angioma\", \"unit\": null, \"source_span\": \"encephalic angioma\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"transient ischemic attack\", \"unit\": null, \"source_span\": \"transient ischemic attack\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"cerebral hemorrhage\", \"unit\": null, \"source_span\": \"cerebral hemorrhage\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"stroke\", \"unit\": null, \"source_span\": \"stroke\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"hydrocephalus\", \"unit\": null, \"source_span\": \"hydrocephalus\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"malignant brain tumor\", \"unit\": null, \"source_span\": \"malignant brain tumor\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4063,
+    "output_tokens": 542
+  },
+  "latency_ms": 1894,
+  "recorded_at": "2026-12-02T22:20:46+00:00"
+}

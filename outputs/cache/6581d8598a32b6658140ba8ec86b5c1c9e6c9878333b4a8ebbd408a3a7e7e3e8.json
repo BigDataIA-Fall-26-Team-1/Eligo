@@ -1,0 +1,21 @@
+{
+  "key": "6581d8598a32b6658140ba8ec86b5c1c9e6c9878333b4a8ebbd408a3a7e7e3e8",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Current HbA1C ≥48 (or ≥42 on antidiabetic medication) and ≤ 80 mmol/mol. To allow for the day-to-day variation in HbA1C and differences between point of care laboratory tests, -2 or +2 mmol/mol in the HbA1C result will be allowed in the current criteria if one of them is between or equal to 42-80mmol/mol.",
+    "parent_text": null,
+    "user_message": "<line>Current HbA1C ≥48 (or ≥42 on antidiabetic medication) and ≤ 80 mmol/mol. To allow for the day-to-day variation in HbA1C and differences between point of care laboratory tests, -2 or +2 mmol/mol in the HbA1C result will be allowed in the current criteria if one of them is between or equal to 42-80mmol/mol.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 48, \"unit\": \"mmol/mol\", \"item\": \"HbA1C\", \"source_span\": \"Current HbA1C ≥48\", \"confidence\": 0.5}, {\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 80, \"unit\": \"mmol/mol\", \"item\": \"HbA1C\", \"source_span\": \"≤ 80 mmol/mol\", \"confidence\": 0.5}], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"-2 or +2 mmol/mol in the HbA1C result will be allowed in the current criteria if one of them is between or equal to 42-80mmol/mol\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4116,
+    "output_tokens": 273
+  },
+  "latency_ms": 1194,
+  "recorded_at": "2026-12-02T22:17:43+00:00"
+}

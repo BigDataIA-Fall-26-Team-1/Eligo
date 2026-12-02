@@ -1,0 +1,21 @@
+{
+  "key": "59c7c8082e3f600115142ab1e05d8e376a8d0f837eb106e523829885ec131492",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Tortuous canals",
+    "parent_text": null,
+    "user_message": "<line>Tortuous canals</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Tortuous canals\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3994,
+    "output_tokens": 80
+  },
+  "latency_ms": 632,
+  "recorded_at": "2026-12-02T22:22:56+00:00"
+}

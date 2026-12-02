@@ -1,0 +1,21 @@
+{
+  "key": "60101b7c66141a838a756e4b50d55fd5135fd9b1ae2886d579943ae9cabd1383",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Documented negative pregnancy test in women of childbearing potential",
+    "parent_text": null,
+    "user_message": "<line>Documented negative pregnancy test in women of childbearing potential</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Documented negative pregnancy test in women of childbearing potential\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4007,
+    "output_tokens": 91
+  },
+  "latency_ms": 631,
+  "recorded_at": "2026-12-02T22:14:49+00:00"
+}

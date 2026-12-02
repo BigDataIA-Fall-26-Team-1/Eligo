@@ -1,0 +1,21 @@
+{
+  "key": "87e17a8b73ad7d6313ffc46971a3c1e3f48655712e0a4e925d4a7d970dcb571f",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Chronic medical conditions: heart disease, arrhythmias, diabetes, thyroid disease, bleeding disorder, history of pulmonary disease, hypertension, hepatorenal disease, musculoskeletal disorder, neuromuscular/neurological disease, autoimmune disease, cancer, peptic ulcers, anemia, or chronic infection (HIV).",
+    "parent_text": null,
+    "user_message": "<line>Chronic medical conditions: heart disease, arrhythmias, diabetes, thyroid disease, bleeding disorder, history of pulmonary disease, hypertension, hepatorenal disease, musculoskeletal disorder, neuromuscular/neurological disease, autoimmune disease, cancer, peptic ulcers, anemia, or chronic infection (HIV).</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Chronic medical conditions: heart disease, arrhythmias, diabetes, thyroid disease, bleeding disorder, history of pulmonary disease, hypertension, hepatorenal disease, musculoskeletal disorder, neuromuscular/neurological disease, autoimmune disease, cancer, peptic ulcers, anemia, or chronic infection (HIV).\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4112,
+    "output_tokens": 198
+  },
+  "latency_ms": 909,
+  "recorded_at": "2026-12-02T22:21:46+00:00"
+}

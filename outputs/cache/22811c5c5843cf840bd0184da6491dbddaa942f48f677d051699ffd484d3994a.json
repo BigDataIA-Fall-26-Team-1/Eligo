@@ -1,0 +1,21 @@
+{
+  "key": "22811c5c5843cf840bd0184da6491dbddaa942f48f677d051699ffd484d3994a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Men with non-pregnant partner(s) of childbearing potential not willing to use male contraception (condom) in addition to a highly effective contraceptive method during trial participation. 37. The investigator considers a person as unsuitable for inclusion in the trial for any other reason.",
+    "parent_text": null,
+    "user_message": "<line>Men with non-pregnant partner(s) of childbearing potential not willing to use male contraception (condom) in addition to a highly effective contraceptive method during trial participation. 37. The investigator considers a person as unsuitable for inclusion in the trial for any other reason.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Men with non-pregnant partner(s) of childbearing potential not willing to use male contraception (condom) in addition to a highly effective contraceptive method during trial participation.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4074,
+    "output_tokens": 127
+  },
+  "latency_ms": 774,
+  "recorded_at": "2026-12-02T22:21:30+00:00"
+}

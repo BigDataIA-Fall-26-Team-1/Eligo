@@ -1,0 +1,21 @@
+{
+  "key": "3c7dac274494df1e2afb883920905fcdb9fe9b23d2b8e5cd80bcae834f1dfa99",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Gestational age of 16 weeks +0 days or less at baseline",
+    "parent_text": null,
+    "user_message": "<line>Gestational age of 16 weeks +0 days or less at baseline</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"age\", \"op\": \"lte\", \"value\": 16, \"unit\": \"weeks\", \"item\": null, \"window\": null, \"source_span\": \"Gestational age of 16 weeks +0 days or less\", \"confidence\": 0.3}], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Gestational age of 16 weeks +0 days or less at baseline\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4009,
+    "output_tokens": 171
+  },
+  "latency_ms": 940,
+  "recorded_at": "2026-12-02T22:23:01+00:00"
+}

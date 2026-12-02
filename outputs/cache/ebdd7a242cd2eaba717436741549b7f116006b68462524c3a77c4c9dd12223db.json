@@ -1,0 +1,21 @@
+{
+  "key": "ebdd7a242cd2eaba717436741549b7f116006b68462524c3a77c4c9dd12223db",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Severe disorder or condition impacting the person's ability to participate in the study or likely to confound results (e.g. treated cancer, heart disease ≥ NYHA III, schizophrenia/psychotic disorder)",
+    "parent_text": null,
+    "user_message": "<line>Severe disorder or condition impacting the person's ability to participate in the study or likely to confound results (e.g. treated cancer, heart disease ≥ NYHA III, schizophrenia/psychotic disorder)</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Severe disorder or condition impacting the person's ability to participate in the study or likely to confound results\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4057,
+    "output_tokens": 101
+  },
+  "latency_ms": 753,
+  "recorded_at": "2026-12-02T22:21:40+00:00"
+}

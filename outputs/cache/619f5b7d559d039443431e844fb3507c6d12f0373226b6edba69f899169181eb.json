@@ -1,0 +1,21 @@
+{
+  "key": "619f5b7d559d039443431e844fb3507c6d12f0373226b6edba69f899169181eb",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Be approved and scheduled for metabolic surgery at the Vanderbilt University Medical Center",
+    "parent_text": null,
+    "user_message": "<line>Be approved and scheduled for metabolic surgery at the Vanderbilt University Medical Center</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Be approved and scheduled for metabolic surgery at the Vanderbilt University Medical Center\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4019,
+    "output_tokens": 103
+  },
+  "latency_ms": 675,
+  "recorded_at": "2026-12-02T22:15:49+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "2f5cebff1d498b371d500342df33e64184e6e836ef1fb8705635cfe4f2d439bc",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Patient with a history of cirrhosis, chronic active hepatitis or severe hepatic disease or with alanine aminotransferase (ALT) levels greater than 3 times the upper limit of normal.",
+    "parent_text": null,
+    "user_message": "<line>Patient with a history of cirrhosis, chronic active hepatitis or severe hepatic disease or with alanine aminotransferase (ALT) levels greater than 3 times the upper limit of normal.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"cirrhosis\", \"unit\": null, \"source_span\": \"history of cirrhosis\", \"confidence\": 0.85}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"chronic active hepatitis\", \"unit\": null, \"source_span\": \"chronic active hepatitis\", \"confidence\": 0.85}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"severe hepatic disease\", \"unit\": null, \"source_span\": \"severe hepatic disease\", \"confidence\": 0.8}, {\"field\": \"lab_range\", \"op\": \"gt\", \"value\": 3, \"unit\": \"times the upper limit of normal\", \"item\": \"alanine aminotransferase (ALT)\", \"source_span\": \"alanine aminotransferase (ALT) levels greater than 3 times the upper limit of normal\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4053,
+    "output_tokens": 342
+  },
+  "latency_ms": 1336,
+  "recorded_at": "2026-12-02T22:16:21+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "61533f26aba9f0d1e54bc3aa8c4c42cb6ad287d3c484d24d6881829e2b48c2d6",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "serious depression or psychiatric disorders",
+    "parent_text": null,
+    "user_message": "<line>serious depression or psychiatric disorders</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"serious depression or psychiatric disorders\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4000,
+    "output_tokens": 84
+  },
+  "latency_ms": 587,
+  "recorded_at": "2026-12-02T22:19:40+00:00"
+}

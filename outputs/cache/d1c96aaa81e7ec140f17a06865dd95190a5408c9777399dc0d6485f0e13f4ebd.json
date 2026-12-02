@@ -1,0 +1,21 @@
+{
+  "key": "d1c96aaa81e7ec140f17a06865dd95190a5408c9777399dc0d6485f0e13f4ebd",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "cardiac tumor",
+    "parent_text": null,
+    "user_message": "<line>cardiac tumor</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"cardiac tumor\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3994,
+    "output_tokens": 80
+  },
+  "latency_ms": 592,
+  "recorded_at": "2026-12-02T22:26:26+00:00"
+}

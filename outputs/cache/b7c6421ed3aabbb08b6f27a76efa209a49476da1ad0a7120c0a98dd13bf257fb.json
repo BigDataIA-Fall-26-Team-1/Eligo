@@ -1,0 +1,21 @@
+{
+  "key": "b7c6421ed3aabbb08b6f27a76efa209a49476da1ad0a7120c0a98dd13bf257fb",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Serologic profile indicating hepatitis B, hepatitis C or HIV infection",
+    "parent_text": null,
+    "user_message": "<line>Serologic profile indicating hepatitis B, hepatitis C or HIV infection</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"hepatitis B infection\", \"unit\": null, \"source_span\": \"Serologic profile indicating hepatitis B\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"hepatitis C infection\", \"unit\": null, \"source_span\": \"hepatitis C\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"HIV infection\", \"unit\": null, \"source_span\": \"HIV infection\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4015,
+    "output_tokens": 235
+  },
+  "latency_ms": 1110,
+  "recorded_at": "2026-12-02T22:14:28+00:00"
+}

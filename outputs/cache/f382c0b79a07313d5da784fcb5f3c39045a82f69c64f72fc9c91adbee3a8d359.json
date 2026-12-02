@@ -1,0 +1,21 @@
+{
+  "key": "f382c0b79a07313d5da784fcb5f3c39045a82f69c64f72fc9c91adbee3a8d359",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "If the participant has been in a recent experimental trial, these must have been completed not less than 30 days before this study.",
+    "parent_text": null,
+    "user_message": "<line>If the participant has been in a recent experimental trial, these must have been completed not less than 30 days before this study.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"these must have been completed not less than 30 days before this study\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4020,
+    "output_tokens": 91
+  },
+  "latency_ms": 671,
+  "recorded_at": "2026-12-02T22:22:26+00:00"
+}

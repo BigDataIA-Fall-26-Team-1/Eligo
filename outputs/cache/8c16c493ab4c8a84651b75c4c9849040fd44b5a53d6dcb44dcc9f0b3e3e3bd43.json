@@ -1,0 +1,21 @@
+{
+  "key": "8c16c493ab4c8a84651b75c4c9849040fd44b5a53d6dcb44dcc9f0b3e3e3bd43",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "1) Stable CAD (over 60 days post-myocardial infarction).",
+    "parent_text": null,
+    "user_message": "<line>1) Stable CAD (over 60 days post-myocardial infarction).</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"CAD\", \"unit\": null, \"item\": null, \"window\": null, \"source_span\": \"Stable CAD\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4011,
+    "output_tokens": 117
+  },
+  "latency_ms": 758,
+  "recorded_at": "2026-12-02T22:16:04+00:00"
+}

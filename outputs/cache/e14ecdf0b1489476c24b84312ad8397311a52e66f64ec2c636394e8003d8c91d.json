@@ -1,0 +1,21 @@
+{
+  "key": "e14ecdf0b1489476c24b84312ad8397311a52e66f64ec2c636394e8003d8c91d",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Patients diagnosed with type 2 diabetes and NAFLD.",
+    "parent_text": null,
+    "user_message": "<line>Patients diagnosed with type 2 diabetes and NAFLD.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"type 2 diabetes\", \"unit\": null, \"item\": null, \"window\": null, \"source_span\": \"Patients diagnosed with type 2 diabetes\", \"confidence\": 0.85}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"NAFLD\", \"unit\": null, \"item\": null, \"window\": null, \"source_span\": \"NAFLD\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4011,
+    "output_tokens": 198
+  },
+  "latency_ms": 1152,
+  "recorded_at": "2026-12-02T22:20:23+00:00"
+}

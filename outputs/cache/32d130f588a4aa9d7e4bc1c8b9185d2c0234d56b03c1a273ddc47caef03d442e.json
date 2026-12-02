@@ -1,0 +1,21 @@
+{
+  "key": "32d130f588a4aa9d7e4bc1c8b9185d2c0234d56b03c1a273ddc47caef03d442e",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Severe retinal or macular disease (including but not limited to proliferative retinopathy, macular edema, retinal detachment, etc.) at screening or in the past, requiring urgent treatment as determined by the study physician;",
+    "parent_text": null,
+    "user_message": "<line>Severe retinal or macular disease (including but not limited to proliferative retinopathy, macular edema, retinal detachment, etc.) at screening or in the past, requiring urgent treatment as determined by the study physician;</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"requiring urgent treatment as determined by the study physician\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4057,
+    "output_tokens": 88
+  },
+  "latency_ms": 728,
+  "recorded_at": "2026-12-02T22:23:48+00:00"
+}

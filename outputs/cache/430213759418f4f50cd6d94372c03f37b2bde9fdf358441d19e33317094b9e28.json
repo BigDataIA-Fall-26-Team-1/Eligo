@@ -1,0 +1,21 @@
+{
+  "key": "430213759418f4f50cd6d94372c03f37b2bde9fdf358441d19e33317094b9e28",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Willing to abstain from drinking alcohol or consuming marijuana and CBD products during the 7-day study meal period on two occasions.",
+    "parent_text": null,
+    "user_message": "<line>Willing to abstain from drinking alcohol or consuming marijuana and CBD products during the 7-day study meal period on two occasions.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Willing to abstain from drinking alcohol or consuming marijuana and CBD products during the 7-day study meal period on two occasions.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4031,
+    "output_tokens": 114
+  },
+  "latency_ms": 799,
+  "recorded_at": "2026-12-02T22:18:36+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "f724bc6fb1b99f5aa9d69d25a3dc65d439ad0e25a4e0426bcf158a5598b7e460",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Hemoglobin < 105(women) <110 (men) g/L; WBC < 3.0x 10(9)/L, platelet count< 110x 10(9)/L;",
+    "parent_text": null,
+    "user_message": "<line>Hemoglobin < 105(women) <110 (men) g/L; WBC < 3.0x 10(9)/L, platelet count< 110x 10(9)/L;</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"lt\", \"value\": 105, \"unit\": \"g/L\", \"item\": \"hemoglobin\", \"source_span\": \"Hemoglobin < 105(women)\", \"confidence\": 0.5}, {\"field\": \"lab_range\", \"op\": \"lt\", \"value\": 110, \"unit\": \"g/L\", \"item\": \"hemoglobin\", \"source_span\": \"<110 (men) g/L\", \"confidence\": 0.5}, {\"field\": \"lab_range\", \"op\": \"lt\", \"value\": 3.0, \"unit\": \"x 10(9)/L\", \"item\": \"WBC\", \"source_span\": \"WBC < 3.0x 10(9)/L\", \"confidence\": 0.8}, {\"field\": \"lab_range\", \"op\": \"lt\", \"value\": 110, \"unit\": \"x 10(9)/L\", \"item\": \"platelet count\", \"source_span\": \"platelet count< 110x 10(9)/L\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4043,
+    "output_tokens": 357
+  },
+  "latency_ms": 1429,
+  "recorded_at": "2026-12-02T22:16:20+00:00"
+}

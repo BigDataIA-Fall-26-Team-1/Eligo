@@ -1,0 +1,21 @@
+{
+  "key": "e416fb630d752cbec73559b577fe13f8c6df1dbdf876b179270c2a1ee8790814",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Suspected or confirmed history of alcohol or drug abuse;",
+    "parent_text": null,
+    "user_message": "<line>Suspected or confirmed history of alcohol or drug abuse;</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Suspected or confirmed history of alcohol or drug abuse\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4009,
+    "output_tokens": 92
+  },
+  "latency_ms": 676,
+  "recorded_at": "2026-12-02T22:21:12+00:00"
+}

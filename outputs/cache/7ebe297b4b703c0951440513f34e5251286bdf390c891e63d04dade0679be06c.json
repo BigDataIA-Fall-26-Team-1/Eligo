@@ -1,0 +1,21 @@
+{
+  "key": "7ebe297b4b703c0951440513f34e5251286bdf390c891e63d04dade0679be06c",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Stable body weight (self-reported or documented) for 90 days prior to screening",
+    "parent_text": null,
+    "user_message": "<line>Stable body weight (self-reported or documented) for 90 days prior to screening</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Stable body weight (self-reported or documented) for 90 days prior to screening\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4012,
+    "output_tokens": 100
+  },
+  "latency_ms": 780,
+  "recorded_at": "2026-12-02T22:24:02+00:00"
+}

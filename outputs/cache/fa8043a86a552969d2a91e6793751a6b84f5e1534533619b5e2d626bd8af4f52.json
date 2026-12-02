@@ -1,0 +1,21 @@
+{
+  "key": "fa8043a86a552969d2a91e6793751a6b84f5e1534533619b5e2d626bd8af4f52",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "IMC > 35",
+    "parent_text": null,
+    "user_message": "<line>IMC > 35</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gt\", \"value\": 35, \"unit\": \"IMC\", \"item\": \"IMC\", \"source_span\": \"IMC > 35\", \"confidence\": 0.4}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3993,
+    "output_tokens": 117
+  },
+  "latency_ms": 700,
+  "recorded_at": "2026-12-02T22:14:11+00:00"
+}

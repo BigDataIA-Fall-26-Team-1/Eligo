@@ -1,0 +1,21 @@
+{
+  "key": "d9b89ae23caba3c0aed5403d00ce239561cff6c0dce13fcb282dc6dc503513f6",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Have a clinically diagnosed eating disorder.",
+    "parent_text": null,
+    "user_message": "<line>Have a clinically diagnosed eating disorder.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"eating disorder\", \"unit\": null, \"source_span\": \"Have a clinically diagnosed eating disorder\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4004,
+    "output_tokens": 119
+  },
+  "latency_ms": 730,
+  "recorded_at": "2026-12-02T22:22:12+00:00"
+}

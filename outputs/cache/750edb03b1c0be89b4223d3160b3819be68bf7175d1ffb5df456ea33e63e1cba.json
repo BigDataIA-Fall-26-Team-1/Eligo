@@ -1,0 +1,21 @@
+{
+  "key": "750edb03b1c0be89b4223d3160b3819be68bf7175d1ffb5df456ea33e63e1cba",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Use of any glucose-lowering medications, including glucagon-like peptide-1 (GLP-1) analogues, oral antidiabetic drugs (OADs) (including but not limited to metformin, sulfonylureas, dipeptidyl peptidase-4 (DPP-4) inhibitors, alpha-glucosidase inhibitors, thiazolidinediones, glinides, sodium-glucose cotransporter 2 (SGLT-2) inhibitors), insulin (except for short-term use ≤14 days for acute conditions, such as perioperative or inpatient use), traditional Chinese medicines, or health supplements with glucose-lowering effects; 2) Use of medications that may affect glucose metabolism, such as systemic glucocorticoids, growth hormone, etc. (except for cumulative use <7 days with the last dose administered more than 7 half-lives prior to the first day of screening); 3) Use of weight-loss medications (including but not limited to orlistat, liraglutide, or other similar prescription or over-the-counter medications for weight loss); 3.History or evidence of any of the following diseases:",
+    "parent_text": null,
+    "user_message": "<line>Use of any glucose-lowering medications, including glucagon-like peptide-1 (GLP-1) analogues, oral antidiabetic drugs (OADs) (including but not limited to metformin, sulfonylureas, dipeptidyl peptidase-4 (DPP-4) inhibitors, alpha-glucosidase inhibitors, thiazolidinediones, glinides, sodium-glucose cotransporter 2 (SGLT-2) inhibitors), insulin (except for short-term use ≤14 days for acute conditions, such as perioperative or inpatient use), traditional Chinese medicines, or health supplements with glucose-lowering effects; 2) Use of medications that may affect glucose metabolism, such as systemic glucocorticoids, growth hormone, etc. (except for cumulative use <7 days with the last dose administered more than 7 half-lives prior to the first day of screening); 3) Use of weight-loss medications (including but not limited to orlistat, liraglutide, or other similar prescription or over-the-counter medications for weight loss); 3.History or evidence of any of the following diseases:</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Use of any glucose-lowering medications, including glucagon-like peptide-1 (GLP-1) analogues, oral antidiabetic drugs (OADs)\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4357,
+    "output_tokens": 129
+  },
+  "latency_ms": 838,
+  "recorded_at": "2026-12-02T22:23:37+00:00"
+}

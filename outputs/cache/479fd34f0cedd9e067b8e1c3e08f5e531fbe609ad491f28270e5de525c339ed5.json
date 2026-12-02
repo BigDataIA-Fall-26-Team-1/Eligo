@@ -1,0 +1,21 @@
+{
+  "key": "479fd34f0cedd9e067b8e1c3e08f5e531fbe609ad491f28270e5de525c339ed5",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Known history of serious adverse reactions or serious hypersensitivity to drug or formulation excipients",
+    "parent_text": null,
+    "user_message": "<line>Known history of serious adverse reactions or serious hypersensitivity to drug or formulation excipients</line>"
+  },
+  "raw_response": "{\"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Known history of serious adverse reactions or serious hypersensitivity to drug or formulation excipients\"}, \"rules\": []}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4019,
+    "output_tokens": 107
+  },
+  "latency_ms": 763,
+  "recorded_at": "2026-12-02T22:24:35+00:00"
+}

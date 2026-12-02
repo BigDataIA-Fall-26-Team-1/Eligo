@@ -1,0 +1,21 @@
+{
+  "key": "f8ebebd41ad90f2db877ead589e9e4cbb3317b53f378f981d0f8dc153e26a6b2",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "BMI (Body Mass Index) 21-45 kg/m2",
+    "parent_text": null,
+    "user_message": "<line>BMI (Body Mass Index) 21-45 kg/m2</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 21, \"unit\": \"kg/m2\", \"item\": \"BMI (Body Mass Index)\", \"source_span\": \"BMI (Body Mass Index) 21-45 kg/m2\", \"confidence\": 0.8}, {\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 45, \"unit\": \"kg/m2\", \"item\": \"BMI (Body Mass Index)\", \"source_span\": \"BMI (Body Mass Index) 21-45 kg/m2\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4009,
+    "output_tokens": 235
+  },
+  "latency_ms": 1099,
+  "recorded_at": "2026-12-02T22:19:57+00:00"
+}

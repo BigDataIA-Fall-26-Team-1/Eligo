@@ -1,0 +1,21 @@
+{
+  "key": "68f32adf9681150295ce1d82ad5cb96f6655426d45d329cf97e8932a02556f9a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Non affiliation to a social security system",
+    "parent_text": null,
+    "user_message": "<line>Non affiliation to a social security system</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Non affiliation to a social security system\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3998,
+    "output_tokens": 82
+  },
+  "latency_ms": 620,
+  "recorded_at": "2026-12-02T22:14:23+00:00"
+}

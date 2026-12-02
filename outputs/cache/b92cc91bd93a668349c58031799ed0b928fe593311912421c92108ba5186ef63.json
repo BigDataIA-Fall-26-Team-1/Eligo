@@ -1,0 +1,21 @@
+{
+  "key": "b92cc91bd93a668349c58031799ed0b928fe593311912421c92108ba5186ef63",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Clinically diagnosed sleep disorder or major psychiatric illness",
+    "parent_text": null,
+    "user_message": "<line>Clinically diagnosed sleep disorder or major psychiatric illness</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"sleep disorder\", \"unit\": null, \"source_span\": \"Clinically diagnosed sleep disorder\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"major psychiatric illness\", \"unit\": null, \"source_span\": \"major psychiatric illness\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4011,
+    "output_tokens": 180
+  },
+  "latency_ms": 1594,
+  "recorded_at": "2026-12-02T22:17:13+00:00"
+}

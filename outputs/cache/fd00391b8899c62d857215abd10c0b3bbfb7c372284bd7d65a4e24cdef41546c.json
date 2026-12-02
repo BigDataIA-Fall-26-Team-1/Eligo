@@ -1,0 +1,21 @@
+{
+  "key": "fd00391b8899c62d857215abd10c0b3bbfb7c372284bd7d65a4e24cdef41546c",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Body Mass Index (BMI) between 30.0 and 35.0 kg/m^2, inclusive",
+    "parent_text": null,
+    "user_message": "<line>Body Mass Index (BMI) between 30.0 and 35.0 kg/m^2, inclusive</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 30.0, \"unit\": \"kg/m^2\", \"item\": \"Body Mass Index (BMI)\", \"source_span\": \"Body Mass Index (BMI) between 30.0 and 35.0 kg/m^2\", \"confidence\": 0.85}, {\"field\": \"lab_range\", \"op\": \"lte\", \"value\": 35.0, \"unit\": \"kg/m^2\", \"item\": \"Body Mass Index (BMI)\", \"source_span\": \"Body Mass Index (BMI) between 30.0 and 35.0 kg/m^2\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4022,
+    "output_tokens": 257
+  },
+  "latency_ms": 1108,
+  "recorded_at": "2026-12-02T22:24:22+00:00"
+}

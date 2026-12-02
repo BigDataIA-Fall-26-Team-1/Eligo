@@ -1,0 +1,21 @@
+{
+  "key": "add2a8ecdbdf1367b25928b42c0f41786aca7343f6c42c09e3d344e34012e44e",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Patient not opposing participation in this research",
+    "parent_text": null,
+    "user_message": "<line>Patient not opposing participation in this research</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Patient not opposing participation in this research\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3999,
+    "output_tokens": 83
+  },
+  "latency_ms": 634,
+  "recorded_at": "2026-12-02T22:16:28+00:00"
+}

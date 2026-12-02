@@ -1,0 +1,21 @@
+{
+  "key": "e4ec1d061a7cfeb3f4b18585a37640e23b639fa9db753ad4a331a75a265aa69c",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "dipeptidyl peptidase 4 (DPP-4) inhibitors, and",
+    "parent_text": "Have taken any of the following within 90 days prior to screening",
+    "user_message": "<parent_line>Have taken any of the following within 90 days prior to screening</parent_line>\n<line>dipeptidyl peptidase 4 (DPP-4) inhibitors, and</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"medication_within\", \"op\": \"present\", \"value\": \"dipeptidyl peptidase 4 (DPP-4) inhibitors\", \"unit\": \"days\", \"window\": 90, \"source_span\": \"dipeptidyl peptidase 4 (DPP-4) inhibitors\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4046,
+    "output_tokens": 157
+  },
+  "latency_ms": 903,
+  "recorded_at": "2026-12-02T22:25:09+00:00"
+}

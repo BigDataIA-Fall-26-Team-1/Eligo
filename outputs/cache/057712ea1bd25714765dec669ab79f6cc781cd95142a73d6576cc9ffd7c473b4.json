@@ -1,0 +1,21 @@
+{
+  "key": "057712ea1bd25714765dec669ab79f6cc781cd95142a73d6576cc9ffd7c473b4",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Severe hypoglycemia (hypoglycemia accompanied by severe cognitive impairment requiring assistance from others to recover) or recurrent symptomatic hypoglycemia (≥2 episodes in 6 months) within 6 months prior to screening;",
+    "parent_text": null,
+    "user_message": "<line>Severe hypoglycemia (hypoglycemia accompanied by severe cognitive impairment requiring assistance from others to recover) or recurrent symptomatic hypoglycemia (≥2 episodes in 6 months) within 6 months prior to screening;</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Severe hypoglycemia (hypoglycemia accompanied by severe cognitive impairment requiring assistance from others to recover)\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4073,
+    "output_tokens": 119
+  },
+  "latency_ms": 836,
+  "recorded_at": "2026-12-02T22:23:49+00:00"
+}

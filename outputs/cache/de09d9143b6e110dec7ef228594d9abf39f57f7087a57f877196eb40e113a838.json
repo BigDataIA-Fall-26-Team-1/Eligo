@@ -1,0 +1,21 @@
+{
+  "key": "de09d9143b6e110dec7ef228594d9abf39f57f7087a57f877196eb40e113a838",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Type 1 Diabetes Mellitus (T1DM), secondary forms of diabetes (including congenital forms), or history of ketoacidosis or hyperosmolar coma",
+    "parent_text": null,
+    "user_message": "<line>Type 1 Diabetes Mellitus (T1DM), secondary forms of diabetes (including congenital forms), or history of ketoacidosis or hyperosmolar coma</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"Type 1 Diabetes Mellitus\", \"unit\": null, \"source_span\": \"Type 1 Diabetes Mellitus (T1DM)\", \"confidence\": 0.85}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"secondary forms of diabetes\", \"unit\": null, \"source_span\": \"secondary forms of diabetes (including congenital forms)\", \"confidence\": 0.8}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"history of ketoacidosis\", \"unit\": null, \"source_span\": \"history of ketoacidosis or hyperosmolar coma\", \"confidence\": 0.7}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"history of hyperosmolar coma\", \"unit\": null, \"source_span\": \"history of ketoacidosis or hyperosmolar coma\", \"confidence\": 0.7}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4046,
+    "output_tokens": 355
+  },
+  "latency_ms": 1392,
+  "recorded_at": "2026-12-02T22:24:03+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "7b8cdea879def101551b557e90900b24630cae5b66e01456694b96bed792efb7",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Severe nephropathy, psychiatric illness or other serious medical disorder that in the judgment of the investigator could affect completion of the trial",
+    "parent_text": null,
+    "user_message": "<line>Severe nephropathy, psychiatric illness or other serious medical disorder that in the judgment of the investigator could affect completion of the trial</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"in the judgment of the investigator could affect completion of the trial\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4032,
+    "output_tokens": 90
+  },
+  "latency_ms": 710,
+  "recorded_at": "2026-12-02T22:23:10+00:00"
+}

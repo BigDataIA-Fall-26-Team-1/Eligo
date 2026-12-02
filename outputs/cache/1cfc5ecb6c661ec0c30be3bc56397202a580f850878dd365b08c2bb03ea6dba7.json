@@ -1,0 +1,21 @@
+{
+  "key": "1cfc5ecb6c661ec0c30be3bc56397202a580f850878dd365b08c2bb03ea6dba7",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Women of childbearing potential who refuse to use two forms of contraception (this includes at least one form of highly effective and one effective method of contraception) throughout the study OR men capable of fathering a child who refuse to use contraception.",
+    "parent_text": null,
+    "user_message": "<line>Women of childbearing potential who refuse to use two forms of contraception (this includes at least one form of highly effective and one effective method of contraception) throughout the study OR men capable of fathering a child who refuse to use contraception.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"who refuse to use two forms of contraception\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4058,
+    "output_tokens": 84
+  },
+  "latency_ms": 830,
+  "recorded_at": "2026-12-02T22:16:15+00:00"
+}

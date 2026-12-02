@@ -1,0 +1,21 @@
+{
+  "key": "0e3d5950ae78fbff48b95e5b9245ddd759d7041877e5d41b3dc8d333716dc786",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Currently receiving or anticipated to receive, therapeutic intervention for diabetic retinopathy and/or macular edema",
+    "parent_text": null,
+    "user_message": "<line>Currently receiving or anticipated to receive, therapeutic intervention for diabetic retinopathy and/or macular edema</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Currently receiving or anticipated to receive, therapeutic intervention for diabetic retinopathy and/or macular edema\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4027,
+    "output_tokens": 115
+  },
+  "latency_ms": 789,
+  "recorded_at": "2026-12-02T22:24:05+00:00"
+}

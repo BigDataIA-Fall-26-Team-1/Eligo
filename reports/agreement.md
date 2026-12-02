@@ -6,15 +6,21 @@ Agreement rate = agree / (agree + boundary + disagree + llm_only): only rows whe
 
 | field | agree | boundary | disagree | llm_only | structured_only | both_unrestricted | agreement rate |
 |---|---|---|---|---|---|---|---|
-| age_min | 0 | 0 | 0 | 0 | 30 | 0 | n/a |
-| age_max | 0 | 0 | 0 | 0 | 18 | 12 | n/a |
-| sex | 0 | 0 | 0 | 0 | 2 | 28 | n/a |
-| all | 0 | 0 | 0 | 0 | 50 | 40 | n/a |
+| age_min | 19 | 1 | 0 | 0 | 10 | 0 | 19/20 = 0.950 |
+| age_max | 12 | 0 | 2 | 0 | 5 | 11 | 12/14 = 0.857 |
+| sex | 1 | 0 | 1 | 0 | 1 | 27 | 1/2 = 0.500 |
+| all | 32 | 1 | 3 | 0 | 16 | 38 | 32/36 = 0.889 |
 
 ## disagree
 
-None.
+| nct_id | field | registry | LLM | line_no | source_span | line_category |
+|---|---|---|---|---|---|---|
+| NCT07083336 | age_max | unbounded | <= 75 years | 4 | Age between 18 and 75 years | rule |
+| NCT07702890 | age_max | 75 years | <= 55 years | 6 | 13 | 19 | 25 | aged between 18-55 years / aged between 18-55 years / aged between 18-75 years / aged between 18-75 years | rule | rule | rule | rule |
+| NCT07702890 | sex | ALL | MALE | 13 | Male participants | rule |
 
 ## boundary
 
-None.
+| nct_id | field | registry | LLM | line_no | source_span | line_category |
+|---|---|---|---|---|---|---|
+| NCT07911007 | age_min | 30 years | > 30 years | 5 | 16 | age at diabetes diagnosis >30years / age >30 years | low_confidence | rule |

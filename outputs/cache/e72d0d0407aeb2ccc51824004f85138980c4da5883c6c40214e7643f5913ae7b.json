@@ -1,0 +1,21 @@
+{
+  "key": "e72d0d0407aeb2ccc51824004f85138980c4da5883c6c40214e7643f5913ae7b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Height < 5 feet (152.4 cm)",
+    "parent_text": null,
+    "user_message": "<line>Height < 5 feet (152.4 cm)</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"lt\", \"value\": 5, \"unit\": \"feet\", \"item\": \"height\", \"source_span\": \"Height < 5 feet\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4003,
+    "output_tokens": 116
+  },
+  "latency_ms": 809,
+  "recorded_at": "2026-12-02T22:15:14+00:00"
+}

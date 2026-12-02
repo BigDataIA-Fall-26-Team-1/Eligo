@@ -1,0 +1,21 @@
+{
+  "key": "f5898017d964867a3d4e427b7c904c5519828261dd3279e2a95b4793f878e96e",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Insulin Sensitivity non diabetes group (N) (100 patients) : N1.HOMA-IR criteria < 3",
+    "parent_text": "Specific criteria :",
+    "user_message": "<parent_line>Specific criteria :</parent_line>\n<line>Insulin Sensitivity non diabetes group (N) (100 patients) : N1.HOMA-IR criteria < 3</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"N1.HOMA-IR criteria < 3\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4049,
+    "output_tokens": 91
+  },
+  "latency_ms": 926,
+  "recorded_at": "2026-12-02T22:14:18+00:00"
+}

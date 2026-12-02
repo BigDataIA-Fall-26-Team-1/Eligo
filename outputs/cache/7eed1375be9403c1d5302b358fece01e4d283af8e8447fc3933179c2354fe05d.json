@@ -1,0 +1,21 @@
+{
+  "key": "7eed1375be9403c1d5302b358fece01e4d283af8e8447fc3933179c2354fe05d",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Presence of diabetes (whatever the type) and MS",
+    "parent_text": null,
+    "user_message": "<line>Presence of diabetes (whatever the type) and MS</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"diabetes\", \"unit\": null, \"source_span\": \"Presence of diabetes\", \"confidence\": 0.85}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"MS\", \"unit\": null, \"source_span\": \"and MS\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4005,
+    "output_tokens": 160
+  },
+  "latency_ms": 857,
+  "recorded_at": "2026-12-02T22:16:58+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "46d6ef85deee1bea34e38b3aa0edc3592f2efa0202ac79c73c7d8728547abb74",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Type 2 diabetics between the ages of 25 years and 60 years will be chosen; both male and female patients",
+    "parent_text": null,
+    "user_message": "<line>Type 2 diabetics between the ages of 25 years and 60 years will be chosen; both male and female patients</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"type 2 diabetes\", \"unit\": null, \"source_span\": \"Type 2 diabetics\", \"confidence\": 0.9}, {\"field\": \"age\", \"op\": \"gte\", \"value\": 25, \"unit\": \"years\", \"source_span\": \"between the ages of 25 years and 60 years\", \"confidence\": 0.9}, {\"field\": \"age\", \"op\": \"lte\", \"value\": 60, \"unit\": \"years\", \"source_span\": \"between the ages of 25 years and 60 years\", \"confidence\": 0.9}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4022,
+    "output_tokens": 233
+  },
+  "latency_ms": 1049,
+  "recorded_at": "2026-12-02T22:22:45+00:00"
+}

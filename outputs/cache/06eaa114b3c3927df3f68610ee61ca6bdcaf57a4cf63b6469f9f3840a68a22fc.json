@@ -1,0 +1,21 @@
+{
+  "key": "06eaa114b3c3927df3f68610ee61ca6bdcaf57a4cf63b6469f9f3840a68a22fc",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "History of chemotherapy or radiation therapy for cancer in the 6 months prior to enrollment.",
+    "parent_text": null,
+    "user_message": "<line>History of chemotherapy or radiation therapy for cancer in the 6 months prior to enrollment.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"procedure_within\", \"op\": \"present\", \"value\": \"chemotherapy or radiation therapy for cancer\", \"unit\": \"months\", \"window\": 6, \"source_span\": \"History of chemotherapy or radiation therapy for cancer in the 6 months prior to enrollment\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4020,
+    "output_tokens": 155
+  },
+  "latency_ms": 861,
+  "recorded_at": "2026-12-02T22:18:48+00:00"
+}

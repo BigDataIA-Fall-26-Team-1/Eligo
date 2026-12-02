@@ -209,9 +209,9 @@ stages:
       nfiles: 5
     - path: outputs/cache
       hash: md5
-      md5: f0f4d3792f849922c34607c4d11233b2.dir
-      size: 92101
-      nfiles: 83
+      md5: 5a3702aea77bc188e1229d6fa82a776a.dir
+      size: 670204
+      nfiles: 625
     - path: prompts
       hash: md5
       md5: 3257f388ec2dd60ee7af52cedf965026.dir
@@ -264,17 +264,17 @@ stages:
     outs:
     - path: data/rules
       hash: md5
-      md5: 6271a82d3c1b8d46eb03c66da8dd1045.dir
-      size: 3027
+      md5: 9b74b7a2a06518cf289bbd346d81a44b.dir
+      size: 27338
       nfiles: 1
     - path: reports/coverage.csv
       hash: md5
-      md5: 0053791b95ea9abe8b42260a58aec57d
-      size: 60917
+      md5: fcf36cc41c9ce9095d50da4b532434b3
+      size: 96961
     - path: reports/extract_stats.json
       hash: md5
-      md5: b3accbf8dd0a7ffb9bbe7eb76c9462d8
-      size: 4235
+      md5: dec03ffafefeab7251746ada901b556e
+      size: 949
   crosscheck:
     cmd: python src/eligo/crosscheck.py
     deps:
@@ -285,13 +285,13 @@ stages:
       nfiles: 5
     - path: data/rules
       hash: md5
-      md5: 6271a82d3c1b8d46eb03c66da8dd1045.dir
-      size: 3027
+      md5: 9b74b7a2a06518cf289bbd346d81a44b.dir
+      size: 27338
       nfiles: 1
     - path: reports/coverage.csv
       hash: md5
-      md5: 0053791b95ea9abe8b42260a58aec57d
-      size: 60917
+      md5: fcf36cc41c9ce9095d50da4b532434b3
+      size: 96961
     - path: reports/manifest.json
       hash: md5
       md5: ea63f708d164075069aaf521995574dc
@@ -318,12 +318,12 @@ stages:
     outs:
     - path: reports/agreement.csv
       hash: md5
-      md5: 19d644e80fbe218111cf308f4f72d26a
-      size: 5011
+      md5: 5eada40aebb6d399b15bb283494f3871
+      size: 6459
     - path: reports/agreement.md
       hash: md5
-      md5: 548bb23171ac4ba7607c52c69931d330
-      size: 756
+      md5: 3232c1ad7d99052b74213000b22f680a
+      size: 1498
   sample:
     cmd: python src/eligo/sample.py
     deps:

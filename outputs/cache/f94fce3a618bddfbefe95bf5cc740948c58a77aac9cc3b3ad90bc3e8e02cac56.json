@@ -1,0 +1,21 @@
+{
+  "key": "f94fce3a618bddfbefe95bf5cc740948c58a77aac9cc3b3ad90bc3e8e02cac56",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Congenital foot deformity",
+    "parent_text": null,
+    "user_message": "<line>Congenital foot deformity</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Congenital foot deformity\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 3996,
+    "output_tokens": 82
+  },
+  "latency_ms": 682,
+  "recorded_at": "2026-12-02T22:24:53+00:00"
+}

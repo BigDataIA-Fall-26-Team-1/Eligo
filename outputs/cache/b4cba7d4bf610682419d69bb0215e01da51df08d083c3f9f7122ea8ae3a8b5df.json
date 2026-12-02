@@ -1,0 +1,21 @@
+{
+  "key": "b4cba7d4bf610682419d69bb0215e01da51df08d083c3f9f7122ea8ae3a8b5df",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Gestational age of at least 12 weeks.",
+    "parent_text": null,
+    "user_message": "<line>Gestational age of at least 12 weeks.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"gestational age of at least 12 weeks\", \"unit\": null, \"item\": null, \"window\": null, \"source_span\": \"Gestational age of at least 12 weeks\", \"confidence\": 0.3}], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Gestational age of at least 12 weeks\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4002,
+    "output_tokens": 170
+  },
+  "latency_ms": 898,
+  "recorded_at": "2026-12-02T22:25:25+00:00"
+}

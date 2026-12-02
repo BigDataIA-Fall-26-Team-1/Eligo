@@ -1,0 +1,21 @@
+{
+  "key": "4f07927e72dcafa90cd6aae8142919f9b3a872ccdd9727c2af264621e4281827",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Any condition that interferes with participation or poses excessive risk to study staff, including active illegal substance use or an active psychiatric disorder.",
+    "parent_text": null,
+    "user_message": "<line>Any condition that interferes with participation or poses excessive risk to study staff, including active illegal substance use or an active psychiatric disorder.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"subjective\", \"source_span\": \"Any condition that interferes with participation or poses excessive risk to study staff\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4031,
+    "output_tokens": 94
+  },
+  "latency_ms": 657,
+  "recorded_at": "2026-12-02T22:25:53+00:00"
+}

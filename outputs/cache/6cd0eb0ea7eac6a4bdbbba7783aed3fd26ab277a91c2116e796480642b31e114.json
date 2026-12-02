@@ -1,0 +1,21 @@
+{
+  "key": "6cd0eb0ea7eac6a4bdbbba7783aed3fd26ab277a91c2116e796480642b31e114",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "After two months of medication discontinuation, participants will return for a screening visit. If they meet all eligibility criteria, they will be enrolled in the study and payment done by protocol.",
+    "parent_text": null,
+    "user_message": "<line>After two months of medication discontinuation, participants will return for a screening visit. If they meet all eligibility criteria, they will be enrolled in the study and payment done by protocol.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"participants will return for a screening visit. If they meet all eligibility criteria, they will be enrolled in the study and payment done by protocol.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4042,
+    "output_tokens": 113
+  },
+  "latency_ms": 1218,
+  "recorded_at": "2026-12-02T22:20:22+00:00"
+}

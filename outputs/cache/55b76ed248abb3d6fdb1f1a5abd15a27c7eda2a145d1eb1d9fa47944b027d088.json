@@ -1,0 +1,21 @@
+{
+  "key": "55b76ed248abb3d6fdb1f1a5abd15a27c7eda2a145d1eb1d9fa47944b027d088",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Body mass index (BMI) of ≥ 23 kg/m2 at screening",
+    "parent_text": null,
+    "user_message": "<line>Body mass index (BMI) of ≥ 23 kg/m2 at screening</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 23, \"unit\": \"kg/m2\", \"item\": \"body mass index (BMI)\", \"source_span\": \"Body mass index (BMI) of ≥ 23 kg/m2\", \"confidence\": 0.85}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4014,
+    "output_tokens": 142
+  },
+  "latency_ms": 884,
+  "recorded_at": "2026-12-02T22:24:00+00:00"
+}

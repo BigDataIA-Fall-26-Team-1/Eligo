@@ -1,0 +1,21 @@
+{
+  "key": "6d10582ed9a5516e943b3db018ff5b8774bdf576b10f6cfc97b9c0c90a74777b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Multirooted teeth , root with periapical lesion will be selected",
+    "parent_text": null,
+    "user_message": "<line>Multirooted teeth , root with periapical lesion will be selected</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Multirooted teeth , root with periapical lesion will be selected\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4008,
+    "output_tokens": 96
+  },
+  "latency_ms": 846,
+  "recorded_at": "2026-12-02T22:22:44+00:00"
+}

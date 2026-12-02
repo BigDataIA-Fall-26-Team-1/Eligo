@@ -1,0 +1,21 @@
+{
+  "key": "69e0c06e0d45f99d8df38ff59f79077f3da9fc393089fd64d0f3a5110e5bc547",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Persons deprived of liberty by judicial or administrative decision",
+    "parent_text": null,
+    "user_message": "<line>Persons deprived of liberty by judicial or administrative decision</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"out_of_catalog\", \"source_span\": \"Persons deprived of liberty by judicial or administrative decision\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4007,
+    "output_tokens": 95
+  },
+  "latency_ms": 717,
+  "recorded_at": "2026-12-02T22:16:52+00:00"
+}

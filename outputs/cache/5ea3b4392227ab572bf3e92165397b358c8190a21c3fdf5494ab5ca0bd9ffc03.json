@@ -1,0 +1,21 @@
+{
+  "key": "5ea3b4392227ab572bf3e92165397b358c8190a21c3fdf5494ab5ca0bd9ffc03",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Current inflammatory bowel disease or celiac disease",
+    "parent_text": null,
+    "user_message": "<line>Current inflammatory bowel disease or celiac disease</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"inflammatory bowel disease\", \"unit\": null, \"source_span\": \"Current inflammatory bowel disease\", \"confidence\": 0.8}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"celiac disease\", \"unit\": null, \"source_span\": \"celiac disease\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4005,
+    "output_tokens": 175
+  },
+  "latency_ms": 941,
+  "recorded_at": "2026-12-02T22:15:58+00:00"
+}

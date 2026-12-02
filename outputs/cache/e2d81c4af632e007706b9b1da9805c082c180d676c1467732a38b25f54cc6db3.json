@@ -1,0 +1,21 @@
+{
+  "key": "e2d81c4af632e007706b9b1da9805c082c180d676c1467732a38b25f54cc6db3",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Diagnosis of type 1 diabetes mellitus, type 2 diabetes mellitus, or gestational diabetes mellitus.",
+    "parent_text": null,
+    "user_message": "<line>Diagnosis of type 1 diabetes mellitus, type 2 diabetes mellitus, or gestational diabetes mellitus.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"item\": null, \"value\": \"type 1 diabetes mellitus\", \"unit\": null, \"source_span\": \"Diagnosis of type 1 diabetes mellitus\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"item\": null, \"value\": \"type 2 diabetes mellitus\", \"unit\": null, \"source_span\": \"type 2 diabetes mellitus\", \"confidence\": 0.6}, {\"field\": \"condition_present\", \"op\": \"present\", \"item\": null, \"value\": \"gestational diabetes mellitus\", \"unit\": null, \"source_span\": \"gestational diabetes mellitus\", \"confidence\": 0.6}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4033,
+    "output_tokens": 280
+  },
+  "latency_ms": 1247,
+  "recorded_at": "2026-12-02T22:25:23+00:00"
+}

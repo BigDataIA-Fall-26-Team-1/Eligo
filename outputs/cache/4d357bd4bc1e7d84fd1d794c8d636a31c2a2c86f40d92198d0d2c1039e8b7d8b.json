@@ -1,0 +1,21 @@
+{
+  "key": "4d357bd4bc1e7d84fd1d794c8d636a31c2a2c86f40d92198d0d2c1039e8b7d8b",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Have a malignant disease or concomitant end-stage organ disease.",
+    "parent_text": null,
+    "user_message": "<line>Have a malignant disease or concomitant end-stage organ disease.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"malignant disease\", \"unit\": null, \"source_span\": \"Have a malignant disease\", \"confidence\": 0.8}, {\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"end-stage organ disease\", \"unit\": null, \"source_span\": \"concomitant end-stage organ disease\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4009,
+    "output_tokens": 176
+  },
+  "latency_ms": 908,
+  "recorded_at": "2026-12-02T22:22:19+00:00"
+}

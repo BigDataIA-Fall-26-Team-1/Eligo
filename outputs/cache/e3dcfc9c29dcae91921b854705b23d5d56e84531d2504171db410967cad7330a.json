@@ -1,0 +1,21 @@
+{
+  "key": "e3dcfc9c29dcae91921b854705b23d5d56e84531d2504171db410967cad7330a",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "A relative/carer for a young person meeting the above LED participant eligibility criteria.",
+    "parent_text": null,
+    "user_message": "<line>A relative/carer for a young person meeting the above LED participant eligibility criteria.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"not_patient_criterion\", \"source_span\": \"A relative/carer for a young person\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4014,
+    "output_tokens": 86
+  },
+  "latency_ms": 647,
+  "recorded_at": "2026-12-02T22:17:57+00:00"
+}

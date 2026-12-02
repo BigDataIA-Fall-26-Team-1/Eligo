@@ -1,0 +1,21 @@
+{
+  "key": "d5820e4e1f379d460c5b907028bc91f58b66228d3ea5a6dfa209ec02e793c3e6",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Clinical diagnosis of T2D ≥ one year",
+    "parent_text": null,
+    "user_message": "<line>Clinical diagnosis of T2D ≥ one year</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"condition_present\", \"op\": \"present\", \"value\": \"type 2 diabetes\", \"unit\": null, \"item\": null, \"window\": null, \"source_span\": \"Clinical diagnosis of T2D\", \"confidence\": 0.6}, {\"field\": \"age\", \"op\": \"gte\", \"value\": 1, \"unit\": \"years\", \"item\": null, \"window\": null, \"source_span\": \"≥ one year\", \"confidence\": 0.2}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4006,
+    "output_tokens": 189
+  },
+  "latency_ms": 963,
+  "recorded_at": "2026-12-02T22:19:01+00:00"
+}

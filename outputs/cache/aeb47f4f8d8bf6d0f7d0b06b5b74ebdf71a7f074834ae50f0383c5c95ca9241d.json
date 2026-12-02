@@ -1,0 +1,21 @@
+{
+  "key": "aeb47f4f8d8bf6d0f7d0b06b5b74ebdf71a7f074834ae50f0383c5c95ca9241d",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Insulin resistance non diabetes group (IR) (80 patients) : HOMA-IR criteria ≥ 3",
+    "parent_text": "Specific criteria :",
+    "user_message": "<parent_line>Specific criteria :</parent_line>\n<line>Insulin resistance non diabetes group (IR) (80 patients) : HOMA-IR criteria ≥ 3</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"lab_range\", \"op\": \"gte\", \"value\": 3, \"unit\": null, \"item\": \"HOMA-IR\", \"source_span\": \"HOMA-IR criteria ≥ 3\", \"confidence\": 0.7}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4047,
+    "output_tokens": 128
+  },
+  "latency_ms": 867,
+  "recorded_at": "2026-12-02T22:14:17+00:00"
+}

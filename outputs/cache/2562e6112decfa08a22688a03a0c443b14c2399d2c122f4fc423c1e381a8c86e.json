@@ -1,0 +1,21 @@
+{
+  "key": "2562e6112decfa08a22688a03a0c443b14c2399d2c122f4fc423c1e381a8c86e",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "At least one year of medical records available, including detailed medical therapy and dosing information",
+    "parent_text": null,
+    "user_message": "<line>At least one year of medical records available, including detailed medical therapy and dosing information</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"At least one year of medical records available, including detailed medical therapy and dosing information\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4011,
+    "output_tokens": 95
+  },
+  "latency_ms": 701,
+  "recorded_at": "2026-12-02T22:14:51+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "key": "1bfae78f6b8a2dd5f4c1a77c56d9516e416037eb74de0294aca3468904c1f9ac",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Breastfeeding, pregnant or planning to conceive during the LED and FR phases (female participants will be advised on need for effective contraceptive methods during the 12-month study period, section 5.1.1.10).",
+    "parent_text": null,
+    "user_message": "<line>Breastfeeding, pregnant or planning to conceive during the LED and FR phases (female participants will be advised on need for effective contraceptive methods during the 12-month study period, section 5.1.1.10).</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"pregnancy\", \"op\": \"present\", \"value\": null, \"unit\": null, \"source_span\": \"pregnant\", \"confidence\": 0.8}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4054,
+    "output_tokens": 103
+  },
+  "latency_ms": 678,
+  "recorded_at": "2026-12-02T22:18:18+00:00"
+}

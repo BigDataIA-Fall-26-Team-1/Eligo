@@ -1,0 +1,21 @@
+{
+  "key": "830e65537a69be2042fe5efc54df24ec279f5ab550c2e5fb4936bc217b44c2c1",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Be between 18 and 45 years of age.",
+    "parent_text": null,
+    "user_message": "<line>Be between 18 and 45 years of age.</line>"
+  },
+  "raw_response": "{\"rules\": [{\"field\": \"age\", \"op\": \"gte\", \"value\": 18, \"unit\": \"years\", \"item\": null, \"window\": null, \"source_span\": \"Be between 18 and 45 years of age\", \"confidence\": 0.95}, {\"field\": \"age\", \"op\": \"lte\", \"value\": 45, \"unit\": \"years\", \"item\": null, \"window\": null, \"source_span\": \"Be between 18 and 45 years of age\", \"confidence\": 0.95}], \"decline\": null}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4001,
+    "output_tokens": 189
+  },
+  "latency_ms": 949,
+  "recorded_at": "2026-12-02T22:21:51+00:00"
+}

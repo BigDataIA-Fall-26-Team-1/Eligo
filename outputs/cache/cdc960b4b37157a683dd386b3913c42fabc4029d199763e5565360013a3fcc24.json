@@ -1,0 +1,21 @@
+{
+  "key": "cdc960b4b37157a683dd386b3913c42fabc4029d199763e5565360013a3fcc24",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Recurrent severe hypoglycemia (more than 1 severe hypoglycemic episode requiring assistance from another person within 180 days before screening). 18. Hypoglycemic unawareness as judged by the investigator. 19. Hospitalization for diabetic ketoacidosis during the previous 6 months. 20. Use of oral antidiabetic drugs (OADs) within 1 month or 5 half-times (whichever is longer) prior to screening with the exception of stable doses (for at least 3 months prior to screening) of metformin, DPP4, SGLT2 inhibitors and GLP-1 receptor agonists. 21. Increased risk of thrombosis, e.g. participants with a history of deep leg vein thrombosis or family history of deep leg vein thrombosis, as judged by the investigator. 22. Significant history of alcoholism or drug abuse as judged by the investigator or consuming more than 24.0 grams alcohol/day (for males), 12.0 grams alcohol/day (for females) on average. 23. A positive result in the alcohol and/or urine drug screen at the screening visit.",
+    "parent_text": null,
+    "user_message": "<line>Recurrent severe hypoglycemia (more than 1 severe hypoglycemic episode requiring assistance from another person within 180 days before screening). 18. Hypoglycemic unawareness as judged by the investigator. 19. Hospitalization for diabetic ketoacidosis during the previous 6 months. 20. Use of oral antidiabetic drugs (OADs) within 1 month or 5 half-times (whichever is longer) prior to screening with the exception of stable doses (for at least 3 months prior to screening) of metformin, DPP4, SGLT2 inhibitors and GLP-1 receptor agonists. 21. Increased risk of thrombosis, e.g. participants with a history of deep leg vein thrombosis or family history of deep leg vein thrombosis, as judged by the investigator. 22. Significant history of alcoholism or drug abuse as judged by the investigator or consuming more than 24.0 grams alcohol/day (for males), 12.0 grams alcohol/day (for females) on average. 23. A positive result in the alcohol and/or urine drug screen at the screening visit.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Recurrent severe hypoglycemia (more than 1 severe hypoglycemic episode requiring assistance from another person within 180 days before screening). 18. Hypoglycemic unawareness as judged by the investigator. 19. Hospitalization for diabetic ketoacidosis during the previous 6 months. 20. Use of oral antidiabetic drugs (OADs) within 1 month or 5 half-times (whichever is longer) prior to screening with the exception of stable doses (for at least 3 months prior to screening) of metformin, DPP4, SGLT2 inhibitors and GLP-1 receptor agonists. 21. Increased risk of thrombosis, e.g. participants with a history of deep leg vein thrombosis or family history of deep leg vein thrombosis, as judged by the investigator. 22. Significant history of alcoholism or drug abuse as judged by the investigator or consuming more than 24.0 grams alcohol/day (for males), 12.0 grams alcohol/day (for females) on average. 23. A positive result in the alcohol and/or urine drug screen at the screening visit.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4355,
+    "output_tokens": 440
+  },
+  "latency_ms": 1770,
+  "recorded_at": "2026-12-02T22:21:26+00:00"
+}

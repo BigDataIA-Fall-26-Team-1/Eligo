@@ -1,0 +1,21 @@
+{
+  "key": "39855e92b0a4f8dbb04f09b92d63cee551f4740001babceedf5aa2e41c6c25fe",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Willing to participate and provide informed consent",
+    "parent_text": null,
+    "user_message": "<line>Willing to participate and provide informed consent</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"administrative\", \"source_span\": \"Willing to participate and provide informed consent\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4000,
+    "output_tokens": 84
+  },
+  "latency_ms": 593,
+  "recorded_at": "2026-12-02T22:24:44+00:00"
+}

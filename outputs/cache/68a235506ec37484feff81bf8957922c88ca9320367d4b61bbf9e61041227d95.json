@@ -1,0 +1,21 @@
+{
+  "key": "68a235506ec37484feff81bf8957922c88ca9320367d4b61bbf9e61041227d95",
+  "prompt_version": "v1",
+  "prompt_sha256": "ec38426db8a082a41fc3b07a56722f4dcadd2dba01faf451fd92eddb3aea6027",
+  "schema_sha256": "5bc22bfd63cecfeb964b3d77a8e4e5909842380164c1db6c24d33057e7fb0620",
+  "model_id": "claude-haiku-5-5",
+  "effort": "low",
+  "input": {
+    "clean_text": "Signed and dated informed consent obtained before any trial-related activities. Trial-related activities are any procedures that would not have been done during normal management of the participant. 2. Male or female person with type 2 diabetes mellitus. 3. Age between 18 and 70 years, both inclusive. 4. Body Mass Index (BMI) between 27.0 and 38.0 kg/m^2, both inclusive. 5. Diabetes duration of at least 12 months. 6. Stable basal insulin regimen for at least 3 months. 7. Total daily basal insulin dose between 0.2-0.7 (I)U/kg/day, both inclusive. 8. HbA1c <= 9.0%. 9. Have venous access sufficient to allow cannulation for blood sampling as required by the protocol.",
+    "parent_text": null,
+    "user_message": "<line>Signed and dated informed consent obtained before any trial-related activities. Trial-related activities are any procedures that would not have been done during normal management of the participant. 2. Male or female person with type 2 diabetes mellitus. 3. Age between 18 and 70 years, both inclusive. 4. Body Mass Index (BMI) between 27.0 and 38.0 kg/m^2, both inclusive. 5. Diabetes duration of at least 12 months. 6. Stable basal insulin regimen for at least 3 months. 7. Total daily basal insulin dose between 0.2-0.7 (I)U/kg/day, both inclusive. 8. HbA1c <= 9.0%. 9. Have venous access sufficient to allow cannulation for blood sampling as required by the protocol.</line>"
+  },
+  "raw_response": "{\"rules\": [], \"decline\": {\"reason\": \"ambiguous\", \"source_span\": \"Signed and dated informed consent obtained before any trial-related activities. Trial-related activities are any procedures that would not have been done during normal management of the participant. 2. Male or female person with type 2 diabetes mellitus. 3. Age between 18 and 70 years, both inclusive. 4. Body Mass Index (BMI) between 27.0 and 38.0 kg/m^2, both inclusive. 5. Diabetes duration of at least 12 months. 6. Stable basal insulin regimen for at least 3 months. 7. Total daily basal insulin dose between 0.2-0.7 (I)U/kg/day, both inclusive. 8. HbA1c <= 9.0%. 9. Have venous access sufficient to allow cannulation for blood sampling as required by the protocol.\"}}",
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 4248,
+    "output_tokens": 333
+  },
+  "latency_ms": 1281,
+  "recorded_at": "2026-12-02T22:21:19+00:00"
+}
