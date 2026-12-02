@@ -5,8 +5,8 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
-2 December 2026. Latest merged PR: "README reproduction section and .env.example" (PR number: **unconfirmed**,
-check GitHub).
+2 December 2026. Part 4 is complete on branch `part-4-extraction` (last commit 4587338, which records the sample).
+Latest merged PR: "README reproduction section and .env.example" (PR numbers: **unconfirmed**, check GitHub).
 
 ## 2. Built
 
@@ -25,7 +25,62 @@ check GitHub).
 | Prompt v1 (`prompts/extract_v1.md`) and record/replay client (`src/eligo/llm_client.py`), Part 4 step 2 | not yet merged | 13 client tests with a fake API, no network; 82 fixture responses recorded (`outputs/cache/`, commit d3d7100); cache writes are atomic (temp file, then a no-overwrite hard link) |
 | `extract` stage (`src/eligo/extract.py`), Part 4 steps 3 and 4 | not yet merged | fixture replay: 150 lines in, 150 accounted for; not_a_criterion 57, rule 11, decline 56 (out_of_catalog 18, ambiguous 18, administrative 11, subjective 8, not_patient_criterion 1), inclusion_disjunction 12, non_patient_population 7, cohort_specific 3, schema_refused:both_rule_and_decline 3, none_declared 1, not_recorded 0; 70 lines reach the LLM; 18 rules written; 282,354 input and 8,798 output tokens across the cache entries used (`tests/fixtures/reports/extract_stats.json`, regenerate with `python src/eligo/extract.py --fixture`); in the fixture pipeline test with not_recorded == 0 and an identical rules.parquet hash across two runs; 37 extract tests |
 | `crosscheck` stage (`src/eligo/crosscheck.py`), Part 4 step 5 | not yet merged | fixture: 7 trials x 3 fields = 21 rows; age_min agree 2, boundary 1, disagree 1, structured_only 3; age_max agree 1, both_unrestricted 3, structured_only 3; sex both_unrestricted 7; agreement rate 3/5 = 0.600 over rows where the LLM produced a rule (`tests/fixtures/reports/agreement.md`, regenerate with `python src/eligo/crosscheck.py --fixture`); 22 crosscheck tests |
-| `sample` stage (`src/eligo/sample.py`), disease-area sample | not yet merged | real snapshot: 720 recruiting trials with MeSH condition term "Diabetes Mellitus, Type 2", 30 selected by md5(nct_id) (`reports/sample.json`); extract on the sample: 795 lines in, 795 accounted for (not_recorded 572 with 542 unique keys, not_a_criterion 218, no_section_heading 5) (`reports/extract_stats.json`); crosscheck: age_min structured_only 30; age_max structured_only 18, both_unrestricted 12; sex both_unrestricted 28, structured_only 2 (`reports/agreement.md`, no LLM rules until recorded); 5 sample tests; 105 tests pass in total (`pytest -q`, run 2 December 2026) |
+| `sample` stage (`src/eligo/sample.py`), disease-area sample | not yet merged | real snapshot: 720 recruiting trials with MeSH condition term "Diabetes Mellitus, Type 2", 30 selected by md5(nct_id) (`reports/sample.json`); recorded and replayed: see "Part 4 results on the real sample" below; 5 sample tests; 105 tests pass in total (`pytest -q`, run 2 December 2026) |
+
+Part 4 is complete: built, recorded and run on the real 30-trial Type 2 diabetes sample.
+
+Part 4 results on the real sample (snapshot 20261201T0531Z, prompt v1, `claude-haiku-5-5`):
+- Coverage (`reports/extract_stats.json`): 30 trials, 795 lines in, 795 accounted for (balanced).
+  - Before the LLM: not_a_criterion 218, no_section_heading 5.
+  - 572 lines reached the LLM: rule 114, low_confidence 60, declines 349 (out_of_catalog 121, ambiguous 86,
+    administrative 75, subjective 56, not_patient_criterion 11), schema_refused 49 (both_rule_and_decline 37,
+    malformed 9, bad_unit 3).
+  - not_recorded 0. 274 rules were written: 172 from `rule` lines and 102 from `low_confidence` lines
+    (`data/rules/20261201T0531Z/rules.parquet`).
+- Tokens (`reports/extract_stats.json`): 2,181,530 input and 70,811 output over 542 unique calls (542 cache keys;
+  `outputs/cache/` holds 624 entries with the fixture's 82).
+- Cost: about $0.25. This is an estimate, computed from the tokens above at Anthropic's published Claude Haiku 5.5
+  prices ($0.10 input and $0.50 output per million tokens, publisher-reported, for prompts up to 100K tokens):
+  $0.218 + $0.035. The user confirmed a similar charge in the Anthropic Console.
+- Matchable rules (`line_category = 'rule'`, `data/rules/20261201T0531Z/rules.parquet`): 172 rules in 27 of the
+  30 trials.
+
+  | field | rules | trials |
+  |---|---|---|
+  | lab_range | 53 | 16 |
+  | condition_present | 52 | 20 |
+  | age | 42 | 20 |
+  | pregnancy | 12 | 11 |
+  | medication_within | 6 | 4 |
+  | condition_absent | 4 | 2 |
+  | sex | 2 | 2 |
+  | procedure_within | 1 | 1 |
+
+- Crosscheck (`reports/agreement.md`, 30 trials, so a small base): agreement 32/36 = 0.889 over rows where the
+  LLM produced a rule (age_min 19/20, age_max 12/14, sex 1/2). structured_only 16 and both_unrestricted 38 are
+  separate counts. The 3 disagreements and the 1 boundary, with their causes:
+  - NCT07083336 age_max (disagree): line 4 says "Age between 18 and 75 years.", but the registry max is
+    unbounded. The registry is less complete than the text.
+  - NCT07702890 age_max and sex (disagree): the inclusion section has four parts written as plain-text labels
+    (lines 3, 10, 16, 22: "Part 1", "Part 2", "Part 3 (participants with obesity)", "Part 3 (participants with
+    T2D)"), aged 18 to 55 in Parts 1 and 2 and 18 to 75 in both Part 3 cohorts, with Part 2 male only (line 13,
+    "Male participants"). The tightest-bound rule merged them into "<= 55 years" and "MALE". This is the
+    inline-cohort known limit, caught by the crosscheck.
+  - NCT07911007 age_min (boundary): line 5 "age at diabetes diagnosis >30years" was encoded as age, which is a
+    semantic error, flagged `low_confidence` and so excluded from matching. Line 16 "age >30 years" (`rule`) gives
+    the same strict bound against the registry's inclusive 30.
+- Contract v2 candidates (after 4 December; evidence from `reports/coverage.csv`):
+  - medication or procedure with no time window (7 of the 9 `malformed`). 6 are current or ongoing medication use
+    ("currently taking", "current treatment with insulin", "ongoing chemotherapy", "stable dose"; NCT04101669
+    line 31, NCT06694155 lines 22 and 23, NCT06907862 line 15, NCT07053293 line 14, NCT07911007 line 28). The 7th
+    is a lifetime procedure history (NCT07659574 line 19, "pancreatic surgery").
+  - condition recency (2 `malformed`): conditions within a window given by the parent line (NCT07881458 lines
+    21 and 23, under line 18 "Have had within 90 days prior to screening:"). `condition_present` takes no window.
+  - no unit written (3 `bad_unit`):
+    - 2 labs, NCT02861781 line 10 "HOMA-IR criteria ≥ 3" and NCT07053293 line 23 "eGFR < 60";
+    - 1 procedure history with no window, NCT07083336 line 24 "History of carotid artery stenting".
+  - mixed lines (37 `both_rule_and_decline`): part in the catalog, part outside it.
+  - The earlier prompt v2 candidate: bare condition lines declined as `ambiguous` (below).
 
 Rule contract decisions:
 - Output per line: `{"rules": [...], "decline": null}` or `{"rules": [], "decline": {...}}`.
@@ -154,23 +209,18 @@ Disease-area decision (2 December 2026): Type 2 diabetes.
 
 | Who | What |
 |---|---|
-| **unconfirmed** | Part 4 sample rule extraction and crosscheck |
 | **unconfirmed** | Part 5 Synthea patients and matching |
 | **unconfirmed** | Part 11 README proposal, Codelab, video |
 
 ## 4. Next
 
-1. Part 4: record the 30 sample trials (`python src/eligo/extract.py --record`: 572 lines, 542 unique cache
-   keys), then `dvc repro -s extract` and `dvc repro -s crosscheck`. (The disease area is decided and the sample
-   is built.)
-2. Part 4: review the crosscheck disagree and boundary rows for the chosen sample. (The crosscheck stage is built.)
-3. Part 5: Synthea patients at a fixed seed; matching SQL with three test patients (pass, fail, unknown).
-4. Part 8 lite: demo page; Part 11: README proposal sections, Codelab, video, by 4 December.
+1. Part 5 on branch `part-5-matching`: Synthea patients at a fixed seed; matching SQL over `line_category =
+   'rule'` with three test patients (pass, fail, unknown). (Part 4 is complete.)
+2. Part 8 lite: demo page; Part 11: README proposal sections, Codelab, video, by 4 December.
 
 ## 5. Blockers
 
 - UMLS licence requested 1 December 2026; approval not yet received (blocks Part 3 ontology only, not the prototype).
-- Sample recording not yet run (needs `ANTHROPIC_API_KEY` in `.env`); the fixture is recorded.
 
 ## 6. Open decisions
 
@@ -187,5 +237,5 @@ Decided: disease area Type 2 diabetes (see the disease-area decision above).
 
 ## 7. Not started
 
-Ontology (MeSH, SNOMED CT, UMLS crosswalk), rule extraction, crosscheck, coverage and triage, patients, matching,
-MCP server, agent, API, app, cloud deployment.
+Ontology (MeSH, SNOMED CT, UMLS crosswalk), patients, matching, MCP server, agent, API, app, cloud deployment.
+(Rule extraction, crosscheck, and coverage and triage were built in Part 4.)
