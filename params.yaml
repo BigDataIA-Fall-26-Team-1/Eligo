@@ -2,6 +2,10 @@
 project:
   name: eligo
 
+data:
+  use_fixture: false     # true: every stage runs on the committed fixture (no AWS, no network)
+  fixture_dir: tests/fixtures
+
 ctgov:
   base_url: https://clinicaltrials.gov/api/v2
   user_agent: "Eligo DAMG7245 praveen.p@northeastern.edu"

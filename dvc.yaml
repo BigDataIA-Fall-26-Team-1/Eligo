@@ -1,12 +1,27 @@
-# Eligo pipeline. data/raw is acquired once by src/eligo/acquire.py and tracked with
-# `dvc add` (data/raw.dvc); re-running acquire gives a new snapshot, so it is kept
-# outside `dvc repro` on purpose. Every stage below rebuilds from that snapshot.
+# Eligo pipeline: acquire -> reconcile -> flatten -> audit -> cleaning_log.
+# dvc.lock records the snapshot acquired on 20261201T0531Z, so `dvc pull` restores it
+# and `dvc repro` skips acquire unless acquire.py, config.py or its params change.
 
 stages:
+  acquire:
+    cmd: python src/eligo/acquire.py
+    deps:
+      - src/eligo/acquire.py
+      - src/eligo/config.py
+    params:
+      - ctgov.base_url
+      - ctgov.page_size
+      - ctgov.max_pages
+    outs:
+      - data/raw
+      - reports/manifest.json:
+          cache: false
+
   reconcile:
     cmd: python src/eligo/reconcile.py
     deps:
       - src/eligo/reconcile.py
+      - src/eligo/config.py
       - data/raw
       - reports/manifest.json
     params:
@@ -21,6 +36,7 @@ stages:
     cmd: python src/eligo/flatten.py
     deps:
       - src/eligo/flatten.py
+      - src/eligo/config.py
       - data/raw
       - reports/manifest.json
       - reports/reconcile.json
@@ -37,6 +53,7 @@ stages:
     deps:
       - src/eligo/audit_flatten.py
       - src/eligo/flatten.py
+      - src/eligo/config.py
       - data/flat
       - reports/flatten_stats.json
       - reports/manifest.json
@@ -50,6 +67,7 @@ stages:
     cmd: python src/eligo/cleaning_log.py
     deps:
       - src/eligo/cleaning_log.py
+      - src/eligo/config.py
       - data/flat
       - reports/manifest.json
     params:
@@ -58,4 +76,18 @@ stages:
       - reports/cleaning_log.csv:
           cache: false
       - docs/cleaning_log.md:
+          cache: false
+
+  metrics:
+    cmd: python src/eligo/metrics.py
+    deps:
+      - src/eligo/metrics.py
+      - src/eligo/config.py
+      - reports/manifest.json
+      - reports/reconcile.json
+      - reports/flatten_stats.json
+      - reports/audit_flatten.json
+      - reports/cleaning_log.csv
+    metrics:
+      - reports/metrics.json:
           cache: false

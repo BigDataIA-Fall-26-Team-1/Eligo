@@ -7,7 +7,6 @@ from the cleaning log, so every stage and every cleaning rule is exercised.
 import csv
 import hashlib
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -18,7 +17,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 FX_REPORTS = ROOT / "tests" / "fixtures" / "reports"
 FX_OUT = ROOT / "tests" / "fixtures" / "out"
-STAGES = ["reconcile", "flatten", "audit_flatten", "cleaning_log"]
+STAGES = ["reconcile", "flatten", "audit_flatten", "cleaning_log", "metrics"]
 FIXTURE_TRIALS = 7
 
 
@@ -34,9 +33,8 @@ def fixture_run():
     for f in FX_REPORTS.iterdir():
         if f.name != "manifest.json":
             f.unlink()
-    env = {**os.environ, "ELIGO_PARAMS": "params_fixture.yaml"}
     for stage in STAGES:
-        p = subprocess.run([sys.executable, f"src/eligo/{stage}.py"], cwd=ROOT, env=env,
+        p = subprocess.run([sys.executable, f"src/eligo/{stage}.py", "--fixture"], cwd=ROOT,
                            capture_output=True, text=True)
         assert p.returncode == 0, f"{stage} failed:\n{p.stdout}\n{p.stderr}"
     return real_before
@@ -69,3 +67,11 @@ def test_every_cleaning_rule_fires_on_its_example(fixture_run):
 
 def test_real_reports_are_untouched(fixture_run):
     assert _hashes(ROOT / "reports") == fixture_run
+
+def test_metrics_summarise_the_run(fixture_run):
+    m = _load("metrics.json")
+    assert m["studies_downloaded"] == FIXTURE_TRIALS
+    assert m["reconcile_checks_passed"] == m["reconcile_checks_total"]
+    assert m["audit_checks_passed"] == m["audit_checks_total"]
+    assert m["lossless_failures"] == 0
+    assert m["cleaning_rules_with_verified_example"] == m["cleaning_rules"] == 8

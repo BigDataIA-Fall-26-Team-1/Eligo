@@ -13,11 +13,11 @@ import sys
 from pathlib import Path
 
 import duckdb
-import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 from eligo.acquire import read_page, sha256_of  # noqa: E402
+from eligo.config import load_params  # noqa: E402
 
 FIXTURE_IDS = ["NCT03183115", "NCT05367635", "NCT07060235", "NCT05893030",
                "NCT06610045", "NCT00052104", "NCT07584135"]
@@ -25,8 +25,8 @@ FIXTURE_SNAPSHOT = "FIXTURE"
 
 
 def main():
-    params = yaml.safe_load((REPO_ROOT / "params.yaml").read_text())
-    fx = yaml.safe_load((REPO_ROOT / "params_fixture.yaml").read_text())
+    params = load_params(fixture=False)
+    fx = load_params(fixture=True)
     reports = REPO_ROOT / params["paths"]["reports"]
     snap = json.loads((reports / "manifest.json").read_text())["snapshot_id"]
     raw = REPO_ROOT / params["paths"]["raw"] / snap
