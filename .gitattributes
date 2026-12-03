@@ -1,0 +1,6 @@
+# Store text files with LF line endings on every machine (CRLF breaks dvc.lock hashes)
+*.csv text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
