@@ -16,6 +16,14 @@ acquire → reconcile → flatten → audit → cleaning_log → metrics
 Every stage is defined in `dvc.yaml`; every setting is in `params.yaml`. The snapshot used in our reports is
 `20261201T0531Z` (see `reports/manifest.json`).
 
+## Architecture
+
+![Eligo system architecture](docs/diagrams/architecture.png)
+
+The final architecture for 18 December. Solid arrows and "(built)" components run today as stages of
+`dvc repro` or in CI; dashed arrows and "(planned)" components are committed for the final submission.
+The diagram is generated from `docs/diagrams/architecture.py`, so it is kept in step with `dvc.yaml`.
+
 ### Requirements
 
 - Python 3.11, Git
