@@ -1,0 +1,24 @@
+nct_id,line_no,rule_index,section,field,op,value_number,unit,value_text,source_span,confidence,line_category
+NCT07083336,3,0,inclusion,condition_present,present,,,type 2 diabetes,Patients diagnosed with type 2 diabetes,0.85,rule
+NCT07083336,3,1,inclusion,condition_present,present,,,NAFLD,NAFLD,0.85,rule
+NCT07083336,4,0,inclusion,age,gte,18.0,years,,Age between 18 and 75 years,0.95,rule
+NCT07083336,4,1,inclusion,age,lte,75.0,years,,Age between 18 and 75 years,0.95,rule
+NCT07083336,5,0,inclusion,lab_range,gt,18.0,kg/m2,,Body mass index (BMI) > 18.0 kg/m2,0.85,rule
+NCT07083336,18,0,exclusion,condition_present,present,,,cardiac disease,History or presence of any cardiac disease within the past 6 months,0.6,low_confidence
+NCT07083336,23,0,exclusion,condition_present,present,,,cerebral thrombosis,Medical history of cerebral thrombosis,0.6,low_confidence
+NCT07083336,23,1,exclusion,condition_present,present,,,cerebral vascular blockage,cerebral vascular blockage,0.6,low_confidence
+NCT07083336,23,2,exclusion,condition_present,present,,,encephalic angioma,encephalic angioma,0.6,low_confidence
+NCT07083336,23,3,exclusion,condition_present,present,,,transient ischemic attack,transient ischemic attack,0.6,low_confidence
+NCT07083336,23,4,exclusion,condition_present,present,,,cerebral hemorrhage,cerebral hemorrhage,0.6,low_confidence
+NCT07083336,23,5,exclusion,condition_present,present,,,stroke,stroke,0.6,low_confidence
+NCT07083336,23,6,exclusion,condition_present,present,,,hydrocephalus,hydrocephalus,0.6,low_confidence
+NCT07083336,23,7,exclusion,condition_present,present,,,malignant brain tumor,malignant brain tumor,0.6,low_confidence
+NCT07083336,34,0,exclusion,condition_present,present,,,diabetic ketoacidosis,History of diabetic ketoacidosis,0.6,low_confidence
+NCT07083336,34,1,exclusion,condition_present,present,,,hyperosmolar nonketotic diabetic coma,hyperosmolar nonketotic diabetic coma within the past 6 months,0.6,low_confidence
+NCT07083336,36,0,exclusion,condition_present,present,,,severe hypoglycemic episodes,History of ≥2 severe hypoglycemic episodes within the past year,0.5,low_confidence
+NCT07083336,38,0,exclusion,condition_present,present,,,uncontrolled hypertension,Currently suffering from uncontrolled hypertension,0.6,low_confidence
+NCT07083336,39,0,exclusion,condition_present,present,,,uncontrolled thyroid dysfunction,Currently suffering from uncontrolled thyroid dysfunction,0.8,rule
+NCT07083336,41,0,exclusion,condition_present,present,,,severe hepatic disease,History of severe hepatic or renal disease,0.5,low_confidence
+NCT07083336,41,1,exclusion,condition_present,present,,,severe renal disease,History of severe hepatic or renal disease,0.5,low_confidence
+NCT07083336,45,0,exclusion,pregnancy,present,,,,Pregnant,0.85,rule
+NCT07467460,12,0,inclusion,condition_present,present,,,probable Alzheimer's disease,diagnosis of probable Alzheimer's disease,0.8,rule

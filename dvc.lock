@@ -361,3 +361,79 @@ stages:
       hash: md5
       md5: 8651cdca4da0439ecbc6894063832244
       size: 1093
+  match:
+    cmd: python src/eligo/match.py
+    deps:
+    - path: data/patients
+      hash: md5
+      md5: 7bd3e0b1b4eb5df787ac5309bc1b869a.dir
+      size: 68740638
+      nfiles: 21
+    - path: data/rules
+      hash: md5
+      md5: 9b74b7a2a06518cf289bbd346d81a44b.dir
+      size: 27338
+      nfiles: 1
+    - path: mappings
+      hash: md5
+      md5: 5973af2dc1e5c83f12b1ba0cf9a19209.dir
+      size: 2661
+      nfiles: 1
+    - path: reports/coverage.csv
+      hash: md5
+      md5: fcf36cc41c9ce9095d50da4b532434b3
+      size: 96961
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
+    - path: src/eligo/contract.py
+      hash: md5
+      md5: bd026dbde675aacbdfcac051ffed1f99
+      size: 10475
+    - path: src/eligo/crosscheck.py
+      hash: md5
+      md5: 989a3caea1019f990ec22f27cab698ea
+      size: 12519
+    - path: src/eligo/flatten.py
+      hash: md5
+      md5: 6ad16b98e75c941f152697c67e8f8e57
+      size: 12276
+    - path: src/eligo/match.py
+      hash: md5
+      md5: 4d9c6fb3b8f066dd00c243dda7dc94c1
+      size: 12289
+    params:
+      params.yaml:
+        patients:
+          dir: data/patients/csv
+          seed: 42
+          clinician_seed: 42
+          population: 50
+          reference_date: '2026-12-01'
+          age_range: 18-90
+          state: Massachusetts
+          jar_sha256: 
+            1f3db1eba5fc4bb0808e1eab7a863801ddf77887ab71705f142ea9092390c15f
+          command: java -jar synthea-with-dependencies.jar -s 42 -cs 42 -p 50 -r
+            20261201 -a 18-90 --exporter.csv.export=true 
+            --exporter.fhir.export=false 
+            --exporter.baseDirectory=./data/patients/ Massachusetts
+          conditions_mapping: mappings/conditions_v1.csv
+    outs:
+    - path: reports/mapping_coverage.csv
+      hash: md5
+      md5: 602abae59a0362b8b250aa0a3a5e4662
+      size: 2170
+    - path: reports/match_results.csv
+      hash: md5
+      md5: 218df7637c732ecac7b592d058aedb78
+      size: 1172973
+    - path: reports/match_summary.csv
+      hash: md5
+      md5: 8518348b79cc01740d686da69c321fa3
+      size: 126498

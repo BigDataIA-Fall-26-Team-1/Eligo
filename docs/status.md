@@ -5,8 +5,8 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
-2 December 2026. Part 4 is complete on branch `part-4-extraction` (last commit 4587338, which records the sample).
-Latest merged PR: "README reproduction section and .env.example" (PR numbers: **unconfirmed**, check GitHub).
+3 December 2026. Part 5 prototype (Synthea patients and matching) is built on branch `part-5-matching`, not yet
+committed. Part 4 is merged (PR #7, `part-4-extraction`).
 
 ## 2. Built
 
@@ -27,7 +27,82 @@ Latest merged PR: "README reproduction section and .env.example" (PR numbers: **
 | `crosscheck` stage (`src/eligo/crosscheck.py`), Part 4 step 5 | not yet merged | fixture: 7 trials x 3 fields = 21 rows; age_min agree 2, boundary 1, disagree 1, structured_only 3; age_max agree 1, both_unrestricted 3, structured_only 3; sex both_unrestricted 7; agreement rate 3/5 = 0.600 over rows where the LLM produced a rule (`tests/fixtures/reports/agreement.md`, regenerate with `python src/eligo/crosscheck.py --fixture`); 22 crosscheck tests |
 | `sample` stage (`src/eligo/sample.py`), disease-area sample | not yet merged | real snapshot: 720 recruiting trials with MeSH condition term "Diabetes Mellitus, Type 2", 30 selected by md5(nct_id) (`reports/sample.json`); recorded and replayed: see "Part 4 results on the real sample" below; 5 sample tests; 105 tests pass in total (`pytest -q`, run 2 December 2026) |
 
+| Synthea patients (`data/patients`, DVC) and `match` stage (`src/eligo/match.py`), Part 5 prototype | not yet merged | 64 patient records, 50 living; 30 trials; 1,500 patient-trial rows; 8,600 rule outcomes (`reports/match_summary.csv`, `reports/match_results.csv`); 35 match tests; 142 tests pass in total (`pytest -q`, run 3 December 2026) |
+
 Part 4 is complete: built, recorded and run on the real 30-trial Type 2 diabetes sample.
+
+Part 5 results on the real sample (prototype; snapshot 20261201T0531Z; 50 living Synthea patients; reference date
+2026-12-01):
+- Rollups (`reports/match_summary.csv`, 50 patients x 30 trials = 1,500 rows):
+
+  | rollup | patient-trial pairs |
+  |---|---|
+  | excluded | 677 |
+  | possible_needs_info | 592 |
+  | no_rules | 150 |
+  | possible_match | 81 |
+
+- Rule outcomes (`reports/match_results.csv`, 50 patients x 172 matchable rules = 8,600 rows): pass 2,310, fail
+  940, unknown 5,350. So 5,350 of 8,600 outcomes are unknown, mostly fields the prototype does not match:
+  - 3,600 are prototype-unmatched fields: lab_range 2,650, pregnancy 600, medication_within 300,
+    procedure_within 50;
+  - 1,750 are condition terms with no mapping (`term ... not mapped`).
+- Mapping coverage (`reports/mapping_coverage.csv`): 11 of the 42 distinct condition terms in matchable rules are
+  mapped, covering 21 of the 56 condition rules.
+- possible_match comes from 3 trials only: NCT07212075 (43 patients) and NCT02861781 (35), both with age-only
+  rules, and NCT07467460 (3, probable Alzheimer's disease). 46 distinct patients have at least one possible_match.
+- 3 trials exclude all 50 patients: NCT06572345 (pediatric, aged 12 to 17), NCT07602036 (pregestational type 2
+  diabetes in women aged 18 to 45), and NCT05651919 (two cohorts in one inclusion section, see the known limits).
+- 3 trials have no matchable rules (`no_rules` for every patient): NCT05164263, NCT07146347, NCT07542834.
+- Three real pairs are tested in `tests/test_match.py` (fixture `tests/fixtures/patients`):
+  - possible_match: patient 144c2edf x NCT07467460, based on 1 rule (line 12, "found 26929004 (active)"), with
+    18 lines in and 8 declined;
+  - excluded: patient 08917fa9 x NCT07083336, failed only on line 3 "Patients diagnosed with type 2 diabetes"
+    ("not in record");
+  - possible_needs_info: patient 75d6a35c x NCT07083336, line 3 passes ("found 44054006 (active)"), age 60
+    passes, 4 rules unknown (NAFLD and uncontrolled thyroid dysfunction unmapped, BMI lab_range, pregnancy).
+
+Matching decisions (Part 5):
+- Matching uses `line_category = 'rule'` only. Every rule gives pass, fail or unknown with a reason, and the
+  rollup per patient and trial is: any fail -> excluded; else any unknown -> possible_needs_info; else
+  possible_match; a trial with no matchable rules -> no_rules. A coordinator reviews every result.
+- "Not in record" counts as absent. Why: Synthea generates the complete record for the conditions it models, so a
+  mapped code missing from a synthetic record really is absent. Real EHR data is incomplete, so there a missing
+  code would have to be unknown, never absent. This rule is for synthetic data only.
+- An unmapped condition term gives unknown, never a guess. pregnancy, lab_range, medication_within and
+  procedure_within give unknown in the prototype.
+- Deceased patients (DEATHDATE set) are left out: 64 records, 50 living (`data/patients/csv/patients.csv`).
+- Age is in completed units of the rule's unit (whole years, months, weeks or days) at
+  `patients.reference_date`. Side and strictness come from `crosscheck.AGE_BOUND`, so exclusion flips exactly as in
+  the crosscheck. Age eq gives unknown.
+- A reason names only the mapped code a rule asks about, never a patient's other conditions.
+- `match_summary.csv` carries the trial's line coverage (lines in, rule, low_confidence, declined, triaged and
+  refused lines) for the demo line "based on N rules; M lines need manual review".
+- Patients: Synthea CSV export, seed 42, clinician seed 42, population 50, reference date 2026-12-01, ages 18 to
+  90, Massachusetts; the exact command and the jar SHA-256 are in `params.yaml` `patients`. Tracked by
+  `data/patients.dvc` (21 files, 68,740,638 bytes). Not yet pushed to the DVC remote.
+- Mapping sources (`mappings/conditions_v1.csv`, 14 rows, `checked_by` empty until a teammate checks it): every
+  code comes from `data/patients/csv/conditions.csv` (the code occurs in our records) and/or a named module file
+  inside the Synthea jar (`modules/<file>`, jar SHA-256 in `params.yaml`). No code was taken from memory or from
+  SNOMED CT files. Prediabetes (714628002) is never mapped to diabetes. match_on is `active` (STOP empty) or
+  `ever` (any row), one per term; `ever` is used where every rule for the term says "history of".
+- Type 2 diabetes (decided 3 December 2026): the four terms "type 2 diabetes", "type 2 diabetes mellitus", "t2d"
+  and "pregestational type 2 diabetes" map to 44054006 "Diabetes mellitus type 2" only. The complication codes
+  stay mapped only for the "retinopathy" and "diabetic peripheral neuropathy" terms. 4 living patients have active
+  44054006 (measured: distinct patients with "found 44054006" in `reports/match_results.csv`).
+- Data-quality finding (measured from `data/patients/csv/conditions.csv`, 3 December 2026): Synthea's kidney
+  submodule (`modules/metabolic_syndrome/kidney_conditions.json`) gives "due to type 2 diabetes" codes
+  (90781000119102 microalbuminuria, 157141000119108 proteinuria) to 5 living patients with no 44054006 record, 2
+  of them with active prediabetes. Mapping those codes to the T2D terms would have counted these 5 as having type
+  2 diabetes. "A child code implies its parent" belongs in the ontology hierarchy (after 4 December), not in a
+  hand-made mapping.
+- Known limit: NCT05651919 has an inclusion "without T2D" (line 17) and an inclusion "diagnosed with T2D"
+  (line 27) for two cohorts, so every patient fails one of them. This is the inline-cohort known limit.
+- Known limit: match_on is per term, not per rule ("heart failure" is `active`, although 1 of its 4 rules says
+  "a history of"; no living patient has the code either way).
+- Known limit: "probable Alzheimer's disease" is mapped to the coded diagnosis 26929004; "probable" is diagnostic
+  certainty, which Synthea does not record (noted in the mapping's `note` column).
+- `match` is a DVC stage (`dvc repro -s match`); its three CSVs are written with LF line endings.
 
 Part 4 results on the real sample (snapshot 20261201T0531Z, prompt v1, `claude-haiku-5-5`):
 - Coverage (`reports/extract_stats.json`): 30 trials, 795 lines in, 795 accounted for (balanced).
@@ -202,20 +277,20 @@ Disease-area decision (2 December 2026): Type 2 diabetes.
   - expected: eligibility leans on age, sex and labs (HbA1c, BMI, eGFR) that the catalog can encode with `age`,
     `sex` and `lab_range`. This is to be measured from coverage after recording;
   - Synthea, checked by hand on 2 December 2026: 4 living patients in the seed-42 population have active
-    44054006 "Diabetes mellitus type 2", plus complication codes naming type 2 diabetes. Part 5 will report this
-    from a script.
+    44054006 "Diabetes mellitus type 2", plus complication codes naming type 2 diabetes. Part 5 now reports this
+    from `reports/match_results.csv` (see the Part 5 type 2 diabetes decision and data-quality finding).
 
 ## 3. In progress
 
 | Who | What |
 |---|---|
-| **unconfirmed** | Part 5 Synthea patients and matching |
+| **unconfirmed** | Part 5 Synthea patients and matching: prototype built on `part-5-matching`, to commit; `dvc push` of `data/patients` not done |
 | **unconfirmed** | Part 11 README proposal, Codelab, video |
 
 ## 4. Next
 
-1. Part 5 on branch `part-5-matching`: Synthea patients at a fixed seed; matching SQL over `line_category =
-   'rule'` with three test patients (pass, fail, unknown). (Part 4 is complete.)
+1. Part 5: a teammate fills `checked_by` in `mappings/conditions_v1.csv`; commit; `dvc push` of
+   `data/patients`.
 2. Part 8 lite: demo page; Part 11: README proposal sections, Codelab, video, by 4 December.
 
 ## 5. Blockers
@@ -237,5 +312,6 @@ Decided: disease area Type 2 diabetes (see the disease-area decision above).
 
 ## 7. Not started
 
-Ontology (MeSH, SNOMED CT, UMLS crosswalk), patients, matching, MCP server, agent, API, app, cloud deployment.
-(Rule extraction, crosscheck, and coverage and triage were built in Part 4.)
+Ontology (MeSH, SNOMED CT, UMLS crosswalk), MCP server, agent, API, app, cloud deployment.
+(Rule extraction, crosscheck, and coverage and triage were built in Part 4; prototype patients and matching in
+Part 5.)
