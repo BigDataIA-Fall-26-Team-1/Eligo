@@ -75,11 +75,14 @@ GitHub Actions runs `pytest -q` on every pull request (`.github/workflows/ci.yml
 The registry changes daily, so a new download gives different numbers. To take one deliberately:
 
 ```
+dvc unfreeze acquire
 dvc repro -f acquire
 dvc repro
+dvc freeze acquire
 ```
 
-This replaces the snapshot in `data/raw`, updates `reports/manifest.json`, and reruns every later stage.
+The acquire stage is frozen, so `dvc repro` never re-downloads by accident. These commands unfreeze it, take a new
+snapshot (replacing data/raw and reports/manifest.json), rerun every later stage, and freeze it again.
 
 ### Where the evidence is
 
