@@ -1,0 +1,489 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Eligo: Clinical Trial Pre-Screening from Free-Text Eligibility Criteria</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="eligo-proposal"
+                  title="Eligo: Clinical Trial Pre-Screening from Free-Text Eligibility Criteria"
+                  environment="web"
+                  feedback-link="https://github.com/BigDataIA-Fall-26-Team-1/eligo/issues">
+    
+      <google-codelab-step label="Overview" duration="1">
+        <p>Eligo turns the free-text eligibility criteria of clinical trials into validated, machine-checkable rules, and screens patients against them with a reason and a quoted criterion behind every answer. A clinical research coordinator reviews every result; Eligo never decides eligibility.</p>
+<p>This Codelab walks through the proposal and the architecture: what runs today, what is planned for 18 December, and how to reproduce every number.</p>
+<h2 is-upgraded>What you will see</h2>
+<ul>
+<li>The problem, the user and the scope</li>
+<li>The data: the full ClinicalTrials.gov registry, downloaded and reconciled</li>
+<li>The final architecture, with built and planned components marked</li>
+<li>Each built stage: ingest, transform, rule extraction, crosscheck, matching, demo</li>
+<li>How validation and reconciliation work at every hand-off</li>
+<li>How to reproduce everything with one command, or with no AWS at all</li>
+<li>The plan, risks, and token and cost report</li>
+</ul>
+<h2 is-upgraded>How numbers are labelled</h2>
+<p>Every number names the repo file it comes from. <strong>Measured</strong> numbers come from <code>reports/</code>. Anything else is labelled publisher-reported, estimate or target.</p>
+<aside class="special"><p> Status on 4 December: the data pipeline, rule extraction, crosscheck, matching and a live screening demo run today on real data. The MCP server, agent, API, ontology and AWS deployment are planned for 18 December.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="The problem and the user" duration="1">
+        <p><strong>Who has the problem.</strong> A clinical research coordinator at a hospital finds patients for clinical trials. For each trial, the sponsor writes the eligibility criteria as free text: age ranges, diagnoses, lab values, recent treatments, and sections that apply only to caregivers, donors or one cohort of the study. The coordinator reads that text by hand and compares it with each patient&#39;s record. With many open trials and many patients, most possible matches are never checked, and the reasoning behind a decision is rarely written down.</p>
+<p><strong>Why the current approach falls short</strong></p>
+<ul>
+<li>The criteria are unstructured, so nothing can check them automatically.</li>
+<li>The same idea is written many ways: &#34;Non-inclusion criteria&#34; means exclusion; &#34;No exclusion criteria&#34; is a statement, not a heading; some trials have no inclusion or exclusion headings at all.</li>
+<li>Some criteria are judgement calls (&#34;adequate organ function&#34;) that no system should decide alone.</li>
+<li>The registry is large and changes daily: 64,893 trials were recruiting in our snapshot (measured, <code>reports/audit_flatten.json</code>).</li>
+</ul>
+<p><strong>What Eligo changes for the coordinator</strong></p>
+<ul>
+<li>The criteria of each trial are turned into typed rules once, and every rule is checked before it is used.</li>
+<li>Screening a patient takes seconds, and every answer shows the rule, the reason and the exact words of the criterion it came from.</li>
+<li>Unknowns are not guessed. They become a list of what to collect next, such as a recent HbA1c result.</li>
+<li>The coordinator still makes every decision. Eligo pre-screens; it does not decide eligibility.</li>
+</ul>
+<p><strong>Stakeholders:</strong> clinical research coordinators (primary users); patients, who get considered for more trials; trial sponsors, whose recruitment depends on finding eligible patients.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Objectives and scope" duration="1">
+        <p><strong>Objective.</strong> Build a reproducible pipeline that ingests the full ClinicalTrials.gov registry, turns free-text eligibility criteria into validated rules, and lets a coordinator screen any patient against them with a clear reason for every result. The final system adds an agent that explains results in plain language and runs on AWS, while keeping every decision with a person.</p>
+<p><strong>The four required components (Canvas 2.2):</strong></p>
+<ul>
+<li>Data engineering: ingest, reconcile, flatten, audit and version the full registry</li>
+<li>Agentic components: an MCP server and a LangGraph agent that explains results (planned)</li>
+<li>Cloud-native deployment: AWS (S3 today; ECS Fargate, ECR, Secrets Manager, CloudWatch planned)</li>
+<li>User-facing application: the screening app (Streamlit today, behind FastAPI later)</li>
+</ul>
+<p><strong>Committed for 18 December</strong></p>
+<ul>
+<li>Everything that runs today (steps 5 to 10 of this Codelab)</li>
+<li>Ontology (MeSH, SNOMED CT, UMLS) so related codes match</li>
+<li>Lab, medication and pregnancy matching</li>
+<li>MCP server, LangGraph agent, FastAPI, AWS deployment</li>
+<li>Any new trial by NCT ID through the app, with human review of the new rules</li>
+<li>Golden-set evaluation of rule extraction; token and cost report</li>
+</ul>
+<p><strong>Stretch</strong></p>
+<ul>
+<li>More disease areas; change tracking across trial versions; Claude Desktop through the MCP server</li>
+</ul>
+<p><strong>Out of scope</strong></p>
+<ul>
+<li>Real patient data (synthetic Synthea patients only); automatic eligibility decisions; clinical use</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Data sources and volume" duration="1">
+        <table>
+<tr><td colspan="1" rowspan="1"><p>Source</p>
+</td><td colspan="1" rowspan="1"><p>What it gives</p>
+</td><td colspan="1" rowspan="1"><p>Volume</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>ClinicalTrials.gov API v2</p>
+</td><td colspan="1" rowspan="1"><p>Every registered study: structured fields and free-text criteria</p>
+</td><td colspan="1" rowspan="1"><p>613,955 studies, 10,640,562,479 bytes (measured, <code>reports/manifest.json</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Synthea</p>
+</td><td colspan="1" rowspan="1"><p>Synthetic patients with coded conditions</p>
+</td><td colspan="1" rowspan="1"><p>64 records, 50 living (measured, Parts 4-5 report from <code>src/eligo/match.py</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>MeSH, SNOMED CT, UMLS</p>
+</td><td colspan="1" rowspan="1"><p>Medical vocabularies and their hierarchy</p>
+</td><td colspan="1" rowspan="1"><p>Planned; UMLS licence requested 1 December 2026</p>
+</td></tr>
+</table>
+<p><strong>Why this is big data:</strong> hundreds of thousands of deeply nested records, a long tail of very large records, daily change in the registry, and 12,088,069 free-text criteria lines (measured, <code>reports/flatten_stats.json</code>) that must be turned into structured rules.</p>
+<p><strong>Structured and unstructured, and why both:</strong> the rules live only in the free text, so the text must be read. The registry&#39;s structured fields (age limits, sex, MeSH tags) are the independent truth that checks what the LLM extracts.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Final architecture" duration="1">
+        <p class="image-container"><img alt="Eligo final architecture" src="img/ec71553d9b5fb0c5.png"></p>
+<p>Solid arrows and &#34;(built)&#34; components run today; dashed arrows and &#34;(planned)&#34; components are committed for 18 December.</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Layer</p>
+</td><td colspan="1" rowspan="1"><p>Components</p>
+</td><td colspan="1" rowspan="1"><p>Status</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Sources</p>
+</td><td colspan="1" rowspan="1"><p>ClinicalTrials.gov API v2, Synthea</p>
+</td><td colspan="1" rowspan="1"><p>built</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"></td><td colspan="1" rowspan="1"><p>MeSH, SNOMED CT, UMLS</p>
+</td><td colspan="1" rowspan="1"><p>planned</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Data engineering</p>
+</td><td colspan="1" rowspan="1"><p>acquire + reconcile, flatten + audit, Parquet + DuckDB, DVC pipeline</p>
+</td><td colspan="1" rowspan="1"><p>built</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"></td><td colspan="1" rowspan="1"><p>Airflow daily refresh; Snowflake (if access is confirmed)</p>
+</td><td colspan="1" rowspan="1"><p>planned</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Intelligence</p>
+</td><td colspan="1" rowspan="1"><p>Claude Haiku 5.5 behind a Pydantic contract and replay cache; extract + crosscheck; match</p>
+</td><td colspan="1" rowspan="1"><p>built</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"></td><td colspan="1" rowspan="1"><p>Chroma candidate codes for the ontology</p>
+</td><td colspan="1" rowspan="1"><p>planned</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Serving</p>
+</td><td colspan="1" rowspan="1"><p>Streamlit app with live screening (local)</p>
+</td><td colspan="1" rowspan="1"><p>built</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"></td><td colspan="1" rowspan="1"><p>MCP server, LangGraph agent, FastAPI</p>
+</td><td colspan="1" rowspan="1"><p>planned</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>AWS</p>
+</td><td colspan="1" rowspan="1"><p>S3 as the DVC remote</p>
+</td><td colspan="1" rowspan="1"><p>built</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"></td><td colspan="1" rowspan="1"><p>ECS Fargate, ECR, Secrets Manager, CloudWatch</p>
+</td><td colspan="1" rowspan="1"><p>planned</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Operations</p>
+</td><td colspan="1" rowspan="1"><p>GitHub Actions CI on every pull request</p>
+</td><td colspan="1" rowspan="1"><p>built</p>
+</td></tr>
+</table>
+<p><strong>Design principles</strong></p>
+<ul>
+<li>The LLM only turns criteria text into typed rules. It never decides eligibility.</li>
+<li>Matching is deterministic code: pass, fail or unknown per rule, always with a reason.</li>
+<li>Humans approve uncertain rules, crosscheck conflicts, every condition mapping and every patient-trial decision.</li>
+<li>Every hand-off reconciles or explains its gap. Honest coverage beats forced coverage.</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Ingest and reconcile" duration="1">
+        <p><code>src/eligo/acquire.py</code> pages through the API, retries timeouts, 429 and 5xx with growing waits, saves every response as raw bytes, can resume a stopped run, and writes a manifest with the SHA-256 of every file. The stats endpoint is captured in the same run, so the download is checked against two independent counts.</p>
+<p><code>src/eligo/reconcile.py</code> runs seven checks and re-hashes every file on disk.</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Check</p>
+</td><td colspan="1" rowspan="1"><p>Result (measured)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Studies downloaded vs API <code>totalCount</code> vs stats endpoint</p>
+</td><td colspan="1" rowspan="1"><p>613,955 = 613,955 = 613,955 (<code>reports/manifest.json</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Duplicate and missing NCT IDs</p>
+</td><td colspan="1" rowspan="1"><p>0 and 0 (<code>reports/manifest.json</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>All reconcile checks</p>
+</td><td colspan="1" rowspan="1"><p>7 of 7 pass (<code>reports/reconcile.json</code>)</p>
+</td></tr>
+</table>
+<aside class="special"><p> The API silently caps page size at 1,000: a request for 1,001 returned 1,000, byte-identical (<code>data/sample/ctgov_pagesize_*</code>). The script never assumes how many studies a page holds.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Transform, audit and cleaning" duration="1">
+        <p><code>src/eligo/flatten.py</code> writes five Parquet tables, one page at a time, and never reads people&#39;s contact details.</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Table</p>
+</td><td colspan="1" rowspan="1"><p>Rows (measured, <code>reports/flatten_stats.json</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>trials</p>
+</td><td colspan="1" rowspan="1"><p>613,955</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>conditions</p>
+</td><td colspan="1" rowspan="1"><p>1,107,012</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>mesh</p>
+</td><td colspan="1" rowspan="1"><p>4,443,827</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>criteria_lines</p>
+</td><td colspan="1" rowspan="1"><p>12,088,069</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>sites</p>
+</td><td colspan="1" rowspan="1"><p>3,570,426</p>
+</td></tr>
+</table>
+<ul>
+<li><strong>Lossless split:</strong> every criteria line is kept, so the lines join back to the exact original text: 0 failures (<code>reports/flatten_stats.json</code>).</li>
+<li><strong>Audit:</strong> 25 of 25 checks pass: schema, row counts, nulls, duplicates, orphans, section labels (<code>reports/audit_flatten.json</code>).</li>
+<li><strong>Cleaning log:</strong> 8 rules, each with a real example that the script verifies actually shows the artifact (<code>reports/cleaning_log.csv</code>, <code>docs/cleaning_log.md</code>).</li>
+</ul>
+<p><strong>Hard cases the rules handle</strong></p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Trial</p>
+</td><td colspan="1" rowspan="1"><p>Text</p>
+</td><td colspan="1" rowspan="1"><p>What a naive parser gets wrong</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>NCT05893030</p>
+</td><td colspan="1" rowspan="1"><p>&#34;Non inclusion criteria:&#34;</p>
+</td><td colspan="1" rowspan="1"><p>Treats exclusion criteria as inclusion</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>NCT06610045</p>
+</td><td colspan="1" rowspan="1"><p>&#34;No exclusion criteria&#34;</p>
+</td><td colspan="1" rowspan="1"><p>Treats a statement as a heading over missing criteria</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>NCT07060235</p>
+</td><td colspan="1" rowspan="1"><p>A heading written with the Turkish dotted capital I</p>
+</td><td colspan="1" rowspan="1"><p>Mislabels the section</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>NCT03183115</p>
+</td><td colspan="1" rowspan="1"><p>&#34;Life expectancy &lt;2 yr.&#34;</p>
+</td><td colspan="1" rowspan="1"><p>Reads the escape as text, so the bound never parses</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>NCT07584135</p>
+</td><td colspan="1" rowspan="1"><p>No maximum age in the registry</p>
+</td><td colspan="1" rowspan="1"><p>Treats &#34;no upper limit&#34; as unknown</p>
+</td></tr>
+</table>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Rule extraction with guardrails" duration="1">
+        <p>Every criteria line ends in exactly one category, and the stage fails if lines in and lines accounted for differ.</p>
+<ol type="1">
+<li><strong>Routing in code, before any LLM call:</strong> blank lines and headings, &#34;No exclusion criteria&#34; statements, trials with no section heading, non-patient populations, cohort-specific sections and &#34;at least one of&#34; lists are triaged, never guessed.</li>
+<li><strong>Claude Haiku 5.5</strong> proposes rules for the remaining lines, from a frozen, versioned prompt.</li>
+<li><strong>A Pydantic contract</strong> accepts a closed catalog of eight fields and refuses anything else with one of five codes. Every rule must quote its source words verbatim from the line.</li>
+<li><strong>Record once, replay forever:</strong> each response is cached under a hash of the full request, so the pipeline and CI run with no API key.</li>
+</ol>
+<p><strong>Results on 30 recruiting Type 2 diabetes trials</strong> (measured, <code>reports/extract_stats.json</code>, <code>reports/sample.json</code>)</p>
+<ul>
+<li>720 recruiting trials carry the MeSH term &#34;Diabetes Mellitus, Type 2&#34;; 30 were selected by <code>md5(nct_id)</code></li>
+<li>795 lines in, 795 accounted for</li>
+<li>172 matchable rules in 27 of the 30 trials; low-confidence rules are kept for review, never matched</li>
+</ul>
+<aside class="warning"><p> Known limit: a schema-valid rule can still be wrong. NCT07911007 line 5 (&#34;age at diabetes diagnosis &gt;30 years&#34;) passed the contract as patient age; its low-confidence flag kept it out of matching.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Crosscheck and validation" duration="1">
+        <p>The crosscheck compares the LLM&#39;s age and sex rules with the registry&#39;s own structured fields, which the LLM never saw.</p>
+<ul>
+<li>Agreement: 32 of 36 comparable rows (measured, <code>reports/agreement.md</code>), on a 30-trial sample</li>
+<li>Every disagreement has a real cause, for example NCT07083336, whose text says &#34;Age between 18 and 75 years&#34; while the registry has no upper limit</li>
+</ul>
+<p><strong>Hand spot-check of matching</strong></p>
+<ul>
+<li>20 excluded patient-trial pairs are being checked by hand against the original criteria text, by a reviewer who did not build the matching. The result will be recorded in <code>reports/spot_check_matching.md</code>.</li>
+</ul>
+<p><strong>Validation at every hand-off</strong></p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Hand-off</p>
+</td><td colspan="1" rowspan="1"><p>Check</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Source to raw</p>
+</td><td colspan="1" rowspan="1"><p>Download count vs two source counts, captured together</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Raw to tables</p>
+</td><td colspan="1" rowspan="1"><p>Every trial exactly once; lossless split</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Lines to rules</p>
+</td><td colspan="1" rowspan="1"><p>Every line in exactly one category</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Rules to registry</p>
+</td><td colspan="1" rowspan="1"><p>Crosscheck against structured fields</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Matches to truth</p>
+</td><td colspan="1" rowspan="1"><p>Hand spot-check; golden set planned</p>
+</td></tr>
+</table>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Matching and the live demo" duration="1">
+        <p><code>src/eligo/match.py</code> evaluates every rule for every living patient as pass, fail or unknown, with a reason. A trial with any failing rule is excluded; any unknown makes it &#34;possible, needs information&#34;; no matchable rules means &#34;review manually&#34;, never a match.</p>
+<p>Measured on 50 living patients x 30 trials (<code>reports/match_summary.csv</code>): 677 excluded, 592 possible but needing information, 150 with no matchable rules, 81 possible matches.</p>
+<p><strong>Run the demo</strong></p>
+<pre><code language="language-bash" class="language-bash">dvc pull data/flat data/rules data/patients
+streamlit run app/streamlit_app.py
+</code></pre>
+<ol type="1">
+<li><strong>Screen a patient:</strong> describe a new patient (age, sex, conditions) or pick a synthetic one. Matching runs live with the same code that writes <code>reports/match_results.csv</code>.</li>
+<li><strong>Inside a trial:</strong> every criteria line, what happened to it, and the rules it became.</li>
+<li><strong>How we know it is right:</strong> the reconciliation, audit, crosscheck and spot-check results.</li>
+</ol>
+<aside class="special"><p> Try it: a 60-year-old woman with type 2 diabetes is &#34;possible, needs information&#34; for NCT07083336. Change her age to 80 and the trial moves to &#34;excluded&#34; on line 4, &#34;Age between 18 and 75 years&#34;.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reproduce it yourself" duration="1">
+        <p><strong>Exact numbers (needs the project data key from the team)</strong></p>
+<pre><code language="language-bash" class="language-bash">git clone https://github.com/BigDataIA-Fall-26-Team-1/eligo.git
+cd eligo
+python3.11 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+aws configure --profile eligo
+dvc remote modify --local storage profile eligo
+dvc pull
+dvc repro
+dvc metrics show
+</code></pre>
+<p>A second <code>dvc repro</code> reports &#34;Data and pipelines are up to date.&#34; The acquire stage is frozen, so nothing re-downloads by accident.</p>
+<p><strong>No AWS at all</strong></p>
+<pre><code language="language-bash" class="language-bash">pytest -q
+</code></pre>
+<p>The tests run the whole pipeline on 7 committed real trials, one for each cleaning-log example. GitHub Actions runs the same tests on every pull request.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Evaluation, tokens and cost" duration="1">
+        <p><strong>Testing:</strong> unit tests per cleaning rule and refusal code, a fixture test of the whole pipeline, a check that live screening reproduces the committed reports, and CI on every pull request.</p>
+<p><strong>Planned evaluation:</strong> a golden set of hand-labelled rules for the sample, to measure extraction accuracy. Public answer keys to check: the Chia corpus and the TREC Clinical Trials track (unconfirmed, not yet checked).</p>
+<p><strong>Tokens and cost (Canvas 10)</strong></p>
+<ul>
+<li>Recording: 2,181,530 input and 70,811 output tokens over 542 calls (measured, <code>reports/extract_stats.json</code>)</li>
+<li>Cost: about $0.25 at the published Haiku 5.5 price (estimate, from a publisher-reported price)</li>
+<li>Replay runs cost nothing: no API calls</li>
+<li>Planned savings: prompt caching for the repeated system prompt; extract once per criteria version</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Plan, roles and risks" duration="1">
+        <table>
+<tr><td colspan="1" rowspan="1"><p>Milestone</p>
+</td><td colspan="1" rowspan="1"><p>Dates</p>
+</td><td colspan="1" rowspan="1"><p>Done when</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Proposal and prototype</p>
+</td><td colspan="1" rowspan="1"><p>to 4 December</p>
+</td><td colspan="1" rowspan="1"><p>This Codelab, README, video, live demo</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Ontology and matching depth</p>
+</td><td colspan="1" rowspan="1"><p>5 to 10 December</p>
+</td><td colspan="1" rowspan="1"><p>Hierarchy matching; labs from Synthea observations</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Agent and serving</p>
+</td><td colspan="1" rowspan="1"><p>8 to 13 December</p>
+</td><td colspan="1" rowspan="1"><p>MCP server, LangGraph agent, FastAPI</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Cloud and evaluation</p>
+</td><td colspan="1" rowspan="1"><p>10 to 14 December</p>
+</td><td colspan="1" rowspan="1"><p>AWS deployment, golden set, token report</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Code freeze</p>
+</td><td colspan="1" rowspan="1"><p>15 December</p>
+</td><td colspan="1" rowspan="1"><p>Only fixes, docs and a rehearsed deployment</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Final submission</p>
+</td><td colspan="1" rowspan="1"><p>18 December</p>
+</td><td colspan="1" rowspan="1"><p>Final demo</p>
+</td></tr>
+</table>
+<p>We plan for final delivery on 18 December, as the Canvas header states (section 6.2 mentions 19 December; we are confirming with the TA).</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Member</p>
+</td><td colspan="1" rowspan="1"><p>Role</p>
+</td><td colspan="1" rowspan="1"><p>Owns</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Preksha</p>
+</td><td colspan="1" rowspan="1"><p>Data engineering lead</p>
+</td><td colspan="1" rowspan="1"><p>Parts 0 to 2: setup, acquisition and reconciliation, transformation and audit; reproducible pipeline, fixture, CI, metrics; demo app; architecture diagram</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Pradyumna</p>
+</td><td colspan="1" rowspan="1"><p>LLM and matching lead</p>
+</td><td colspan="1" rowspan="1"><p>Parts 4 and 5: rule extraction and validation, crosscheck, synthetic patients and matching</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Pranav</p>
+</td><td colspan="1" rowspan="1"><p>Proposal and evaluation lead</p>
+</td><td colspan="1" rowspan="1"><p>Part 11: README proposal, Codelab, video; evaluation and documentation</p>
+</td></tr>
+</table>
+<p>Work runs in parallel by Part: every Part has its own branch and pull request, CI must pass before merging, and a teammate who did not write the code reviews it.</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Risk</p>
+</td><td colspan="1" rowspan="1"><p>Mitigation</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Rule extraction errors</p>
+</td><td colspan="1" rowspan="1"><p>Contract, quote check, crosscheck, review queue, golden set</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Criteria for non-patients or one cohort matched against everyone</p>
+</td><td colspan="1" rowspan="1"><p>Triage before the LLM; known limit documented</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>UMLS licence delayed</p>
+</td><td colspan="1" rowspan="1"><p>MeSH-only hierarchy and a hand-checked mapping</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>LLM cost</p>
+</td><td colspan="1" rowspan="1"><p>Record once, replay; prompt caching</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Licensed vocabulary files leaking</p>
+</td><td colspan="1" rowspan="1"><p>Never in Git or the shared DVC bucket</p>
+</td></tr>
+</table>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Conclusion" duration="1">
+        <p>Trial recruitment depends on matching patients to criteria that are written for people, not machines. Eligo makes that step checkable: the whole registry is ingested and reconciled, criteria become validated rules, and a coordinator can screen any patient in seconds and see exactly why each trial is a match, an exclusion or a question. The prototype already runs end to end on real trial data and synthetic patients. By 18 December it will match related medical codes, explain results through an agent, and run on AWS, with a person still making every decision.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Team, attestation and AI use" duration="1">
+        <table>
+<tr><td colspan="1" rowspan="1"><p>Member</p>
+</td><td colspan="1" rowspan="1"><p>Contribution</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Preksha</p>
+</td><td colspan="1" rowspan="1"><p>33%</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Pradyumna</p>
+</td><td colspan="1" rowspan="1"><p>33%</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Pranav</p>
+</td><td colspan="1" rowspan="1"><p>33%</p>
+</td></tr>
+</table>
+<p>Contributions total 100%.</p>
+<p>WE ATTEST THAT WE HAVEN&#39;T USED ANY OTHER STUDENTS&#39; WORK IN OUR ASSIGNMENT AND ABIDE BY THE POLICIES LISTED IN THE STUDENT HANDBOOK.</p>
+<p><strong>Use of generative AI.</strong> Claude (Anthropic) was used to help write and test code, draft documentation and this Codelab, and review designs. The team reviewed, ran and verified everything submitted, and can explain every file. Claude Haiku 5.5 is also a component of the system itself: it proposes rules from criteria text, behind a validation contract, and never decides eligibility.</p>
+<p><strong>References:</strong> ClinicalTrials.gov API v2; Synthea; Anthropic Claude documentation and pricing page; DVC; DuckDB; Streamlit; MeSH; SNOMED CT; UMLS. Add every link the README cites (Canvas 12).</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>
