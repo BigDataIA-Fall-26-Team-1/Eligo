@@ -1,15 +1,15 @@
 rule_term,snomed_code,description,match_on,source,checked_by,note
-type 2 diabetes,44054006,Diabetes mellitus type 2 (disorder),active,data/patients/csv/conditions.csv; jar modules/metabolic_syndrome_care.json,,
-type 2 diabetes mellitus,44054006,Diabetes mellitus type 2 (disorder),active,data/patients/csv/conditions.csv; jar modules/metabolic_syndrome_care.json,,
-t2d,44054006,Diabetes mellitus type 2 (disorder),active,data/patients/csv/conditions.csv; jar modules/metabolic_syndrome_care.json,,
-pregestational type 2 diabetes,44054006,Diabetes mellitus type 2 (disorder),active,data/patients/csv/conditions.csv; jar modules/metabolic_syndrome_care.json,,
-coronary artery disease,414545008,Ischemic heart disease (disorder),ever,data/patients/csv/conditions.csv; jar modules/stable_ischemic_heart_disease.json,,ever: both rules say history of coronary artery disease
-retinopathy,1551000119108,Nonproliferative diabetic retinopathy due to type II diabetes mellitus,active,data/patients/csv/conditions.csv; jar modules/metabolic_syndrome/diabetic_retinopathy_diagnoses.json,,Synthea models only type 2 diabetic retinopathy
-retinopathy,1501000119109,Proliferative diabetic retinopathy due to type II diabetes mellitus,active,jar modules/metabolic_syndrome/diabetic_retinopathy_diagnoses.json,,Synthea models only type 2 diabetic retinopathy
-retinopathy,97331000119101,Macular edema and retinopathy due to type 2 diabetes mellitus (disorder),active,jar modules/metabolic_syndrome/diabetic_retinopathy_diagnoses.json,,Synthea models only type 2 diabetic retinopathy
-diabetic peripheral neuropathy,368581000119106,Neuropathy due to type 2 diabetes mellitus (disorder),active,data/patients/csv/conditions.csv; jar modules/metabolic_syndrome_care.json,,
-stroke,230690007,Cerebrovascular accident (disorder),ever,jar modules/stroke.json,,"ever: only rule is NCT05000996 line 10, a history of ..."
-heart failure,88805009,Chronic congestive heart failure (disorder),active,data/patients/csv/conditions.csv; jar modules/congestive_heart_failure.json,,"active: 3 of 4 rules say presence or absence; match_on is per term, not per rule"
-hiv infection,86406008,Human immunodeficiency virus infection (disorder),ever,jar modules/hiv_diagnosis.json,,"ever: only rule is NCT05000996 line 10, a history of ..."
-hiv infection,62479008,Acquired immune deficiency syndrome (disorder),ever,jar modules/hiv_diagnosis.json,,"ever: only rule is NCT05000996 line 10, a history of ..."
-probable alzheimer's disease,26929004,Alzheimer's disease (disorder),active,data/patients/csv/conditions.csv; jar modules/dementia.json,,probable (diagnostic certainty) is mapped to the coded diagnosis
+type 2 diabetes,44054006,Diabetes mellitus type 2 (disorder),active,data/patients/csv/conditions.csv; jar modules/metabolic_syndrome_care.json,Preksha,
+type 2 diabetes mellitus,44054006,Diabetes mellitus type 2 (disorder),active,data/patients/csv/conditions.csv; jar modules/metabolic_syndrome_care.json,Preksha,
+t2d,44054006,Diabetes mellitus type 2 (disorder),active,data/patients/csv/conditions.csv; jar modules/metabolic_syndrome_care.json,Preksha,
+pregestational type 2 diabetes,44054006,Diabetes mellitus type 2 (disorder),active,data/patients/csv/conditions.csv; jar modules/metabolic_syndrome_care.json,Preksha,
+coronary artery disease,414545008,Ischemic heart disease (disorder),ever,data/patients/csv/conditions.csv; jar modules/stable_ischemic_heart_disease.json,Preksha,"ever: both rules say history of coronary artery disease; ischemic heart disease is slightly broader than CAD, used because Synthea codes CAD this way"
+retinopathy,1551000119108,Nonproliferative diabetic retinopathy due to type II diabetes mellitus,active,data/patients/csv/conditions.csv; jar modules/metabolic_syndrome/diabetic_retinopathy_diagnoses.json,Preksha,Synthea models only type 2 diabetic retinopathy
+retinopathy,1501000119109,Proliferative diabetic retinopathy due to type II diabetes mellitus,active,jar modules/metabolic_syndrome/diabetic_retinopathy_diagnoses.json,Preksha,"Synthea models only type 2 diabetic retinopathy; code not in sample, verified against jar by author"
+retinopathy,97331000119101,Macular edema and retinopathy due to type 2 diabetes mellitus (disorder),active,jar modules/metabolic_syndrome/diabetic_retinopathy_diagnoses.json,Preksha,"Synthea models only type 2 diabetic retinopathy; code not in sample, verified against jar by author"
+diabetic peripheral neuropathy,368581000119106,Neuropathy due to type 2 diabetes mellitus (disorder),active,data/patients/csv/conditions.csv; jar modules/metabolic_syndrome_care.json,Preksha,
+stroke,230690007,Cerebrovascular accident (disorder),ever,jar modules/stroke.json,Preksha,"ever: only rule is NCT05000996 line 10, a history of ...; code not in sample, verified against jar by author"
+heart failure,88805009,Chronic congestive heart failure (disorder),active,data/patients/csv/conditions.csv; jar modules/congestive_heart_failure.json,Preksha,"active: 3 of 4 rules say presence or absence; match_on is per term, not per rule"
+hiv infection,86406008,Human immunodeficiency virus infection (disorder),ever,jar modules/hiv_diagnosis.json,Preksha,"ever: only rule is NCT05000996 line 10, a history of ...; code not in sample, verified against jar by author"
+hiv infection,62479008,Acquired immune deficiency syndrome (disorder),ever,jar modules/hiv_diagnosis.json,Preksha,"ever: only rule is NCT05000996 line 10, a history of ...; code not in sample, verified against jar by author"
+probable alzheimer's disease,26929004,Alzheimer's disease (disorder),active,data/patients/csv/conditions.csv; jar modules/dementia.json,Preksha,probable (diagnostic certainty) is mapped to the coded diagnosis
