@@ -1,0 +1,43 @@
+rule_term,fields,mapped,codes,match_on,rules,trials
+type 2 diabetes,condition_absent | condition_present,yes,1,active,5,5
+heart failure,condition_absent | condition_present,yes,1,active,4,2
+coronary artery disease,condition_present,yes,1,ever,2,2
+diabetes,condition_absent | condition_present,no,0,,2,2
+ketoacidosis,condition_present,no,0,,2,2
+retinopathy,condition_present,yes,3,active,2,1
+type 1 diabetes,condition_present,no,0,,2,2
+type 1 diabetes mellitus,condition_present,no,0,,2,2
+type 2 diabetes mellitus,condition_present,yes,1,active,2,2
+active intraocular inflammation,condition_present,no,0,,1,1
+acute cv disease,condition_present,no,0,,1,1
+acute or chronic pancreatitis,condition_present,no,0,,1,1
+celiac disease,condition_present,no,0,,1,1
+charcot foot,condition_present,no,0,,1,1
+chronic active hepatitis,condition_present,no,0,,1,1
+cirrhosis,condition_present,no,0,,1,1
+constrictive pericarditis,condition_present,no,0,,1,1
+decompensated heart failure,condition_present,no,0,,1,1
+diabetic foot ulcer,condition_present,no,0,,1,1
+diabetic peripheral neuropathy,condition_present,yes,1,active,1,1
+eating disorder,condition_present,no,0,,1,1
+end-stage organ disease,condition_present,no,0,,1,1
+h. pylori,condition_present,no,0,,1,1
+heart disease,condition_present,no,0,,1,1
+history of hyperosmolar coma,condition_present,no,0,,1,1
+history of ketoacidosis,condition_present,no,0,,1,1
+hiv infection,condition_present,yes,2,ever,1,1
+inflammatory bowel disease,condition_present,no,0,,1,1
+malignant disease,condition_present,no,0,,1,1
+metabolic acidosis,condition_present,no,0,,1,1
+ms,condition_present,no,0,,1,1
+multiple sclerosis,condition_absent,no,0,,1,1
+nafld,condition_present,no,0,,1,1
+pacemaker,condition_present,no,0,,1,1
+pregestational type 2 diabetes,condition_present,yes,1,active,1,1
+probable alzheimer's disease,condition_present,yes,1,active,1,1
+secondary forms of diabetes,condition_present,no,0,,1,1
+severe hepatic disease,condition_present,no,0,,1,1
+stroke,condition_present,yes,1,ever,1,1
+t2d,condition_present,yes,1,active,1,1
+uncontrolled thyroid dysfunction,condition_present,no,0,,1,1
+untreated viral hepatitis,condition_present,no,0,,1,1

@@ -154,3 +154,28 @@ stages:
           cache: false
       - reports/agreement.md:
           cache: false
+
+  match:
+    # Living Synthea patients x matchable rules (line_category 'rule'): pass, fail or unknown per rule,
+    # then a rollup per patient and trial.
+    cmd: python src/eligo/match.py
+    deps:
+      - src/eligo/match.py
+      - src/eligo/crosscheck.py
+      - src/eligo/contract.py
+      - src/eligo/flatten.py
+      - src/eligo/config.py
+      - data/rules
+      - data/patients
+      - mappings
+      - reports/coverage.csv
+      - reports/manifest.json
+    params:
+      - patients
+    outs:
+      - reports/match_results.csv:
+          cache: false
+      - reports/match_summary.csv:
+          cache: false
+      - reports/mapping_coverage.csv:
+          cache: false

@@ -46,3 +46,15 @@ sample:                  # the disease-area sample; extract's real run reads rep
   status: RECRUITING
   n: 30
   selection: "ORDER BY md5(nct_id) LIMIT n"   # deterministic; the only value sample.py supports
+
+patients:                # Synthea synthetic patients (data/patients, tracked with dvc add)
+  dir: data/patients/csv
+  seed: 42               # -s
+  clinician_seed: 42     # -cs
+  population: 50         # -p counts living patients; 64 records were generated, 50 alive
+  reference_date: "2026-12-01"   # -r 20261201; ages are computed at this date
+  age_range: "18-90"     # -a
+  state: Massachusetts
+  jar_sha256: 1f3db1eba5fc4bb0808e1eab7a863801ddf77887ab71705f142ea9092390c15f
+  command: "java -jar synthea-with-dependencies.jar -s 42 -cs 42 -p 50 -r 20261201 -a 18-90 --exporter.csv.export=true --exporter.fhir.export=false --exporter.baseDirectory=./data/patients/ Massachusetts"
+  conditions_mapping: mappings/conditions_v1.csv

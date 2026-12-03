@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FX_REPORTS = ROOT / "tests" / "fixtures" / "reports"
 FX_OUT = ROOT / "tests" / "fixtures" / "out"
 STAGES = ["reconcile", "flatten", "audit_flatten", "cleaning_log", "metrics", "sample", "extract",
-          "crosscheck"]
+          "crosscheck", "match"]
 RULES = FX_OUT / "rules" / "FIXTURE" / "rules.parquet"
 FIXTURE_TRIALS = 7
 
@@ -131,3 +131,35 @@ def test_sample_on_the_fixture(fixture_run):
 def test_stage_csvs_use_lf(fixture_run):
     for name in ("coverage.csv", "agreement.csv", "disease_area_candidates.csv"):
         assert b"\r" not in (FX_REPORTS / name).read_bytes(), name
+
+
+MATCH_CSVS = ("match_results.csv", "match_summary.csv", "mapping_coverage.csv")
+
+
+def _rows(name):
+    with open(FX_REPORTS / name, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def test_match_one_row_per_living_patient_and_trial(fixture_run):
+    # tests/fixtures/patients: 3 living patients and 1 constructed deceased record.
+    summary = _rows("match_summary.csv")
+    pairs = {(s["patient_id"], s["nct_id"]) for s in summary}
+    assert len(summary) == len(pairs) == 3 * FIXTURE_TRIALS
+    assert "constructed-deceased" not in {s["patient_id"] for s in summary}
+    assert "constructed-deceased" not in {r["patient_id"] for r in _rows("match_results.csv")}
+    counts = {}
+    for s in summary:
+        counts[s["rollup"]] = counts.get(s["rollup"], 0) + 1
+    assert counts == {"excluded": 5, "possible_needs_info": 9, "possible_match": 4, "no_rules": 3}
+    assert {s["nct_id"] for s in summary if s["rollup"] == "no_rules"} == {"NCT07584135"}
+
+
+def test_match_csvs_use_lf_and_are_deterministic(fixture_run):
+    first = {n: hashlib.sha256((FX_REPORTS / n).read_bytes()).hexdigest() for n in MATCH_CSVS}
+    for n in MATCH_CSVS:
+        assert b"\r" not in (FX_REPORTS / n).read_bytes(), n
+    p = subprocess.run([sys.executable, "src/eligo/match.py", "--fixture"], cwd=ROOT,
+                       capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr
+    assert {n: hashlib.sha256((FX_REPORTS / n).read_bytes()).hexdigest() for n in MATCH_CSVS} == first
