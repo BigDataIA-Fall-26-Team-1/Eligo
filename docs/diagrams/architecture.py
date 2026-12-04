@@ -1,11 +1,8 @@
-"""Eligo final-project architecture diagram for the README.
+"""Eligo architecture diagram for the README (diagrams library), in the style of the course example:
+one layer per row, top to bottom, right-angle lines, bullet details under each icon.
 
-Draws docs/diagrams/architecture.png with the `diagrams` library (needs Graphviz installed).
-Solid arrows and "(built)" labels run today; dashed arrows and "(planned)" labels are the
-18 December design. Keep it in step with dvc.yaml and the README: built means it is in the repo.
-
-Optional logos: put a PNG named after the key below (for example streamlit.png) in
-docs/diagrams/icons/ and it replaces the generic icon for that box.
+Draws docs/diagrams/architecture.png (needs Graphviz: brew install graphviz).
+Solid = built today; dashed = planned for the final submission; dotted grey = stored in.
 
 Usage (from the repo root):
     python docs/diagrams/architecture.py
@@ -14,107 +11,90 @@ Usage (from the repo root):
 from pathlib import Path
 
 from diagrams import Cluster, Diagram, Edge
-from diagrams.aws.compute import ECR, Fargate
-from diagrams.aws.management import Cloudwatch
-from diagrams.aws.security import SecretsManager
 from diagrams.aws.storage import S3
-from diagrams.custom import Custom
 from diagrams.generic.compute import Rack
 from diagrams.generic.database import SQL
 from diagrams.generic.storage import Storage
-from diagrams.onprem.ci import GithubActions
 from diagrams.onprem.client import User
 from diagrams.onprem.network import Internet
-from diagrams.onprem.workflow import Airflow
 from diagrams.programming.language import Python
-from diagrams.saas.analytics import Snowflake
 
 try:
     from diagrams.programming.framework import Fastapi as FastAPIIcon
 except ImportError:
     FastAPIIcon = Python
 
-HERE = Path(__file__).resolve().parent
-OUT = HERE / "architecture"
-ICONS = HERE / "icons"
+OUT = Path(__file__).resolve().parent / "architecture"
+GRAPH = {"splines": "ortho", "nodesep": "0.7", "ranksep": "1.0", "pad": "0.4", "fontsize": "16", "newrank": "true"}
+NODE = {"fontsize": "10"}
 
 
-def icon(key, label, fallback):
-    """Use docs/diagrams/icons/<key>.png if present, else the library's generic icon."""
-    path = ICONS / f"{key}.png"
-    return Custom(label, str(path)) if path.exists() else fallback(label)
+def box(fill, line):
+    return {"bgcolor": fill, "pencolor": line, "fontsize": "13", "labeljust": "l", "rank": "same"}
 
 
-def cluster_style(bg, border):
-    return {"bgcolor": bg, "pencolor": border, "penwidth": "2", "fontsize": "15", "fontname": "Helvetica-Bold",
-            "margin": "18", "labeljust": "l"}
+def flow(label=""):
+    return Edge(color="#0B6E69", penwidth="1.6", xlabel=label, fontsize="9")
 
 
-TEAL, PURPLE, ORANGE, GREY = "#0B6E69", "#6B3FA0", "#E07B00", "#7A7A7A"
+def planned(color="#E07B00"):
+    return Edge(color=color, style="dashed")
 
 
-def built(color, label=""):
-    return Edge(color=color, penwidth="2.2", label=label, fontsize="11", fontcolor=color)
+def stored():
+    return Edge(color="#888888", style="dotted")
 
 
-def planned(color, label=""):
-    return Edge(color=color, penwidth="1.6", style="dashed", label=label, fontsize="11", fontcolor=color)
+with Diagram("Eligo architecture (solid = built today, dashed = planned)", filename=str(OUT), outformat="png",
+             show=False, direction="TB", graph_attr=GRAPH, node_attr=NODE):
 
+    with Cluster("1. External Data Sources", graph_attr=box("#EEF4FB", "#9DB3D6")):
+        ctgov = Internet("ClinicalTrials.gov API v2\n• every registered study\n• JSON, paged")
+        vocab = Storage("MeSH, SNOMED CT, UMLS\n(planned)\n• medical vocabularies")
+        synthea = Rack("Synthea\n• synthetic patients\n• fixed seed")
 
-GRAPH = {"fontsize": "22", "fontname": "Helvetica-Bold", "pad": "0.6", "nodesep": "0.7", "ranksep": "1.0",
-         "splines": "spline", "labelloc": "t"}
+    with Cluster("2. Data Pipeline  (dvc repro today; Airflow daily refresh planned)",
+                 graph_attr=box("#EAF6F4", "#9CCFC9")):
+        acquire = Python("acquire.py\n• page the API\n• retries, resume\n• SHA-256 manifest")
+        reconcile = Python("reconcile.py\n• count vs 2 source counts\n• re-hash every file")
+        flatten = Python("flatten.py\n• 5 Parquet tables\n• lossless line split\n• cleaning rules")
+        audit = Python("audit_flatten.py\n• 25 DuckDB checks\n• cleaning log")
 
-with Diagram("Eligo: final architecture  (solid = built today, dashed = planned for 18 December)",
-             filename=str(OUT), outformat="png", show=False, direction="LR", graph_attr=GRAPH):
+    with Cluster("3. Storage", graph_attr=box("#F4F4F4", "#BBBBBB")):
+        s3 = S3("S3 (DVC remote)\n• raw snapshot, tables,\n  rules, patients")
+        tables = SQL("Parquet + DuckDB\n• trials, criteria_lines,\n  conditions, mesh, sites")
+        reports = Storage("reports/ (Git)\n• every measured result")
 
-    with Cluster("Sources", graph_attr=cluster_style("#EEF4FB", "#4A78B5")):
-        ctgov = Internet("ClinicalTrials.gov API v2\n(built)")
-        synthea = Rack("Synthea patients\n(built)")
-        ontology = Storage("MeSH, SNOMED CT, UMLS\n(planned)")
+    with Cluster("4. Rule Extraction and Matching", graph_attr=box("#F3EEFA", "#C3AEDF")):
+        review = User("Human review\n• uncertain rules\n• conflicts, mappings")
+        extract = Python("extract.py\n• route lines in code\n• Claude Haiku 5.5\n• Pydantic contract")
+        crosscheck = Python("crosscheck.py\n• rules vs registry\n  age and sex fields")
+        match = Python("match.py\n• rules x patients\n• pass / fail / unknown")
 
-    with Cluster("Data engineering (DVC pipeline)", graph_attr=cluster_style("#EAF6F4", TEAL)):
-        airflow = Airflow("Airflow daily refresh\n(planned)")
-        ingest = icon("python", "acquire + reconcile\n(built)", Python)
-        transform = icon("python", "flatten + audit\n(built)", Python)
-        tables = icon("duckdb", "Parquet + DuckDB\n(built)", SQL)
-        snowflake = Snowflake("Snowflake\n(planned, if access)")
+    with Cluster("5. Application  (local today; AWS ECS Fargate planned)", graph_attr=box("#FFF5E8", "#E8B98A")):
+        app = Python("Streamlit app\n• screen a patient live\n• why for every result")
+        api = FastAPIIcon("FastAPI (planned)\n• POST /screen\n• GET /why")
+        agent = Python("LangGraph agent (planned)\n• explains results\n• never decides")
+        mcp = Python("MCP server (planned)\n• read-only tools")
 
-    with Cluster("Intelligence", graph_attr=cluster_style("#F3EEFA", PURPLE)):
-        llm = icon("anthropic", "Claude Haiku 5.5\nPydantic contract\nreplay cache (built)", Rack)
-        extract = icon("python", "extract rules + crosscheck\n(built)", Python)
-        vectors = icon("chroma", "Chroma candidate codes\n(planned)", Storage)
-        match = icon("python", "match: pass / fail / unknown\n(built)", Python)
-
-    with Cluster("AWS us-east-2", graph_attr=cluster_style("#FFF5E8", ORANGE)):
-        s3 = S3("S3: DVC remote\n(built)")
-        with Cluster("ECS Fargate (planned)", graph_attr=cluster_style("#FFFFFF", ORANGE)):
-            mcp = icon("mcp", "MCP server\nread-only tools", Python)
-            agent = icon("langgraph", "LangGraph agent\nexplains, never decides", Python)
-            api = icon("fastapi", "FastAPI", FastAPIIcon)
-            app = icon("streamlit", "Streamlit app\n(built locally)", Python)
-        ecr = ECR("ECR images\n(planned)")
-        secrets = SecretsManager("Secrets Manager\n(planned)")
-        logs = Cloudwatch("CloudWatch logs\n(planned)")
-
-    ci = GithubActions("GitHub Actions\nCI (built)")
     coordinator = User("Clinical research\ncoordinator")
 
-    # main flow (built)
-    ctgov >> built(TEAL, "all studies") >> ingest >> built(TEAL, "raw JSON") >> transform
-    transform >> built(TEAL, "5 tables") >> tables >> built(PURPLE, "criteria lines") >> extract
-    llm >> built(PURPLE) >> extract
-    extract >> built(PURPLE, "validated rules") >> match
-    synthea >> built(TEAL, "patients") >> match
-    match >> built(ORANGE, "results + reasons") >> app
-    app >> built(ORANGE) >> coordinator
-    transform >> Edge(color=GREY, style="dotted", label="versioned", fontsize="11") >> s3
-    ci >> Edge(color=GREY, style="dotted", label="every PR", fontsize="11") >> ingest
-
-    # planned
-    airflow >> planned(TEAL, "schedule") >> ingest
-    tables >> planned(TEAL) >> snowflake
-    ontology >> planned(PURPLE) >> vectors >> planned(PURPLE, "codes") >> extract
-    match >> planned(ORANGE) >> mcp >> planned(ORANGE) >> agent >> planned(ORANGE) >> api >> planned(ORANGE) >> app
-    ci >> planned(GREY, "deploy") >> ecr
-    secrets >> planned(GREY) >> api
-    api >> planned(GREY) >> logs
+    # data flow
+    ctgov >> flow("all studies") >> acquire
+    acquire >> flow() >> reconcile
+    reconcile >> flow() >> flatten
+    flatten >> flow() >> audit
+    acquire >> stored() >> s3
+    flatten >> flow() >> tables
+    audit >> stored() >> reports
+    tables >> flow("criteria lines") >> extract
+    extract >> flow() >> crosscheck
+    crosscheck >> flow() >> match
+    extract >> Edge(color="#C77700", style="dashed") >> review
+    synthea >> flow("patients") >> match
+    vocab >> planned("#6B3FA0") >> extract
+    match >> flow("results + reasons") >> app
+    app >> flow() >> coordinator
+    app >> planned() >> api
+    api >> planned() >> agent
+    agent >> planned() >> mcp
