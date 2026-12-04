@@ -80,7 +80,7 @@ decision; the system pre-screens.
 
 - **Manual workflows:** criteria are read by hand, for every patient and every trial.
 - **Unstructured, inconsistent text:** "Non-inclusion criteria" means exclusion; "No exclusion criteria" is a statement, not a heading; 18,622 trials with criteria have no inclusion or exclusion heading at all (`reports/audit_flatten.json`).
-- **Criteria for other people:** 247,111 lines sit under caregiver, donor or healthy-volunteer headings (`reports/cleaning_log.csv`) and must never be matched against a patient.
+- **Criteria for other people:** 247,111 lines sit under a heading with a qualifier, such as "key", "main", "patient" or "donor" (`reports/cleaning_log.csv`). The qualifier is kept on every line, so lines written for donors, caregivers or other non-patient groups can be kept out of patient matching.
 - **Judgement calls:** some criteria ("adequate organ function") should not be decided by any system alone.
 - **Big-data and LLM bottlenecks:** sending every line of every trial to an LLM is slow, costly and unverifiable.
 
