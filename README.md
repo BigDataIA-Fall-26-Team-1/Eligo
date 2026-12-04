@@ -6,7 +6,7 @@ DAMG 7245 Big Data and Intelligent Analytics, Fall 2026. Final project proposal,
 |---|---|
 | **Codelab** | https://bigdataia-fall-26-team-1.github.io/Eligo/ |
 | **Proposal (PDF)** | [docs/Eligo_Proposal.pdf](docs/Eligo_Proposal.pdf) |
-| **Demo Video** | _link added after recording_ |
+| **Demo Video** | [_link added after recording_](https://drive.google.com/file/d/1mKx4aqqSJBBADsfEPjOY71B4P7swk4u8/view) |
 
 Every number in this README is **measured** and names the repository file it comes from, unless it is labelled
 publisher-reported, estimate or target.
