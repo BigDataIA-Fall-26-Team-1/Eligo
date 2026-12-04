@@ -1,34 +1,360 @@
 # Eligo: Clinical Trial Pre-Screening from Free-Text Eligibility Criteria
 
-DAMG 7245 Big Data and Intelligent Analytics, Fall 2026. Team: Preksha, Pradyumna, Pranav.
+DAMG 7245 Big Data and Intelligent Analytics, Fall 2026. Final project proposal, 4 December 2026.
 
-> The project proposal (Canvas sections 1–12), the Codelab and the video link will be added above this section.
+| | |
+|---|---|
+| **Codelab** | https://bigdataia-fall-26-team-1.github.io/Eligo/ |
+| **Proposal (PDF)** | [docs/Eligo_Proposal.pdf](docs/Eligo_Proposal.pdf) |
+| **Video (at most 10 minutes)** | _link added after recording_ |
+
+Every number in this README is **measured** and names the repository file it comes from, unless it is labelled
+publisher-reported, estimate or target.
+
+## Team and attestation
+
+| Member | Contribution |
+|---|---|
+| Preksha | 34% |
+| Pradyumna | 33% |
+| Pranav | 33% |
+| **Total** | **100%** |
+
+WE ATTEST THAT WE HAVEN'T USED ANY OTHER STUDENTS' WORK IN OUR ASSIGNMENT AND ABIDE BY THE POLICIES LISTED IN THE STUDENT HANDBOOK.
+
+---
+
+## 1. Title
+
+Eligo: Clinical Trial Pre-Screening from Free-Text Eligibility Criteria.
+
+## 2. Introduction
+
+### 2.1 Background
+
+A clinical research coordinator at a hospital finds patients for clinical trials. Each trial's sponsor writes its
+eligibility criteria as free text: age ranges, diagnoses, lab values, recent treatments, and sections that apply only
+to caregivers, donors or one cohort of the study. The coordinator reads that text by hand and compares it with each
+patient's record. With many open trials and many patients, most possible matches are never checked, and the reasoning
+behind a decision is rarely written down.
+
+The data challenge is real: the full ClinicalTrials.gov registry holds 613,955 studies, 10,640,562,479 bytes of nested
+JSON (`reports/manifest.json`), with 12,088,069 lines of criteria text (`reports/flatten_stats.json`) written in many
+inconsistent styles.
+
+### 2.2 Objective
+
+Build a reproducible system that ingests the full registry, turns free-text eligibility criteria into validated rules,
+and lets a coordinator screen any patient against them with a clear reason for every result. A person makes every
+decision; the system pre-screens.
+
+- **Data engineering component:** ingest, reconcile, flatten, audit and version the full registry (built).
+- **Agentic components:** an MCP server and a LangGraph agent that explains results and asks for missing information (planned).
+- **Deployed cloud-native architecture:** AWS: S3 today; ECS Fargate, ECR, Secrets Manager and CloudWatch for the final system (planned).
+- **User-facing application:** a screening app; Streamlit runs live screening today, served behind FastAPI on AWS in the final system.
+
+## 3. Project overview
+
+### 3.1 Scope
+
+| Area | In scope | Out of scope |
+|---|---|---|
+| Data sources | Full ClinicalTrials.gov registry; Synthea synthetic patients; MeSH, SNOMED CT and UMLS (planned) | Real patient data; other registries |
+| ETL pipelines | acquire, reconcile, flatten, audit, cleaning log, metrics, sample, extract, crosscheck, match as DVC stages; daily refresh (planned) | Streaming ingestion |
+| LLM components | Rule extraction behind a contract; an agent that explains results (planned) | An LLM deciding eligibility |
+| Cloud infrastructure | S3 DVC remote; ECS Fargate, ECR, Secrets Manager, CloudWatch (planned) | Multi-region deployment |
+| Guardrails and logging | Pydantic contract, quote check, triage before the LLM, human review, recorded responses | Clinical safety certification |
+| Evaluation and validation | Reconciliation, audit, crosscheck, hand spot-check, golden set (planned) | Clinical outcome studies |
+
+**Stretch goals:** more disease areas; change tracking across trial versions; Claude Desktop through the MCP server.
+
+### 3.2 Stakeholders and end users
+
+- **Clinical research coordinators (primary users):** screen a patient in seconds, see why each trial is a match, an exclusion or a question, and get a list of what to collect next.
+- **Patients:** considered for more trials than manual screening reaches.
+- **Trial sponsors:** recruitment depends on finding eligible patients.
+
+## 4. Problem statement
+
+### 4.1 Current challenges
+
+- **Manual workflows:** criteria are read by hand, for every patient and every trial.
+- **Unstructured, inconsistent text:** "Non-inclusion criteria" means exclusion; "No exclusion criteria" is a statement, not a heading; 18,622 trials with criteria have no inclusion or exclusion heading at all (`reports/audit_flatten.json`).
+- **Criteria for other people:** 247,111 lines sit under caregiver, donor or healthy-volunteer headings (`reports/cleaning_log.csv`) and must never be matched against a patient.
+- **Judgement calls:** some criteria ("adequate organ function") should not be decided by any system alone.
+- **Big-data and LLM bottlenecks:** sending every line of every trial to an LLM is slow, costly and unverifiable.
+
+### 4.2 Opportunities
+
+- **Scalable pipeline:** the whole registry is ingested, reconciled and flattened reproducibly with one command.
+- **LLM-assisted analysis with guardrails:** the LLM only proposes rules; code routes lines first and a contract checks every output.
+- **Automated, explainable screening:** deterministic matching gives pass, fail or unknown per rule, always with a reason.
+- **Near-real-time insight:** screening runs live in the app; a daily refresh (planned) keeps trials current.
+
+## 5. Methodology
+
+### 5.1 Data sources
+
+| Source | Access | Volume | Role |
+|---|---|---|---|
+| ClinicalTrials.gov API v2 | Public REST API, paged JSON | 613,955 studies; 10,640,562,479 bytes (`reports/manifest.json`) | Structured fields and free-text criteria |
+| Synthea | Open-source generator, fixed seed | 64 records, 50 living (`data/patients`, `src/eligo/match.py`) | Synthetic patients with SNOMED-coded conditions |
+| MeSH, SNOMED CT, UMLS | NLM; UMLS licence requested 1 December 2026 | Not measured yet (planned) | Hierarchy so related codes match |
+
+**Why this is big data:** 10.6 GB of deeply nested JSON across 613,955 records, a long tail of very large records,
+daily change in the registry, and 12,088,069 criteria lines that must be transformed into structured rules. The data is
+both structured (age limits, sex, MeSH tags, sites) and unstructured (criteria text); the structured fields act as an
+independent check on what is extracted from the text.
+
+### 5.2 Technology stack
+
+| Layer | Choice | Why this one | Status |
+|---|---|---|---|
+| Cloud | AWS (us-east-2); Snowflake | One cloud for storage and serving; Snowflake only if account access and record-size limits are confirmed | AWS built (S3); Snowflake planned |
+| Storage | S3 as the DVC remote; Parquet files | Raw data never in Git; graders restore it with `dvc pull`; Parquet is columnar and typed | Built |
+| Compute | Python + DuckDB on one machine; ECS Fargate for serving | Flatten of the full snapshot runs on one laptop in about two minutes (`reports/flatten_stats.json`), so Spark is not justified; Fargate runs containers without managing servers | DuckDB built; Fargate planned |
+| Data orchestration | DVC pipeline (`dvc.yaml`); Airflow | DVC gives a one-command, hash-checked rebuild; Airflow adds the scheduled daily refresh using the same stage scripts | DVC built; Airflow planned |
+| LLM provider | Claude Haiku 5.5 | The task is narrow (criteria line to typed rules); a small model behind a strict contract is enough and cheap | Built |
+| Agent orchestration | LangGraph | Explicit states and stopping rules: the agent explains and asks, never decides | Planned |
+| Tool access | MCP server | One read-only gate between any agent and the data, with a closed tool catalog | Planned |
+| Vector store | Chroma | Retrieves candidate ontology codes for condition terms, so the LLM picks from a closed list | Planned |
+| API | FastAPI | Typed endpoints, input validation with Pydantic, the single audited write path | Planned |
+| CI/CD | GitHub Actions | Tests on every pull request with no AWS or keys; deploy to ECR and ECS later | CI built; deploy planned |
+| Front end | Streamlit | Fast to build; runs live screening today | Built (local) |
+
+### 5.3 Architecture
+
+**System architecture** (generated from [`docs/diagrams/architecture.py`](docs/diagrams/architecture.py); solid = built
+today, dashed = planned):
+
+![Eligo system architecture](docs/diagrams/architecture.png)
+
+**Data flow diagram:**
+
+```mermaid
+flowchart TB
+    API[ClinicalTrials.gov API] --> P1[1. acquire]
+    P1 --> D1[(raw snapshot + manifest)]
+    STATS[Stats endpoint count] --> P2[2. reconcile: 7 checks]
+    D1 --> P2 --> D2[(reconcile.json)]
+    D1 --> P3[3. flatten + audit: lossless]
+    D2 -- must pass --> P3
+    P3 --> D3[(5 Parquet tables)]
+    D3 --> P4[4. sample + route lines]
+    P4 --> D4[(coverage.csv: every line, one category)]
+    P4 -- criterion lines --> P5[5. extract rules: contract, quote check]
+    LLM[Claude Haiku 5.5, replay cache] --> P5
+    P5 --> D5[(rules.parquet)]
+    P5 --> D4
+    P5 -. uncertain rules .-> HR[Human review]
+    D5 --> P6[6. crosscheck]
+    REG[Registry age / sex fields] --> P6 --> D6[(agreement.csv)]
+    D5 -- rules only --> P7[7. match: pass / fail / unknown]
+    SYN[Synthea patients] --> P7 --> D7[(match_results / summary)]
+    D7 --> P8[8. screening app]
+    USER((Coordinator)) <-- patient in, reasons out --> P8
+```
+
+| Architecture element | How Eligo does it | Status |
+|---|---|---|
+| Data ingestion | `acquire.py`: pages the API, retries 429 and 5xx, saves raw bytes, resumes, writes a SHA-256 manifest; stats endpoint captured in the same run | Built |
+| Cleaning and preprocessing | `flatten.py`: lossless split into lines; escapes and bullet markers removed in `clean_text`; heading variants, non-inclusion and none-declared statements handled; 8 verified cleaning rules | Built |
+| Parallel big-data transformation | One page at a time into Parquet; DuckDB's multi-threaded engine for audits; Spark measured as unnecessary | Built |
+| Embedding and vector pipelines | Ontology concept names embedded into Chroma; candidate codes retrieved for each condition term | Planned |
+| LLM workflows | Extraction: routing in code, Claude Haiku 5.5 proposes rules, contract validates; crosscheck against registry fields; agent explains results through MCP tools | Extraction and crosscheck built; agent planned |
+| Guardrail and moderation layers | Pydantic contract with five refusal codes; verbatim quote check; triage before the LLM; app inputs validated | Built |
+| HITL decision points | Low-confidence rules, crosscheck disagreements, every condition mapping (`checked_by`), every patient-trial decision | Built (review queue in app planned) |
+| REST API endpoints | `GET /trials/{nct_id}`, `POST /screen` (patient in, results out), `GET /screen/{id}/why`, `POST /trials/{nct_id}/extract` (new trial, held for review), `GET /evidence` | Planned |
+| Front-end application | Screen a patient (typed in or synthetic), live; inside a trial (every line and its rules); evidence view | Built (Streamlit, local) |
+
+### 5.4 Data processing and transformation
+
+- **Batch or stream:** batch. One reconciled snapshot (`20261201T0531Z`) feeds every stage; a scheduled daily refresh is planned. Streaming adds no value for trials that change daily at most.
+- **Formats and storage schemas:** raw API pages as JSON (exact bytes, hashed); five Parquet tables: `trials`, `conditions`, `mesh`, `criteria_lines`, `sites`; rules as `rules.parquet` (19 typed columns, including field, operator, value, unit, source span, confidence); reports as JSON, CSV and Markdown in Git.
+- **Processing strategy:** every hand-off reconciles or explains its gap: download counts against two source counts, every trial exactly once, lines that join back to the original text, every criteria line in exactly one category.
+- **Feature engineering:** ages normalised to years with an explicit `max_age_unbounded` flag; section labels and population qualifiers on every line; MeSH condition and ancestor terms kept for hierarchy.
+- **Embedding generation:** planned for ontology concept names (Chroma); criteria lines are not embedded, because citations use exact line lookups.
+
+### 5.5 LLM integration strategy
+
+- **Prompt design:** a frozen, versioned prompt (`prompts/extract_v1.md`) with a closed catalog of eight fields, literal polarity (the code, not the model, applies inclusion or exclusion), decline reasons and invented examples. The model gets only one line's clean text and its parent line, and must answer with one forced tool call.
+- **Retrieval-augmented generation:** not used for extraction. Planned: retrieve candidate ontology codes so the model picks a code from a closed list.
+- **Agentic workflows (planned):** a LangGraph agent calls read-only MCP tools (get trial, get rules, match patient), explains results in plain language and asks for missing information. It never decides eligibility.
+- **API usage pattern:** record once, replay forever. Each response is cached under a hash of prompt version, model, effort and text; replay needs no key. Only lines that survive routing are sent: 572 of 795 lines in the sample (`reports/extract_stats.json`).
+
+### 5.6 Guardrails and fallbacks
+
+- **Input moderation:** app inputs are validated (age range, sex, conditions from a closed list); criteria text is passed to the model as data, so instructions inside it cannot trigger actions.
+- **Output validation and schema enforcement:** a Pydantic contract refuses malformed output with one of five codes (`both_rule_and_decline`, `unknown_field`, `bad_unit`, `malformed`, `span_not_found`); every rule's source span must appear verbatim in the line.
+- **Safety layers (hallucination detection):** the quote check; the crosscheck against registry fields the model never saw; low-confidence rules kept out of matching.
+- **Human approval required for:** low-confidence rules, crosscheck disagreements, every condition mapping, and every patient-trial decision. The app never says "eligible".
+- **Fallbacks:** a replay cache miss marks the line `not_recorded` instead of guessing; a model or tool failure leaves the line triaged; missing patient data gives `unknown`, never a pass; a trial with no matchable rules is "review manually", never a match.
+
+### 5.7 Evaluation and testing
+
+- **LLM evaluation framework:** crosscheck agreement with registry fields: 32 of 36 comparable rows (`reports/agreement.md`); a hand spot-check of 20 excluded patient-trial pairs (`reports/spot_check_matching.md`, in progress); a golden set of hand-labelled rules (planned). Public answer keys to check: the Chia corpus and the TREC Clinical Trials track.
+- **Unit tests:** one per cleaning rule and per refusal code; age, sex and condition matching; demo data functions.
+- **Integration tests:** the whole pipeline runs on 7 committed real trials with no AWS; live screening must reproduce `reports/match_summary.csv` for real patients.
+- **CI pipeline:** GitHub Actions runs `pytest -q` on every pull request and push to main (`.github/workflows/ci.yml`).
+- **Metrics:** accuracy (agreement, spot check, golden set), latency (flatten run time in `reports/flatten_stats.json`; screening time per patient, to be measured), cost (tokens per call from the replay cache), throughput (trials and lines per run).
+
+### 5.8 Proof of concept (data prototyping)
+
+| What was done | Audit or result | Source |
+|---|---|---|
+| Downloaded the full registry | 613,955 studies = API totalCount = stats endpoint; 0 duplicates, 0 missing IDs | `reports/manifest.json` |
+| Reconciled the download | 7 of 7 checks pass, including a re-hash of every file | `reports/reconcile.json` |
+| Flattened into five tables | 12,088,069 criteria lines; 0 lossless-split failures | `reports/flatten_stats.json` |
+| Audited the tables | 25 of 25 checks: schema, row counts, nulls, duplicates, orphans, section labels | `reports/audit_flatten.json`, `reports/audit_flatten.md` |
+| Cleaned with evidence | 8 rules, each with a real example verified in the data | `reports/cleaning_log.csv`, `docs/cleaning_log.md` |
+| Extracted rules (30 Type 2 diabetes trials) | 795 lines in, 795 accounted for; 172 matchable rules in 27 trials | `reports/extract_stats.json` |
+| Matched 50 living patients x 30 trials | 677 excluded, 592 need information, 150 no rules, 81 possible matches | `reports/match_summary.csv` |
+| Built a live screening app | Any typed-in or synthetic patient, screened with the pipeline's own matching code | `app/streamlit_app.py` |
+
+**Examples found in the data:** NCT05893030 ("Non inclusion criteria" means exclusion), NCT06610045 ("No exclusion
+criteria" is a statement), NCT07083336 (the text says "Age between 18 and 75 years" while the registry has no upper
+limit), NCT07911007 (a schema-valid rule that is still wrong, kept out of matching by its low confidence).
+
+## 6. Project plan and timeline
+
+### 6.1 Milestones
+
+| Milestone | Focus | Status on 4 December |
+|---|---|---|
+| M1 | Data ingestion: acquire, reconcile, manifest | Done |
+| M2 | Big-data processing: flatten, audit, cleaning log, metrics | Done |
+| M3 | LLM integration and guardrails: extraction, contract, crosscheck | Done on a 30-trial sample; ontology and wider coverage next |
+| M4 | Backend APIs: MCP server, FastAPI | Planned |
+| M5 | Front end: screening app | Prototype done (live screening); review queue and new-trial flow next |
+| M6 | Cloud deployment on AWS | S3 done; ECS Fargate, ECR, Secrets Manager, CloudWatch planned |
+| M7 | Testing and evaluation | Tests and CI done; golden set and spot check in progress |
+| M8 | Final polish: code freeze 15 December, rehearsed deployment | Planned |
+
+### 6.2 Timeline
+
+| Milestone | 30 Nov - 4 Dec | 5 - 9 Dec | 10 - 14 Dec | 15 - 19 Dec |
+|---|:---:|:---:|:---:|:---:|
+| M1 Data ingestion | X | | | |
+| M2 Big-data processing pipeline | X | X | | |
+| M3 LLM integration and guardrails | X | X | | |
+| M4 Backend APIs (MCP server, FastAPI) | | X | X | |
+| M5 Front end and application | X | X | X | |
+| M6 Cloud deployment (AWS) | | | X | X |
+| M7 Testing and evaluation | X | X | X | X |
+| M8 Final polish (code freeze 15 Dec) | | | | X |
+
+Final delivery: 19 December (Canvas section 6.2); we plan to submit on 18 December, as the Canvas header states.
+
+## 7. Team roles and responsibilities
+
+| Member | Role | Responsibilities |
+|---|---|---|
+| Preksha | Data engineering lead | Parts 0 to 2: setup, acquisition and reconciliation, transformation and audit; reproducible pipeline, fixture, CI and metrics; demo app; architecture |
+| Pradyumna | LLM and matching lead | Parts 4 and 5: rule extraction and validation, crosscheck, synthetic patients and matching |
+| Pranav | Proposal and evaluation lead | Part 11: proposal, Codelab and video; evaluation and documentation |
+
+Work runs in parallel by Part: each Part has its own branch and pull request, CI must pass before merging, and a
+teammate who did not write the code reviews it.
+
+## 8. Risks and mitigation
+
+### 8.1 Potential risks and 8.2 Mitigation strategies
+
+| Risk | Mitigation |
+|---|---|
+| Rule extraction errors or LLM hallucination | Contract, verbatim quote check, crosscheck, low-confidence rules held back, golden set |
+| Criteria for non-patients or one cohort matched against everyone | Triage before the LLM; inline cohorts documented as a known limit |
+| Inconsistent source data | Heading normalisation, cleaning rules with verified examples, audit on every run |
+| API failures or rate limits | Retries with backoff, resume from the last saved page, manifest of every file |
+| High API cost | Record once and replay; route lines before the LLM; prompt caching |
+| Scaling to more trials and patients | Columnar Parquet and DuckDB; extraction once per criteria version |
+| UMLS licence delayed | MeSH-only hierarchy and the hand-checked mapping |
+| Licensed vocabulary files leaking | Never stored in Git or the shared DVC bucket |
+
+## 9. Expected outcomes and metrics
+
+### 9.1 KPIs
+
+| KPI | Now (measured) | Target for the final submission |
+|---|---|---|
+| Download reconciliation gap | 0 (`reports/reconcile.json`) | 0 |
+| Lossless-split failures | 0 (`reports/flatten_stats.json`) | 0 |
+| Criteria lines accounted for | 795 of 795 (`reports/extract_stats.json`) | All lines, every run |
+| Crosscheck agreement | 32 of 36 (`reports/agreement.md`) | At least 0.85 on a larger sample (target) |
+| Excluded pairs correct on hand check | In progress (`reports/spot_check_matching.md`) | At least 18 of 20 (target) |
+| Rule extraction accuracy on golden set | Not measured yet | Field-level precision at least 0.90 (target) |
+| Recording cost per trial | About $0.25 for 30 trials (estimate) | Reported per run from the cache |
+
+### 9.2 Expected benefits
+
+For a coordinator, screening a patient becomes seconds instead of reading every trial, with the reason and the exact
+criterion behind each answer and a list of what to collect next. Technically, the project shows a reproducible,
+reconciled big-data pipeline in which an LLM is used narrowly, checked by code and by independent data, and never
+trusted to decide.
+
+## 10. Token and cost report
+
+- **Total tokens:** 2,181,530 input and 70,811 output tokens over 542 calls for the sample (`reports/extract_stats.json`); the full report will sum every entry in `outputs/cache/`.
+- **Cost:** about $0.25 at the published Haiku 5.5 price (estimate, from a publisher-reported price); replay runs cost nothing.
+- **Cost drivers:** the repeated system prompt on every call; the number of lines sent to the model.
+- **Prompt optimisation:** a short, frozen prompt; one line per call; forced tool output; routing removes lines that need no model.
+- **Caching and batching:** responses recorded once and replayed; prompt caching for the system prompt (planned); extraction only for trials whose criteria change.
+
+## 11. Conclusion
+
+Trial recruitment depends on matching patients to criteria written for people, not machines. Eligo makes that step
+checkable: the whole registry is ingested and reconciled, criteria become validated rules, and a coordinator can screen
+any patient in seconds and see exactly why each trial is a match, an exclusion or a question. The prototype runs end to
+end today on real trial data and synthetic patients. By the final submission it will match related medical codes,
+explain results through an agent, and run on AWS, with a person still making every decision.
+
+## 12. References
+
+- ClinicalTrials.gov API v2 (U.S. National Library of Medicine): https://clinicaltrials.gov/data-api/api
+- Synthea synthetic patient generator: https://synthetichealth.github.io/synthea/
+- DVC: https://dvc.org. DuckDB: https://duckdb.org. Apache Parquet: https://parquet.apache.org
+- Pydantic: https://docs.pydantic.dev
+- Anthropic Claude documentation and pricing: https://docs.claude.com
+- Model Context Protocol: https://modelcontextprotocol.io. LangGraph: https://langchain-ai.github.io/langgraph/
+- FastAPI: https://fastapi.tiangolo.com. Streamlit: https://streamlit.io. Chroma: https://www.trychroma.com
+- MeSH: https://www.nlm.nih.gov/mesh/. UMLS: https://www.nlm.nih.gov/research/umls/. SNOMED CT: https://www.snomed.org
+- Kury F. et al., Chia, a large annotated corpus of clinical trial eligibility criteria, Scientific Data, 2020 (to be checked for licence and fit)
+- TREC Clinical Trials track: https://www.trec-cds.org (to be checked for licence and fit)
+- Amazon Web Services documentation (S3, ECS Fargate, ECR, Secrets Manager, CloudWatch); GitHub Actions documentation
+
+---
+
+## Running the demo app
+
+The app screens any patient against the 30-trial sample, live, with the same matching code as the pipeline. No LLM
+call, no network and no API key.
+
+```
+dvc pull data/flat data/rules data/patients
+streamlit run app/streamlit_app.py
+```
+
+It opens at http://localhost:8501 with three tabs: **1. Screen a patient** (describe a new patient or pick a synthetic
+one), **2. Inside a trial** (every criteria line and what happened to it), **3. How we know it is right** (the checks).
 
 ## Reproducing the data pipeline
 
-The pipeline downloads every study from the ClinicalTrials.gov API v2, reconciles the download against the
-API's own counts, flattens the nested JSON into five Parquet tables, audits them, and writes a cleaning log.
+The pipeline downloads every study from the ClinicalTrials.gov API v2, reconciles the download against the API's own
+counts, flattens the nested JSON into five Parquet tables, audits them, writes a cleaning log, then samples trials,
+extracts and cross-checks rules, and matches synthetic patients.
 
 ```
-acquire → reconcile → flatten → audit → cleaning_log → metrics
+acquire -> reconcile -> flatten -> audit -> cleaning_log -> metrics -> sample -> extract -> crosscheck -> match
 ```
 
 Every stage is defined in `dvc.yaml`; every setting is in `params.yaml`. The snapshot used in our reports is
 `20261201T0531Z` (see `reports/manifest.json`).
 
-## Architecture
-
-![Eligo system architecture](docs/diagrams/architecture.png)
-
-The final architecture for 18 December. Solid arrows and "(built)" components run today as stages of
-`dvc repro` or in CI; dashed arrows and "(planned)" components are committed for the final submission.
-The diagram is generated from `docs/diagrams/architecture.py`, so it is kept in step with `dvc.yaml`.
-
 ### Requirements
 
 - Python 3.11, Git
-- Free disk space: at least twice the snapshot size of 10,640,562,479 bytes (`reports/manifest.json`),
-  because DVC keeps a cache copy of the data
+- Free disk space: at least twice the snapshot size of 10,640,562,479 bytes (`reports/manifest.json`), because DVC
+  keeps a cache copy of the data
 
 ### Path A: reproduce our exact numbers (needs the project data key)
 
@@ -42,15 +368,15 @@ The diagram is generated from `docs/diagrams/architecture.py`, so it is kept in 
    pip install -r requirements.txt
    ```
 
-2. Configure access to the DVC remote (S3 bucket `eligo-dvc`, region `us-east-2`). Ask the team for the
-   project data key, then:
+2. Configure access to the DVC remote (S3 bucket `eligo-dvc`, region `us-east-2`). Ask the team for the project data
+   key, then:
 
    ```
    aws configure --profile eligo
    dvc remote modify --local storage profile eligo
    ```
 
-3. Restore the snapshot and rebuild everything:
+3. Restore the data and rebuild everything:
 
    ```
    dvc pull
@@ -58,13 +384,14 @@ The diagram is generated from `docs/diagrams/architecture.py`, so it is kept in 
    dvc metrics show
    ```
 
-   `dvc repro` skips `acquire` (the pulled snapshot matches `dvc.lock`) and rebuilds every report from it.
-   A second `dvc repro` reports "Data and pipelines are up to date."
+   The acquire stage is frozen, so `dvc repro` never re-downloads; it rebuilds every report from the pulled snapshot.
+   A second `dvc repro` reports "Data and pipelines are up to date." If you pulled only some folders (for example
+   `dvc pull data/flat data/rules data/patients`), run single stages with `dvc repro -s <stage>`.
 
 ### Path B: run without AWS (the committed fixture)
 
-`tests/fixtures/` holds 7 real trials from the snapshot, one for each cleaning-log example. The whole pipeline
-runs on them with no network and no AWS:
+`tests/fixtures/` holds 7 real trials from the snapshot, one for each cleaning-log example. The whole pipeline runs on
+them with no network and no AWS:
 
 ```
 git clone https://github.com/BigDataIA-Fall-26-Team-1/eligo.git
@@ -75,8 +402,8 @@ pip install -r requirements.txt
 pytest -q
 ```
 
-Any stage can also be run on the fixture by hand, for example `python src/eligo/flatten.py --fixture`.
-GitHub Actions runs `pytest -q` on every pull request (`.github/workflows/ci.yml`).
+Any stage can also be run on the fixture by hand, for example `python src/eligo/flatten.py --fixture`. GitHub Actions
+runs `pytest -q` on every pull request (`.github/workflows/ci.yml`).
 
 ### Taking a new snapshot
 
@@ -90,7 +417,7 @@ dvc freeze acquire
 ```
 
 The acquire stage is frozen, so `dvc repro` never re-downloads by accident. These commands unfreeze it, take a new
-snapshot (replacing data/raw and reports/manifest.json), rerun every later stage, and freeze it again.
+snapshot (replacing `data/raw` and `reports/manifest.json`), rerun every later stage, and freeze it again.
 
 ### Where the evidence is
 
@@ -102,24 +429,13 @@ snapshot (replacing data/raw and reports/manifest.json), rerun every later stage
 | `reports/audit_flatten.md` | Schema, row-count, duplicate, null, orphan and section checks; exploratory profile |
 | `reports/cleaning_log.csv`, `docs/cleaning_log.md` | Each cleaning rule, a verified real example, rows affected, its test |
 | `reports/metrics.json` | Key counts for `dvc metrics show` |
-
-## Team and attestation
-
-| Member | Contribution |
-|---|---|
-| Preksha | 33% |
-| Pradyumna | 33% |
-| Pranav | 33% |
-
-WE ATTEST THAT WE HAVEN'T USED ANY OTHER STUDENTS' WORK IN OUR ASSIGNMENT AND ABIDE BY THE POLICIES LISTED IN THE STUDENT HANDBOOK.
-
-Contributions total 100%.
-
-WE ATTEST THAT WE HAVEN'T USED ANY OTHER STUDENTS' WORK IN OUR ASSIGNMENT AND ABIDE BY THE POLICIES LISTED IN THE STUDENT HANDBOOK.
+| `reports/extract_stats.json`, `reports/coverage.csv` | Where every criteria line went in the sample; token totals |
+| `reports/agreement.md`, `reports/agreement.csv` | LLM age and sex rules vs the registry's structured fields |
+| `reports/match_summary.csv`, `reports/match_results.csv` | Every patient-trial result and every rule outcome, with reasons |
 
 ## Use of generative AI
 
-Claude (Anthropic) was used to help write and test code, draft documentation and the Codelab, and review designs.
-The team reviewed, ran and verified everything submitted, and can explain every file. Claude Haiku 5.5 is also a
-component of the system: it proposes rules from criteria text, behind a validation contract, and never decides
+Claude (Anthropic) was used to help write and test code, draft documentation, the proposal and the Codelab, and review
+designs. The team reviewed, ran and verified everything submitted, and can explain every file. Claude Haiku 5.5 is also
+a component of the system: it proposes rules from criteria text, behind a validation contract, and never decides
 eligibility.
