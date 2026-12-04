@@ -104,6 +104,10 @@ Matching decisions (Part 5):
 - Known limit: "probable Alzheimer's disease" is mapped to the coded diagnosis 26929004; "probable" is diagnostic
   certainty, which Synthea does not record (noted in the mapping's `note` column).
 - `match` is a DVC stage (`dvc repro -s match`); its three CSVs are written with LF line endings.
+- Hand check: `python src/eligo/spot_check.py` writes `reports/spot_check_matching.md`, 20 of the 578 excluded
+  pairs outside NCT05651919 and NCT07702890, chosen by `md5(patient_id || nct_id)` (the query is in the file).
+  The `correct?` and `note` columns are filled by a person and kept on rerun. Not a DVC stage, because it reads
+  local DVC data (`data/patients`, `data/flat`). Results: not yet filled.
 
 Part 4 results on the real sample (snapshot 20261201T0531Z, prompt v1, `claude-haiku-5-5`):
 - Coverage (`reports/extract_stats.json`): 30 trials, 795 lines in, 795 accounted for (balanced).
