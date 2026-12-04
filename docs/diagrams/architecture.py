@@ -102,7 +102,7 @@ with Diagram("Eligo architecture (solid = built today, dashed = planned)", filen
             match = Python("match.py\n• rules x patients\n• pass / fail / unknown")
         with Cluster("checks and human review", graph_attr=level()):
             crosscheck = Python("crosscheck.py\n• rules vs registry\n  age and sex fields")
-            review = User("Human review\n• low-confidence rules\n• crosscheck disagreements\n• condition mappings")
+            review = User("Human review\n• low-confidence rules\n• crosscheck disagreements\n• condition mappings\n  (checked_by)")
 
     with Cluster("5. Application and Deployment  (local today; AWS ECS Fargate, ECR, Secrets Manager,"
                  " CloudWatch planned)", graph_attr=box("#FFF5E8", "#E8B98A")):
@@ -130,7 +130,7 @@ with Diagram("Eligo architecture (solid = built today, dashed = planned)", filen
     extract >> flow("rule lines") >> match
     extract >> review_flow("low confidence") >> review
     crosscheck >> review_flow("disagreements") >> review
-    review >> Edge(color="#C77700", penwidth="1.6", xlabel="sign-off", fontsize="9",
+    review >> Edge(color="#C77700", penwidth="1.6", xlabel="mapping sign-off", fontsize="9",
                    constraint="false") >> match
     synthea >> flow("living patients") >> match
 
