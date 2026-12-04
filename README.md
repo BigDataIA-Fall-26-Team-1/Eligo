@@ -102,3 +102,24 @@ snapshot (replacing data/raw and reports/manifest.json), rerun every later stage
 | `reports/audit_flatten.md` | Schema, row-count, duplicate, null, orphan and section checks; exploratory profile |
 | `reports/cleaning_log.csv`, `docs/cleaning_log.md` | Each cleaning rule, a verified real example, rows affected, its test |
 | `reports/metrics.json` | Key counts for `dvc metrics show` |
+
+## Team and attestation
+
+| Member | Contribution |
+|---|---|
+| Preksha | 33% |
+| Pradyumna | 33% |
+| Pranav | 33% |
+
+WE ATTEST THAT WE HAVEN'T USED ANY OTHER STUDENTS' WORK IN OUR ASSIGNMENT AND ABIDE BY THE POLICIES LISTED IN THE STUDENT HANDBOOK.
+
+Contributions total 100%.
+
+WE ATTEST THAT WE HAVEN'T USED ANY OTHER STUDENTS' WORK IN OUR ASSIGNMENT AND ABIDE BY THE POLICIES LISTED IN THE STUDENT HANDBOOK.
+
+## Use of generative AI
+
+Claude (Anthropic) was used to help write and test code, draft documentation and the Codelab, and review designs.
+The team reviewed, ran and verified everything submitted, and can explain every file. Claude Haiku 5.5 is also a
+component of the system: it proposes rules from criteria text, behind a validation contract, and never decides
+eligibility.

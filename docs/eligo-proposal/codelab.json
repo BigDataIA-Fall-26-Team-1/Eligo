@@ -1,0 +1,34 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-03T17:31:48-05:00",
+  "id": "eligo-proposal",
+  "duration": 15,
+  "title": "Eligo: Clinical Trial Pre-Screening from Free-Text Eligibility Criteria",
+  "authors": "Preksha, Pradyumna, Pranav",
+  "summary": "Eligo proposal and architecture walkthrough: clinical trial pre-screening from free-text eligibility criteria",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "draft"
+  ],
+  "category": [
+    "dataengineering",
+    "bigdata",
+    "llm"
+  ],
+  "tags": [
+    "aws",
+    "claude",
+    "duckdb",
+    "dvc",
+    "langgraph",
+    "mcp",
+    "pydantic",
+    "streamlit"
+  ],
+  "feedback": "https://github.com/BigDataIA-Fall-26-Team-1/eligo/issues",
+  "url": "eligo-proposal"
+}
