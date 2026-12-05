@@ -3,3 +3,4 @@
 ['remote "storage"']
     url = s3://eligo-dvc/dvc
     region = us-east-2
+    profile = eligo
