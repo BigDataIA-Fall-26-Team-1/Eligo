@@ -27,6 +27,11 @@ except ImportError:
     FastAPIIcon = Python
 
 try:
+    from diagrams.onprem.workflow import Airflow as AirflowIcon
+except ImportError:
+    AirflowIcon = Python
+
+try:
     from diagrams.onprem.ci import GithubActions as CIIcon
 except ImportError:
     CIIcon = Rack
@@ -80,6 +85,9 @@ with Diagram("Eligo architecture (solid = built today, dashed = planned)", filen
 
     with Cluster("2. Data Pipeline  (dvc repro today; Airflow daily refresh planned)",
                  graph_attr=box("#EAF6F4", "#9CCFC9")):
+        # the label must differ from every other box's label (the library names boxes by label)
+        with Cluster("planned: orchestration", graph_attr=planned_box()):
+            airflow = AirflowIcon("Airflow (planned)\n• daily refresh\n• runs the same\n  stage scripts")
         acquire = Python("acquire.py\n• page the API\n• retries, resume\n• SHA-256 manifest")
         reconcile = Python("reconcile.py\n• count vs 2 source counts\n• re-hash every file")
         flatten = Python("flatten.py\n• 5 Parquet tables\n• lossless line split\n• cleaning rules")
@@ -142,6 +150,7 @@ with Diagram("Eligo architecture (solid = built today, dashed = planned)", filen
     app >> flow() >> coordinator
 
     # planned
+    airflow >> planned("#0B6E69", "daily run") >> acquire
     vocab >> planned("#6B3FA0") >> chroma
     chroma >> planned("#6B3FA0") >> extract
     ci >> planned("#888888", "deploy") >> app
