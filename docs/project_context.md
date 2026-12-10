@@ -98,7 +98,7 @@ acquire -> reconcile -> flatten -> audit -> cleaning_log -> metrics
 | Crosscheck against structured fields and MeSH tags | planned |
 | Coverage and triage | planned |
 | Synthea patients and matching SQL | planned |
-| MCP server (read-only, closed catalog, ledger) | planned |
+| MCP server (read-only, closed catalog, ledger) | built (Part 6) |
 | LangGraph agent | planned |
 | FastAPI and Streamlit app with dynamic inputs | planned |
 | Cloud deployment on AWS | planned |

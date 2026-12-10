@@ -119,11 +119,14 @@ def main():
     if args.check:
         print("tools: " + ", ".join(t.name for t in tool_list()), file=sys.stderr)
         return
-    if transport == "http":
-        print(f"HTTP on http://{mcp['http_host']}:{mcp['http_port']}/mcp", file=sys.stderr)
-        server.run(transport="streamable-http")
-    else:
-        server.run(transport="stdio")
+    try:
+        if transport == "http":
+            print(f"HTTP on http://{mcp['http_host']}:{mcp['http_port']}/mcp (Ctrl+C to stop)", file=sys.stderr)
+            server.run(transport="streamable-http")
+        else:
+            server.run(transport="stdio")
+    except KeyboardInterrupt:   # Ctrl+C: stop with one line instead of a traceback
+        print("Eligo MCP server stopped", file=sys.stderr)
 
 
 if __name__ == "__main__":

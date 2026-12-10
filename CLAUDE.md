@@ -13,7 +13,8 @@ synthetic patients. A clinical research coordinator reviews every result. DAMG 7
   committed fixture and tests; CI; README reproduction section.
 - **In scope now:** the 4 December prototype: rule extraction on a sample, crosscheck, small Synthea matching, a demo
   page, and the README proposal (written by the team, not by Claude).
-- **Not now:** ontology (UMLS licence pending), MCP server, agent, API, cloud deployment. These come after 4 December.
+- **Not now:** ontology (UMLS licence pending), agent, API, cloud deployment. These come after 4 December.
+- **Part 6 MCP server:** built on branch `part-6-mcp` (see `docs/status.md` and the README section "Running the MCP server").
 - Check `docs/status.md` for the latest state before starting work.
 
 ## Hard rules

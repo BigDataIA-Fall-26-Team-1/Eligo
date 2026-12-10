@@ -116,7 +116,7 @@ independent check on what is extracted from the text.
 | Data orchestration | DVC pipeline (`dvc.yaml`); Airflow | DVC gives a one-command, hash-checked rebuild; Airflow adds the scheduled daily refresh using the same stage scripts | DVC built; Airflow planned |
 | LLM provider | Claude Haiku 5.5 | The task is narrow (criteria line to typed rules); a small model behind a strict contract is enough and cheap | Built |
 | Agent orchestration | LangGraph | Explicit states and stopping rules: the agent explains and asks, never decides | Planned |
-| Tool access | MCP server | One read-only gate between any agent and the data, with a closed tool catalog | Planned |
+| Tool access | MCP server | One read-only gate between any agent and the data, with a closed tool catalog | Built |
 | Vector store | Chroma | Retrieves candidate ontology codes for condition terms, so the LLM picks from a closed list | Planned |
 | API | FastAPI | Typed endpoints, input validation with Pydantic, the single audited write path | Planned |
 | CI/CD | GitHub Actions | Tests on every pull request with no AWS or keys; deploy to ECR and ECS later | CI built; deploy planned |
@@ -204,7 +204,7 @@ limit), NCT07911007 (a schema-valid rule that is still wrong, kept out of matchi
 | M1 | Data ingestion: acquire, reconcile, manifest | Done |
 | M2 | Big-data processing: flatten, audit, cleaning log, metrics | Done |
 | M3 | LLM integration and guardrails: extraction, contract, crosscheck | Done on a 30-trial sample; ontology and wider coverage next |
-| M4 | Backend APIs: MCP server, FastAPI | Planned |
+| M4 | Backend APIs: MCP server, FastAPI | MCP server built; FastAPI planned |
 | M5 | Front end: screening app | Prototype done (live screening); review queue and new-trial flow next |
 | M6 | Cloud deployment on AWS | S3 done; ECS Fargate, ECR, Secrets Manager, CloudWatch planned |
 | M7 | Testing and evaluation | Tests and CI done; golden set and spot check in progress |
@@ -316,6 +316,64 @@ streamlit run app/streamlit_app.py
 
 It opens at http://localhost:8501 with three tabs: **1. Screen a patient** (describe a new patient or pick a synthetic
 one), **2. Inside a trial** (every criteria line and what happened to it), **3. How we know it is right** (the checks).
+
+## Running the MCP server
+
+The MCP server (Part 6) is the only door from an agent to Eligo's data. It has exactly six read-only tools and writes
+one ledger row for every call, refusal and error. It never writes data and never decides eligibility: `match_patient`
+runs the pipeline's own matching code (`src/eligo/match.py`). No LLM call and no API key. Library: `mcp==1.30.0`
+(FastMCP).
+
+```
+dvc pull data/flat data/rules data/patients
+python src/eligo/mcp_server.py --check                  # load everything, list the six tools, exit
+python src/eligo/mcp_server.py                          # stdio (Claude Desktop and most MCP clients)
+python src/eligo/mcp_server.py --transport http         # HTTP on http://127.0.0.1:8765/mcp; Ctrl+C to stop
+python src/eligo/mcp_server.py --fixture                # the committed 7-trial fixture instead (no AWS)
+```
+
+Try it with the demo client. It calls each tool once, plus three calls that must be refused, then finds every call in
+the ledger by `call_id`:
+
+```
+python src/eligo/mcp_client_demo.py --fixture           # stdio, fixture data
+python src/eligo/mcp_client_demo.py                     # stdio, real data
+python src/eligo/mcp_client_demo.py --transport http    # HTTP, to a server started with --transport http
+```
+
+Or in a browser with the MCP Inspector (needs Node.js; nothing is added to the repo). Use the virtual environment's
+Python (`.venv\Scripts\python.exe` on Windows):
+
+```
+npx @modelcontextprotocol/inspector .venv/bin/python src/eligo/mcp_server.py
+```
+
+![The six Eligo tools in the MCP Inspector](docs/mcp_inspector.png)
+
+| Tool | Returns |
+|---|---|
+| `get_trial` | Registry facts for one trial: title, status, age and sex limits, conditions, MeSH terms, number of sites, whether its criteria were extracted |
+| `get_criteria` | The trial's criteria lines with what extraction did with each line, and the trial's coverage counts (paged) |
+| `get_rules` | The extracted rules of one trial, each with its verbatim quote (`rule` by default; `low_confidence` on request) |
+| `get_patient_summary` | Age, sex and mapped conditions of one synthetic patient; nothing else |
+| `match_patient` | Pass, fail or unknown per rule with a reason, and a rollup per trial, for a patient by id or described inline; not an eligibility decision |
+| `search_criteria` | Keyword search (every word must appear) in the criteria lines of the extracted trials |
+
+**Refusals.** A call is refused with one of five codes: `invalid_input` (bad arguments, a limit above the
+`params.yaml` maximum, or an inline condition not in the mapping), `not_found` (trial or patient), `not_extracted`
+(the trial has no rules to show or match), `patient_deceased`, `unknown_tool`. A server fault is reported as an
+`error`, never as a refusal.
+
+**Ledger.** `outputs/ledger/mcp_ledger.jsonl` (`mcp.ledger_path`); with `--fixture`,
+`tests/fixtures/out/ledger/mcp_ledger.jsonl`. Git ignores both. One JSON line per call: `call_id`, tool, arguments,
+outcome (`ok`, `refused`, `error`), refusal code or error type, `response_chars`, `latency_ms`, caller. It stores the
+exact length of each answer, not tokens: the server calls no LLM, and the agent's token counts are joined later by
+`call_id`. An inline patient is stored as given unless `mcp.ledger_store_inline_patient` is `false`, which real patient
+data would need. All settings are under `mcp:` in `params.yaml`; the page sizes are starting values, not measured.
+
+**Expected messages.** `Tool '...' not listed, no validation will be performed` when an unknown tool is called (the
+call is then refused and ledgered). With HTTP, `Error in standalone SSE writer` and `ClosedResourceError` can appear
+when a client disconnects; they come from the `mcp` library after the calls have finished.
 
 ## Reproducing the data pipeline
 
