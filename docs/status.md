@@ -5,8 +5,7 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
-3 December 2026. Part 5 prototype (Synthea patients and matching) is built on branch `part-5-matching`, not yet
-committed. Part 4 is merged (PR #7, `part-4-extraction`).
+10 December 2026. Part 6 (MCP server) is built on branch `part-6-mcp`, in review, not yet merged.
 
 ## 2. Built
 
@@ -29,6 +28,7 @@ committed. Part 4 is merged (PR #7, `part-4-extraction`).
 | Acquire stage frozen; .gitattributes (LF) | Freeze acquire stage; .gitattributes enforces LF line endings | n/a |
 
 | Synthea patients (`data/patients`, DVC) and `match` stage (`src/eligo/match.py`), Part 5 prototype | not yet merged | 64 patient records, 50 living; 30 trials; 1,500 patient-trial rows; 8,600 rule outcomes (`reports/match_summary.csv`, `reports/match_results.csv`); 35 match tests; 142 tests pass in total (`pytest -q`, run 3 December 2026) |
+| MCP server (`src/eligo/mcp_server.py`, with `mcp_contracts.py`, `mcp_data.py`, `mcp_ledger.py`, `mcp_tools.py`, `mcp_client_demo.py`), Part 6 | not yet merged (branch `part-6-mcp`) | six read-only tools; five refusal codes plus `error`; one ledger row per call (`outputs/ledger/mcp_ledger.jsonl`, ignored by Git); real data: 30 extracted trials, 274 rules, 64 patient records loaded (`--check`); demo client over stdio and HTTP: 9 of 9 calls found in the ledger; `match_patient` gives the same rollups as `tests/fixtures/reports/match_summary.csv`; 79 new tests, 230 tests pass in total (`pytest -q`, run 10 December 2026) |
 
 Part 4 is complete: built, recorded and run on the real 30-trial Type 2 diabetes sample.
 
@@ -285,6 +285,25 @@ Disease-area decision (2 December 2026): Type 2 diabetes.
     44054006 "Diabetes mellitus type 2", plus complication codes naming type 2 diabetes. Part 5 now reports this
     from `reports/match_results.csv` (see the Part 5 type 2 diabetes decision and data-quality finding).
 
+MCP server decisions (Part 6):
+- Read-only on data; the ledger is the only thing the server writes. Local JSONL file (`mcp.ledger_path`); its AWS
+  location is decided in Part 9.
+- The ledger stores the exact `response_chars` of each answer, not tokens: the server calls no LLM. Real tokens are
+  joined later from the agent by `call_id`.
+- Refusal codes: `invalid_input`, `not_found`, `not_extracted`, `patient_deceased`, `unknown_tool`, all ledgered.
+  Server faults are a separate `error` outcome.
+- Every call reaches the gate, even a call to an unknown tool or with bad arguments: the server installs its own
+  list-tools and call-tool handlers with the library's input check off, and the gate validates.
+- `match_patient` accepts an inline patient. Its arguments are stored as received, behind
+  `mcp.ledger_store_inline_patient` (default true); real patient data would need false.
+- Rules are read from the list `mcp.rules_paths`, so rules for new trials can be added without code changes.
+- `get_criteria` returns `clean_text` by default and `raw_text` on request; `search_criteria` searches the extracted
+  trials only; page sizes are settings, not measured.
+- The manual-review count copies the formula of `demo_data.add_manual_review()`; a test checks both give the same
+  number.
+- Library: `mcp==1.30.0` (FastMCP). Version 2 renamed FastMCP; the pin changes if the agent's client needs it.
+- Known limit: HTTP has no authentication yet and listens on 127.0.0.1 only; securing it is decided in Part 9.
+
 ## 3. In progress
 
 | Who | What |
@@ -317,6 +336,6 @@ Decided: disease area Type 2 diabetes (see the disease-area decision above).
 
 ## 7. Not started
 
-Ontology (MeSH, SNOMED CT, UMLS crosswalk), MCP server, agent, API, app, cloud deployment.
+Ontology (MeSH, SNOMED CT, UMLS crosswalk), agent, API, app, cloud deployment.
 (Rule extraction, crosscheck, and coverage and triage were built in Part 4; prototype patients and matching in
-Part 5.)
+Part 5; the MCP server in Part 6.)
