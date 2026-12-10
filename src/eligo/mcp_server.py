@@ -87,7 +87,7 @@ def _caller(low):
 def build_server(tools, params):
     mcp = params["mcp"]
     server = FastMCP(mcp["server_name"], instructions=INSTRUCTIONS, host=mcp["http_host"],
-                     port=int(mcp["http_port"]))
+                     port=int(mcp["http_port"]), log_level="WARNING")   # no per-request log lines
     low = server._mcp_server   # the library's low-level server; FastMCP's own handlers are replaced below
 
     @low.list_tools()
