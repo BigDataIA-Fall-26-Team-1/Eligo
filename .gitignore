@@ -232,6 +232,8 @@ __marimo__/
 /data/rules/
 # Temp files from an interrupted cache write (the committed cache is outputs/cache/<key>.json)
 /outputs/cache/.tmp-*
+# MCP server ledger (Part 6): one JSON line per call; local only, never committed
+/outputs/ledger/
 # Fixture outputs (inputs in tests/fixtures/raw and the manifest are committed)
 /tests/fixtures/out/
 /tests/fixtures/reports/*
