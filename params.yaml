@@ -58,3 +58,18 @@ patients:                # Synthea synthetic patients (data/patients, tracked wi
   jar_sha256: 1f3db1eba5fc4bb0808e1eab7a863801ddf77887ab71705f142ea9092390c15f
   command: "java -jar synthea-with-dependencies.jar -s 42 -cs 42 -p 50 -r 20261201 -a 18-90 --exporter.csv.export=true --exporter.fhir.export=false --exporter.baseDirectory=./data/patients/ Massachusetts"
   conditions_mapping: mappings/conditions_v1.csv
+mcp:                     # Part 6 MCP server: six read-only tools; the ledger is the only thing it writes
+  server_name: eligo
+  server_version: "0.1.0"
+  transport: stdio       # stdio or http; the server's --transport flag overrides this
+  http_host: 127.0.0.1   # local only; securing HTTP is decided in Part 9
+  http_port: 8765        # starting value, not measured
+  ledger_path: outputs/ledger/mcp_ledger.jsonl   # one JSON line per call and refusal; never committed
+  ledger_store_inline_patient: true   # true is fine for synthetic patients; real patient data would need false
+  rules_paths:           # every rules file the server reads; add a path here for rules of new trials
+  - data/rules/20261201T0531Z/rules.parquet
+  include_reasons: true  # match_patient returns per-rule reasons unless the caller turns them off
+  criteria_page_size: 200   # get_criteria default page size; starting value, not measured
+  criteria_page_max: 500    # get_criteria largest allowed page; starting value, not measured
+  search_limit: 20          # search_criteria default hits; starting value, not measured
+  search_limit_max: 50      # search_criteria largest allowed; starting value, not measured
