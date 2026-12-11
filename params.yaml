@@ -73,3 +73,16 @@ mcp:                     # Part 6 MCP server: six read-only tools; the ledger is
   criteria_page_max: 500    # get_criteria largest allowed page; starting value, not measured
   search_limit: 20          # search_criteria default hits; starting value, not measured
   search_limit_max: 50      # search_criteria largest allowed; starting value, not measured
+
+ontology:                # Part 3: ontology slice from UMLS. Licensed files stay local in data/vocab/ (never Git or DVC)
+  meta_dir: data/vocab/umls/2026AB/META   # UMLS Metathesaurus files (ignored by Git and DVC)
+  build_dir: data/vocab/build             # local build outputs (slice, ancestors table, RDF, Chroma index)
+  umls_release: 2026AB            # release.dat umls.release.name
+  umls_release_date: "20261009"   # release.dat umls.release.date
+  snomed_version: SNOMEDCT_US_2026_09_01   # MRSAB.RRF VSAB, current version (CURVER=Y)
+  mesh_version: MSH2027_2026_09_18         # MRSAB.RRF VSAB, current version (CURVER=Y)
+  files_sha256:          # SHA-256 of every UMLS file the ontology build reads
+    MRCONSO.RRF: "9f201ea5bae5b790bd299deede2797f20b39d5dcfcf4d0f27e14fff0be679109"
+    MRREL.RRF: "1a998b82fb9baf24bd1a75399996d9c38bf03691e372e1efc1738944d54855ae"
+    MRSAB.RRF: "833cea3cc0ec2da7da63ec866489649bd89ba31b4f222187e8ec7f456b6ef6fe"
+    MRSTY.RRF: "24b61f6ea7a4e41e545817db1e8b426ba63cd82b474990aa99962c4e71b60518"
