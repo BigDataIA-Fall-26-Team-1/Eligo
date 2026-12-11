@@ -1,0 +1,26 @@
+{
+  "name": "Fixture excerpt of heart/avrr/outcomes",
+  "remarks": [
+    "Constructed for tests: the stroke code in a second module."
+  ],
+  "states": {
+    "Initial": {
+      "type": "Initial",
+      "direct_transition": "Stroke"
+    },
+    "Stroke": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "230690007",
+          "display": "Cerebrovascular accident (disorder)"
+        }
+      ],
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  }
+}

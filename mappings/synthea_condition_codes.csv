@@ -1,0 +1,334 @@
+snomed_code,description,modules,condition_onset_states,living_patients
+1734006,Fracture of vertebral column with spinal cord injury (disorder),modules/injuries.json,1,0
+4557003,Preinfarction syndrome (disorder),modules/heart/nsteacs_pathway.json,1,0
+5602001,Opioid abuse,modules/prescribing_opioids_for_chronic_pain_and_treatment_of_oud.json | modules/veteran_substance_abuse_treatment.json,3,0
+5758002,Bacteremia (finding),modules/acute_myeloid_leukemia.json,1,0
+6072007,Bleeding from anus (disorder),modules/colorectal_cancer.json,1,0
+6471006,Suicidal thoughts (finding),modules/veteran_self_harm.json,1,0
+6525002,Dependent drug abuse (disorder),modules/opioid_addiction.json,2,8
+7200002,Alcoholism (disorder),modules/veteran_substance_abuse_treatment.json,1,0
+10509002,Acute bronchitis (disorder),modules/bronchitis.json,1,22
+11218009,Infection caused by Pseudomonas aeruginosa (disorder),modules/cystic_fibrosis.json,1,0
+11625007,Torus mandibularis (disorder),modules/dentures.json,1,0
+14760008,Constipation (finding),modules/cerebral_palsy.json,1,0
+15724005,Fracture of vertebral column without spinal cord injury (disorder),modules/injuries.json,1,0
+15802004,Dystonia (disorder),modules/cerebral_palsy.json,1,0
+16114001,Fracture of ankle (disorder),modules/injuries.json,1,0
+18718003,Gingival disease (disorder),modules/dental_and_oral_examination.json,1,26
+19169002,Miscarriage in first trimester (disorder),modules/pregnancy.json,1,1
+22253000,Pain (finding),modules/cerebral_palsy.json,1,0
+22298006,Myocardial infarction (disorder),modules/myocardial_infarction.json,1,1
+24079001,Atopic dermatitis (disorder),modules/dermatitis.json,1,2
+25064002,Headache (finding),modules/covid19/symptoms.json,1,0
+26929004,Alzheimer's disease (disorder),modules/dementia.json,1,3
+27942005,Shock (disorder),modules/congestive_heart_failure.json,1,0
+30832001,Rupture of patellar tendon (disorder),modules/injuries.json,1,0
+32911000,Homeless (finding),modules/encounter/sdoh_hrsn.json | modules/homelessness.json,2,0
+33737001,Fracture of rib (disorder),modules/injuries.json,1,0
+35999006,Blighted ovum (disorder),modules/pregnancy.json,1,0
+36923009,"Major depression, single episode (disorder)",modules/veteran_mdd.json,1,0
+36955009,Loss of taste (finding),modules/covid19/symptoms.json,1,1
+36971009,Sinusitis (disorder),modules/sinusitis.json,1,6
+37320007,Loss of teeth (disorder),modules/dentures.json,1,10
+37849005,Congenital uterine anomaly (disorder),modules/pregnancy.json,1,1
+39848009,Whiplash injury to neck (disorder),modules/injuries.json,1,3
+39898005,Sleep disorder (disorder),modules/sleep_apnea.json,1,3
+40055000,Chronic sinusitis (disorder),modules/sinusitis.json,1,13
+40095003,Injury of kidney (disorder),modules/covid19/outcomes.json,1,0
+40275004,Contact dermatitis (disorder),modules/dermatitis.json,1,0
+43724002,Chill (finding),modules/covid19/symptoms.json,1,2
+43878008,Streptococcal sore throat (disorder),modules/sore_throat.json,1,4
+44054006,Diabetes mellitus type 2 (disorder),modules/metabolic_syndrome_care.json,1,4
+44301001,Suicide (event),modules/self_harm.json | modules/veteran_self_harm.json,2,0
+44465007,Sprain of ankle (disorder),modules/injuries.json,1,3
+45816000,Pyelonephritis (disorder),modules/urinary_tract_infections.json,1,1
+46177005,End-stage renal disease (disorder),modules/metabolic_syndrome/kidney_conditions.json,1,0
+46752004,Torus palatinus (disorder),modules/dentures.json,1,2
+47200007,High risk pregnancy (finding),modules/pregnancy.json,1,0
+47318007,Drug-induced neutropenia (disorder),modules/acute_myeloid_leukemia.json,1,0
+47505003,Posttraumatic stress disorder (disorder),modules/veteran_ptsd.json,2,0
+47693006,Rupture of appendix (disorder),modules/appendicitis.json,1,0
+48333001,Burn injury (morphologic abnormality),modules/injuries.json,2,2
+48724000,Mitral valve regurgitation (disorder),modules/vhd_mitral.json,1,0
+49436004,Atrial fibrillation (disorder),modules/atrial_fibrillation.json,1,1
+49727002,Cough (finding),modules/covid19/symptoms.json,1,3
+49915006,Tricuspid valve stenosis (disorder),modules/vhd_tricuspid.json,1,0
+53827007,Excessive salivation (disorder),modules/cerebral_palsy.json,1,0
+55822004,Hyperlipidemia (disorder),modules/veteran_hyperlipidemia.json,1,8
+56018004,Wheezing (finding),modules/covid19/symptoms.json,1,1
+56786000,Pulmonic valve stenosis (disorder),modules/vhd_pulmonic.json,1,0
+57676002,Joint pain,modules/covid19/symptoms.json,1,1
+58150001,Fracture of clavicle (disorder),modules/injuries.json,1,4
+59621000,Essential hypertension (disorder),modules/hypertension.json,1,17
+60234000,Aortic valve regurgitation (disorder),modules/vhd_aortic.json,1,0
+60573004,Aortic valve stenosis (disorder),modules/vhd_aortic.json,1,0
+61804006,Alveolitis of jaw (disorder),modules/dental_and_oral_examination.json,1,3
+61977001,Chronic type B viral hepatitis (disorder),modules/hiv/hiv_baseline.json,1,0
+62106007,Concussion with no loss of consciousness (disorder),modules/injuries.json,1,1
+62479008,Acquired immune deficiency syndrome (disorder),modules/hiv_diagnosis.json,1,0
+62564004,Concussion with loss of consciousness (disorder),modules/injuries.json,1,0
+62718007,Dribbling from mouth (finding),modules/cerebral_palsy.json,2,0
+64859006,Osteoporosis (disorder),modules/cerebral_palsy.json | modules/injuries.json | modules/injuries/broken_jaw.json | modules/osteoporosis.json,4,3
+65275009,Acute cholecystitis (disorder),modules/gallstones.json,1,0
+65363002,Otitis media (disorder),modules/ear_infections.json,1,0
+65710008,Acute respiratory failure (disorder),modules/covid19/outcomes.json | modules/cystic_fibrosis.json | modules/heart/avrr/outcomes.json | modules/heart/cabg/outcomes.json | modules/heart/tavr/outcomes.json,5,0
+65966004,Fracture of forearm (disorder),modules/injuries.json,1,1
+66383009,Gingivitis (disorder),modules/wellness_encounters.json,1,47
+66857006,Hemoptysis (finding),modules/covid19/symptoms.json,1,0
+67782005,Acute respiratory distress syndrome (disorder),modules/covid19/outcomes.json | modules/sepsis.json,2,0
+67787004,Tongue tie (disorder),modules/dentures.json,1,0
+68235000,Nasal congestion (finding),modules/covid19/symptoms.json,1,0
+68496003,Polyp of colon (disorder),modules/colorectal_cancer.json,1,2
+68566005,Urinary tract infectious disease (disorder),modules/spina_bifida.json,3,0
+68962001,Muscle pain (finding),modules/covid19/symptoms.json,1,1
+69896004,Rheumatoid arthritis (disorder),modules/rheumatoid_arthritis.json,1,2
+70704007,Sprain of wrist (disorder),modules/injuries.json,1,1
+72892002,Normal pregnancy (finding),modules/pregnancy.json,1,12
+73430006,Sleep apnea (disorder),modules/sleep_apnea.json,1,1
+73438004,Unemployed (finding),modules/encounter/sdoh_hrsn.json,1,18
+73595000,Stress (finding),modules/encounter/sdoh_hrsn.json,1,50
+74400008,Appendicitis (disorder),modules/appendicitis.json,1,0
+75498004,Acute bacterial sinusitis (disorder),modules/sinusitis.json,1,4
+76571007,Septic shock (disorder),modules/covid19/outcomes.json | modules/sepsis.json,2,0
+76916001,Spina bifida occulta (disorder),modules/spina_bifida.json,1,0
+78275009,Obstructive sleep apnea syndrome (disorder),modules/sleep_apnea.json,1,2
+79586000,Tubal pregnancy (disorder),modules/pregnancy.json,1,1
+79619009,Mitral valve stenosis (disorder),modules/vhd_mitral.json,1,0
+80394007,Hyperglycemia (disorder),modules/metabolic_syndrome_care.json,1,3
+80583007,Severe anxiety (panic) (finding),modules/encounter/anxiety_screening.json,1,7
+81629009,Traumatic dislocation of temporomandibular joint (disorder),modules/injuries/broken_jaw.json,1,0
+82423001,Chronic pain (finding),modules/opioid_addiction.json | modules/prescribing_opioids_for_chronic_pain_and_treatment_of_oud.json,2,15
+83664006,Idiopathic atrophic hypothyroidism (disorder),modules/hypothyroidism.json,1,3
+84114007,Heart failure (disorder),modules/covid19/outcomes.json,1,0
+84229001,Fatigue (finding),modules/covid19/symptoms.json,1,1
+84757009,Epilepsy (disorder),modules/cerebral_palsy.json | modules/epilepsy.json,2,1
+85116003,Miscarriage in second trimester (disorder),modules/pregnancy.json,1,2
+86175003,Injury of heart (disorder),modules/covid19/outcomes.json,1,0
+86406008,Human immunodeficiency virus infection (disorder),modules/hiv_diagnosis.json,1,0
+86849004,Suicidal poisoning (disorder),modules/self_harm.json | modules/veteran_self_harm.json,4,0
+87433001,Pulmonary emphysema (disorder),modules/copd.json,1,0
+87628006,Bacterial infectious disease (disorder),modules/covid19/diagnose_bacterial_infection.json,1,0
+88805009,Chronic congestive heart failure (disorder),modules/congestive_heart_failure.json,1,0
+90460009,Injury of neck (disorder),modules/injuries.json,1,3
+90560007,Gout,modules/gout.json,1,0
+91302008,Sepsis (disorder),modules/sepsis.json,1,1
+91434003,Pulmonic valve regurgitation (disorder),modules/vhd_pulmonic.json,1,0
+91861009,Acute myeloid leukemia (disorder),modules/acute_myeloid_leukemia.json,1,0
+92691004,Carcinoma in situ of prostate (disorder),modules/veteran_prostate_cancer.json,1,0
+93143009,"Leukemia, disease (disorder)",modules/trigger_bone_marrow_transplant.json,1,1
+93761005,Primary malignant neoplasm of colon (disorder),modules/colorectal_cancer.json,1,0
+94260004,Metastatic malignant neoplasm to colon (disorder),modules/colorectal_cancer.json,1,0
+94503003,Metastatic malignant neoplasm to prostate (disorder),modules/veteran_prostate_cancer.json,1,0
+95417003,Primary fibromyalgia syndrome (disorder),modules/fibromyalgia.json,1,0
+105531004,Housing unsatisfactory (finding),modules/encounter/sdoh_hrsn.json,1,8
+109570002,Primary dental caries (disorder),modules/dental_and_oral_examination.json,1,22
+109838007,Overlapping malignant neoplasm of colon (disorder),modules/colorectal_cancer.json,1,0
+109989006,Multiple myeloma (disorder),modules/trigger_bone_marrow_transplant.json,1,1
+110030002,Concussion injury of brain (disorder),modules/injuries.json,2,1
+110359009,Intellectual disability (disorder),modules/cerebral_palsy.json,1,0
+111287006,Tricuspid valve regurgitation (disorder),modules/vhd_tricuspid.json,1,0
+125601008,Injury of knee (disorder),modules/injuries.json,1,2
+125605004,Fracture of bone (disorder),modules/injuries.json,1,8
+126906006,Neoplasm of prostate (disorder),modules/veteran_prostate_cancer.json,1,0
+127013003,Disorder of kidney due to diabetes mellitus (disorder),modules/metabolic_syndrome/kidney_conditions.json,1,5
+127294003,Traumatic or nontraumatic brain injury (disorder),modules/injuries.json,1,0
+127295002,Traumatic brain injury (disorder),modules/mTBI.json,1,0
+128188000,Cerebral palsy (disorder),modules/cerebral_palsy.json,1,0
+128302006,Chronic hepatitis C (disorder),modules/hiv/hiv_baseline.json,1,0
+128613002,Seizure disorder (disorder),modules/epilepsy.json,1,3
+129574000,Postoperative myocardial infarction (disorder),modules/heart/avrr/outcomes.json | modules/heart/cabg/outcomes.json | modules/heart/tavr/outcomes.json,3,0
+156073000,Complete miscarriage (disorder),modules/pregnancy.json,1,0
+157265008,Dislocation of hip joint (disorder),modules/cerebral_palsy.json,1,0
+160701002,Social migrant (finding),modules/encounter/sdoh_hrsn.json,1,0
+160903007,Full-time employment (finding),modules/encounter/sdoh_hrsn.json,1,49
+160904001,Part-time employment (finding),modules/encounter/sdoh_hrsn.json,1,45
+160968000,Risk activity involvement (finding),modules/encounter/substance_use_screening.json,1,12
+161621004,History of upper limb amputation (situation),modules/metabolic_syndrome/amputations.json,1,0
+161622006,History of lower limb amputation (situation),modules/metabolic_syndrome/amputations.json,1,0
+161665007,History of renal transplant (situation),modules/kidney_transplant.json,1,1
+161679004,History of artificial joint (situation),modules/total_joint_replacement.json,1,1
+161744009,Past pregnancy history of miscarriage (situation),modules/pregnancy.json,1,10
+162573006,Suspected lung cancer (situation),modules/lung_cancer.json | modules/veteran_lung_cancer.json,2,0
+162864005,Body mass index 30+ - obesity (finding),modules/wellness_encounters.json,1,37
+171131006,Meningocele (disorder),modules/spina_bifida.json,1,0
+183996000,Sterilization requested (situation),modules/contraceptives/female_sterilization.json | modules/contraceptives/male_sterilization.json,2,2
+185086009,Chronic obstructive bronchitis (disorder),modules/copd.json,1,0
+190905008,Cystic fibrosis (disorder),modules/cystic_fibrosis.json,1,0
+192127007,Child attention deficit disorder (disorder),modules/attention_deficit_disorder.json,1,0
+195662009,Acute viral pharyngitis (disorder),modules/sore_throat.json,1,23
+195967001,Asthma (disorder),modules/asthma.json,2,5
+196416002,Impacted molars (disorder),modules/opioid_addiction.json,1,7
+197927001,Recurrent urinary tract infection (disorder),modules/urinary_tract_infections.json,1,3
+198992004,Eclampsia in pregnancy (disorder),modules/pregnancy.json,1,3
+200936003,Lupus erythematosus (disorder),modules/lupus.json,1,0
+201834006,"Localized, primary osteoarthritis of the hand (disorder)",modules/osteoarthritis.json,1,2
+203082005,Fibromyalgia (disorder),modules/prescribing_opioids_for_chronic_pain_and_treatment_of_oud.json,2,1
+203646004,Adolescent idiopathic scoliosis (disorder),modules/AIS_From_School_Screening_to_SOSORT_Recommendations.json,2,3
+204949001,Renal dysplasia (disorder),modules/chronic_kidney_disease.json,1,0
+206523001,Meconium ileus (disorder),modules/cystic_fibrosis.json,1,0
+213150003,Kidney transplant failure and rejection (disorder),modules/kidney_transplant.json,1,0
+221360009,Spasticity (finding),modules/cerebral_palsy.json,1,0
+224295006,Only received primary school education (finding),modules/encounter/sdoh_hrsn.json,1,8
+224299000,Received higher education (finding),modules/encounter/sdoh_hrsn.json,1,31
+225444004,At increased risk for suicide (finding),modules/veteran_ptsd.json,1,0
+230265002,Familial Alzheimer's disease of early onset (disorder),modules/dementia.json,1,0
+230690007,Cerebrovascular accident (disorder),modules/heart/avrr/outcomes.json | modules/heart/cabg/outcomes.json | modules/heart/tavr/outcomes.json | modules/stroke.json,4,0
+230745008,Hydrocephalus (disorder),modules/spina_bifida.json,1,0
+232353008,Perennial allergic rhinitis with seasonal variation (disorder),modules/allergic_rhinitis.json,1,0
+233604007,Pneumonia (disorder),modules/cerebral_palsy.json | modules/covid19/outcomes.json | modules/dementia.json,3,0
+233678006,Childhood asthma (disorder),modules/asthma.json,1,0
+234466008,Acquired coagulation disorder (disorder),modules/covid19/outcomes.json,1,0
+235595009,Gastroesophageal reflux disease (disorder),modules/cerebral_palsy.json,1,0
+235919008,Gallbladder calculus (disorder),modules/gallstones.json,1,0
+236077008,Protracted diarrhea (finding),modules/colorectal_cancer.json,1,0
+237602007,Metabolic syndrome X (disorder),modules/metabolic_syndrome_care.json,1,9
+239720000,Tear of meniscus of knee (disorder),modules/injuries.json,1,0
+239872002,Osteoarthritis of hip (disorder),modules/osteoarthritis.json,1,1
+239873007,Osteoarthritis of knee (disorder),modules/osteoarthritis.json,1,1
+241929008,Acute allergic reaction (disorder),modules/allergies/severe_allergic_reaction.json,1,0
+246677007,Passive conjunctival congestion (finding),modules/covid19/symptoms.json,1,0
+248595008,Sputum finding (finding),modules/covid19/symptoms.json,1,0
+249497008,Vomiting symptom (finding),modules/covid19/symptoms.json,1,1
+254632001,Small cell carcinoma of lung (disorder),modules/lung_cancer.json | modules/veteran_lung_cancer.json,2,0
+254637007,Non-small cell lung cancer (disorder),modules/lung_cancer.json | modules/veteran_lung_cancer.json,2,0
+254837009,Malignant neoplasm of breast (disorder),modules/breast_cancer.json,2,1
+262521009,Traumatic injury of spinal cord and/or vertebral column (disorder),modules/injuries.json,1,0
+262574004,Bullet wound (disorder),modules/injuries.json,1,0
+263102004,Fracture subluxation of wrist (disorder),modules/injuries.json,1,4
+263172003,Fracture of mandible (disorder),modules/injuries/broken_jaw.json,1,0
+266934004,Transport problem (finding),modules/encounter/sdoh_hrsn.json,1,8
+266948004,Has a criminal record (finding),modules/encounter/sdoh_hrsn.json,1,10
+267020005,History of tubal ligation (situation),modules/contraceptives/female_sterilization.json,1,5
+267036007,Dyspnea (finding),modules/covid19/symptoms.json,1,1
+267060006,Diarrhea symptom (finding),modules/covid19/symptoms.json,1,0
+267064002,Retention of urine (disorder),modules/cerebral_palsy.json,1,0
+267102003,Sore throat (finding),modules/covid19/symptoms.json,1,0
+267253006,Fetus with chromosomal abnormality (disorder),modules/pregnancy.json,1,1
+271737000,Anemia (disorder),modules/anemia/anemia_sub.json | modules/hiv/hiv_baseline.json,2,20
+271825005,Respiratory distress (finding),modules/covid19/outcomes.json,1,0
+274531002,Abnormal findings diagnostic imaging heart+coronary circulat (finding),modules/heart/cabg/cabg_referral.json,1,12
+275408006,Postoperative renal failure (disorder),modules/heart/avrr/outcomes.json | modules/heart/cabg/outcomes.json | modules/heart/tavr/outcomes.json,3,0
+278365007,Anticoagulant-induced bleeding (disorder),modules/heart/avrr/outcomes.json | modules/heart/tavr/outcomes.json,2,0
+278558000,Dental filling lost (finding),modules/dental_and_oral_examination.json,1,6
+278588009,Fractured dental filling (finding),modules/dental_and_oral_examination.json,1,9
+278598003,Leaking dental filling (finding),modules/dental_and_oral_examination.json,1,8
+278602001,Loose dental filling (finding),modules/dental_and_oral_examination.json,1,9
+278860009,Chronic low back pain (finding),modules/prescribing_opioids_for_chronic_pain_and_treatment_of_oud.json,3,10
+283371005,Laceration of forearm (disorder),modules/injuries.json,1,1
+283385000,Laceration of thigh (disorder),modules/injuries.json,1,2
+283545005,Gunshot wound (disorder),modules/injuries.json,1,0
+284549007,Laceration of hand (disorder),modules/injuries.json,1,4
+284551006,Laceration of foot (disorder),modules/injuries.json,1,0
+287182007,Attempted suicide by suffocation,modules/self_harm.json | modules/veteran_self_harm.json,2,0
+287185009,Attempted suicide by cutting or stabbing,modules/self_harm.json | modules/veteran_self_harm.json,2,0
+287191006,Suicide by suffocation,modules/self_harm.json | modules/veteran_self_harm.json,2,0
+287193009,Suicide using firearm (event),modules/self_harm.json | modules/veteran_self_harm.json,2,0
+288959006,Unable to swallow saliva (finding),modules/cerebral_palsy.json,2,0
+298382003,Scoliosis deformity of spine (disorder),modules/spina_bifida.json,1,0
+302297009,Congenital deformity of foot (disorder),modules/spina_bifida.json,1,0
+302870006,Hypertriglyceridemia (disorder),modules/metabolic_syndrome_care.json,1,4
+307426000,Acute infective cystitis (disorder),modules/urinary_tract_infections.json,1,7
+307731004,Injury of tendon of the rotator cuff of shoulder (disorder),modules/injuries.json,1,0
+312157006,Infectious mediastinitis (disorder),modules/heart/avrr/outcomes.json | modules/heart/cabg/outcomes.json,2,0
+312608009,Laceration - injury (disorder),modules/injuries.json,1,8
+314529007,Medication review due (situation),modules/med_rec.json,1,50
+315268008,Suspected prostate cancer (situation),modules/veteran_prostate_cancer.json,1,0
+359817006,Closed fracture of hip (disorder),modules/injuries.json,1,0
+361055000,Misuses drugs (finding),modules/encounter/substance_use_screening.json,1,7
+363406005,Malignant neoplasm of colon (disorder),modules/colorectal_cancer.json,1,1
+367498001,Seasonal allergic rhinitis (disorder),modules/allergic_rhinitis.json,1,0
+370143000,Major depressive disorder (disorder),modules/veteran_mdd.json,1,0
+370247008,Facial laceration (disorder),modules/injuries.json,1,2
+373587001,Chiari malformation type II (disorder),modules/spina_bifida.json,1,0
+384709000,Sprain (morphologic abnormality),modules/injuries.json,1,4
+386661006,Fever (finding),modules/covid19/symptoms.json,1,1
+389087006,Hypoxemia (disorder),modules/covid19/outcomes.json,1,0
+398152000,Poor muscle tone (finding),modules/cerebral_palsy.json,1,0
+398254007,Pre-eclampsia (disorder),modules/pregnancy.json,1,1
+399211009,History of myocardial infarction (situation),modules/heart/cabg_sequence.json | modules/myocardial_infarction.json,2,3
+399261000,History of coronary artery bypass grafting (situation),modules/heart/cabg/operation.json,1,2
+401303003,Acute ST segment elevation myocardial infarction (disorder),modules/heart/stemi_pathway.json,1,1
+401314000,Acute non-ST segment elevation myocardial infarction (disorder),modules/heart/nsteacs_pathway.json,1,2
+403190006,Epidermal burn of skin (disorder),modules/injuries.json,1,1
+403191005,Partial thickness burn (disorder),modules/injuries.json,1,1
+403192003,Full thickness burn (disorder),modules/injuries.json,1,0
+406602003,Infection caused by Staphylococcus aureus (disorder),modules/cystic_fibrosis.json,1,0
+408512008,Body mass index 40+ - severely obese (finding),modules/wellness_encounters.json,1,1
+409089005,Febrile neutropenia (disorder),modules/acute_myeloid_leukemia.json,1,0
+414545008,Ischemic heart disease (disorder),modules/stable_ischemic_heart_disease.json,1,12
+414564002,Kyphosis deformity of spine (disorder),modules/spina_bifida.json,1,0
+414667000,Meningomyelocele (disorder),modules/spina_bifida.json,1,0
+422587007,Nausea (finding),modules/covid19/symptoms.json,1,1
+422650009,Social isolation (finding),modules/encounter/sdoh_hrsn.json,1,36
+422968005,"Non-small cell carcinoma of lung, TNM stage 3 (disorder)",modules/lung_cancer.json | modules/veteran_lung_cancer.json,2,0
+423121009,"Non-small cell carcinoma of lung, TNM stage 4 (disorder)",modules/lung_cancer.json | modules/veteran_lung_cancer.json,2,0
+423315002,Limited social contact (finding),modules/encounter/sdoh_hrsn.json,1,31
+424132000,"Non-small cell carcinoma of lung, TNM stage 1 (disorder)",modules/lung_cancer.json | modules/veteran_lung_cancer.json,2,0
+424393004,Reports of violence in the environment (finding),modules/encounter/sdoh_hrsn.json,1,21
+425048006,"Non-small cell carcinoma of lung, TNM stage 2 (disorder)",modules/lung_cancer.json | modules/veteran_lung_cancer.json,2,0
+427089005,Diabetes mellitus due to cystic fibrosis (disorder),modules/cystic_fibrosis.json,1,0
+427419006,Transformed migraine (disorder),modules/prescribing_opioids_for_chronic_pain_and_treatment_of_oud.json,2,0
+427898007,Infection of tooth (disorder),modules/dental_and_oral_examination.json,1,9
+428251008,History of appendectomy (situation),modules/appendicitis.json,1,4
+428915008,Toxoplasma gondii antibody detected (finding),modules/hiv/hiv_baseline.json,1,0
+429280009,History of amputation of foot (situation),modules/metabolic_syndrome/amputations.json,1,0
+431855005,Chronic kidney disease stage 1 (disorder),modules/metabolic_syndrome/kidney_conditions.json,1,5
+431856006,Chronic kidney disease stage 2 (disorder),modules/metabolic_syndrome/kidney_conditions.json,1,5
+431857002,Chronic kidney disease stage 4 (disorder),modules/metabolic_syndrome/kidney_conditions.json,1,0
+433144002,Chronic kidney disease stage 3 (disorder),modules/metabolic_syndrome/kidney_conditions.json,1,1
+443165006,Osteoporotic fracture of bone (disorder),modules/injuries.json | modules/injuries/broken_jaw.json,2,1
+444448004,Injury of medial collateral ligament of knee (disorder),modules/injuries.json,1,2
+444470001,Injury of anterior cruciate ligament (disorder),modules/injuries.json,1,0
+444814009,Viral sinusitis (disorder),modules/sinusitis.json,1,32
+446096008,Perennial allergic rhinitis (disorder),modules/allergic_rhinitis.json,1,0
+446654005,Refugee (person),modules/encounter/sdoh_hrsn.json,1,3
+448417001,Sepsis caused by Staphylococcus aureus (disorder),modules/cystic_fibrosis.json,1,0
+448813005,Sepsis caused by Pseudomonas (disorder),modules/cystic_fibrosis.json,1,0
+449868002,Smokes tobacco daily (finding),modules/veteran_substance_abuse_treatment.json,1,0
+473461003,Educated to high school level (finding),modules/encounter/sdoh_hrsn.json,1,11
+609496007,Complication occurring during pregnancy (disorder),modules/pregnancy.json,1,0
+698303004,Awaiting transplantation of bone marrow (situation),modules/bone_marrow_transplant.json,1,1
+698306007,Awaiting transplantation of kidney (situation),modules/kidney_transplant.json,1,0
+698423002,History of disarticulation at wrist (situation),modules/metabolic_syndrome/amputations.json,1,0
+698754002,Chronic paralysis due to lesion of spinal cord (disorder),modules/injuries.json,1,0
+698819004,Postoperative sepsis (disorder),modules/heart/cabg/outcomes.json,1,0
+706870000,Acute pulmonary embolism (disorder),modules/covid19/diagnose_blood_clot.json,1,0
+706893006,Victim of intimate partner abuse (finding),modules/encounter/hark_screening.json | modules/encounter/sdoh_hrsn.json,2,28
+707418001,Male infertility due to cystic fibrosis (disorder),modules/cystic_fibrosis.json,1,0
+707577004,Female infertility due to cystic fibrosis (disorder),modules/cystic_fibrosis.json,1,0
+713197008,Recurrent rectal polyp (disorder),modules/colorectal_cancer.json,1,2
+713458007,Lack of access to transportation (finding),modules/encounter/sdoh_hrsn.json,1,8
+714628002,Prediabetes (finding),modules/metabolic_syndrome_care.json,1,20
+741062008,Not in labor force (finding),modules/encounter/sdoh_hrsn.json,1,25
+770349000,Sepsis caused by virus (disorder),modules/covid19/outcomes.json,1,0
+840539006,Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder),modules/covid19/infection.json,1,3
+840544004,Suspected disease caused by Severe acute respiratory coronavirus 2 (situation),modules/covid19/infection.json,1,3
+876882001,Died in hospice (finding),modules/hospice_treatment.json,1,0
+1003755004,Allergy to Hevea brasiliensis latex protein (finding),modules/spina_bifida.json,1,0
+1149222004,Overdose (disorder),modules/opioid_addiction.json | modules/prescribing_opioids_for_chronic_pain_and_treatment_of_oud.json,4,8
+1163220007,Pressure injury stage II (disorder),modules/spina_bifida.json,4,0
+1187604002,Serving in military service (finding),modules/encounter/sdoh_hrsn.json,1,1
+1255252008,Resorption of alveolar process due to dental trauma (disorder),modules/dentures.json,1,2
+1290882004,History of seizure (situation),modules/epilepsy.json,1,3
+1121000119107,Chronic neck pain (finding),modules/prescribing_opioids_for_chronic_pain_and_treatment_of_oud.json,4,7
+1231000119100,History of aortic valve replacement (situation),modules/heart/avrr/savrr_operation.json | modules/heart/tavr/operation.json,2,0
+1501000119109,Proliferative diabetic retinopathy due to type II diabetes mellitus,modules/metabolic_syndrome/diabetic_retinopathy_diagnoses.json,1,0
+1551000119108,Nonproliferative diabetic retinopathy due to type II diabetes mellitus,modules/metabolic_syndrome/diabetic_retinopathy_diagnoses.json,1,1
+60951000119105,Blindness due to type 2 diabetes mellitus (disorder),modules/metabolic_syndrome/diabetic_retinopathy_diagnoses.json,1,0
+67811000119102,"Primary small cell malignant neoplasm of lung, TNM stage 1 (disorder)",modules/lung_cancer.json | modules/veteran_lung_cancer.json,2,0
+67821000119109,"Primary small cell malignant neoplasm of lung, TNM stage 2 (disorder)",modules/lung_cancer.json | modules/veteran_lung_cancer.json,2,0
+67831000119107,"Primary small cell malignant neoplasm of lung, TNM stage 3 (disorder)",modules/lung_cancer.json | modules/veteran_lung_cancer.json,2,0
+67841000119103,"Primary small cell malignant neoplasm of lung, TNM stage 4 (disorder)",modules/lung_cancer.json | modules/veteran_lung_cancer.json,2,0
+90781000119102,Microalbuminuria due to type 2 diabetes mellitus (disorder),modules/metabolic_syndrome/kidney_conditions.json,1,5
+97331000119101,Macular edema and retinopathy due to type 2 diabetes mellitus (disorder),modules/metabolic_syndrome/diabetic_retinopathy_diagnoses.json,1,0
+108631000119101,History of autologous bone marrow transplant (situation),modules/bone_marrow_transplant.json,1,0
+119481000119105,History of aortic valve repair (situation),modules/heart/avrr/savrr_operation.json,1,0
+120991000119102,History of undergoing in utero procedure while a fetus (situation),modules/spina_bifida.json,1,0
+124171000119105,Chronic intractable migraine without aura (disorder),modules/opioid_addiction.json,1,7
+129721000119106,Acute renal failure on dialysis (disorder),modules/heart/avrr/outcomes.json | modules/heart/cabg/outcomes.json | modules/heart/tavr/outcomes.json,3,0
+132281000119108,Acute deep venous thrombosis (disorder),modules/covid19/diagnose_blood_clot.json,1,0
+152621000119105,History of allotransplantation of bone marrow (situation),modules/bone_marrow_transplant.json,1,0
+153351000119102,History of peripheral stem cell transplant (situation),modules/bone_marrow_transplant.json,1,2
+157141000119108,Proteinuria due to type 2 diabetes mellitus (disorder),modules/metabolic_syndrome/kidney_conditions.json,1,2
+368581000119106,Neuropathy due to type 2 diabetes mellitus (disorder),modules/metabolic_syndrome_care.json,1,1
+10939881000119105,Unhealthy alcohol drinking behavior (finding),modules/encounter/substance_use_screening.json,1,9

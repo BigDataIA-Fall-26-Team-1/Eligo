@@ -77,6 +77,8 @@ mcp:                     # Part 6 MCP server: six read-only tools; the ledger is
 ontology:                # Part 3: ontology slice from UMLS. Licensed files stay local in data/vocab/ (never Git or DVC)
   meta_dir: data/vocab/umls/2026AB/META   # UMLS Metathesaurus files (ignored by Git and DVC)
   build_dir: data/vocab/build             # local build outputs (slice, ancestors table, RDF, Chroma index)
+  synthea_jar: data/synthea/synthea-with-dependencies.jar   # tracked with DVC (data/synthea.dvc); SHA-256 must equal patients.jar_sha256
+  synthea_codes: mappings/synthea_condition_codes.csv       # every SNOMED CT condition code the jar can generate (step 2)
   umls_release: 2026AB            # release.dat umls.release.name
   umls_release_date: "20261009"   # release.dat umls.release.date
   snomed_version: SNOMEDCT_US_2026_09_01   # MRSAB.RRF VSAB, current version (CURVER=Y)
