@@ -47,6 +47,35 @@ sample:                  # the disease-area sample; extract's real run reads rep
   n: 30
   selection: "ORDER BY md5(nct_id) LIMIT n"   # deterministic; the only value sample.py supports
 
+sample_wide:             # wide sample across every disease area; sample_wide.py, reports/sample_wide.json
+  status: RECRUITING
+  per_area: 600          # rule 1: trials per area in md5(nct_id) order; rule 2 adds one trial per uncovered condition
+  selection: "ORDER BY md5(nct_id) LIMIT per_area, then one trial per uncovered condition"
+  areas:                 # top-level MeSH disease categories (mesh.relation 'ancestor' or 'condition')
+    - "Neoplasms"
+    - "Nervous System Diseases"
+    - "Cardiovascular Diseases"
+    - "Urogenital Diseases"
+    - "Digestive System Diseases"
+    - "Mental Disorders"
+    - "Immune System Diseases"
+    - "Respiratory Tract Diseases"
+    - "Female Urogenital Diseases and Pregnancy Complications"
+    - "Nutritional and Metabolic Diseases"
+    - "Skin and Connective Tissue Diseases"
+    - "Hemic and Lymphatic Diseases"
+    - "Endocrine System Diseases"
+    - "Congenital, Hereditary, and Neonatal Diseases and Abnormalities"
+    - "Infections"
+    - "Musculoskeletal Diseases"
+    - "Eye Diseases"
+    - "Stomatognathic Diseases"
+    - "Otorhinolaryngologic Diseases"
+    - "Wounds and Injuries"
+    - "Chemically-Induced Disorders"
+    - "Disorders of Environmental Origin"
+    - "Occupational Diseases"
+
 patients:                # Synthea synthetic patients (data/patients, tracked with dvc add)
   dir: data/patients/csv
   seed: 42               # -s
