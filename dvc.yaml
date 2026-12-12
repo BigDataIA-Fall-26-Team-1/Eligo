@@ -109,6 +109,23 @@ stages:
     - reports/sample.json:
         cache: false
 
+  sample_wide:
+    # Wide sample: every top-level disease area plus one trial per uncovered condition.
+    cmd: python src/eligo/sample_wide.py
+    deps:
+    - src/eligo/sample_wide.py
+    - src/eligo/sample.py
+    - src/eligo/config.py
+    - data/flat
+    - reports/manifest.json
+    params:
+    - sample_wide
+    outs:
+    - reports/sample_wide.json:
+        cache: false
+    - reports/sample_wide_areas.csv:
+        cache: false
+
   extract:
     # Real run: the trials in reports/sample.json (written by the sample stage).
     # Replay from the committed outputs/cache; recording is a manual --record run, never dvc repro.
