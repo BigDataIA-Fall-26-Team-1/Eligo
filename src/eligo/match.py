@@ -266,7 +266,7 @@ def main():
         f"SELECT * FROM read_parquet('{REPO_ROOT / rules_root / snapshot_id / 'rules.parquet'}')")
     cols = [d[0] for d in cur.description]
     rules = [dict(zip(cols, row)) for row in cur.fetchall()]
-    mapping = load_mapping(REPO_ROOT / pp["conditions_mapping"])
+    mapping = load_mapping(REPO_ROOT / pp["match_mapping"])
     patients = _read_csv(pdir / "patients.csv")
     conditions = _read_csv(pdir / "conditions.csv")
     coverage_rows = _read_csv(reports / "coverage.csv")

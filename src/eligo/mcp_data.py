@@ -75,6 +75,7 @@ def resolve_paths(params):
         "patients": patients_dir / "patients.csv",
         "conditions": patients_dir / "conditions.csv",
         "mapping": REPO_ROOT / params["patients"]["conditions_mapping"],
+        "match_mapping": REPO_ROOT / params["patients"]["match_mapping"],
     }
 
 
@@ -132,7 +133,7 @@ class EligoData:
                           for r in self.coverage_rows}
 
         self.rules = self._load_rules(self.paths["rules"])
-        self.mapping = m.load_mapping(self.paths["mapping"])
+        self.mapping = m.load_mapping(self.paths["match_mapping"])
         self.mapping_rows = _read_csv(self.paths["mapping"])
         self.labels = condition_labels(self.mapping_rows)
         self._description = {r["snomed_code"].strip(): r["description"].strip() for r in self.mapping_rows}

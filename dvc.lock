@@ -405,8 +405,8 @@ stages:
       size: 12276
     - path: src/eligo/match.py
       hash: md5
-      md5: 5c7f6bfabdb3bf31c24b48afaf7d4bde
-      size: 13813
+      md5: d699bfabb7eaafb3b9745caea44d7918
+      size: 13808
     params:
       params.yaml:
         patients:
@@ -424,19 +424,20 @@ stages:
             --exporter.fhir.export=false 
             --exporter.baseDirectory=./data/patients/ Massachusetts
           conditions_mapping: mappings/conditions_v1.csv
+          match_mapping: mappings/conditions_v2_expanded.csv
     outs:
     - path: reports/mapping_coverage.csv
       hash: md5
-      md5: 602abae59a0362b8b250aa0a3a5e4662
-      size: 2170
+      md5: 6c52414c06ec97784c0054425975c27c
+      size: 2200
     - path: reports/match_results.csv
       hash: md5
-      md5: 218df7637c732ecac7b592d058aedb78
-      size: 1172973
+      md5: db5e8bbe534ae3cf172f4adfa811a7ec
+      size: 1175131
     - path: reports/match_summary.csv
       hash: md5
-      md5: 8518348b79cc01740d686da69c321fa3
-      size: 126498
+      md5: 11afb3e3170310135a05f476ff769cd5
+      size: 126443
   sample_wide:
     cmd: python src/eligo/sample_wide.py
     deps:

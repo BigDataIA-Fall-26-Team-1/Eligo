@@ -108,7 +108,7 @@ def test_live_screen_matches_committed_reports_for_real_patients():
     if not (rules_pq.exists() and (pdir / "patients.csv").exists()):
         pytest.skip("real rules or patients not pulled")
     rules = dd.load_rules(rules_pq)
-    mapping = m.load_mapping(ROOT / "mappings/conditions_v1.csv")
+    mapping = m.load_mapping(ROOT / "mappings/conditions_v2_expanded.csv")   # = params patients.match_mapping
     coverage = dd.read_csv_dicts(ROOT / "reports/coverage.csv")
     patients = dd.read_csv_dicts(pdir / "patients.csv")
     conditions = dd.read_csv_dicts(pdir / "conditions.csv")

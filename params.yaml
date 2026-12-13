@@ -87,6 +87,7 @@ patients:                # Synthea synthetic patients (data/patients, tracked wi
   jar_sha256: 1f3db1eba5fc4bb0808e1eab7a863801ddf77887ab71705f142ea9092390c15f
   command: "java -jar synthea-with-dependencies.jar -s 42 -cs 42 -p 50 -r 20261201 -a 18-90 --exporter.csv.export=true --exporter.fhir.export=false --exporter.baseDirectory=./data/patients/ Massachusetts"
   conditions_mapping: mappings/conditions_v1.csv
+  match_mapping: mappings/conditions_v2_expanded.csv   # what match.py, mcp_data.py and the app match with (Part 3 step 10); conditions_mapping stays v1 for labels, seeds and checks
 mcp:                     # Part 6 MCP server: six read-only tools; the ledger is the only thing it writes
   server_name: eligo
   server_version: "0.1.0"

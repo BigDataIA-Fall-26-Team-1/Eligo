@@ -47,7 +47,7 @@ def load():
 
 
 rules, mapping_rows, coverage, patients_rows, conditions_rows, trials, titles, criteria = load()
-mapping = m.load_mapping(REPO_ROOT / PP["conditions_mapping"])
+mapping = m.load_mapping(REPO_ROOT / PP["match_mapping"])
 options = dd.condition_options(mapping_rows)
 picker = dd.living_patients(patients_rows, REF)
 sample = dd.read_json(REPORTS / "sample.json")
