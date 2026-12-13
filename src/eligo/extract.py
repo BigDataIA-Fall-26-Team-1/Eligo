@@ -21,7 +21,8 @@ unless a line reaches the last step):
 
 Writes rules.parquet (one row per rule; rules from low_confidence lines are kept and
 marked by line_category, and matching uses line_category 'rule' only),
-reports/coverage.csv (one row per line) and reports/extract_stats.json. Exits non-zero
+reports/coverage.csv (one row per line) and reports/extract_stats.json (with --scope wide:
+reports/coverage_wide.csv and reports/extract_stats_wide.json). Exits non-zero
 if lines in != lines accounted for.
 
 Usage (from the repo root):
@@ -260,7 +261,7 @@ def main():
     coverage, rules, stats = run_extraction(lines, client, threshold)
 
     pq.write_table(pa.Table.from_pylist(rules, schema=rules_schema()), out / "rules.parquet")
-    with open(reports / "coverage.csv", "w", newline="", encoding="utf-8") as f:
+    with open(reports / f"coverage{suffix}.csv", "w", newline="", encoding="utf-8") as f:
         # LF, not the csv default CRLF: Git stores LF, and dvc.lock must hash the same bytes
         w = csv.DictWriter(f, fieldnames=["nct_id", "line_no", "category", "detail", "cache_key"],
                            lineterminator="\n")
@@ -271,12 +272,12 @@ def main():
              "prompt_version": client.prompt_version, "model_id": client.model_id,
              "confidence_threshold": threshold, "confidence_threshold_label": "starting value, not tuned",
              **stats}
-    (reports / "extract_stats.json").write_text(json.dumps(stats, indent=2) + "\n")
+    (reports / f"extract_stats{suffix}.json").write_text(json.dumps(stats, indent=2) + "\n")
     print(json.dumps({k: stats[k] for k in ("lines_in", "lines_accounted", "balanced", "categories",
                                             "rules_written", "tokens")}, indent=2))
     if not stats["balanced"]:
         sys.exit(f"lines in ({stats['lines_in']}) != lines accounted for ({stats['lines_accounted']}), "
-                 "or a line was counted twice; see reports/coverage.csv")
+                 f"or a line was counted twice; see reports/coverage{suffix}.csv")
 
 
 if __name__ == "__main__":
