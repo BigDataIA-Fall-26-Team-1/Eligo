@@ -1,4 +1,4 @@
-"""Part 3 step 5: write the ontology audit report (reports/ontology_audit.md and .json).
+"""Part 3 steps 5 and 10: write the ontology audit report (reports/ontology_audit.md and .json).
 
 The ontology build (src/eligo/ontology.py, src/eligo/ancestors.py) writes only local files, because they
 come from licensed UMLS content. This report is the committed record of that build: counts, codes, checks,
@@ -9,6 +9,7 @@ Reads:
     ontology.build_dir/slice_summary.json, ancestors_summary.json   (from steps 3 and 4)
     ontology.synthea_codes                                          (mappings/synthea_condition_codes.csv)
     params.yaml ontology and patients sections                      (versions and hashes)
+    reports/ontology_match_diff.json and .csv                       (step 10, if present: effect on matching)
 
 Writes (LF line endings):
     reports/ontology_audit.json
@@ -28,9 +29,41 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 from eligo.config import load_params, parse_args  # noqa: E402
 
+# Trials whose criteria hold several groups written as plain-text labels in one section, so one group's rule
+# is applied to every patient (Parts 4 and 5 known limit; extraction does not split them yet).
+INLINE_COHORT_TRIALS = {
+    "NCT05651919": "two cohorts in one inclusion section: one requires type 2 diabetes, one excludes it",
+    "NCT07702890": "four parts written as plain-text labels (Part 1, Part 2, two Part 3 cohorts)",
+    "NCT07911007": "three groups written as plain-text labels (line 3 LADA, line 9 T2D, line 14 healthy"
+                   " controls); line 17 \"no previous diagnosis of any form of diabetes\" is the healthy-control rule",
+}
 
 
-def collect(slice_summary, anc_summary, synthea_rows, onto, patients, fixture):
+
+def effect_on_matching(diff_summary, diff_rows):
+    """Step 10: what switching matching to the expanded mapping changed (from ontology_match_diff.py)."""
+    if diff_summary["checks"]["type_2_diabetes_terms_changes"] != 0:
+        raise ValueError("ontology_match_diff.json reports type 2 diabetes term changes")
+    inline = {}
+    for nct, why in INLINE_COHORT_TRIALS.items():
+        mine = [r for r in diff_rows if r["nct_id"] == nct and r["outcome_before"] != r["outcome_after"]]
+        if mine:
+            moves = {}
+            for r in mine:
+                k = (r["rule_term"], r["line_no"], f"{r['outcome_before']} -> {r['outcome_after']}")
+                moves[k] = moves.get(k, 0) + 1
+            inline[nct] = {"why": why, "outcome_changes": len(mine),
+                           "changes": [{"rule_term": t, "line_no": int(ln), "change": c, "rule_outcomes": n}
+                                       for (t, ln, c), n in sorted(moves.items())]}
+    keys = ("before_mapping", "after_mapping", "terms_mapped", "terms_touched_by_mapping", "rollups", "outcomes",
+            "rule_outcomes_compared", "rule_outcomes_changed", "reasons_changed_same_outcome", "changes_by_term",
+            "patient_trial_pairs", "rollups_changed", "rollup_transitions", "patients_with_a_changed_rollup",
+            "trials_with_a_changed_rollup", "checks")
+    return {**{k: diff_summary[k] for k in keys}, "changed_rows_in_file": len(diff_rows),
+            "inline_cohort_trials_with_changes": inline}
+
+
+def collect(slice_summary, anc_summary, synthea_rows, onto, patients, fixture, effect=None):
     for key, summary in (("known_pair_check", slice_summary), ("known_child_check", anc_summary)):
         if not summary.get(key, "").endswith("passed"):
             raise ValueError(f"{key} did not pass in the build summary")
@@ -83,7 +116,61 @@ def collect(slice_summary, anc_summary, synthea_rows, onto, patients, fixture):
             "No code is its own parent; no loops": "passed",
             "Known child: 44054006 reaches 73211009 and the top (138875005)": "passed",
         },
+        "effect_on_matching": effect,
     }
+
+
+def _effect_lines(e):
+    if e is None:
+        return ["## Effect on matching", "",
+                "Not measured yet: run `python src/eligo/ontology_match_diff.py`, then this script again.", ""]
+    rb, ra = e["rollups"]["before"], e["rollups"]["after"]
+    ob, oa = e["outcomes"]["before"], e["outcomes"]["after"]
+    lines = [
+        "## Effect on matching",
+        "",
+        "From `reports/ontology_match_diff.json` and `.csv` (`python src/eligo/ontology_match_diff.py`): the same"
+        f" rules, patients and code, matched with `{e['before_mapping']}` (before, exact codes) and"
+        f" `{e['after_mapping']}` (after, the \"is a\" hierarchy). Matching uses the after mapping"
+        " (`params.yaml` `patients.match_mapping`).",
+        "",
+        "| Item | Before | After | Change |",
+        "|---|---|---|---|",
+        f"| Condition terms with a mapping | {e['terms_mapped']['before']} | {e['terms_mapped']['after']} |"
+        f" {e['terms_mapped']['after'] - e['terms_mapped']['before']:+d} |",
+    ]
+    for name, b, a in [(f"rollup {k}", rb.get(k, 0), ra.get(k, 0)) for k in sorted(set(rb) | set(ra))] + \
+                      [(f"rule outcome {k}", ob.get(k, 0), oa.get(k, 0)) for k in sorted(set(ob) | set(oa))]:
+        lines.append(f"| {name} | {b} | {a} | {a - b:+d} |")
+    lines += [
+        "",
+        f"{e['rule_outcomes_changed']} of {e['rule_outcomes_compared']} rule outcomes changed; another"
+        f" {e['reasons_changed_same_outcome']} kept their outcome with a new reason text. {e['rollups_changed']} of"
+        f" {e['patient_trial_pairs']} patient-trial rollups changed"
+        f" ({', '.join(f'{k}: {v}' for k, v in e['rollup_transitions'].items()) or 'none'}), for"
+        f" {e['patients_with_a_changed_rollup']} patient(s) in {', '.join(e['trials_with_a_changed_rollup']) or 'no trial'}.",
+        "",
+        "| Term | Change | Rule outcomes |",
+        "|---|---|---|",
+    ]
+    for term, changes in e["changes_by_term"].items():
+        lines += [f"| {term} | {c} | {n} |" for c, n in changes.items()]
+    lines += [
+        "",
+        "Checks (the diff script stops and writes nothing if one fails): " + "; ".join(
+            f"{k.replace('_', ' ')}: {v}" for k, v in e["checks"].items()) + ".",
+        "",
+    ]
+    if e["inline_cohort_trials_with_changes"]:
+        lines += ["Inline-cohort trials (known limit): one group's rule is applied to every patient, so a change"
+                  " there can be right for the words of the rule but wrong for the trial. Keep these out of the demo.",
+                  "", "| Trial | Why | Changed rule outcomes |", "|---|---|---|"]
+        for nct, t in e["inline_cohort_trials_with_changes"].items():
+            detail = "; ".join(f"{c['rule_term']} (line {c['line_no']}) {c['change']}: {c['rule_outcomes']}"
+                               for c in t["changes"])
+            lines.append(f"| {nct} | {t['why']} | {detail} |")
+        lines.append("")
+    return lines
 
 
 def to_markdown(a):
@@ -154,12 +241,17 @@ def to_markdown(a):
         t2d_text = ("No Synthea code has 44054006 as an \"is a\" ancestor in this release; other link types"
                     " (such as `due_to`) are not followed. The guard stays anyway, so a future release cannot"
                     " change type 2 diabetes matching.")
-    lines += [
-        "",
+    e = a.get("effect_on_matching")
+    in_matching = ("" if e is None else
+                   f" In matching, type 2 diabetes terms had {e['checks']['type_2_diabetes_terms_changes']}"
+                   " changes (`reports/ontology_match_diff.json`).")
+    lines += [""] + _effect_lines(e) + [
         "## Type 2 diabetes guard",
         "",
-        t2d_text + " The guard (planned, step 7): type 2 diabetes rows in `conditions_v2.csv` use"
-        " `expand = self` (this code only), checked by a test.",
+        t2d_text + " The guard: type 2 diabetes terms map to 44054006 only, with `expand = self`, in"
+        " `conditions_v2.csv`; 44054006 never has `expand = children`; prediabetes 714628002 is never mapped."
+        " Checked by `tests/test_conditions_v2.py`, `src/eligo/expand_mapping.py` and"
+        " `tests/test_match_ontology.py`." + in_matching,
         "",
         "## Governance and freshness",
         "",
@@ -201,8 +293,18 @@ def main():
         r.setdefault("living_patients", "0")
         r.setdefault("description", "")
         r.setdefault("modules", "")
+    diff_json = REPO_ROOT / params["paths"]["reports"] / "ontology_match_diff.json"
+    effect = None
+    if diff_json.exists():
+        with open(diff_json.with_suffix(".csv"), newline="", encoding="utf-8") as f:
+            diff_rows = list(csv.DictReader(f))
+        try:
+            effect = effect_on_matching(json.loads(diff_json.read_text(encoding="utf-8")), diff_rows)
+        except ValueError as e:
+            sys.exit(f"STOP: {e}. Nothing written.")
     try:
-        audit = collect(slice_summary, anc_summary, synthea_rows, params["ontology"], params["patients"], fixture)
+        audit = collect(slice_summary, anc_summary, synthea_rows, params["ontology"], params["patients"], fixture,
+                        effect)
     except ValueError as e:
         sys.exit(f"STOP: {e}. Nothing written.")
 

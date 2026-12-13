@@ -57,9 +57,46 @@ These Synthea codes are inactive in the SNOMED CT release above, so they have no
 | 698303004 | Awaiting transplantation of bone marrow (situation) | 1 | modules/bone_marrow_transplant.json |
 | 698306007 | Awaiting transplantation of kidney (situation) | 0 | modules/kidney_transplant.json |
 
+## Effect on matching
+
+From `reports/ontology_match_diff.json` and `.csv` (`python src/eligo/ontology_match_diff.py`): the same rules, patients and code, matched with `mappings/conditions_v1.csv` (before, exact codes) and `mappings/conditions_v2_expanded.csv` (after, the "is a" hierarchy). Matching uses the after mapping (`params.yaml` `patients.match_mapping`).
+
+| Item | Before | After | Change |
+|---|---|---|---|
+| Condition terms with a mapping | 11 | 15 | +4 |
+| rollup excluded | 677 | 682 | +5 |
+| rollup no_rules | 150 | 150 | +0 |
+| rollup possible_match | 81 | 81 | +0 |
+| rollup possible_needs_info | 592 | 587 | -5 |
+| rule outcome fail | 940 | 963 | +23 |
+| rule outcome pass | 2310 | 2537 | +227 |
+| rule outcome unknown | 5350 | 5100 | -250 |
+
+250 of 8600 rule outcomes changed; another 200 kept their outcome with a new reason text. 5 of 1500 patient-trial rollups changed (possible_needs_info -> excluded: 5), for 4 patient(s) in NCT06180837, NCT07911007.
+
+| Term | Change | Rule outcomes |
+|---|---|---|
+| diabetes | unknown -> fail | 8 |
+| diabetes | unknown -> pass | 92 |
+| heart disease | unknown -> fail | 12 |
+| heart disease | unknown -> pass | 38 |
+| heart failure | reason only | 200 |
+| malignant disease | unknown -> fail | 3 |
+| malignant disease | unknown -> pass | 47 |
+| secondary forms of diabetes | unknown -> pass | 50 |
+
+Checks (the diff script stops and writes nothing if one fails): same rule outcomes and pairs: passed; only condition rules change: passed; only touched terms change: passed; type 2 diabetes terms changes: 0; no outcome becomes unknown: passed.
+
+Inline-cohort trials (known limit): one group's rule is applied to every patient, so a change there can be right for the words of the rule but wrong for the trial. Keep these out of the demo.
+
+| Trial | Why | Changed rule outcomes |
+|---|---|---|
+| NCT05651919 | two cohorts in one inclusion section: one requires type 2 diabetes, one excludes it | heart disease (line 48) unknown -> fail: 12; heart disease (line 48) unknown -> pass: 38 |
+| NCT07911007 | three groups written as plain-text labels (line 3 LADA, line 9 T2D, line 14 healthy controls); line 17 "no previous diagnosis of any form of diabetes" is the healthy-control rule | diabetes (line 17) unknown -> fail: 4; diabetes (line 17) unknown -> pass: 46 |
+
 ## Type 2 diabetes guard
 
-No Synthea code has 44054006 as an "is a" ancestor in this release; other link types (such as `due_to`) are not followed. The guard stays anyway, so a future release cannot change type 2 diabetes matching. The guard (planned, step 7): type 2 diabetes rows in `conditions_v2.csv` use `expand = self` (this code only), checked by a test.
+No Synthea code has 44054006 as an "is a" ancestor in this release; other link types (such as `due_to`) are not followed. The guard stays anyway, so a future release cannot change type 2 diabetes matching. The guard: type 2 diabetes terms map to 44054006 only, with `expand = self`, in `conditions_v2.csv`; 44054006 never has `expand = children`; prediabetes 714628002 is never mapped. Checked by `tests/test_conditions_v2.py`, `src/eligo/expand_mapping.py` and `tests/test_match_ontology.py`. In matching, type 2 diabetes terms had 0 changes (`reports/ontology_match_diff.json`).
 
 ## Governance and freshness
 
