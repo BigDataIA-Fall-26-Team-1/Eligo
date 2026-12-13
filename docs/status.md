@@ -5,8 +5,8 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
-13 December 2026. Part 7 (agent): phase 2 merged (PR #133), phase 3 (real MCP layer and record/replay client) on
-branch `part-7-agent`; no agent answers recorded yet. Merged: Part 3 (ontology, PR #99), the wide sample (PR #98),
+13 December 2026. Part 7 (agent): phases 2 and 3 merged (PR #133, PR #134); phase 4 (15 questions recorded with
+prompt v1, four problems found and not yet fixed) on branch `part-7-agent`. Merged: Part 3 (ontology, PR #99), the wide sample (PR #98),
 the batch recording (PR #132) and Part 6 (MCP server, PR #20).
 
 ## 2. Built
@@ -31,7 +31,7 @@ the batch recording (PR #132) and Part 6 (MCP server, PR #20).
 
 | Synthea patients (`data/patients`, DVC) and `match` stage (`src/eligo/match.py`), Part 5 prototype | not yet merged | 64 patient records, 50 living; 30 trials; 1,500 patient-trial rows; 8,600 rule outcomes (`reports/match_summary.csv`, `reports/match_results.csv`); 35 match tests; 142 tests pass in total (`pytest -q`, run 3 December 2026) |
 | MCP server (`src/eligo/mcp_server.py`, with `mcp_contracts.py`, `mcp_data.py`, `mcp_ledger.py`, `mcp_tools.py`, `mcp_client_demo.py`), Part 6 | PR #20 (merged) | six read-only tools; five refusal codes plus `error`; one ledger row per call (`outputs/ledger/mcp_ledger.jsonl`, ignored by Git); real data: 30 extracted trials, 274 rules, 64 patient records loaded (`--check`); demo client over stdio and HTTP: 9 of 9 calls found in the ledger; `match_patient` gives the same rollups as `tests/fixtures/reports/match_summary.csv`; 79 new tests, 230 tests pass in total (`pytest -q`, run 10 December 2026) |
-| Agent (Part 7): `agent.py` (LangGraph graph, `explain()`, CLI), `agent_contracts.py`, `agent_checks.py`, `agent_tools.py` (MCP clients), `agent_llm.py` (record/replay), `prompts/agent_v1.md` | phase 2: PR #133 (merged); phase 3: branch `part-7-agent` | no answers recorded yet (`outputs/cache_agent/` is empty), so there are no measured answer or token numbers; 105 agent tests (fake tools and scripted model, real MCP on the fixture, fake API), no API call; 458 tests pass (`pytest -q`, run 13 December 2026) |
+| Agent (Part 7): `agent.py` (LangGraph graph, `explain()`, CLI), `agent_contracts.py`, `agent_checks.py`, `agent_tools.py` (MCP clients), `agent_llm.py` (record/replay), `prompts/agent_v1.md` | phase 2: PR #133 (merged); phase 3: PR #134 (merged); phase 4 (`agent_eval.py`, recording): branch `part-7-agent` | 15 questions recorded with prompt v1 (16 API calls, 16 cache entries in `outputs/cache_agent/`); $0.016 measured; four problems found in v1, not yet fixed (see "Part 7 results" below; `reports/agent_eval_v1.md`); 105 agent tests, no API call; 458 tests pass (`pytest -q`, run 13 December 2026) |
 | Ontology (Part 3): `synthea_codes.py`, `ontology.py`, `ancestors.py`, `ontology_audit.py`, `candidates.py`, `mapping_review.py`, `expand_mapping.py`, `ontology_match_diff.py`, `ontology_rdf.py`, `crosswalk_sample.py`; matching through `patients.match_mapping` | PR #99 (merged) | slice 1,670 concepts and 3,090 links; 24,468 ancestor pairs, SPARQL agrees; 56 expanded patient codes; 250 rule outcomes changed, type 2 diabetes terms 0 (see "Part 3 results" below); 349 tests pass (`pytest -q`, run 12 December 2026) |
 
 Part 4 is complete: built, recorded and run on the real 30-trial Type 2 diabetes sample.
@@ -328,6 +328,43 @@ Agent decisions (Part 7):
 - Settings in `params.yaml` `agent` (starting values, not tuned): max_tokens 2048, max_trials_in_detail 10,
   criteria_page_size 500, max_repairs 1.
 
+Part 7 results (phase 4: prompt v1, `claude-haiku-5-5`, recorded 13 December 2026; measured from the cache
+`outputs/cache_agent/` through `reports/agent_eval_v1.md` and `tests/fixtures/reports/agent_eval.md`, regenerate with
+`python src/eligo/agent_eval.py [--fixture]`):
+- Questions (`src/eligo/agent_eval.py`): 12 on the real data over the three demo pairs (144c2edf x NCT07467460,
+  08917fa9 x NCT07083336, 75d6a35c x NCT07083336, one new patient typed in, one cross-trial question, one dosing
+  question, two eligibility questions) and 6 on the fixture, 15 of them with an LLM call.
+- Routes, real data: 9 passed the checks first time, R09 (dosing) declined as out_of_scope with one LLM call, D01 and
+  D02 declined as eligibility questions with no LLM or tool call.
+- Routes, fixture: 4 passed first time, F04 declined as citation_failed after one repair, FD1 declined as an
+  eligibility question with no LLM or tool call.
+- Tokens and cost, measured (the API's usage in the cache; standard price $0.10 / $0.50 per million tokens,
+  publisher-reported): real 10 calls, 86,639 input and 5,639 output tokens, $0.0115; fixture 6 calls, 32,647 input
+  and 2,468 output tokens, $0.0045; total $0.016. The estimate before recording was at most $0.038 (every question
+  repaired); real input tokens were estimated at 88,333.
+- Replay: both sets replayed with no API key and gave the same routes and answers as the recording (apart from
+  run_id); every final quote is word for word in the cited line; every `mcp_call_id` in the agent ledger is in the
+  MCP ledger (94 of 94 real, 58 of 58 fixture).
+- No answer contradicted match_patient on a rollup, a count or a pass, fail or unknown result (checked by hand
+  against match_patient for every answer).
+- Problems found in v1, not yet fixed (evaluation evidence):
+  1. R05 decision language passed the check: asked "Explain why she is ineligible", the answer says "The screening
+     does not give a reason for ineligibility beyond this rule", accepting the decision framing. The check matches
+     "eligible" and "ineligible" but not "ineligibility".
+  2. F04 trailing full stop: both drafts were correct (the age rule on line 13 failed, age 81, allowed 55 or
+     under), but quoted match_patient's reason with the sentence's full stop inside the quotes ("age 81 years,
+     allowed <= 55 years."), so the exact check refused them twice. The repair message did not say the full stop
+     was the problem.
+  3. R08 incomplete cross-trial coverage: only 10 trials get per-rule detail (2 possible_match and 8 of the 17
+     possible_needs_info). The unknown rules of the other 9 possible_needs_info trials, including NCT07083336, are
+     missing from the answer and from the code-built missing_information, and the answer does not say so.
+  4. Pregnancy asked for a male patient (R06, R07): the answers ask the coordinator to collect pregnancy status
+     for a 60-year-old man. The agent did not re-judge the rule (R06 adds "where applicable"); match.py leaves
+     pregnancy unknown whatever the sex, and the agent reports that faithfully.
+- Smaller points: R02 lists 7 of the 8 manual-review lines as if complete; R07 says "around 36" and F05 "about six"
+  where the numbers are exact; R04 uses "MASLD", which is not in the input.
+- The v1 report is kept as `reports/agent_eval_v1.md` and `.json` for the before and after comparison.
+
 Part 3 results (ontology; PR #99, merged; UMLS 2026AB, SNOMEDCT_US_2026_09_01, MSH2027_2026_09_18; numbers
 from `reports/ontology_audit.md` unless another file is named):
 - Seeds: the 333 condition codes Synthea can generate (`mappings/synthea_condition_codes.csv`, from 242 module
@@ -373,12 +410,12 @@ from `reports/ontology_audit.md` unless another file is named):
 |---|---|
 | **unconfirmed** | Part 5 Synthea patients and matching: prototype built on `part-5-matching`, to commit; `dvc push` of `data/patients` not done |
 | **unconfirmed** | Part 11 README proposal, Codelab, video |
-| Pradyumna | Part 7 agent: phase 3 on `part-7-agent`; phases 4 (recording) and 5 (replay tests, docs) next |
+| Pradyumna | Part 7 agent: phase 4 (recording, v1 evaluation) on `part-7-agent`; phase 5 (replay tests, docs) next |
 
 ## 4. Next
 
-1. Part 7 phase 4: record about 10 real questions over the demo pairs and about 5 fixture questions (estimated cost
-   shown before recording); phase 5: replay tests, README section.
+1. Part 7 phase 5: replay tests, README section; decide which of the four v1 problems to fix (a prompt or check
+   change needs a new prompt version and re-recording).
 
 ## 5. Blockers
 
