@@ -499,15 +499,14 @@ from `reports/ontology_audit.md` unless another file is named):
 
 | Who | What |
 |---|---|
-| **unconfirmed** | Part 5 Synthea patients and matching: prototype built on `part-5-matching`, to commit; `dvc push` of `data/patients` not done |
+| Pradyumna | Part 5 Synthea patients and matching: prototype built on `part-5-matching`, to commit; `dvc push` of `data/patients` not done |
 | **unconfirmed** | Part 11 README proposal, Codelab, video |
 | Pradyumna | Part 7 agent: phase 5 (prompt v2) and v3 (rollup check, prompt v3, re-recording, README) on `part-7-agent` |
 
 ## 4. Next
 
-1. Part 7: decide whether the smaller v3 errors (F01 line count, F03 wording, number words, R08 "most of") need a
-   v4, or are accepted and documented. A code check for "<number> lines" against get_criteria would catch F01;
-   the others are wording.
+1. Part 7, closed: the smaller v3 errors (F01 line count, F03 wording, number words, R08 "most of") are accepted
+   and documented ("Part 7 results, v3" and `docs/part7_agent.md` section 6); no prompt v4.
 2. Part 5 follow-up (match.py, not changed in Part 7): pregnancy rules are always unknown, also for a male patient,
    so a pregnancy exclusion that should pass for a man stays unknown, the code-built missing_information lists it,
    and the trial can stay possible_needs_info. Decide whether match.py should pass a pregnancy exclusion for a male
