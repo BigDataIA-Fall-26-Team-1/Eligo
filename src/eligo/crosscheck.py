@@ -26,6 +26,8 @@ disagree and boundary).
 Usage (from the repo root):
     python src/eligo/crosscheck.py --fixture
     python src/eligo/crosscheck.py            # real snapshot: the trials extract processed
+    python src/eligo/crosscheck.py --scope wide   # wide sample: reports/coverage_wide.csv, data/rules_wide;
+                                                  # writes reports/agreement_wide.csv and agreement_wide.md
 """
 
 import csv
@@ -224,34 +226,44 @@ def _query(sql):
 
 
 def main():
-    args = parse_args()
+    def add_args(ap):
+        ap.add_argument("--scope", choices=("sample", "wide"), default="sample",
+                        help="sample: reports/coverage.csv (default); wide: reports/coverage_wide.csv")
+
+    args = parse_args(add_args)
     params = load_params(fixture=args.fixture)
     fixture = params["data"]["use_fixture"]
+    wide = args.scope == "wide"
+    if wide and fixture:
+        sys.exit("--scope wide runs on the real snapshot only")
+    suffix = "_wide" if wide else ""
     reports = REPO_ROOT / params["paths"]["reports"]
     snapshot_id = json.loads((reports / "manifest.json").read_text())["snapshot_id"]
     flat = REPO_ROOT / params["paths"]["flat"] / snapshot_id
-    rules_root = f"{params['data']['fixture_dir']}/out/rules" if fixture else params["paths"]["rules"]
+    rules_root = f"{params['data']['fixture_dir']}/out/rules" if fixture else params["paths"]["rules"] + suffix
     rules_file = REPO_ROOT / rules_root / snapshot_id / "rules.parquet"
 
-    with open(reports / "coverage.csv", newline="", encoding="utf-8") as f:
+    with open(reports / f"coverage{suffix}.csv", newline="", encoding="utf-8") as f:
         scope = sorted({r["nct_id"] for r in csv.DictReader(f)})
+    in_scope = set(scope)   # built once: the wide sample has about 10,000 trials
     trials = [t for t in _query(
         "SELECT nct_id, sex, min_age_raw, max_age_raw, min_age_years, max_age_years, max_age_unbounded "
-        f"FROM read_parquet('{flat / 'trials.parquet'}')") if t["nct_id"] in set(scope)]
+        f"FROM read_parquet('{flat / 'trials.parquet'}')") if t["nct_id"] in in_scope]
     rules = _query(f"SELECT * FROM read_parquet('{rules_file}')")
     rows, unused = crosscheck(trials, rules)
     counts, rates = summarize(rows)
 
-    with open(reports / "agreement.csv", "w", newline="", encoding="utf-8") as f:
+    with open(reports / f"agreement{suffix}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["nct_id", "field", "outcome", "registry_value", "registry_raw",
                                           "llm_bound", "llm_value_years", "line_nos", "source_spans",
                                           "line_categories"],
                            lineterminator="\n")   # LF: Git stores LF, and dvc.lock must hash the same bytes
         w.writeheader()
         w.writerows(rows)
-    meta = {"snapshot_id": snapshot_id, "trials": len(trials), "scope": "fixture" if fixture else "reports/sample.json",
+    meta = {"snapshot_id": snapshot_id, "trials": len(trials),
+            "scope": "fixture" if fixture else f"reports/sample{suffix}.json",
             "prompt_version": params["llm"]["prompt_version"]}
-    (reports / "agreement.md").write_text(render_md(rows, unused, counts, rates, meta), encoding="utf-8")
+    (reports / f"agreement{suffix}.md").write_text(render_md(rows, unused, counts, rates, meta), encoding="utf-8")
     print(json.dumps({f: dict(counts[f]) for f in FIELDS} | {"rates": rates}, indent=2))
 
 
