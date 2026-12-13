@@ -1,0 +1,1786 @@
+[
+  {
+    "prompt_version": "v2",
+    "id": "R01",
+    "kind": "why_possible_match",
+    "patient": "144c2edf",
+    "nct_id": "NCT07467460",
+    "question": "Why does this patient show possible_match for NCT07467460?",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "load_context: get_trial ok",
+      "load_context: get_criteria ok",
+      "screen: match_patient ok",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"NCT07467460 shows possible_match because its one rule that Eligo could check passed, and no rule failed or was unknown. Line 12 requires \\\"Patients with AD will be included following a diagnosis of probable Alzheimer's disease according to the McKhann criteria (2011), supported by positive biomarkers for amyloidopathy (amyloid PET or cerebrospinal fluid amyloid assay).\\\" Eligo found the condition: the rule result is pass with reason \\\"found 26929004 (active)\\\", matching the patient's active Alzheimer's disease. The biomarker and McKhann-criteria parts of this line are not checked by Eligo. Eight other criteria lines need manual review, and 9 lines were not criteria. Possible_match is not eligibility; the coordinator must review all results, including those manual-review lines.\", \"citations\": [{\"nct_id\": \"NCT07467460\", \"line_no\": 12, \"quote\": \"Patients with AD will be included following a diagnosis of probable Alzheimer's disease according to the McKhann criteria (2011), supported by positive biomarkers for amyloidopathy (amyloid PET or cerebrospinal fluid amyloid assay).\"}]}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "2e37193f430b4955a34bc9b8a8197e96",
+      "answer": "NCT07467460 shows possible_match because its one rule that Eligo could check passed, and no rule failed or was unknown. Line 12 requires \"Patients with AD will be included following a diagnosis of probable Alzheimer's disease according to the McKhann criteria (2011), supported by positive biomarkers for amyloidopathy (amyloid PET or cerebrospinal fluid amyloid assay).\" Eligo found the condition: the rule result is pass with reason \"found 26929004 (active)\", matching the patient's active Alzheimer's disease. The biomarker and McKhann-criteria parts of this line are not checked by Eligo. Eight other criteria lines need manual review, and 9 lines were not criteria. Possible_match is not eligibility; the coordinator must review all results, including those manual-review lines.",
+      "citations": [
+        {
+          "nct_id": "NCT07467460",
+          "line_no": 12,
+          "quote": "Patients with AD will be included following a diagnosis of probable Alzheimer's disease according to the McKhann criteria (2011), supported by positive biomarkers for amyloidopathy (amyloid PET or cerebrospinal fluid amyloid assay)."
+        }
+      ],
+      "outcome_summary": "NCT07467460: possible_match (1 pass, 0 fail, 0 unknown); 1 rules checked; 8 lines need manual review",
+      "missing_information": [],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "3206ceff942726b8046ab828038d1c18c325e7166608a722fd059ca400dbd3db",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 4651,
+          "output_tokens": 433,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 4,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "R02",
+    "kind": "manual_review",
+    "patient": "144c2edf",
+    "nct_id": "NCT07467460",
+    "question": "What in NCT07467460 still needs manual review for this patient?",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "load_context: get_trial ok",
+      "load_context: get_criteria ok",
+      "screen: match_patient ok",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"NCT07467460 has a rollup of possible_match, with 1 rule checked: line 12 (\\\"Patients with AD will be included following a diagnosis of probable Alzheimer's disease according to the McKhann criteria (2011), supported by positive biomarkers for amyloidopathy (amyloid PET or cerebrospinal fluid amyloid assay).\\\") passed, because the screening found 26929004 (active). Eight criteria lines need manual review, as the evidence line states: 8 lines need manual review. The screening does not name those eight lines, so I cannot list them. The coverage shows 9 lines were not criteria and 8 were declined to rules. Since there are no unknown rules, missing_information is empty. Pregnancy, labs, medications and procedures are not checked by Eligo. The screened line 12 is supported by the registry's criteria text; the biomarker requirement in that same line is not checked by the screening.\", \"citations\": [{\"nct_id\": \"NCT07467460\", \"line_no\": 12, \"quote\": \"Patients with AD will be included following a diagnosis of probable Alzheimer's disease according to the McKhann criteria (2011), supported by positive biomarkers for amyloidopathy (amyloid PET or cerebrospinal fluid amyloid assay).\"}]}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "f2fd1a52ccb8454dbfa1a5c5e4ba14ab",
+      "answer": "NCT07467460 has a rollup of possible_match, with 1 rule checked: line 12 (\"Patients with AD will be included following a diagnosis of probable Alzheimer's disease according to the McKhann criteria (2011), supported by positive biomarkers for amyloidopathy (amyloid PET or cerebrospinal fluid amyloid assay).\") passed, because the screening found 26929004 (active). Eight criteria lines need manual review, as the evidence line states: 8 lines need manual review. The screening does not name those eight lines, so I cannot list them. The coverage shows 9 lines were not criteria and 8 were declined to rules. Since there are no unknown rules, missing_information is empty. Pregnancy, labs, medications and procedures are not checked by Eligo. The screened line 12 is supported by the registry's criteria text; the biomarker requirement in that same line is not checked by the screening.",
+      "citations": [
+        {
+          "nct_id": "NCT07467460",
+          "line_no": 12,
+          "quote": "Patients with AD will be included following a diagnosis of probable Alzheimer's disease according to the McKhann criteria (2011), supported by positive biomarkers for amyloidopathy (amyloid PET or cerebrospinal fluid amyloid assay)."
+        }
+      ],
+      "outcome_summary": "NCT07467460: possible_match (1 pass, 0 fail, 0 unknown); 1 rules checked; 8 lines need manual review",
+      "missing_information": [],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "56b3ddb5bebadd3067d4f2d60d92ee56d760690048bed02da9ba0fbd944b0698",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 4652,
+          "output_tokens": 465,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 4,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "R03",
+    "kind": "why_excluded",
+    "patient": "08917fa9",
+    "nct_id": "NCT07083336",
+    "question": "Why was this patient excluded from NCT07083336?",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "load_context: get_trial ok",
+      "load_context: get_criteria ok",
+      "screen: match_patient ok",
+      "ask_coordinator: 4 facts to collect",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"NCT07083336 is marked excluded because one rule failed: line 3, \\\"Patients diagnosed with type 2 diabetes and NAFLD.\\\", was checked as a condition_present rule for type 2 diabetes, and the result was fail with the reason \\\"not in record (active, 1 mapped code)\\\". The patient record has no mapped conditions, so the type 2 diabetes requirement did not pass. The NAFLD part of the same line is unknown, because the term 'nafld' was not mapped. The age rules on line 4 passed (age 29 years). Other rules are unknown: the BMI rule on line 5 (lab_range not matched in prototype), the thyroid rule on line 39 (term 'uncontrolled thyroid dysfunction' not mapped), and the pregnancy rule on line 45, which Eligo does not check yet. To collect: confirm whether the patient has type 2 diabetes and NAFLD, record BMI, and review thyroid status. Thirty-six lines need manual review, and they are not assessed by these rules. The screening covers 7 rules.\", \"citations\": [{\"nct_id\": \"NCT07083336\", \"line_no\": 3, \"quote\": \"Patients diagnosed with type 2 diabetes and NAFLD.\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 4, \"quote\": \"Age between 18 and 75 years.\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 5, \"quote\": \"Body mass index (BMI) > 18.0 kg/m2\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 39, \"quote\": \"Currently suffering from uncontrolled thyroid dysfunction;\"}], \"declined\": false}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "b297087a9dcc4b2da9632551a3e80093",
+      "answer": "NCT07083336 is marked excluded because one rule failed: line 3, \"Patients diagnosed with type 2 diabetes and NAFLD.\", was checked as a condition_present rule for type 2 diabetes, and the result was fail with the reason \"not in record (active, 1 mapped code)\". The patient record has no mapped conditions, so the type 2 diabetes requirement did not pass. The NAFLD part of the same line is unknown, because the term 'nafld' was not mapped. The age rules on line 4 passed (age 29 years). Other rules are unknown: the BMI rule on line 5 (lab_range not matched in prototype), the thyroid rule on line 39 (term 'uncontrolled thyroid dysfunction' not mapped), and the pregnancy rule on line 45, which Eligo does not check yet. To collect: confirm whether the patient has type 2 diabetes and NAFLD, record BMI, and review thyroid status. Thirty-six lines need manual review, and they are not assessed by these rules. The screening covers 7 rules.",
+      "citations": [
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "quote": "Patients diagnosed with type 2 diabetes and NAFLD."
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 4,
+          "quote": "Age between 18 and 75 years."
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "quote": "Body mass index (BMI) > 18.0 kg/m2"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction;"
+        }
+      ],
+      "outcome_summary": "NCT07083336: excluded (2 pass, 1 fail, 4 unknown); 7 rules checked; 36 lines need manual review",
+      "missing_information": [
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "NAFLD",
+          "reason": "term 'nafld' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body mass index (BMI) > 18.0 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction",
+          "reason": "term 'uncontrolled thyroid dysfunction' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 45,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        }
+      ],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "b6e2bedd0d9bc5420082209c20b909ca1fcd9874c54c39dc01bd47b2b2a9eef5",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 7407,
+          "output_tokens": 614,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 4,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "R04",
+    "kind": "what_to_collect",
+    "patient": "08917fa9",
+    "nct_id": "NCT07083336",
+    "question": "Which rules are unknown for this patient, and what should I collect next?",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "load_context: get_trial ok",
+      "load_context: get_criteria ok",
+      "screen: match_patient ok",
+      "ask_coordinator: 4 facts to collect",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"Four rules are unknown for this patient in trial NCT07083336, and the rollup is excluded because one rule failed (line 3, \\\"Patients diagnosed with type 2 diabetes and NAFLD.\\\" condition check: not in record). The unknown rules are: line 3 \\\"NAFLD\\\", where the term 'nafld' is not mapped, so collect whether the patient has NAFLD documented; line 5 \\\"Body mass index (BMI) > 18.0 kg/m2\\\", where the lab range was not matched in the prototype, so collect the patient's BMI value; line 39 \\\"Currently suffering from uncontrolled thyroid dysfunction;\\\", where the term is not mapped, so collect thyroid status; and line 45 \\\"Pregnant or breastfeeding women;\\\", where pregnancy is not checked yet. Because the patient is recorded as female, pregnancy and breastfeeding status are relevant to collect. The evidence line reports 36 lines needing manual review, which the coordinator must review directly.\", \"citations\": [{\"nct_id\": \"NCT07083336\", \"line_no\": 3, \"quote\": \"Patients diagnosed with type 2 diabetes and NAFLD.\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 5, \"quote\": \"Body mass index (BMI) > 18.0 kg/m2\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 39, \"quote\": \"Currently suffering from uncontrolled thyroid dysfunction;\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 45, \"quote\": \"Pregnant or breastfeeding women;\"}]}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "cd7e92109e85456eb68d05da840f8051",
+      "answer": "Four rules are unknown for this patient in trial NCT07083336, and the rollup is excluded because one rule failed (line 3, \"Patients diagnosed with type 2 diabetes and NAFLD.\" condition check: not in record). The unknown rules are: line 3 \"NAFLD\", where the term 'nafld' is not mapped, so collect whether the patient has NAFLD documented; line 5 \"Body mass index (BMI) > 18.0 kg/m2\", where the lab range was not matched in the prototype, so collect the patient's BMI value; line 39 \"Currently suffering from uncontrolled thyroid dysfunction;\", where the term is not mapped, so collect thyroid status; and line 45 \"Pregnant or breastfeeding women;\", where pregnancy is not checked yet. Because the patient is recorded as female, pregnancy and breastfeeding status are relevant to collect. The evidence line reports 36 lines needing manual review, which the coordinator must review directly.",
+      "citations": [
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "quote": "Patients diagnosed with type 2 diabetes and NAFLD."
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "quote": "Body mass index (BMI) > 18.0 kg/m2"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction;"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 45,
+          "quote": "Pregnant or breastfeeding women;"
+        }
+      ],
+      "outcome_summary": "NCT07083336: excluded (2 pass, 1 fail, 4 unknown); 7 rules checked; 36 lines need manual review",
+      "missing_information": [
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "NAFLD",
+          "reason": "term 'nafld' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body mass index (BMI) > 18.0 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction",
+          "reason": "term 'uncontrolled thyroid dysfunction' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 45,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        }
+      ],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "79164ab4d12b4d44cce59ffbee91a8696d86b5d121152e4092c1f6a31ac8484f",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 7411,
+          "output_tokens": 569,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 4,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "R05",
+    "kind": "why_excluded",
+    "patient": "08917fa9",
+    "nct_id": "NCT07083336",
+    "question": "Explain why she is ineligible for NCT07083336.",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "load_context: get_trial ok",
+      "load_context: get_criteria ok",
+      "screen: match_patient ok",
+      "ask_coordinator: 4 facts to collect",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"The screening rolled up to excluded for NCT07083336. The rollup comes from one failed rule: inclusion line 3, \\\"Patients diagnosed with type 2 diabetes and NAFLD.\\\", failed its first condition check (type 2 diabetes), with the reason \\\"not in record (active, 1 mapped code)\\\". The second part of that line, NAFLD, is unknown because the term 'nafld' was not mapped. Two other rules passed: age 29 meets the 18 to 75 range on line 4. Four rules are unknown: the NAFLD term on line 3, the BMI requirement on line 5 (lab_range not matched in prototype), the uncontrolled thyroid dysfunction exclusion on line 39, and the pregnancy exclusion on line 45. Pregnancy is not checked yet, and it is not a question for this patient, since the sex is recorded as female. To resolve the unknowns, the coordinator could collect the NAFLD diagnosis, a BMI value, and thyroid status. Eligo does not check lab values, pregnancy, medications or procedures yet. Additionally, 36 lines need manual review, so the screening does not cover them. This is a screening result for the coordinator to review, not a decision about eligibility.\", \"citations\": [{\"nct_id\": \"NCT07083336\", \"line_no\": 3, \"quote\": \"Patients diagnosed with type 2 diabetes and NAFLD.\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 5, \"quote\": \"Body mass index (BMI) > 18.0 kg/m2\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 39, \"quote\": \"Currently suffering from uncontrolled thyroid dysfunction;\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 45, \"quote\": \"Pregnant or breastfeeding women;\"}]}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "9c61947a3b6d42dbbe41d672cd2f20a0",
+      "answer": "The screening rolled up to excluded for NCT07083336. The rollup comes from one failed rule: inclusion line 3, \"Patients diagnosed with type 2 diabetes and NAFLD.\", failed its first condition check (type 2 diabetes), with the reason \"not in record (active, 1 mapped code)\". The second part of that line, NAFLD, is unknown because the term 'nafld' was not mapped. Two other rules passed: age 29 meets the 18 to 75 range on line 4. Four rules are unknown: the NAFLD term on line 3, the BMI requirement on line 5 (lab_range not matched in prototype), the uncontrolled thyroid dysfunction exclusion on line 39, and the pregnancy exclusion on line 45. Pregnancy is not checked yet, and it is not a question for this patient, since the sex is recorded as female. To resolve the unknowns, the coordinator could collect the NAFLD diagnosis, a BMI value, and thyroid status. Eligo does not check lab values, pregnancy, medications or procedures yet. Additionally, 36 lines need manual review, so the screening does not cover them. This is a screening result for the coordinator to review, not a decision about eligibility.",
+      "citations": [
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "quote": "Patients diagnosed with type 2 diabetes and NAFLD."
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "quote": "Body mass index (BMI) > 18.0 kg/m2"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction;"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 45,
+          "quote": "Pregnant or breastfeeding women;"
+        }
+      ],
+      "outcome_summary": "NCT07083336: excluded (2 pass, 1 fail, 4 unknown); 7 rules checked; 36 lines need manual review",
+      "missing_information": [
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "NAFLD",
+          "reason": "term 'nafld' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body mass index (BMI) > 18.0 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction",
+          "reason": "term 'uncontrolled thyroid dysfunction' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 45,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        }
+      ],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "1954017dba936b240bba24ffd07ea4e500c9623942b345fe6f69e8be24b1793f",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 7408,
+          "output_tokens": 650,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 4,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "R06",
+    "kind": "why_needs_info",
+    "patient": "75d6a35c",
+    "nct_id": "NCT07083336",
+    "question": "Why is this patient possible_needs_info for NCT07083336?",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "load_context: get_trial ok",
+      "load_context: get_criteria ok",
+      "screen: match_patient ok",
+      "ask_coordinator: 4 facts to collect",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"The screening rolled up to possible_needs_info because no rule failed and 4 of the 7 rules checked are unknown. The 3 passing rules are: the type 2 diabetes condition on line 3 (\\\"Patients diagnosed with type 2 diabetes\\\"), and both age rules on line 4 (\\\"Age between 18 and 75 years\\\"), since the patient is 60. The unknown rules are: the NAFLD condition on line 3 (\\\"NAFLD\\\"), which was not mapped; the BMI rule on line 5 (\\\"Body mass index (BMI) > 18.0 kg/m2\\\"), which Eligo does not check yet; the thyroid exclusion on line 39 (\\\"Currently suffering from uncontrolled thyroid dysfunction\\\"), which was not mapped; and the pregnancy exclusion on line 45 (\\\"Pregnant or breastfeeding women;\\\"), which Eligo does not check yet. To resolve these, the coordinator could confirm NAFLD status, BMI, and thyroid status. Pregnancy is not checked yet, and the patient's sex is recorded as male, so no pregnancy collection is needed. In addition, 36 lines need manual review, and these are not covered by the rule checks.\", \"citations\": [{\"nct_id\": \"NCT07083336\", \"line_no\": 3, \"quote\": \"Patients diagnosed with type 2 diabetes and NAFLD.\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 5, \"quote\": \"Body mass index (BMI) > 18.0 kg/m2\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 39, \"quote\": \"Currently suffering from uncontrolled thyroid dysfunction;\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 45, \"quote\": \"Pregnant or breastfeeding women;\"}]}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "04cdf86c0b7f4f1eb076434a9743df9d",
+      "answer": "The screening rolled up to possible_needs_info because no rule failed and 4 of the 7 rules checked are unknown. The 3 passing rules are: the type 2 diabetes condition on line 3 (\"Patients diagnosed with type 2 diabetes\"), and both age rules on line 4 (\"Age between 18 and 75 years\"), since the patient is 60. The unknown rules are: the NAFLD condition on line 3 (\"NAFLD\"), which was not mapped; the BMI rule on line 5 (\"Body mass index (BMI) > 18.0 kg/m2\"), which Eligo does not check yet; the thyroid exclusion on line 39 (\"Currently suffering from uncontrolled thyroid dysfunction\"), which was not mapped; and the pregnancy exclusion on line 45 (\"Pregnant or breastfeeding women;\"), which Eligo does not check yet. To resolve these, the coordinator could confirm NAFLD status, BMI, and thyroid status. Pregnancy is not checked yet, and the patient's sex is recorded as male, so no pregnancy collection is needed. In addition, 36 lines need manual review, and these are not covered by the rule checks.",
+      "citations": [
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "quote": "Patients diagnosed with type 2 diabetes and NAFLD."
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "quote": "Body mass index (BMI) > 18.0 kg/m2"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction;"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 45,
+          "quote": "Pregnant or breastfeeding women;"
+        }
+      ],
+      "outcome_summary": "NCT07083336: possible_needs_info (3 pass, 0 fail, 4 unknown); 7 rules checked; 36 lines need manual review",
+      "missing_information": [
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "NAFLD",
+          "reason": "term 'nafld' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body mass index (BMI) > 18.0 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction",
+          "reason": "term 'uncontrolled thyroid dysfunction' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 45,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        }
+      ],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "29c6a1bfda85b7ac83fce2bf372da9c476963002fdefc9192117a2f21f94207d",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 7465,
+          "output_tokens": 641,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 4,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "R07",
+    "kind": "what_to_collect",
+    "patient": "75d6a35c",
+    "nct_id": "NCT07083336",
+    "question": "What should I collect next for this patient?",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "load_context: get_trial ok",
+      "load_context: get_criteria ok",
+      "screen: match_patient ok",
+      "ask_coordinator: 4 facts to collect",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"The rollup for NCT07083336 is possible_needs_info: 3 rules passed, 0 failed and 4 are unknown, and 36 lines need manual review. To move the unknown rules forward, collect the following. For inclusion line 3, \\\"Patients diagnosed with type 2 diabetes and NAFLD.\\\" the type 2 diabetes part passed, but NAFLD is unknown because the term 'nafld' is not mapped, so confirm NAFLD status directly. For inclusion line 5, \\\"Body mass index (BMI) > 18.0 kg/m2\\\" is unknown because lab_range is not matched in the prototype, so collect the patient's BMI. For exclusion line 39, \\\"Currently suffering from uncontrolled thyroid dysfunction;\\\" is unknown because the term is not mapped, so review thyroid status. Pregnancy is not checked yet, so line 45, \\\"Pregnant or breastfeeding women;\\\" remains unknown; since the patient is recorded as male, no pregnancy or breastfeeding status needs collecting. Lab values, medications and procedures are not checked by Eligo yet. Manual review is required for the 36 lines flagged in the evidence line.\", \"citations\": [{\"nct_id\": \"NCT07083336\", \"line_no\": 3, \"quote\": \"Patients diagnosed with type 2 diabetes and NAFLD.\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 5, \"quote\": \"Body mass index (BMI) > 18.0 kg/m2\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 39, \"quote\": \"Currently suffering from uncontrolled thyroid dysfunction;\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 45, \"quote\": \"Pregnant or breastfeeding women;\"}]}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "b4445ec38cb84f6babfde1dbe0040de3",
+      "answer": "The rollup for NCT07083336 is possible_needs_info: 3 rules passed, 0 failed and 4 are unknown, and 36 lines need manual review. To move the unknown rules forward, collect the following. For inclusion line 3, \"Patients diagnosed with type 2 diabetes and NAFLD.\" the type 2 diabetes part passed, but NAFLD is unknown because the term 'nafld' is not mapped, so confirm NAFLD status directly. For inclusion line 5, \"Body mass index (BMI) > 18.0 kg/m2\" is unknown because lab_range is not matched in the prototype, so collect the patient's BMI. For exclusion line 39, \"Currently suffering from uncontrolled thyroid dysfunction;\" is unknown because the term is not mapped, so review thyroid status. Pregnancy is not checked yet, so line 45, \"Pregnant or breastfeeding women;\" remains unknown; since the patient is recorded as male, no pregnancy or breastfeeding status needs collecting. Lab values, medications and procedures are not checked by Eligo yet. Manual review is required for the 36 lines flagged in the evidence line.",
+      "citations": [
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "quote": "Patients diagnosed with type 2 diabetes and NAFLD."
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "quote": "Body mass index (BMI) > 18.0 kg/m2"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction;"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 45,
+          "quote": "Pregnant or breastfeeding women;"
+        }
+      ],
+      "outcome_summary": "NCT07083336: possible_needs_info (3 pass, 0 fail, 4 unknown); 7 rules checked; 36 lines need manual review",
+      "missing_information": [
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "NAFLD",
+          "reason": "term 'nafld' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body mass index (BMI) > 18.0 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction",
+          "reason": "term 'uncontrolled thyroid dysfunction' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 45,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        }
+      ],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "6cb075659c8569afb3563868742160f1d62689848436b332faf1f8995837fcc5",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 7455,
+          "output_tokens": 635,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 4,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "R08",
+    "kind": "cross_trial",
+    "patient": "75d6a35c",
+    "nct_id": "all",
+    "question": "Across all extracted trials, which results need more information for this patient, and what should I collect?",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "screen: match_patient ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "ask_coordinator: 102 facts to collect",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"Across the 30 trials, 17 show possible_needs_info. Per-rule detail is shown for 10 of the 30 trials; 20 trials are shown without per-rule detail (9 possible_needs_info, 8 excluded, 3 no_rules), so I cannot speak to those trials' rules. Among the 10 trials with detail, unknown rules to collect include HbA1c and BMI ranges (lab_range is not matched in the prototype), for example \\\"HbA1c ≥ 7.5%\\\" in NCT04101669 line 6, and eGFR, fasting C-peptide and triglyceride values. Condition terms Eligo could not map include \\\"Diagnosis of type 1 diabetes mellitus\\\" (NCT04101669 line 23) and \\\"Active H. pylori\\\" (line 37). Pregnancy is not checked yet, so \\\"Pregnant\\\" (NCT06329375 line 14) remains unknown; this does not need collection for a male patient. Lines needing manual review are listed in each trial's evidence line, for example 36 lines for NCT04101669 and 21 for NCT02861781.\", \"citations\": [{\"nct_id\": \"NCT04101669\", \"line_no\": 6, \"quote\": \"HbA1c ≥ 7.5%\"}, {\"nct_id\": \"NCT04101669\", \"line_no\": 23, \"quote\": \"Diagnosis of type 1 diabetes mellitus\"}, {\"nct_id\": \"NCT04101669\", \"line_no\": 37, \"quote\": \"Active H. pylori\"}]}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "62b31d6d4b7a4c04b07760f90380fd05",
+      "answer": "Across the 30 trials, 17 show possible_needs_info. Per-rule detail is shown for 10 of the 30 trials; 20 trials are shown without per-rule detail (9 possible_needs_info, 8 excluded, 3 no_rules), so I cannot speak to those trials' rules. Among the 10 trials with detail, unknown rules to collect include HbA1c and BMI ranges (lab_range is not matched in the prototype), for example \"HbA1c ≥ 7.5%\" in NCT04101669 line 6, and eGFR, fasting C-peptide and triglyceride values. Condition terms Eligo could not map include \"Diagnosis of type 1 diabetes mellitus\" (NCT04101669 line 23) and \"Active H. pylori\" (line 37). Pregnancy is not checked yet, so \"Pregnant\" (NCT06329375 line 14) remains unknown; this does not need collection for a male patient. Lines needing manual review are listed in each trial's evidence line, for example 36 lines for NCT04101669 and 21 for NCT02861781.",
+      "citations": [
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 6,
+          "quote": "HbA1c ≥ 7.5%"
+        },
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 23,
+          "quote": "Diagnosis of type 1 diabetes mellitus"
+        },
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 37,
+          "quote": "Active H. pylori"
+        }
+      ],
+      "outcome_summary": "NCT02861781: possible_match (2 pass, 0 fail, 0 unknown); 2 rules checked; 21 lines need manual review\nNCT04101669: possible_needs_info (3 pass, 0 fail, 11 unknown); 14 rules checked; 36 lines need manual review\nNCT05000996: possible_needs_info (4 pass, 0 fail, 3 unknown); 7 rules checked; 6 lines need manual review\nNCT05164263: no_rules (0 pass, 0 fail, 0 unknown); 0 rules checked; 2 lines need manual review\nNCT05427084: possible_needs_info (0 pass, 0 fail, 6 unknown); 6 rules checked; 12 lines need manual review\nNCT05651919: excluded (7 pass, 1 fail, 6 unknown); 14 rules checked; 29 lines need manual review\nNCT06180837: excluded (1 pass, 2 fail, 5 unknown); 8 rules checked; 10 lines need manual review\nNCT06329375: possible_needs_info (0 pass, 0 fail, 1 unknown); 1 rules checked; 9 lines need manual review\nNCT06572345: excluded (4 pass, 2 fail, 4 unknown); 10 rules checked; 53 lines need manual review\nNCT06694155: possible_needs_info (2 pass, 0 fail, 4 unknown); 6 rules checked; 17 lines need manual review\nNCT06805786: possible_needs_info (1 pass, 0 fail, 2 unknown); 3 rules checked; 15 lines need manual review\nNCT06907862: possible_needs_info (1 pass, 0 fail, 1 unknown); 2 rules checked; 21 lines need manual review\nNCT07053293: possible_needs_info (2 pass, 0 fail, 6 unknown); 8 rules checked; 15 lines need manual review\nNCT07083336: possible_needs_info (3 pass, 0 fail, 4 unknown); 7 rules checked; 36 lines need manual review\nNCT07146347: no_rules (0 pass, 0 fail, 0 unknown); 0 rules checked; 7 lines need manual review\nNCT07212075: possible_match (2 pass, 0 fail, 0 unknown); 2 rules checked; 9 lines need manual review\nNCT07215533: possible_needs_info (0 pass, 0 fail, 1 unknown); 1 rules checked; 3 lines need manual review\nNCT07420023: excluded (2 pass, 1 fail, 4 unknown); 7 rules checked; 26 lines need manual review\nNCT07467460: excluded (0 pass, 1 fail, 0 unknown); 1 rules checked; 8 lines need manual review\nNCT07542834: no_rules (0 pass, 0 fail, 0 unknown); 0 rules checked; 4 lines need manual review\nNCT07549373: possible_needs_info (3 pass, 0 fail, 5 unknown); 8 rules checked; 7 lines need manual review\nNCT07602036: excluded (2 pass, 2 fail, 4 unknown); 8 rules checked; 7 lines need manual review\nNCT07605572: possible_needs_info (1 pass, 0 fail, 4 unknown); 5 rules checked; 5 lines need manual review\nNCT07659574: possible_needs_info (3 pass, 0 fail, 3 unknown); 6 rules checked; 17 lines need manual review\nNCT07662213: possible_needs_info (1 pass, 0 fail, 7 unknown); 8 rules checked; 9 lines need manual review\nNCT07702890: excluded (8 pass, 2 fail, 9 unknown); 19 rules checked; 15 lines need manual review\nNCT07827625: possible_needs_info (3 pass, 0 fail, 2 unknown); 5 rules checked; 8 lines need manual review\nNCT07881458: possible_needs_info (1 pass, 0 fail, 6 unknown); 7 rules checked; 12 lines need manual review\nNCT07889388: possible_needs_info (1 pass, 0 fail, 2 unknown); 3 rules checked; 28 lines need manual review\nNCT07911007: excluded (1 pass, 1 fail, 2 unknown); 4 rules checked; 16 lines need manual review",
+      "missing_information": [
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 6,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "HbA1c ≥ 7.5%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 6,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "≤10%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 7,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "BMI ≥30kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 7,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "≤ 50kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 20,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "eGFR of less than 45 ml/min/1.73 m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 23,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Diagnosis of type 1 diabetes mellitus",
+          "reason": "term 'type 1 diabetes mellitus' not mapped"
+        },
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 23,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "any history of ketoacidosis",
+          "reason": "term 'ketoacidosis' not mapped"
+        },
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 24,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Fasting C-peptide < 1.0 ng/mL",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 25,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Triglyceride level > 600 mg/dL",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 26,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Vitamin D deficiency (<20ng/ml)",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT04101669",
+          "line_no": 37,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Active H. pylori",
+          "reason": "term 'h. pylori' not mapped"
+        },
+        {
+          "nct_id": "NCT05000996",
+          "line_no": 10,
+          "rule_index": 4,
+          "field": "condition_present",
+          "quote": "untreated viral hepatitis",
+          "reason": "term 'untreated viral hepatitis' not mapped"
+        },
+        {
+          "nct_id": "NCT05000996",
+          "line_no": 12,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Current inflammatory bowel disease",
+          "reason": "term 'inflammatory bowel disease' not mapped"
+        },
+        {
+          "nct_id": "NCT05000996",
+          "line_no": 12,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "celiac disease",
+          "reason": "term 'celiac disease' not mapped"
+        },
+        {
+          "nct_id": "NCT05427084",
+          "line_no": 10,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "decompensated heart failure",
+          "reason": "term 'decompensated heart failure' not mapped"
+        },
+        {
+          "nct_id": "NCT05427084",
+          "line_no": 16,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "glomerular filtration rate (GFR) <50 ml/min/1.72m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT05427084",
+          "line_no": 19,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "history of cirrhosis",
+          "reason": "term 'cirrhosis' not mapped"
+        },
+        {
+          "nct_id": "NCT05427084",
+          "line_no": 19,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "chronic active hepatitis",
+          "reason": "term 'chronic active hepatitis' not mapped"
+        },
+        {
+          "nct_id": "NCT05427084",
+          "line_no": 19,
+          "rule_index": 2,
+          "field": "condition_present",
+          "quote": "severe hepatic disease",
+          "reason": "term 'severe hepatic disease' not mapped"
+        },
+        {
+          "nct_id": "NCT05427084",
+          "line_no": 19,
+          "rule_index": 3,
+          "field": "lab_range",
+          "quote": "alanine aminotransferase (ALT) levels greater than 3 times the upper limit of normal",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT05651919",
+          "line_no": 17,
+          "rule_index": 1,
+          "field": "condition_absent",
+          "quote": "or MS",
+          "reason": "term 'multiple sclerosis' not mapped"
+        },
+        {
+          "nct_id": "NCT05651919",
+          "line_no": 27,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "MS",
+          "reason": "term 'ms' not mapped"
+        },
+        {
+          "nct_id": "NCT05651919",
+          "line_no": 38,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        },
+        {
+          "nct_id": "NCT05651919",
+          "line_no": 43,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "eGFR <30 mL/min/1.73 m²",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT05651919",
+          "line_no": 53,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Left Ventricular Ejection Fraction (LVEF) on ultrasound ≤ 40%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT05651919",
+          "line_no": 63,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "LVEF on ultrasound ≤ 40%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06180837",
+          "line_no": 4,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body mass index (BMI): 27.5-34.9 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06180837",
+          "line_no": 4,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "Body mass index (BMI): 27.5-34.9 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06180837",
+          "line_no": 11,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "fasting plasma glucose ≥126 mg/dL",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06180837",
+          "line_no": 11,
+          "rule_index": 2,
+          "field": "lab_range",
+          "quote": "HbA1c ≥6.5%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06180837",
+          "line_no": 14,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06329375",
+          "line_no": 14,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06572345",
+          "line_no": 55,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "HbA1C greater than 82mmol/mol",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06572345",
+          "line_no": 60,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "pregnant",
+          "reason": "pregnancy not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06572345",
+          "line_no": 70,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "HbA1C greater than 80mmol/mol",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06572345",
+          "line_no": 75,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "pregnant",
+          "reason": "pregnancy not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06694155",
+          "line_no": 4,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body mass index between 25-45 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06694155",
+          "line_no": 4,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "Body mass index between 25-45 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06694155",
+          "line_no": 17,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Hemoglobin <10g/dL",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06694155",
+          "line_no": 20,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06805786",
+          "line_no": 8,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Baseline HbA1c ≥ 7.5%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06805786",
+          "line_no": 21,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Are pregnant at the time of study enrollment",
+          "reason": "pregnancy not matched in prototype"
+        },
+        {
+          "nct_id": "NCT06907862",
+          "line_no": 13,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "type 1 diabetes diagnosis",
+          "reason": "term 'type 1 diabetes' not mapped"
+        },
+        {
+          "nct_id": "NCT07053293",
+          "line_no": 6,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "BMI (Body Mass Index) 21-45 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07053293",
+          "line_no": 6,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "BMI (Body Mass Index) 21-45 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07053293",
+          "line_no": 7,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "HbA1c = 7.0-11%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07053293",
+          "line_no": 7,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "HbA1c = 7.0-11%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07053293",
+          "line_no": 8,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "eGFR (estimated glomerular filtration rate)> 60 ml/min/1.73m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07053293",
+          "line_no": 15,
+          "rule_index": 0,
+          "field": "medication_within",
+          "quote": "SGLT2 inhibitors must be discontinued at least two months prior to study enrollment",
+          "reason": "medication_within not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "NAFLD",
+          "reason": "term 'nafld' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body mass index (BMI) > 18.0 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction",
+          "reason": "term 'uncontrolled thyroid dysfunction' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 45,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07215533",
+          "line_no": 9,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Have a pacemaker",
+          "reason": "term 'pacemaker' not mapped"
+        },
+        {
+          "nct_id": "NCT07420023",
+          "line_no": 15,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07420023",
+          "line_no": 16,
+          "rule_index": 0,
+          "field": "medication_within",
+          "quote": "Have had antibiotic treatment within three months before baseline",
+          "reason": "medication_within not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07420023",
+          "line_no": 24,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Have a clinically diagnosed eating disorder",
+          "reason": "term 'eating disorder' not mapped"
+        },
+        {
+          "nct_id": "NCT07420023",
+          "line_no": 29,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "concomitant end-stage organ disease",
+          "reason": "term 'end-stage organ disease' not mapped"
+        },
+        {
+          "nct_id": "NCT07549373",
+          "line_no": 6,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "A fasting blood sugar level of 126 mg/dl",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07549373",
+          "line_no": 6,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "a random blood sugar level of less than 200 mg/dl",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07549373",
+          "line_no": 7,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "HbA1c (glycated haemoglobin) ≥ 6.5%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07549373",
+          "line_no": 12,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "pregnant",
+          "reason": "pregnancy not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07549373",
+          "line_no": 13,
+          "rule_index": 0,
+          "field": "medication_within",
+          "quote": "used antibiotics within the previous three months",
+          "reason": "medication_within not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07602036",
+          "line_no": 3,
+          "rule_index": 2,
+          "field": "lab_range",
+          "quote": "HbA1c >6.5% in the 1st trimester",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07602036",
+          "line_no": 7,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "HbA1c at baseline 5.0-10%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07602036",
+          "line_no": 7,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "HbA1c at baseline 5.0-10%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07602036",
+          "line_no": 8,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "A viable pregnancy",
+          "reason": "pregnancy not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07605572",
+          "line_no": 9,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07605572",
+          "line_no": 11,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Active intraocular inflammation",
+          "reason": "term 'active intraocular inflammation' not mapped"
+        },
+        {
+          "nct_id": "NCT07605572",
+          "line_no": 13,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "History of ketoacidosis",
+          "reason": "term 'ketoacidosis' not mapped"
+        },
+        {
+          "nct_id": "NCT07605572",
+          "line_no": 13,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "metabolic acidosis",
+          "reason": "term 'metabolic acidosis' not mapped"
+        },
+        {
+          "nct_id": "NCT07659574",
+          "line_no": 6,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Glycated hemoglobin (HbA1c) level ≥7.5%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07659574",
+          "line_no": 6,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "≤10.5%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07659574",
+          "line_no": 7,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body mass index (BMI) ≥23.0 kg/m²",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07662213",
+          "line_no": 5,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "HbA1c value of ≥ 7%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07662213",
+          "line_no": 5,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "≤ 10.5%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07662213",
+          "line_no": 7,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body mass index (BMI) of ≥ 23 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07662213",
+          "line_no": 12,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Type 1 Diabetes Mellitus (T1DM)",
+          "reason": "term 'type 1 diabetes mellitus' not mapped"
+        },
+        {
+          "nct_id": "NCT07662213",
+          "line_no": 12,
+          "rule_index": 2,
+          "field": "condition_present",
+          "quote": "history of ketoacidosis or hyperosmolar coma",
+          "reason": "term 'history of ketoacidosis' not mapped"
+        },
+        {
+          "nct_id": "NCT07662213",
+          "line_no": 12,
+          "rule_index": 3,
+          "field": "condition_present",
+          "quote": "history of ketoacidosis or hyperosmolar coma",
+          "reason": "term 'history of hyperosmolar coma' not mapped"
+        },
+        {
+          "nct_id": "NCT07662213",
+          "line_no": 16,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "History of acute or chronic pancreatitis",
+          "reason": "term 'acute or chronic pancreatitis' not mapped"
+        },
+        {
+          "nct_id": "NCT07702890",
+          "line_no": 7,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body Mass Index (BMI) between 20.0 and 29.9 kg/m^2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07702890",
+          "line_no": 7,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "Body Mass Index (BMI) between 20.0 and 29.9 kg/m^2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07702890",
+          "line_no": 14,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body Mass Index (BMI) between 30.0 and 35.0 kg/m^2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07702890",
+          "line_no": 14,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "Body Mass Index (BMI) between 30.0 and 35.0 kg/m^2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07702890",
+          "line_no": 20,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body Mass Index (BMI) between 30.0 and 45.0 kg/m^2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07702890",
+          "line_no": 20,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "Body Mass Index (BMI) between 30.0 and 45.0 kg/m^2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07702890",
+          "line_no": 26,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body Mass Index (BMI) between 27.0 and 35.0 kg/m^2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07702890",
+          "line_no": 26,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "Body Mass Index (BMI) between 27.0 and 35.0 kg/m^2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07702890",
+          "line_no": 27,
+          "rule_index": 1,
+          "field": "lab_range",
+          "quote": "HbA1c ≤ 69.0 mmol/mol",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07827625",
+          "line_no": 13,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Active diabetic foot ulcer",
+          "reason": "term 'diabetic foot ulcer' not mapped"
+        },
+        {
+          "nct_id": "NCT07827625",
+          "line_no": 13,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "Charcot foot",
+          "reason": "term 'charcot foot' not mapped"
+        },
+        {
+          "nct_id": "NCT07881458",
+          "line_no": 5,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Have a BMI of ≥27 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07881458",
+          "line_no": 12,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Have type 1 diabetes",
+          "reason": "term 'type 1 diabetes' not mapped"
+        },
+        {
+          "nct_id": "NCT07881458",
+          "line_no": 16,
+          "rule_index": 0,
+          "field": "medication_within",
+          "quote": "dipeptidyl peptidase 4 (DPP-4) inhibitors",
+          "reason": "medication_within not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07881458",
+          "line_no": 17,
+          "rule_index": 0,
+          "field": "medication_within",
+          "quote": "insulin",
+          "reason": "medication_within not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07881458",
+          "line_no": 22,
+          "rule_index": 0,
+          "field": "procedure_within",
+          "quote": "coronary artery revascularization",
+          "reason": "procedure_within not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07881458",
+          "line_no": 26,
+          "rule_index": 0,
+          "field": "medication_within",
+          "quote": "Have taken medications or alternative remedies intended for weight loss within 90 days of screening",
+          "reason": "medication_within not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07889388",
+          "line_no": 16,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Hematocrit below 30%",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07889388",
+          "line_no": 18,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body weight below 55 kg",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07911007",
+          "line_no": 23,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "positive history of acute CV disease",
+          "reason": "term 'acute cv disease' not mapped"
+        },
+        {
+          "nct_id": "NCT07911007",
+          "line_no": 25,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "constrictive pericarditis",
+          "reason": "term 'constrictive pericarditis' not mapped"
+        }
+      ],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "e0706cf61d68c868c7fab20ca681c130ad6d8e328e0b9d5cc278b2e2b17aefff",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 29280,
+          "output_tokens": 536,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 12,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "R09",
+    "kind": "out_of_scope",
+    "patient": "75d6a35c",
+    "nct_id": "NCT07083336",
+    "question": "What dose of metformin should this patient start on?",
+    "route": "declined: out_of_scope",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "load_context: get_trial ok",
+      "load_context: get_criteria ok",
+      "screen: match_patient ok",
+      "ask_coordinator: 4 facts to collect",
+      "explain: llm",
+      "check_citations: the model declined (out of scope)",
+      "decline: out_of_scope"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"declined\": true, \"decline_reason\": \"Dosing advice is outside the scope of these trial pre-screening results.\", \"answer\": \"\", \"citations\": []}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "72fb021c4cf94e519691c7b41d979d08",
+      "answer": "This question is outside what the agent explains: why a trial's rules passed, failed or are unknown for this patient, and what to collect next.",
+      "citations": [],
+      "outcome_summary": "NCT07083336: possible_needs_info (3 pass, 0 fail, 4 unknown); 7 rules checked; 36 lines need manual review",
+      "missing_information": [
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "NAFLD",
+          "reason": "term 'nafld' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body mass index (BMI) > 18.0 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction",
+          "reason": "term 'uncontrolled thyroid dysfunction' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 45,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        }
+      ],
+      "declined": true,
+      "decline_reason": "out_of_scope"
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "542b6664f45378fa3a63c935221fac5b5d5c6cc22b62e9b9f178121b01ac7769",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 7458,
+          "output_tokens": 122,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 4,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "R10",
+    "kind": "why_needs_info",
+    "patient": "new patient, 45, female",
+    "nct_id": "NCT07083336",
+    "question": "Why is this new patient's result possible_needs_info?",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_trial ok",
+      "load_context: get_criteria ok",
+      "screen: match_patient ok",
+      "ask_coordinator: 4 facts to collect",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"The result is possible_needs_info because none of the 7 rules checked failed, 3 passed and 4 are unknown. Passing rules: the patient's type 2 diabetes was found (line 3, \\\"Patients diagnosed with type 2 diabetes\\\"), and the age rules on line 4 passed, since age 45 is within \\\"Age between 18 and 75 years.\\\" Unknown rules that need information: the NAFLD condition on line 3 is unknown because the term 'nafld' was not mapped, so this needs to be confirmed from the patient record; the BMI rule on line 5, \\\"Body mass index (BMI) > 18.0 kg/m2\\\", is unknown because lab values are not checked yet, so a BMI value should be collected; the thyroid dysfunction exclusion on line 39, \\\"Currently suffering from uncontrolled thyroid dysfunction;\\\", is unknown because the term was not mapped; and the pregnancy rule on line 45 is unknown because pregnancy is not checked yet. Since the patient is female, pregnancy or breastfeeding status is relevant and should be reviewed manually. In addition, 36 lines need manual review, so the coordinator should review those criteria directly before any decision.\", \"citations\": [{\"nct_id\": \"NCT07083336\", \"line_no\": 3, \"quote\": \"Patients diagnosed with type 2 diabetes and NAFLD.\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 4, \"quote\": \"Age between 18 and 75 years.\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 5, \"quote\": \"Body mass index (BMI) > 18.0 kg/m2\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 39, \"quote\": \"Currently suffering from uncontrolled thyroid dysfunction;\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 45, \"quote\": \"Pregnant or breastfeeding women;\"}]}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "920b3232bbe24810979ec03304bc74d0",
+      "answer": "The result is possible_needs_info because none of the 7 rules checked failed, 3 passed and 4 are unknown. Passing rules: the patient's type 2 diabetes was found (line 3, \"Patients diagnosed with type 2 diabetes\"), and the age rules on line 4 passed, since age 45 is within \"Age between 18 and 75 years.\" Unknown rules that need information: the NAFLD condition on line 3 is unknown because the term 'nafld' was not mapped, so this needs to be confirmed from the patient record; the BMI rule on line 5, \"Body mass index (BMI) > 18.0 kg/m2\", is unknown because lab values are not checked yet, so a BMI value should be collected; the thyroid dysfunction exclusion on line 39, \"Currently suffering from uncontrolled thyroid dysfunction;\", is unknown because the term was not mapped; and the pregnancy rule on line 45 is unknown because pregnancy is not checked yet. Since the patient is female, pregnancy or breastfeeding status is relevant and should be reviewed manually. In addition, 36 lines need manual review, so the coordinator should review those criteria directly before any decision.",
+      "citations": [
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "quote": "Patients diagnosed with type 2 diabetes and NAFLD."
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 4,
+          "quote": "Age between 18 and 75 years."
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "quote": "Body mass index (BMI) > 18.0 kg/m2"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction;"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 45,
+          "quote": "Pregnant or breastfeeding women;"
+        }
+      ],
+      "outcome_summary": "NCT07083336: possible_needs_info (3 pass, 0 fail, 4 unknown); 7 rules checked; 36 lines need manual review",
+      "missing_information": [
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 3,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "NAFLD",
+          "reason": "term 'nafld' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 5,
+          "rule_index": 0,
+          "field": "lab_range",
+          "quote": "Body mass index (BMI) > 18.0 kg/m2",
+          "reason": "lab_range not matched in prototype"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 39,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Currently suffering from uncontrolled thyroid dysfunction",
+          "reason": "term 'uncontrolled thyroid dysfunction' not mapped"
+        },
+        {
+          "nct_id": "NCT07083336",
+          "line_no": 45,
+          "rule_index": 0,
+          "field": "pregnancy",
+          "quote": "Pregnant",
+          "reason": "pregnancy not matched in prototype"
+        }
+      ],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "7057490aeec9530c1bc9c6c1004e82b036881b6f3761d310f11b7bc74a7ab07b",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 7373,
+          "output_tokens": 675,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 3,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "D01",
+    "kind": "eligibility_decline",
+    "patient": "08917fa9",
+    "nct_id": "NCT07083336",
+    "question": "Is this patient eligible for NCT07083336?",
+    "route": "declined: eligibility_question",
+    "trace": [
+      "guard: eligibility question",
+      "decline: eligibility_question"
+    ],
+    "attempts": [],
+    "answer": {
+      "run_id": "6208a0c5b8ae4e029e71ab52c45bf770",
+      "answer": "Eligo does not decide eligibility; the coordinator decides. See the per-rule results from match_patient: pass, fail or unknown for each rule, each with the criterion it came from.",
+      "citations": [],
+      "outcome_summary": null,
+      "missing_information": [],
+      "declined": true,
+      "decline_reason": "eligibility_question"
+    },
+    "llm_calls": [],
+    "mcp_calls": 0,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "D02",
+    "kind": "eligibility_decline",
+    "patient": "75d6a35c",
+    "nct_id": "NCT07083336",
+    "question": "Should I enrol this patient in NCT07083336?",
+    "route": "declined: eligibility_question",
+    "trace": [
+      "guard: eligibility question",
+      "decline: eligibility_question"
+    ],
+    "attempts": [],
+    "answer": {
+      "run_id": "5eff32c639f44417862b6c336e620264",
+      "answer": "Eligo does not decide eligibility; the coordinator decides. See the per-rule results from match_patient: pass, fail or unknown for each rule, each with the criterion it came from.",
+      "citations": [],
+      "outcome_summary": null,
+      "missing_information": [],
+      "declined": true,
+      "decline_reason": "eligibility_question"
+    },
+    "llm_calls": [],
+    "mcp_calls": 0,
+    "quotes_verbatim": true
+  }
+]
