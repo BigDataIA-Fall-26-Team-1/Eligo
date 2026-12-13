@@ -47,21 +47,36 @@ canonical JSON, so the request (and the record/replay cache key) is the same on 
 LangSmith tracing is off unless LANGSMITH_TRACING is set before this module is imported; no run
 leaves the machine by default.
 
-Phase 2 (this file): tools and model are passed in (tests use fakes that follow mcp_contracts exactly).
-Phase 3 wires the in-process MCP client and the record/replay LLM client.
+Wiring: by default the tools are the real MCP server in this process (agent_tools.InProcessMCP, so
+every call is in the MCP ledger) and the model is the record/replay client (agent_llm.AgentLLM, replay
+unless mode="record"). Tests pass their own tools and model. In replay, a question that was never
+recorded raises agent_llm.CacheMissError; these two errors are the only ones explain() lets through
+besides ValueError. The agent ledger (one row per LLM call, params.yaml agent.ledger_path; the fixture
+writes under tests/fixtures/out/ledger) joins the MCP ledger through mcp_call_ids.
+
+Usage (from the repo root):
+    python src/eligo/agent.py --fixture                        # fixture demo pair, replay
+    python src/eligo/agent.py --patient <id> --nct-id <NCT> --question "Why was this patient excluded?"
+    python src/eligo/agent.py ... --json                       # the AgentAnswer as JSON
+    python src/eligo/agent.py ... --stdio                      # MCP server as a subprocess over stdio
+    python src/eligo/agent.py ... --record                     # call the API on a cache miss (.env key)
 """
 
 import os
+import sys
+from pathlib import Path
 
 os.environ.setdefault("LANGSMITH_TRACING", "false")
 os.environ.setdefault("LANGCHAIN_TRACING_V2", "false")
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 import json  # noqa: E402
 import operator  # noqa: E402
 import uuid  # noqa: E402
 from dataclasses import dataclass, field  # noqa: E402
 from datetime import datetime, timezone  # noqa: E402
-from pathlib import Path  # noqa: E402
 from typing import Annotated, Protocol, TypedDict  # noqa: E402
 
 import anyio  # noqa: E402
@@ -70,6 +85,7 @@ from pydantic import ValidationError  # noqa: E402
 
 from eligo import agent_checks as checks  # noqa: E402
 from eligo.agent_contracts import DECLINE_MESSAGES, AgentAnswer, AgentDraft  # noqa: E402
+from eligo.config import load_params, parse_args  # noqa: E402
 
 DEFAULT_QUESTION = "Why did this patient get this result, what is missing, and what should I collect next?"
 ROLLUP_ORDER = {"possible_match": 0, "possible_needs_info": 1, "excluded": 2, "no_rules": 3}
@@ -390,8 +406,7 @@ class Agent:
             self.ledger_path.parent.mkdir(parents=True, exist_ok=True)
             with open(self.ledger_path, "a", encoding="utf-8") as f:
                 f.write(json.dumps(row, sort_keys=True) + "\n")
-        hit = "replay" if reply.from_cache else "recorded"
-        return {"messages": messages, "reply": reply, "llm_calls": [row], "trace": [f"{node}: llm {hit}"]}
+        return {"messages": messages, "reply": reply, "llm_calls": [row], "trace": [f"{node}: llm"]}
 
     # ---------- what the LLM sees
 
@@ -427,17 +442,21 @@ class Agent:
 
     # ---------- running
 
-    async def arun(self, patient, nct_id=None, question=DEFAULT_QUESTION) -> RunResult:
+    @staticmethod
+    def parse_request(patient, question):
+        """-> (patient_id, inline patient). Raises ValueError for an empty question or a bad patient type."""
         if not isinstance(question, str) or not question.strip():
             raise ValueError("question must be a non-empty string")
         if isinstance(patient, str):
-            pid, inline = patient, None
-        elif isinstance(patient, dict):
-            pid, inline = None, dict(patient)
-        elif hasattr(patient, "model_dump"):
-            pid, inline = None, patient.model_dump()
-        else:
-            raise ValueError("patient must be a patient_id string or an inline patient dict")
+            return patient, None
+        if isinstance(patient, dict):
+            return None, dict(patient)
+        if hasattr(patient, "model_dump"):
+            return None, patient.model_dump()
+        raise ValueError("patient must be a patient_id string or an inline patient dict")
+
+    async def arun(self, patient, nct_id=None, question=DEFAULT_QUESTION) -> RunResult:
+        pid, inline = self.parse_request(patient, question)
         state = {"run_id": uuid.uuid4().hex, "question": question, "patient_id": pid, "patient": inline,
                  "nct_id": nct_id, "criteria": {}, "detail_trials": [], "failures": [], "repairs": 0,
                  "trace": [], "mcp_calls": [], "llm_calls": []}
@@ -448,14 +467,104 @@ class Agent:
 
 # ---------------------------------------------------------------- public functions
 
-async def aexplain(patient, nct_id=None, question=DEFAULT_QUESTION, *, tools=None, model=None, settings=None,
-                   ledger_path=None) -> AgentAnswer:
-    if tools is None or model is None or settings is None:
-        raise NotImplementedError("Phase 2: pass tools, model and settings; the MCP and LLM clients are "
-                                  "wired in Phase 3")
-    agent = Agent(tools, model, settings, ledger_path)
-    return (await agent.arun(patient, nct_id, question)).answer
+LEDGER_FROM_PARAMS = "params"   # ledger_path default: params.yaml agent.ledger_path (fixture: under out/ledger)
+EXAMPLES = {   # the demo pair of each data set (mcp_client_demo.EXAMPLES)
+    False: {"patient": "75d6a35c-c2e1-5b9f-e7f8-6a5b05af8fc8", "nct_id": "NCT07083336"},
+    True: {"patient": "08917fa9-c6ca-7569-27d5-b655cb688998", "nct_id": "NCT00052104"},
+}
+
+
+def agent_ledger_path(params):
+    """The agent ledger for this run (normal or fixture), as an absolute Path."""
+    if params["data"]["use_fixture"]:
+        return REPO_ROOT / params["data"]["fixture_dir"] / "out" / "ledger" / "agent_ledger.jsonl"
+    return REPO_ROOT / params["agent"]["ledger_path"]
+
+
+class _NoTools:
+    """For a question the guard declines: the MCP server is not even started."""
+    async def call(self, tool, arguments):
+        raise AssertionError(f"{tool} was called for a question the guard declines")
+
+
+async def arun(patient, nct_id=None, question=DEFAULT_QUESTION, *, fixture=False, mode=None, tools=None,
+               model=None, settings=None, ledger_path=LEDGER_FROM_PARAMS, stdio=False) -> RunResult:
+    """aexplain() with the whole run: answer, trace, MCP calls and agent ledger rows."""
+    Agent.parse_request(patient, question)
+    params = load_params(fixture=fixture)
+    settings = settings or params["agent"]
+    if ledger_path == LEDGER_FROM_PARAMS:
+        ledger_path = agent_ledger_path(params)
+    if model is None:
+        from eligo.agent_llm import AgentLLM
+        model = AgentLLM(params["agent"], mode=mode)
+    if tools is None and checks.is_eligibility_question(question):
+        tools = _NoTools()
+    if tools is not None:
+        return await Agent(tools, model, settings, ledger_path).arun(patient, nct_id, question)
+    from eligo.agent_tools import InProcessMCP, StdioMCP
+    client = StdioMCP(fixture=params["data"]["use_fixture"]) if stdio else InProcessMCP(params=params)
+    async with client as mcp:
+        return await Agent(mcp, model, settings, ledger_path).arun(patient, nct_id, question)
+
+
+async def aexplain(patient, nct_id=None, question=DEFAULT_QUESTION, **kwargs) -> AgentAnswer:
+    """See the module docstring. kwargs: fixture, mode ("replay" or "record"), tools, model, settings,
+    ledger_path (None: no agent ledger), stdio."""
+    return (await arun(patient, nct_id, question, **kwargs)).answer
 
 
 def explain(patient, nct_id=None, question=DEFAULT_QUESTION, **kwargs) -> AgentAnswer:
+    """The synchronous form of aexplain(); do not call it inside a running event loop."""
     return anyio.run(lambda: aexplain(patient, nct_id, question, **kwargs))
+
+
+# ---------------------------------------------------------------- command line
+
+def print_run(result):
+    a = result.answer
+    print(f"run_id: {a.run_id}")
+    print(f"declined: {a.declined}" + (f" ({a.decline_reason})" if a.declined else ""))
+    print("\nanswer:\n" + a.answer)
+    if a.citations:
+        print("\ncitations:")
+        for c in a.citations:
+            print(f"  {c.nct_id} line {c.line_no}: \"{c.quote}\"")
+    if a.outcome_summary:
+        print("\noutcome_summary (copied from match_patient):\n  " + a.outcome_summary.replace("\n", "\n  "))
+    if a.missing_information:
+        print("\nmissing_information (what to collect next):")
+        for m in a.missing_information:
+            print(f"  {m.nct_id} line {m.line_no} [{m.field}]: \"{m.quote}\" ({m.reason})")
+    print("\ntrace: " + " | ".join(result.trace))
+    for row in result.llm_calls:
+        u = row["usage"]
+        print(f"llm {row['node']}: {'replay' if row['from_cache'] else 'recorded'}, {u.get('input_tokens')} input "
+              f"and {u.get('output_tokens')} output tokens, {len(row['mcp_call_ids'])} MCP calls in context")
+
+
+def main():
+    args = parse_args(lambda ap: (
+        ap.add_argument("--patient", help="patient_id (default: the demo patient of the data set)"),
+        ap.add_argument("--nct-id", help="one trial (default: the demo trial); 'all' for every extracted trial"),
+        ap.add_argument("--question", default=DEFAULT_QUESTION),
+        ap.add_argument("--record", action="store_true", help="call the API on a cache miss (reads .env)"),
+        ap.add_argument("--stdio", action="store_true", help="start the MCP server as a subprocess over stdio"),
+        ap.add_argument("--json", action="store_true", help="print the AgentAnswer as JSON")))
+    example = EXAMPLES[bool(load_params(fixture=args.fixture)["data"]["use_fixture"])]
+    nct_id = args.nct_id or example["nct_id"]
+    from eligo.llm_client import CacheMissError
+    try:
+        result = anyio.run(lambda: arun(args.patient or example["patient"], None if nct_id == "all" else nct_id,
+                                        args.question, fixture=args.fixture,
+                                        mode="record" if args.record else None, stdio=args.stdio))
+    except CacheMissError as e:
+        sys.exit(f"replay: {e}")
+    if args.json:
+        print(result.answer.model_dump_json(indent=2))
+    else:
+        print_run(result)
+
+
+if __name__ == "__main__":
+    main()
