@@ -5,8 +5,9 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
-12 December 2026. Part 3 (ontology) is built on branch `part-3-ontology`, PR to `main`. Part 6 (MCP server) is
-merged (PR #20).
+13 December 2026. Part 7 (agent): phase 2 merged (PR #133), phase 3 (real MCP layer and record/replay client) on
+branch `part-7-agent`; no agent answers recorded yet. Merged: Part 3 (ontology, PR #99), the wide sample (PR #98),
+the batch recording (PR #132) and Part 6 (MCP server, PR #20).
 
 ## 2. Built
 
@@ -30,7 +31,8 @@ merged (PR #20).
 
 | Synthea patients (`data/patients`, DVC) and `match` stage (`src/eligo/match.py`), Part 5 prototype | not yet merged | 64 patient records, 50 living; 30 trials; 1,500 patient-trial rows; 8,600 rule outcomes (`reports/match_summary.csv`, `reports/match_results.csv`); 35 match tests; 142 tests pass in total (`pytest -q`, run 3 December 2026) |
 | MCP server (`src/eligo/mcp_server.py`, with `mcp_contracts.py`, `mcp_data.py`, `mcp_ledger.py`, `mcp_tools.py`, `mcp_client_demo.py`), Part 6 | PR #20 (merged) | six read-only tools; five refusal codes plus `error`; one ledger row per call (`outputs/ledger/mcp_ledger.jsonl`, ignored by Git); real data: 30 extracted trials, 274 rules, 64 patient records loaded (`--check`); demo client over stdio and HTTP: 9 of 9 calls found in the ledger; `match_patient` gives the same rollups as `tests/fixtures/reports/match_summary.csv`; 79 new tests, 230 tests pass in total (`pytest -q`, run 10 December 2026) |
-| Ontology (Part 3): `synthea_codes.py`, `ontology.py`, `ancestors.py`, `ontology_audit.py`, `candidates.py`, `mapping_review.py`, `expand_mapping.py`, `ontology_match_diff.py`, `ontology_rdf.py`, `crosswalk_sample.py`; matching through `patients.match_mapping` | branch `part-3-ontology` (PR to `main`) | slice 1,670 concepts and 3,090 links; 24,468 ancestor pairs, SPARQL agrees; 56 expanded patient codes; 250 rule outcomes changed, type 2 diabetes terms 0 (see "Part 3 results" below); 349 tests pass (`pytest -q`, run 12 December 2026) |
+| Agent (Part 7): `agent.py` (LangGraph graph, `explain()`, CLI), `agent_contracts.py`, `agent_checks.py`, `agent_tools.py` (MCP clients), `agent_llm.py` (record/replay), `prompts/agent_v1.md` | phase 2: PR #133 (merged); phase 3: branch `part-7-agent` | no answers recorded yet (`outputs/cache_agent/` is empty), so there are no measured answer or token numbers; 105 agent tests (fake tools and scripted model, real MCP on the fixture, fake API), no API call; 458 tests pass (`pytest -q`, run 13 December 2026) |
+| Ontology (Part 3): `synthea_codes.py`, `ontology.py`, `ancestors.py`, `ontology_audit.py`, `candidates.py`, `mapping_review.py`, `expand_mapping.py`, `ontology_match_diff.py`, `ontology_rdf.py`, `crosswalk_sample.py`; matching through `patients.match_mapping` | PR #99 (merged) | slice 1,670 concepts and 3,090 links; 24,468 ancestor pairs, SPARQL agrees; 56 expanded patient codes; 250 rule outcomes changed, type 2 diabetes terms 0 (see "Part 3 results" below); 349 tests pass (`pytest -q`, run 12 December 2026) |
 
 Part 4 is complete: built, recorded and run on the real 30-trial Type 2 diabetes sample.
 
@@ -306,7 +308,27 @@ MCP server decisions (Part 6):
 - Library: `mcp==1.30.0` (FastMCP). Version 2 renamed FastMCP; the pin changes if the agent's client needs it.
 - Known limit: HTTP has no authentication yet and listens on 127.0.0.1 only; securing it is decided in Part 9.
 
-Part 3 results (ontology; branch `part-3-ontology`; UMLS 2026AB, SNOMEDCT_US_2026_09_01, MSH2027_2026_09_18; numbers
+Agent decisions (Part 7):
+- The agent explains match_patient results; it never decides eligibility. A question asking for a decision ("is
+  this patient eligible?", "should I enrol them?", "yes or no") declines with a fixed message before any tool or
+  LLM call. A question asking why or what about a result ("why is this patient ineligible for NCT07083336?")
+  passes, even with "eligible" in it.
+- Data only through the six MCP tools, over the MCP protocol (in process by default, stdio optional), so every call
+  is in the MCP ledger with caller `eligo-agent`.
+- Code, not the LLM, fills `outcome_summary` (copied from match_patient) and `missing_information` (the rules
+  match_patient left unknown: what to collect next; a list, the agent never waits for input).
+- Every quote must be word for word in the cited `get_criteria` line; the answer must not state a decision in its
+  own words (text in double quotes is skipped). One repair call, then decline.
+- LLM: `claude-haiku-5-5`, effort low, one forced tool call (`record_agent_draft`), behind a record/replay cache in
+  `outputs/cache_agent/` (key = SHA-256 of prompt version, model and the full request; `call_id` is removed from
+  tool outputs so the key is stable). CI and tests only replay; recording needs `--record` and the key in `.env`.
+- Agent ledger: one row per LLM call (`outputs/ledger/agent_ledger.jsonl`, ignored by Git) with token usage and the
+  `call_id`s of the MCP calls in its context, so tokens join the MCP ledger.
+- LangSmith tracing is off by default (`LANGSMITH_TRACING=false` unless set).
+- Settings in `params.yaml` `agent` (starting values, not tuned): max_tokens 2048, max_trials_in_detail 10,
+  criteria_page_size 500, max_repairs 1.
+
+Part 3 results (ontology; PR #99, merged; UMLS 2026AB, SNOMEDCT_US_2026_09_01, MSH2027_2026_09_18; numbers
 from `reports/ontology_audit.md` unless another file is named):
 - Seeds: the 333 condition codes Synthea can generate (`mappings/synthea_condition_codes.csv`, from 242 module
   files; 153 of them occur in the 50 living patients), plus the v1 mapping codes. Codes only, so the slice does not
@@ -351,12 +373,12 @@ from `reports/ontology_audit.md` unless another file is named):
 |---|---|
 | **unconfirmed** | Part 5 Synthea patients and matching: prototype built on `part-5-matching`, to commit; `dvc push` of `data/patients` not done |
 | **unconfirmed** | Part 11 README proposal, Codelab, video |
+| Pradyumna | Part 7 agent: phase 3 on `part-7-agent`; phases 4 (recording) and 5 (replay tests, docs) next |
 
 ## 4. Next
 
-1. Part 5: a teammate fills `checked_by` in `mappings/conditions_v1.csv`; commit; `dvc push` of
-   `data/patients`.
-2. Part 8 lite: demo page; Part 11: README proposal sections, Codelab, video, by 4 December.
+1. Part 7 phase 4: record about 10 real questions over the demo pairs and about 5 fixture questions (estimated cost
+   shown before recording); phase 5: replay tests, README section.
 
 ## 5. Blockers
 
@@ -378,6 +400,6 @@ Decided: disease area Type 2 diabetes (see the disease-area decision above).
 
 ## 7. Not started
 
-Agent, API, app, cloud deployment.
+API, cloud deployment.
 (Rule extraction, crosscheck, and coverage and triage were built in Part 4; prototype patients and matching in
-Part 5; the MCP server in Part 6; the ontology in Part 3.)
+Part 5; the MCP server in Part 6; the ontology in Part 3; the agent is in progress in Part 7.)

@@ -145,7 +145,7 @@ def test_bad_citation_twice_gives_one_repair_then_decline():
     result, _, model = run(BAD_CITATION, BAD_CITATION)
     a = result.answer
     assert len(model.requests) == 2
-    assert result.trace.count("repair: llm replay") == 1
+    assert result.trace.count("repair: llm") == 1
     assert a.declined and a.decline_reason == "citation_failed"
     assert a.answer == DECLINE_MESSAGES["citation_failed"] and a.citations == []
     assert a.outcome_summary == T1_SUMMARY and len(a.missing_information) == 2
@@ -225,15 +225,13 @@ def test_two_runs_give_identical_traces_and_requests():
 
 
 def test_explain_wrapper_and_bad_requests():
-    a = explain(ALIVE, T1, "Why was this patient excluded?", tools=FakeTools(), model=ScriptedModel(GOOD),
-                settings=SETTINGS)
+    kw = {"tools": FakeTools(), "settings": SETTINGS, "ledger_path": None}
+    a = explain(ALIVE, T1, "Why was this patient excluded?", model=ScriptedModel(GOOD), **kw)
     assert not a.declined and a.outcome_summary == T1_SUMMARY
-    with pytest.raises(NotImplementedError):
-        explain(ALIVE, T1)
     with pytest.raises(ValueError):
-        explain(ALIVE, T1, "  ", tools=FakeTools(), model=ScriptedModel(), settings=SETTINGS)
+        explain(ALIVE, T1, "  ", model=ScriptedModel(), **kw)
     with pytest.raises(ValueError):
-        explain(42, T1, "Why?", tools=FakeTools(), model=ScriptedModel(), settings=SETTINGS)
+        explain(42, T1, "Why?", model=ScriptedModel(), **kw)
 
 
 def test_langsmith_tracing_is_off_by_default():
