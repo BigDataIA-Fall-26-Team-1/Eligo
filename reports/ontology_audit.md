@@ -57,6 +57,19 @@ These Synthea codes are inactive in the SNOMED CT release above, so they have no
 | 698303004 | Awaiting transplantation of bone marrow (situation) | 1 | modules/bone_marrow_transplant.json |
 | 698306007 | Awaiting transplantation of kidney (situation) | 0 | modules/kidney_transplant.json |
 
+## Independent check (RDF and SPARQL)
+
+From `reports/ontology_rdf_check.json` (`python src/eligo/ontology_rdf.py`, rdflib 7.6.0): the slice written as RDF (1670 classes, 3090 `rdfs:subClassOf` statements, codes only; the file stays local in `data/vocab/build/`) and queried with SPARQL (`rdfs:subClassOf*`) gives 24468 code and ancestor pairs; `ancestors.csv` has 24468. Pairs only in `ancestors.csv`: 0; only in SPARQL: 0. All 56 rows of the expanded mapping have the rule code at or above the patient code. Not checked this way: distances (SPARQL gives the set of ancestors, not the number of steps); ancestors.py checks them.
+
+| Check | Result |
+|---|---|
+| RDF file has one subClassOf statement per slice link and one class per code | passed |
+| SPARQL ancestors equal ancestors.csv for every code | passed |
+| Every expanded mapping row: rule code at or above patient code | passed |
+| Direction: no rule code below its patient code | passed |
+| Synthea codes under 44054006: SPARQL equals ancestors.csv | passed |
+| Prediabetes 714628002 not under 73211009 | passed |
+
 ## Effect on matching
 
 From `reports/ontology_match_diff.json` and `.csv` (`python src/eligo/ontology_match_diff.py`): the same rules, patients and code, matched with `mappings/conditions_v1.csv` (before, exact codes) and `mappings/conditions_v2_expanded.csv` (after, the "is a" hierarchy). Matching uses the after mapping (`params.yaml` `patients.match_mapping`).

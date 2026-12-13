@@ -116,6 +116,7 @@ python-discovery==1.9.9
 python-dotenv==1.2.4
 python-multipart==0.0.34
 PyYAML==6.0.4
+rdflib==7.6.0
 referencing==0.37.0
 requests==2.34.2
 rich==15.0.0

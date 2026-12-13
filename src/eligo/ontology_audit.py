@@ -10,6 +10,7 @@ Reads:
     ontology.synthea_codes                                          (mappings/synthea_condition_codes.csv)
     params.yaml ontology and patients sections                      (versions and hashes)
     reports/ontology_match_diff.json and .csv                       (step 10, if present: effect on matching)
+    reports/ontology_rdf_check.json                                 (step 10a, if present: RDF and SPARQL check)
 
 Writes (LF line endings):
     reports/ontology_audit.json
@@ -63,7 +64,7 @@ def effect_on_matching(diff_summary, diff_rows):
             "inline_cohort_trials_with_changes": inline}
 
 
-def collect(slice_summary, anc_summary, synthea_rows, onto, patients, fixture, effect=None):
+def collect(slice_summary, anc_summary, synthea_rows, onto, patients, fixture, effect=None, rdf_check=None):
     for key, summary in (("known_pair_check", slice_summary), ("known_child_check", anc_summary)):
         if not summary.get(key, "").endswith("passed"):
             raise ValueError(f"{key} did not pass in the build summary")
@@ -117,7 +118,30 @@ def collect(slice_summary, anc_summary, synthea_rows, onto, patients, fixture, e
             "Known child: 44054006 reaches 73211009 and the top (138875005)": "passed",
         },
         "effect_on_matching": effect,
+        "rdf_check": rdf_check,
     }
+
+
+def _rdf_lines(r):
+    if r is None:
+        return ["## Independent check (RDF and SPARQL)", "",
+                "Not run yet: run `python src/eligo/ontology_rdf.py`, then this script again.", ""]
+    lines = [
+        "## Independent check (RDF and SPARQL)",
+        "",
+        f"From `reports/ontology_rdf_check.json` (`python src/eligo/ontology_rdf.py`, rdflib {r['rdflib_version']}):"
+        f" the slice written as RDF ({r['rdf_classes']} classes, {r['rdf_subclassof_statements']} `rdfs:subClassOf`"
+        " statements, codes only; the file stays local in `data/vocab/build/`) and queried with SPARQL"
+        f" (`rdfs:subClassOf*`) gives {r['sparql_ancestor_pairs']} code and ancestor pairs; `ancestors.csv` has"
+        f" {r['ancestors_csv_pairs']}. Pairs only in `ancestors.csv`: {r['pairs_only_in_ancestors_csv']}; only in"
+        f" SPARQL: {r['pairs_only_in_sparql']}. All {r['expanded_mapping_rows_checked']} rows of the expanded mapping"
+        " have the rule code at or above the patient code. Not checked this way: " + r["not_checked"] + ".",
+        "",
+        "| Check | Result |",
+        "|---|---|",
+    ]
+    lines += [f"| {k} | {v} |" for k, v in r["checks"].items()]
+    return lines + [""]
 
 
 def _effect_lines(e):
@@ -245,7 +269,7 @@ def to_markdown(a):
     in_matching = ("" if e is None else
                    f" In matching, type 2 diabetes terms had {e['checks']['type_2_diabetes_terms_changes']}"
                    " changes (`reports/ontology_match_diff.json`).")
-    lines += [""] + _effect_lines(e) + [
+    lines += [""] + _rdf_lines(a.get("rdf_check")) + _effect_lines(e) + [
         "## Type 2 diabetes guard",
         "",
         t2d_text + " The guard: type 2 diabetes terms map to 44054006 only, with `expand = self`, in"
@@ -293,6 +317,10 @@ def main():
         r.setdefault("living_patients", "0")
         r.setdefault("description", "")
         r.setdefault("modules", "")
+    rdf_json = out_dir / "ontology_rdf_check.json"
+    rdf_check = json.loads(rdf_json.read_text(encoding="utf-8")) if rdf_json.exists() else None
+    if rdf_check is not None and not all(v.startswith("passed") for v in rdf_check["checks"].values()):
+        sys.exit(f"STOP: {rdf_json} has a check that did not pass. Nothing written.")
     diff_json = REPO_ROOT / params["paths"]["reports"] / "ontology_match_diff.json"
     effect = None
     if diff_json.exists():
@@ -304,7 +332,7 @@ def main():
             sys.exit(f"STOP: {e}. Nothing written.")
     try:
         audit = collect(slice_summary, anc_summary, synthea_rows, params["ontology"], params["patients"], fixture,
-                        effect)
+                        effect, rdf_check)
     except ValueError as e:
         sys.exit(f"STOP: {e}. Nothing written.")
 

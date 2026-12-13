@@ -1,0 +1,25 @@
+{
+  "fixture": false,
+  "rdflib_version": "7.6.0",
+  "rdf_file": "slice.ttl (local, in ontology.build_dir)",
+  "rdf_classes": 1670,
+  "rdf_subclassof_statements": 3090,
+  "sparql_ancestor_pairs": 24468,
+  "ancestors_csv_pairs": 24468,
+  "pairs_only_in_ancestors_csv": 0,
+  "pairs_only_in_sparql": 0,
+  "codes_compared": 1670,
+  "expanded_mapping_rows_checked": 56,
+  "synthea_codes_under_44054006": [],
+  "prediabetes_in_slice": true,
+  "sparql_seconds": 0.6,
+  "checks": {
+    "RDF file has one subClassOf statement per slice link and one class per code": "passed",
+    "SPARQL ancestors equal ancestors.csv for every code": "passed",
+    "Every expanded mapping row: rule code at or above patient code": "passed",
+    "Direction: no rule code below its patient code": "passed",
+    "Synthea codes under 44054006: SPARQL equals ancestors.csv": "passed",
+    "Prediabetes 714628002 not under 73211009": "passed"
+  },
+  "not_checked": "distances (SPARQL gives the set of ancestors, not the number of steps); ancestors.py checks them"
+}
