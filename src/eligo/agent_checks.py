@@ -13,10 +13,13 @@
                                          line's get_criteria text, and every double-quoted string in the
                                          answer must be verbatim in a criteria line in scope (or, so the
                                          agent can quote a result, verbatim in a match_patient reason or
-                                         rollup); returns the failures, empty when the draft passes
+                                         rollup); returns the failures, empty when the draft passes.
+                                         A quote that fails only because of trailing . , ; : inside
+                                         the quotes still fails, but its message says exactly that
     decision_language(draft)             phrases where the agent's own words state a decision ("this
-                                         patient is eligible"); text inside double quotes is removed
-                                         first, because criteria often say "eligible" themselves, and
+                                         patient is eligible", "the reason for ineligibility"); text
+                                         inside double quotes is removed first, because criteria often
+                                         say "eligible" themselves, and
                                          citation quotes are separate fields that are never scanned.
                                          Criteria text written into the answer without double quotes
                                          counts as the agent's own words.
@@ -66,6 +69,7 @@ _NOT_EXPLANATION_RE = [re.compile(p, re.IGNORECASE) for p in NOT_EXPLANATION]
 
 DECISION_PATTERNS = [
     r"\b(in)?eligible\b",
+    r"\bineligibility\b",   # "eligibility" alone is not flagged: the decline message itself uses it
     r"\bqualif(y|ies|ied)\s+for\b",
     rf"\b(should|can|could|may|ok\s+to|okay\s+to|fine\s+to|safe\s+to|ready\s+to|recommend\w*|suggest\w*)\b{_W}"
     r"(enrol|enroll|enrolled|enrolling|recruit|recruited|randomi[sz]e|randomi[sz]ed)\b",
@@ -96,6 +100,24 @@ def quoted_strings(text):
     return [a or b for a, b in _QUOTED_RE.findall(text or "")]
 
 
+PUNCTUATION_NAMES = {".": "full stop", ",": "comma", ";": "semicolon", ":": "colon"}
+
+
+def trailing_punctuation(quote, texts):
+    """If the quote is word for word once its trailing . , ; : are removed, the names of the removed marks
+    (for the repair message); otherwise None. The check itself stays exact."""
+    core = quote.rstrip("".join(PUNCTUATION_NAMES))
+    if core == quote or not core or not any(core in t for t in texts):
+        return None
+    return [PUNCTUATION_NAMES[ch] for ch in quote[len(core):]]
+
+
+def _punctuation_message(where, quote, marks):
+    what = " and ".join(dict.fromkeys(marks))
+    return (f'{where}"{quote}" is word for word except the {what} at its end: remove the {what} inside the '
+            f"quotes (put sentence punctuation after the closing quote)")
+
+
 def check_citations(draft, criteria, allowed=()):
     """draft: AgentDraft. criteria: {nct_id: {line_no: text}} from get_criteria, for the trials in scope.
     allowed: other verbatim strings an in-text quote may copy (match_patient reasons and rollups).
@@ -108,11 +130,15 @@ def check_citations(draft, criteria, allowed=()):
         elif c.line_no not in lines:
             failures.append(f"{c.nct_id} line {c.line_no}: there is no criteria line {c.line_no}")
         elif c.quote not in lines[c.line_no]:
-            failures.append(f'{c.nct_id} line {c.line_no}: "{c.quote}" is not word for word in that line')
+            marks = trailing_punctuation(c.quote, [lines[c.line_no]])
+            failures.append(_punctuation_message(f"{c.nct_id} line {c.line_no}: ", c.quote, marks) if marks else
+                            f'{c.nct_id} line {c.line_no}: "{c.quote}" is not word for word in that line')
     texts = [t for lines in criteria.values() for t in lines.values() if t] + [a for a in allowed if a]
     for q in quoted_strings(draft.answer):
         if not any(q in t for t in texts):
-            failures.append(f'"{q}" (quoted in the answer) is not word for word in the criteria')
+            marks = trailing_punctuation(q, texts)
+            failures.append(_punctuation_message("quoted in the answer: ", q, marks) if marks else
+                            f'"{q}" (quoted in the answer) is not word for word in the criteria')
     return failures
 
 
@@ -121,6 +147,11 @@ def decision_language(draft):
     first; citation quotes are not part of the answer text. -> the offending phrases (empty: none)."""
     text = _QUOTED_RE.sub(" ", draft.answer or "")
     return [m.group(0) for r in _DECISION_RE for m in r.finditer(text)]
+
+
+def states_number(text, n):
+    """True if the number n appears in the text in digits, as a whole number ("20", not "120" or "2.0")."""
+    return re.search(rf"(?<![\d.,]){n}(?![\d]|[.,]\d)", text or "") is not None
 
 
 def outcome_summary(match):

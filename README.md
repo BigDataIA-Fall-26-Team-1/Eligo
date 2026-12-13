@@ -375,6 +375,71 @@ data would need. All settings are under `mcp:` in `params.yaml`; the page sizes 
 call is then refused and ledgered). With HTTP, `Error in standalone SSE writer` and `ClosedResourceError` can appear
 when a client disconnects; they come from the `mcp` library after the calls have finished.
 
+## Asking the agent
+
+The agent (Part 7, LangGraph) answers a coordinator's question about one patient and one trial, or one patient across
+the extracted trials: why a rule failed, what is still unknown, and what to collect next. It explains the results of
+`match_patient`; it never decides eligibility.
+
+What it does:
+
+- reads data only through the six MCP tools above, over the MCP protocol (the server runs in the same process, so
+  every call is in the MCP ledger);
+- makes one LLM call (`claude-haiku-5-5`, prompt `prompts/agent_v2.md`) and at most one repair call;
+- checks the answer in plain code: every quote must be word for word in the cited criteria line, the answer must not
+  state a decision in its own words, and an answer over many trials must say how many trials it saw without per-rule
+  detail. An answer that still fails after the repair is replaced by a fixed decline message;
+- fills two fields by code, never by the LLM: `outcome_summary` (one line per trial, copied from `match_patient`) and
+  `missing_information` (every rule `match_patient` left unknown, in every trial: what to collect next).
+
+What it does not do:
+
+- decide eligibility. A question that asks for a decision ("Is this patient eligible?", "Should I enrol her?")
+  declines before any tool or LLM call. A question about a result ("Why is this patient ineligible for
+  NCT07083336?") is answered with the rule results;
+- answer questions outside the screening results (for example dosing): the LLM declines them;
+- wait for input. `missing_information` is a list for the coordinator, not a question.
+
+```
+python src/eligo/agent.py --fixture                     # the fixture demo pair, replayed from outputs/cache_agent/
+python src/eligo/agent.py --fixture --question "Is this patient eligible?"    # declines with no LLM call
+dvc pull data/flat data/rules data/patients
+python src/eligo/agent.py --patient 75d6a35c-c2e1-5b9f-e7f8-6a5b05af8fc8 --nct-id NCT07083336 \
+    --question "What should I collect next for this patient?"
+python src/eligo/agent.py ... --nct-id all              # one patient across every extracted trial
+python src/eligo/agent.py ... --json                    # the full answer as JSON
+python src/eligo/agent.py ... --stdio                   # the MCP server as a subprocess instead
+```
+
+From Python (the API calls this for `GET /screen/{id}/why`). `patient` is a patient id or an inline patient
+`{age_years, sex, current_conditions, past_conditions}`; `nct_id=None` covers every extracted trial. The contract is
+in the docstring of `src/eligo/agent.py`.
+
+```python
+from eligo.agent import explain, aexplain
+
+answer = explain("75d6a35c-c2e1-5b9f-e7f8-6a5b05af8fc8", "NCT07083336", "What should I collect next?")
+answer = await aexplain(patient, nct_id, question)     # inside an event loop (FastAPI)
+answer.answer, answer.citations, answer.outcome_summary, answer.missing_information, answer.declined
+```
+
+**Replay by default.** Every LLM response is stored once in `outputs/cache_agent/` and replayed from there, so the
+agent runs with no API key; a question that was never recorded stops with "no cached agent response ... record it
+with --record". Recording calls the API only for questions not yet in the cache and needs `ANTHROPIC_API_KEY` in
+`.env`: `python src/eligo/agent.py ... --record`. CI and the tests only replay.
+
+**Results (prompt v2, measured).** 18 questions, 12 on the real demo pairs and 6 on the fixture
+(`python src/eligo/agent_eval.py`; reports `reports/agent_eval.md` and `reports/agent_eval_v2_fixture.md`): 14 passed
+every check first time with no repair, 1 dosing question declined as out of scope, and 3 eligibility questions
+declined with no LLM call. 15 LLM calls, 120,936 input and 7,505 output tokens, $0.016 at the standard price of $0.10 / $0.50 per million tokens
+(publisher-reported). The v1 baseline and the comparison are in `reports/agent_eval_v1.md` and at the end of
+`reports/agent_eval.md`. Passing the checks does not make an answer right: the answers were also read by hand, and
+the errors found are listed in `docs/status.md`.
+
+**Ledgers.** One row per LLM call in `outputs/ledger/agent_ledger.jsonl` (fixture: `tests/fixtures/out/ledger/`), with
+the token usage and the `call_id`s of the MCP calls in its context, so tokens join the MCP ledger. Git ignores both.
+LangSmith tracing is off unless `LANGSMITH_TRACING` is set.
+
 ## Rebuilding the ontology (Part 3)
 
 Part 3 links the condition words in rules to patient codes through the SNOMED CT "is a" hierarchy, so a more specific

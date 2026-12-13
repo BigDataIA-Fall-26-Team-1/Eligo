@@ -20,7 +20,9 @@ Public contract (Preksha's FastAPI calls this for GET /screen/{id}/why):
         answer, citations    the LLM's explanation; every quote is word for word in get_criteria
         outcome_summary      copied by code from match_patient, one line per trial (never the LLM's words)
         missing_information  what to collect next, built by code from the rules match_patient left
-                             unknown; a list for the coordinator, not a question (the agent never waits)
+                             unknown in every trial it returned (also trials the LLM saw without
+                             per-rule detail); a list for the coordinator, not a question (the agent
+                             never waits)
         declined, decline_reason   see agent_contracts.DECLINE_CODES
 
 Graph (LangGraph; every node is plain code except explain and repair, which make one LLM call each):
@@ -32,10 +34,12 @@ Graph (LangGraph; every node is plain code except explain and repair, which make
                      detail are ordered possible_match, possible_needs_info, excluded, no_rules (then
                      nct_id), at most agent.max_trials_in_detail, and get_criteria is read for each
     ask_coordinator  only if a rule is unknown: builds missing_information (what to collect next) from
-                     match_patient's unknown rules. It does not pause for input.
+                     match_patient's unknown rules in every trial. It does not pause for input.
     explain          one LLM call; the model returns an AgentDraft through one forced tool call
     check_citations  plain code: the draft's form, every quote word for word in the cited get_criteria
-                     line, and no decision language in the agent's own words
+                     line, no decision language in the agent's own words, and (over every trial) the
+                     number of trials shown without per-rule detail, which a code-written <coverage>
+                     line in the LLM's input gives
     repair           at most agent.max_repairs (1) more LLM call, listing exactly what failed
     respond          the AgentAnswer
     decline          a fixed message; outcome_summary and missing_information are still filled if
@@ -225,9 +229,7 @@ class Agent:
     def _route_screen(s):
         if s.get("decline"):
             return "decline"
-        detail = set(s["detail_trials"])
-        unknown = any(r["outcome"] == "unknown" for t in s["match"]["trials"] if t["nct_id"] in detail
-                      for r in t.get("rule_results") or [])
+        unknown = any(r["outcome"] == "unknown" for t in s["match"]["trials"] for r in t.get("rule_results") or [])
         return "ask_coordinator" if unknown else "explain"
 
     def _route_check(self, s):
@@ -320,8 +322,9 @@ class Agent:
         return update
 
     async def ask_coordinator(self, s):
-        """Builds missing_information (what to collect next); it does not pause for input."""
-        missing = checks.missing_information(s["match"], set(s["detail_trials"]))
+        """Builds missing_information (what to collect next) from every trial match_patient returned, also
+        the trials the LLM sees without per-rule detail. It does not pause for input."""
+        missing = checks.missing_information(s["match"])
         return {"missing": [m.model_dump() for m in missing],
                 "trace": [f"ask_coordinator: {len(missing)} facts to collect"]}
 
@@ -354,6 +357,10 @@ class Agent:
             for phrase in checks.decision_language(draft):
                 failures.append(("decision_language", f'"{phrase}" states an eligibility decision; describe '
                                                       f"the rule results instead"))
+            hidden = self.without_detail(s)
+            if hidden and not checks.states_number(draft.answer, len(hidden)):
+                failures.append(("coverage_not_stated", f"the answer must say that {len(hidden)} trials are shown "
+                                                        f"without per-rule detail (write the number in digits)"))
         kinds = sorted({k for k, _ in failures}) or ["pass"]
         return {"draft": draft.model_dump() if draft else None, "failures": failures,
                 "attempts": [{**attempt, "failures": [list(f) for f in failures]}],
@@ -386,12 +393,13 @@ class Agent:
         code = s.get("decline")
         if code is None:   # checks still failing after the last repair
             kinds = {k for k, _ in s["failures"]}
-            code = next(k for k in ("invalid_output", "citation_failed", "decision_language") if k in kinds)
+            code = next(k for k in ("invalid_output", "citation_failed", "decision_language", "coverage_not_stated")
+                        if k in kinds)
         base = code.split(":", 1)[0]
         match = s.get("match")
         missing = s.get("missing")
         if match is not None and missing is None:
-            missing = [m.model_dump() for m in checks.missing_information(match, set(s.get("detail_trials") or []))]
+            missing = [m.model_dump() for m in checks.missing_information(match)]
         answer = AgentAnswer(run_id=s["run_id"],
                              answer=DECLINE_MESSAGES[base].format(detail=s.get("decline_detail", "")),
                              citations=[], outcome_summary=checks.outcome_summary(match) if match else None,
@@ -426,9 +434,32 @@ class Agent:
         parts = [("question", s["question"]), ("patient", canonical(patient))]
         if s.get("trial"):
             parts.append(("trial", canonical(strip_call_ids(s["trial"]))))
-        parts += [("screening", canonical(match)), ("criteria", canonical(criteria)),
-                  ("missing_information", canonical(s.get("missing") or []))]
+        parts.append(("screening", canonical(match)))
+        hidden = self.without_detail(s)
+        if hidden:
+            parts.append(("coverage", self.coverage_line(s, hidden)))
+        missing = [m for m in s.get("missing") or [] if m["nct_id"] in detail]
+        parts += [("criteria", canonical(criteria)), ("missing_information", canonical(missing))]
         return "\n".join(f"<{tag}>\n{body}\n</{tag}>" for tag, body in parts)
+
+    @staticmethod
+    def without_detail(s):
+        """The trials of match_patient's output that the LLM sees without per-rule detail, in output order."""
+        detail = set(s.get("detail_trials") or [])
+        return [t for t in (s.get("match") or {}).get("trials", []) if t["nct_id"] not in detail]
+
+    @staticmethod
+    def coverage_line(s, hidden):
+        """Written by code: how many trials the LLM sees without per-rule detail. The answer must say it."""
+        n = len(s["match"]["trials"])
+        by = {}
+        for t in hidden:
+            by[t["rollup"]] = by.get(t["rollup"], 0) + 1
+        counts = ", ".join(f"{by[r]} {r}" for r in ROLLUP_ORDER if r in by)
+        return (f"Per-rule results are shown for {n - len(hidden)} of the {n} trials. {len(hidden)} trials are shown "
+                f"without per-rule detail (rollup and counts only): {counts}. The missing_information part below lists only "
+                f"the trials with per-rule detail; the coordinator receives the unknown rules of all {n} trials "
+                f"separately. Your answer must say that {len(hidden)} trials are shown without per-rule detail.")
 
     @staticmethod
     def _allowed_quotes(s):

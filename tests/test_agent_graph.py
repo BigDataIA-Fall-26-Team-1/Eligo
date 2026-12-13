@@ -112,19 +112,62 @@ def test_criteria_are_read_page_by_page():
 
 # ---------------------------------------------------------------- one trial or every trial
 
+CAPPED = {**SETTINGS, "max_trials_in_detail": 1}
+STATED = draft('One trial is in detail; 1 trial is shown without per-rule detail. The age rule passed: '
+               '"Age 18 years or older".', [(T2, 1, "Age 18 years or older")])
+
+
 def test_cross_trial_orders_detail_trials_and_caps_them():
-    cite_t1 = draft('Line 6: "History of heart failure".', [(T1, 6, "History of heart failure")])
-    ok = draft('Line 1: "Age 18 years or older".', [(T2, 1, "Age 18 years or older")])
-    result, tools, model = run(ok, nct_id=None, settings={**SETTINGS, "max_trials_in_detail": 1})
+    result, tools, model = run(STATED, nct_id=None, settings=CAPPED)
     assert [a["nct_id"] for t, a, _ in tools.calls if t == "get_criteria"] == [T2]   # possible_match first
     assert result.answer.outcome_summary == T1_SUMMARY + "\n" + T2_SUMMARY            # every trial, in match order
-    assert "ask_coordinator" not in nodes(result.trace)                               # T2 has no unknown rule
     screening = model.requests[0][0]["content"].split("<screening>")[1].split("</screening>")[0]
     t1 = next(t for t in json.loads(screening)["trials"] if t["nct_id"] == T1)
     assert t1["rule_results"] is None                                                 # not in detail
     # a citation to a trial that is not in detail fails, and after one repair the agent declines
-    result, _, model = run(cite_t1, cite_t1, nct_id=None, settings={**SETTINGS, "max_trials_in_detail": 1})
+    cite_t1 = draft('1 trial has no detail. Line 6: "History of heart failure".', [(T1, 6, "History of heart failure")])
+    result, _, model = run(cite_t1, cite_t1, nct_id=None, settings=CAPPED)
     assert result.answer.decline_reason == "citation_failed" and len(model.requests) == 2
+
+
+def test_missing_information_covers_trials_without_detail():
+    """Code fills missing_information from every trial; the LLM's input lists only the trials in detail."""
+    result, _, model = run(STATED, nct_id=None, settings=CAPPED)
+    assert "ask_coordinator" in nodes(result.trace)                 # T1 (not in detail) has unknown rules
+    assert [(m.nct_id, m.line_no) for m in result.answer.missing_information] == [(T1, 3), (T1, 4)]
+    context = model.requests[0][0]["content"]
+    shown = json.loads(context.split("<missing_information>")[1].split("</missing_information>")[0])
+    assert shown == []                                              # T2, the only trial in detail, has none
+
+
+def test_coverage_line_is_written_by_code_and_the_answer_must_state_it():
+    silent = draft('The age rule passed: "Age 18 years or older".', [(T2, 1, "Age 18 years or older")])
+    result, _, model = run(silent, STATED, nct_id=None, settings=CAPPED)
+    coverage = model.requests[0][0]["content"].split("<coverage>")[1].split("</coverage>")[0].strip()
+    assert coverage.startswith("Per-rule results are shown for 1 of the 2 trials. 1 trials are shown without "
+                               "per-rule detail (rollup and counts only): 1 excluded.")
+    assert result.state["attempts"][0]["failures"][0][0] == "coverage_not_stated"
+    assert not result.answer.declined and len(model.requests) == 2      # repaired once, then passed
+    result, _, _ = run(silent, silent, nct_id=None, settings=CAPPED)
+    assert result.answer.decline_reason == "coverage_not_stated"
+    assert len(result.answer.missing_information) == 2                  # still filled on a decline
+
+
+def test_single_trial_has_no_coverage_line():
+    _, _, model = run(GOOD)
+    assert "<coverage>" not in model.requests[0][0]["content"]
+
+
+def test_trailing_full_stop_repair_message_then_pass():
+    """F04 in v1: a reason quoted with the sentence's full stop inside the quotes. The check stays exact; the
+    repair message names the full stop, and a draft that removes it passes."""
+    reason = "lab values are not checked yet"
+    bad = draft(f'Line 3 is unknown: "{reason}."', [(T1, 3, "HbA1c between 7.0% and 10.5%")])
+    fixed = draft(f'Line 3 is unknown: "{reason}".', [(T1, 3, "HbA1c between 7.0% and 10.5%")])
+    result, _, model = run(bad, fixed)
+    message = model.requests[1][2]["content"][0]["content"]
+    assert "remove the full stop inside the quotes" in message
+    assert not result.answer.declined and nodes(result.trace)[-2:] == ["check_citations", "respond"]
 
 
 # ---------------------------------------------------------------- repair and decline
