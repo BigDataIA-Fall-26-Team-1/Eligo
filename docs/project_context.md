@@ -63,8 +63,9 @@ From the Canvas assignment text (released 20 November 2026) and what the team re
 | Fixture | 7 trials, 87,930 bytes | measured, `tests/fixtures/reports/manifest.json` |
 | Registry size on 25 November 2026 | 613,563 | measured, but the file (`ctgov_stats_size_2026-11-25.json`) is not in the repo: **unconfirmed** in repo terms |
 
-Other sources in the design, not yet in the repo: MeSH, SNOMED CT and the UMLS crosswalk (Part 3, licence requested
-on 1 December 2026); Synthea synthetic patients (Part 5). Volumes for these: **unconfirmed** (not measured).
+Ontology sources (Part 3, branch `part-3-ontology`): UMLS 2026AB with SNOMED CT (US, 2026-09-01) and MeSH (2027),
+used locally only; a slice of 1,670 concepts and 3,090 "is a" links (`reports/ontology_audit.md`). Synthea
+synthetic patients (Part 5): 64 records, 50 living (`data/patients`).
 
 ## 4. Structured vs unstructured data
 
@@ -93,7 +94,7 @@ acquire -> reconcile -> flatten -> audit -> cleaning_log -> metrics
 | `metrics` (`reports/metrics.json` for `dvc metrics show`) | built |
 | Committed fixture and tests (`--fixture`, 14 tests) | built |
 | CI (GitHub Actions, `pytest -q` on every PR) | built |
-| Ontology: MeSH, SNOMED CT, UMLS crosswalk, ancestors table, vector index | planned (UMLS licence pending) |
+| Ontology: MeSH, SNOMED CT, UMLS crosswalk, ancestors table, vector index | built on `part-3-ontology` (`reports/ontology_audit.md`) |
 | Rule extraction with Pydantic contract and quote check | planned |
 | Crosscheck against structured fields and MeSH tags | planned |
 | Coverage and triage | planned |
@@ -155,7 +156,7 @@ criteria) and the TREC Clinical Trials track (patient-to-trial retrieval). Check
 | Risk | Mitigation |
 |---|---|
 | Rule extraction is inaccurate | Pydantic contract, quote check, crosscheck, review queue, golden set |
-| UMLS licence delayed | MeSH-only hierarchy and a hand-checked mapping table for the disease area |
+| UMLS licence delayed | MeSH-only hierarchy and a hand-checked mapping table for the disease area (not needed: UMLS used from 12 December 2026) |
 | Volume challenged as not big enough | Measured 10,640,562,479 bytes (`reports/manifest.json`); record count, nesting, daily change |
 | Criteria for non-patients matched against patients | `section_qualifier` keeps caregiver, donor and healthy-volunteer headings visible to later stages |
 | Cohort-specific criteria (for example NCT05367635) | Separate triage category until designed |
@@ -174,7 +175,7 @@ criteria) and the TREC Clinical Trials track (patient-to-trial retrieval). Check
 - On-demand rules: provisional (labelled) or blocked until review.
 - Golden-set size; review confidence threshold.
 - Whether synthetic patient data is acceptable to the professor.
-- How licensed UMLS content is stored and shared.
+- How licensed UMLS content is stored and shared: decided, local only in `data/vocab/`, never in Git or DVC.
 - Where team notes (this file, `status.md`, `lessons.md`, `CLAUDE.md`) live.
 
 ## 11. Timeline

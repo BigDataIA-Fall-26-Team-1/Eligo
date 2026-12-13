@@ -97,6 +97,7 @@ patients:                # Synthea synthetic patients (data/patients, tracked wi
   jar_sha256: 1f3db1eba5fc4bb0808e1eab7a863801ddf77887ab71705f142ea9092390c15f
   command: "java -jar synthea-with-dependencies.jar -s 42 -cs 42 -p 50 -r 20261201 -a 18-90 --exporter.csv.export=true --exporter.fhir.export=false --exporter.baseDirectory=./data/patients/ Massachusetts"
   conditions_mapping: mappings/conditions_v1.csv
+  match_mapping: mappings/conditions_v2_expanded.csv   # what match.py, mcp_data.py and the app match with (Part 3 step 10); conditions_mapping stays v1 for labels, seeds and checks
 mcp:                     # Part 6 MCP server: six read-only tools; the ledger is the only thing it writes
   server_name: eligo
   server_version: "0.1.0"
@@ -112,3 +113,23 @@ mcp:                     # Part 6 MCP server: six read-only tools; the ledger is
   criteria_page_max: 500    # get_criteria largest allowed page; starting value, not measured
   search_limit: 20          # search_criteria default hits; starting value, not measured
   search_limit_max: 50      # search_criteria largest allowed; starting value, not measured
+
+ontology:                # Part 3: ontology slice from UMLS. Licensed files stay local in data/vocab/ (never Git or DVC)
+  meta_dir: data/vocab/umls/2026AB/META   # UMLS Metathesaurus files (ignored by Git and DVC)
+  build_dir: data/vocab/build             # local build outputs (slice, ancestors table, RDF, Chroma index)
+  synthea_jar: data/synthea/synthea-with-dependencies.jar   # tracked with DVC (data/synthea.dvc); SHA-256 must equal patients.jar_sha256
+  synthea_codes: mappings/synthea_condition_codes.csv       # every SNOMED CT condition code the jar can generate (step 2)
+  chroma_dir: data/vocab/build/chroma      # Chroma index of the slice's SNOMED CT names (local only)
+  embedding_model: all-MiniLM-L6-v2        # Chroma's ONNX default model, pinned by name
+  candidates_k: 10                         # candidate codes returned per condition term
+  mapping_v2: mappings/conditions_v2.csv   # person-checked mapping rows (step 7)
+  expanded_mapping: mappings/conditions_v2_expanded.csv   # v2 rows expanded to Synthea codes (step 8)
+  umls_release: 2026AB            # release.dat umls.release.name
+  umls_release_date: "20261009"   # release.dat umls.release.date
+  snomed_version: SNOMEDCT_US_2026_09_01   # MRSAB.RRF VSAB, current version (CURVER=Y)
+  mesh_version: MSH2027_2026_09_18         # MRSAB.RRF VSAB, current version (CURVER=Y)
+  files_sha256:          # SHA-256 of every UMLS file the ontology build reads
+    MRCONSO.RRF: "9f201ea5bae5b790bd299deede2797f20b39d5dcfcf4d0f27e14fff0be679109"
+    MRREL.RRF: "1a998b82fb9baf24bd1a75399996d9c38bf03691e372e1efc1738944d54855ae"
+    MRSAB.RRF: "833cea3cc0ec2da7da63ec866489649bd89ba31b4f222187e8ec7f456b6ef6fe"
+    MRSTY.RRF: "24b61f6ea7a4e41e545817db1e8b426ba63cd82b474990aa99962c4e71b60518"

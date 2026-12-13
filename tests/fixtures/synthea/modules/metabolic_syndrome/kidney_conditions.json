@@ -1,0 +1,26 @@
+{
+  "name": "Fixture excerpt of kidney_conditions",
+  "remarks": [
+    "Constructed for tests: a submodule in a subfolder."
+  ],
+  "states": {
+    "Initial": {
+      "type": "Initial",
+      "direct_transition": "Diagnose_Microalbuminuria"
+    },
+    "Diagnose_Microalbuminuria": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "90781000119102",
+          "display": "Microalbuminuria due to type 2 diabetes mellitus (disorder)"
+        }
+      ],
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  }
+}

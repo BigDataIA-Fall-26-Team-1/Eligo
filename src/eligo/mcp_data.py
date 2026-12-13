@@ -9,7 +9,8 @@ Files read (normal mode; --fixture swaps each for the committed or generated fix
     mcp.rules_paths (default data/rules/<snapshot>/rules.parquet)
     reports/coverage.csv, reports/manifest.json
     data/patients/csv/patients.csv, conditions.csv
-    mappings/conditions_v1.csv
+    patients.conditions_mapping (mappings/conditions_v1.csv): condition labels and patient summaries
+    patients.match_mapping (mappings/conditions_v2_expanded.csv): matching (Part 3 ontology)
 
 Three small pieces are copied from demo_data.py instead of imported (demo_data imports pandas, which the
 server does not need); tests/test_mcp_data.py checks each copy gives the same answer as the original:
@@ -75,6 +76,7 @@ def resolve_paths(params):
         "patients": patients_dir / "patients.csv",
         "conditions": patients_dir / "conditions.csv",
         "mapping": REPO_ROOT / params["patients"]["conditions_mapping"],
+        "match_mapping": REPO_ROOT / params["patients"]["match_mapping"],
     }
 
 
@@ -132,7 +134,7 @@ class EligoData:
                           for r in self.coverage_rows}
 
         self.rules = self._load_rules(self.paths["rules"])
-        self.mapping = m.load_mapping(self.paths["mapping"])
+        self.mapping = m.load_mapping(self.paths["match_mapping"])
         self.mapping_rows = _read_csv(self.paths["mapping"])
         self.labels = condition_labels(self.mapping_rows)
         self._description = {r["snomed_code"].strip(): r["description"].strip() for r in self.mapping_rows}
