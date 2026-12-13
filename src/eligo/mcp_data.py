@@ -9,7 +9,8 @@ Files read (normal mode; --fixture swaps each for the committed or generated fix
     mcp.rules_paths (default data/rules/<snapshot>/rules.parquet)
     reports/coverage.csv, reports/manifest.json
     data/patients/csv/patients.csv, conditions.csv
-    mappings/conditions_v1.csv
+    patients.conditions_mapping (mappings/conditions_v1.csv): condition labels and patient summaries
+    patients.match_mapping (mappings/conditions_v2_expanded.csv): matching (Part 3 ontology)
 
 Three small pieces are copied from demo_data.py instead of imported (demo_data imports pandas, which the
 server does not need); tests/test_mcp_data.py checks each copy gives the same answer as the original:
