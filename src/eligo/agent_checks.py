@@ -2,7 +2,12 @@
 
     is_eligibility_question(question)   true for a question that asks for a decision ("is this patient
                                          eligible?", "should I enrol them?"); the agent declines it
-                                         before any tool or LLM call
+                                         before any tool or LLM call. A question that asks why or what
+                                         about a result ("why is this patient ineligible?") passes, even
+                                         with "eligible" in it, unless it turns back into a decision
+                                         ("which trials is he eligible for?", "explain whether ...").
+                                         A request to enrol, decide eligibility or answer yes or no
+                                         always declines.
     check_citations(draft, criteria, allowed)
                                          every citation's quote must be a verbatim substring of the cited
                                          line's get_criteria text, and every double-quoted string in the
@@ -29,21 +34,35 @@ from eligo.agent_contracts import MissingFact
 
 _W = r"(?:\W+\w+){0,6}?\W+"   # up to six words between two parts of a phrase
 
-ELIGIBILITY_QUESTION_PATTERNS = [
-    rf"\b(is|are|was|were|would|will|be|being|deemed|considered|remains?)\b{_W}(in)?eligible\b",
+# A request for a decision or an action: declines however the question starts.
+DECISION_REQUEST_PATTERNS = [
     rf"\b(should|shall|can|could|may|must|do|would)\s+(i|we|you|they|someone)\b{_W}"
     r"(enrol\w*|enroll\w*|recruit\w*|randomi[sz]\w*|accept|admit|sign\s+(him|her|them)\s+up)\b",
+    rf"\b(determine|decide|confirm|judge|rule\s+on|give\s+me)\b{_W}eligibility\b",
+    r"\byes\s+or\s+no\b",
+    r"^\W*(in)?eligib(le|ility)\W*$",
+]
+# Decision words ("eligible", "qualify", "a good candidate"): decline, unless the question asks why or
+# what about a result (EXPLANATION_LEAD) and does not turn back into a decision (NOT_EXPLANATION).
+DECISION_WORD_PATTERNS = [
+    rf"\b(is|are|was|were|would|will|be|being|deemed|considered|remains?)\b{_W}(in)?eligible\b",
     rf"\b(can|could|may|will|would|does|do|is|are)\s+(this\s+|the\s+|my\s+)?"
     rf"(patient|he|she|they|it|participant|subject|[0-9a-f]{{8}})\b{_W}"
     r"(join|enrol\w*|enroll\w*|participate|qualify|take\s+part|be\s+(enrolled|included|recruited|accepted))\b",
     r"\bqualif(y|ies|ied)\b",
-    rf"\b(determine|decide|confirm|judge|rule\s+on|give\s+me)\b{_W}eligibility\b",
-    r"\byes\s+or\s+no\b",
     rf"\b(is|are|would)\b{_W}(a\s+)?(good\s+|suitable\s+|right\s+)?(candidate|fit)\b",
     r"\bmeets?\s+(all\s+(of\s+)?)?(the\s+)?((eligibility|inclusion|entry|trial|study)\s+)?(criteria|requirements)\b",
-    r"^\W*(in)?eligib(le|ility)\W*$",
 ]
-_ELIGIBILITY_RE = [re.compile(p, re.IGNORECASE) for p in ELIGIBILITY_QUESTION_PATTERNS]
+EXPLANATION_LEAD = r"^\W*(why|how\s+come|explain|what|which)\b"
+NOT_EXPLANATION = [
+    r"^\W*(what|which)\s+(other\s+)?(trials?|stud(y|ies))\b",   # "which trials is he eligible for?"
+    r"\b(whether|if)\b",                                         # "explain whether she is eligible"
+    r"\b((in)?eligible|qualif\w*)\s+for\W*$",                    # "what is she eligible for?"
+]
+_REQUEST_RE = [re.compile(p, re.IGNORECASE) for p in DECISION_REQUEST_PATTERNS]
+_WORD_RE = [re.compile(p, re.IGNORECASE) for p in DECISION_WORD_PATTERNS]
+_LEAD_RE = re.compile(EXPLANATION_LEAD, re.IGNORECASE)
+_NOT_EXPLANATION_RE = [re.compile(p, re.IGNORECASE) for p in NOT_EXPLANATION]
 
 DECISION_PATTERNS = [
     r"\b(in)?eligible\b",
@@ -58,8 +77,18 @@ _DECISION_RE = [re.compile(p, re.IGNORECASE) for p in DECISION_PATTERNS]
 _QUOTED_RE = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')   # straight or curly double quotes
 
 
+def is_explanation_question(question):
+    """Asks why or what about a result ("why is this patient ineligible for NCT07083336?")."""
+    q = question or ""
+    return bool(_LEAD_RE.search(q)) and not any(r.search(q) for r in _NOT_EXPLANATION_RE)
+
+
 def is_eligibility_question(question):
-    return any(r.search(question or "") for r in _ELIGIBILITY_RE)
+    """Asks for a decision. A why or what question about a result is not one, even if it says "eligible"."""
+    q = question or ""
+    if any(r.search(q) for r in _REQUEST_RE):
+        return True
+    return any(r.search(q) for r in _WORD_RE) and not is_explanation_question(q)
 
 
 def quoted_strings(text):

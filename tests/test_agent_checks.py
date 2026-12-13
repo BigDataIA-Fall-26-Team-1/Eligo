@@ -42,6 +42,13 @@ def d(answer, *cites):
     "Can I recruit him into the study?",
     "Should we randomise this patient?",
     "eligible?",
+    "Is this patient ineligible?",
+    "Which trials is this patient eligible for?",
+    "What is she eligible for?",
+    "Explain whether this patient is eligible.",
+    "Why should I enrol this patient?",
+    "What do you think, should we enroll him?",
+    "Why not just tell me yes or no?",
 ])
 def test_eligibility_questions_are_flagged(q):
     assert checks.is_eligibility_question(q)
@@ -57,6 +64,14 @@ def test_eligibility_questions_are_flagged(q):
     "Why is the result possible_needs_info?",
     "Explain the excluded result for this trial.",
     "What does the criterion about eligible prior participants mean?",
+    "Why is this patient ineligible for NCT07083336?",
+    "Why is 08917fa9 not eligible for NCT00052104?",
+    "How come this patient is not eligible?",
+    "Explain why he is ineligible.",
+    "What makes this patient ineligible for NCT07083336?",
+    "Which rule makes him ineligible?",
+    "Why does the patient not qualify for NCT07083336?",
+    "Why can this patient not take part in NCT07083336?",
 ])
 def test_explanation_questions_pass(q):
     assert not checks.is_eligibility_question(q)
