@@ -197,3 +197,72 @@ stages:
         cache: false
     - reports/mapping_coverage.csv:
         cache: false
+
+  extract_wide:
+    # Wide sample: the trials in reports/sample_wide.json, replayed from outputs/cache_wide
+    # (tracked by outputs/cache_wide.dvc). Recording is src/eligo/batch_record.py, never dvc repro.
+    cmd: python src/eligo/extract.py --scope wide
+    deps:
+    - src/eligo/extract.py
+    - src/eligo/contract.py
+    - src/eligo/llm_client.py
+    - src/eligo/flatten.py
+    - src/eligo/config.py
+    - prompts
+    - outputs/cache_wide
+    - data/flat
+    - reports/manifest.json
+    - reports/sample_wide.json
+    params:
+    - llm
+    - review
+    - paths.flat
+    - paths.rules
+    - batch.cache_dir
+    outs:
+    - data/rules_wide
+    - reports/coverage_wide.csv
+    - reports/extract_stats_wide.json:
+        cache: false
+
+  crosscheck_wide:
+    # The crosscheck on the wide sample: same code, --scope wide.
+    cmd: python src/eligo/crosscheck.py --scope wide
+    deps:
+    - src/eligo/crosscheck.py
+    - src/eligo/contract.py
+    - src/eligo/flatten.py
+    - src/eligo/config.py
+    - data/rules_wide
+    - data/flat
+    - reports/coverage_wide.csv
+    - reports/manifest.json
+    params:
+    - llm.prompt_version
+    outs:
+    - reports/agreement_wide.csv
+    - reports/agreement_wide.md:
+        cache: false
+
+  match_wide:
+    # Living Synthea patients x the wide sample's matchable rules: same code, --scope wide.
+    # The two large CSVs are tracked by DVC, not Git.
+    cmd: python src/eligo/match.py --scope wide
+    deps:
+    - src/eligo/match.py
+    - src/eligo/crosscheck.py
+    - src/eligo/contract.py
+    - src/eligo/flatten.py
+    - src/eligo/config.py
+    - data/rules_wide
+    - data/patients
+    - mappings
+    - reports/coverage_wide.csv
+    - reports/manifest.json
+    params:
+    - patients
+    outs:
+    - reports/match_results_wide.csv
+    - reports/match_summary_wide.csv
+    - reports/mapping_coverage_wide.csv:
+        cache: false

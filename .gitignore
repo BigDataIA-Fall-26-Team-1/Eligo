@@ -230,6 +230,7 @@ __marimo__/
 /data/flat/
 /data/patients/
 /data/rules/
+/data/rules_wide/
 # Licensed vocabulary files (UMLS, SNOMED CT, MeSH): local only, never Git or the DVC bucket
 /data/vocab/
 # Synthea jar that generated data/patients (tracked with DVC, SHA-256 in params.yaml patients.jar_sha256)

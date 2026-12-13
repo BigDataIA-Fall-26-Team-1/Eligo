@@ -502,3 +502,206 @@ stages:
       hash: md5
       md5: b7ec0a709948f7109842f6bfed6467e5
       size: 1002
+  extract_wide:
+    cmd: python src/eligo/extract.py --scope wide
+    deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
+    - path: outputs/cache_wide
+      hash: md5
+      md5: 19f26b22beeca42af118feeaf4d9b468.dir
+      size: 160478088
+      nfiles: 132059
+    - path: prompts
+      hash: md5
+      md5: 3257f388ec2dd60ee7af52cedf965026.dir
+      size: 7326
+      nfiles: 2
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: reports/sample_wide.json
+      hash: md5
+      md5: 459cddf595b5f61c4966c4c90a2e2376
+      size: 188887
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
+    - path: src/eligo/contract.py
+      hash: md5
+      md5: bd026dbde675aacbdfcac051ffed1f99
+      size: 10475
+    - path: src/eligo/extract.py
+      hash: md5
+      md5: a99cf783f130cbc54fbc048b90b54101
+      size: 14369
+    - path: src/eligo/flatten.py
+      hash: md5
+      md5: 6ad16b98e75c941f152697c67e8f8e57
+      size: 12276
+    - path: src/eligo/llm_client.py
+      hash: md5
+      md5: dc906ed7f929ec71aeb835d8a552b0e9
+      size: 8788
+    params:
+      params.yaml:
+        batch.cache_dir: outputs/cache_wide
+        llm:
+          provider: anthropic
+          model: claude-haiku-5-5
+          prompt_version: v1
+          effort: low
+          max_tokens: 4096
+          max_retries: 5
+          request_delay_s: 0.5
+          cache_dir: outputs/cache
+          mode: replay
+        paths.flat: data/flat
+        paths.rules: data/rules
+        review:
+          confidence_threshold: 0.7
+    outs:
+    - path: data/rules_wide
+      hash: md5
+      md5: cf3ef1c8aec598a507d5fe12c1a4765a.dir
+      size: 3558520
+      nfiles: 1
+    - path: reports/coverage_wide.csv
+      hash: md5
+      md5: 2c179893c839d4e40ac59ab0e16d2443
+      size: 24522837
+    - path: reports/extract_stats_wide.json
+      hash: md5
+      md5: 5a7e8edf45e44439848d68fbedfc8585
+      size: 1167
+  crosscheck_wide:
+    cmd: python src/eligo/crosscheck.py --scope wide
+    deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
+    - path: data/rules_wide
+      hash: md5
+      md5: cf3ef1c8aec598a507d5fe12c1a4765a.dir
+      size: 3558520
+      nfiles: 1
+    - path: reports/coverage_wide.csv
+      hash: md5
+      md5: 2c179893c839d4e40ac59ab0e16d2443
+      size: 24522837
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
+    - path: src/eligo/contract.py
+      hash: md5
+      md5: bd026dbde675aacbdfcac051ffed1f99
+      size: 10475
+    - path: src/eligo/crosscheck.py
+      hash: md5
+      md5: 759ccfe6af2b2e7202267a30d5a6e9a1
+      size: 13247
+    - path: src/eligo/flatten.py
+      hash: md5
+      md5: 6ad16b98e75c941f152697c67e8f8e57
+      size: 12276
+    params:
+      params.yaml:
+        llm.prompt_version: v1
+    outs:
+    - path: reports/agreement_wide.csv
+      hash: md5
+      md5: 1e8ccab58978ec95ee3b42163459e260
+      size: 1960315
+    - path: reports/agreement_wide.md
+      hash: md5
+      md5: 3a778985b0624535eb622b14c129f5cd
+      size: 163065
+  match_wide:
+    cmd: python src/eligo/match.py --scope wide
+    deps:
+    - path: data/patients
+      hash: md5
+      md5: 7bd3e0b1b4eb5df787ac5309bc1b869a.dir
+      size: 68740638
+      nfiles: 21
+    - path: data/rules_wide
+      hash: md5
+      md5: cf3ef1c8aec598a507d5fe12c1a4765a.dir
+      size: 3558520
+      nfiles: 1
+    - path: mappings
+      hash: md5
+      md5: a57cabdf188d190eb6c288f13d632182.dir
+      size: 45656
+      nfiles: 4
+    - path: reports/coverage_wide.csv
+      hash: md5
+      md5: 2c179893c839d4e40ac59ab0e16d2443
+      size: 24522837
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
+    - path: src/eligo/contract.py
+      hash: md5
+      md5: bd026dbde675aacbdfcac051ffed1f99
+      size: 10475
+    - path: src/eligo/crosscheck.py
+      hash: md5
+      md5: 759ccfe6af2b2e7202267a30d5a6e9a1
+      size: 13247
+    - path: src/eligo/flatten.py
+      hash: md5
+      md5: 6ad16b98e75c941f152697c67e8f8e57
+      size: 12276
+    - path: src/eligo/match.py
+      hash: md5
+      md5: 7ce0b351171ceb171f7daf6457408bef
+      size: 15755
+    params:
+      params.yaml:
+        patients:
+          dir: data/patients/csv
+          seed: 42
+          clinician_seed: 42
+          population: 50
+          reference_date: '2026-12-01'
+          age_range: 18-90
+          state: Massachusetts
+          jar_sha256: 
+            1f3db1eba5fc4bb0808e1eab7a863801ddf77887ab71705f142ea9092390c15f
+          command: java -jar synthea-with-dependencies.jar -s 42 -cs 42 -p 50 -r
+            20261201 -a 18-90 --exporter.csv.export=true 
+            --exporter.fhir.export=false 
+            --exporter.baseDirectory=./data/patients/ Massachusetts
+          conditions_mapping: mappings/conditions_v1.csv
+          match_mapping: mappings/conditions_v2_expanded.csv
+    outs:
+    - path: reports/mapping_coverage_wide.csv
+      hash: md5
+      md5: 1ade19ff4b414ee451109e1b9b479152
+      size: 241354
+    - path: reports/match_results_wide.csv
+      hash: md5
+      md5: d85edd6249e2a1606c5df3b5559ee48f
+      size: 222214751
+    - path: reports/match_summary_wide.csv
+      hash: md5
+      md5: 4ef74bbb65bce77c1d77708f62ecd0ec
+      size: 42430284
