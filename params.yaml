@@ -79,6 +79,9 @@ ontology:                # Part 3: ontology slice from UMLS. Licensed files stay
   build_dir: data/vocab/build             # local build outputs (slice, ancestors table, RDF, Chroma index)
   synthea_jar: data/synthea/synthea-with-dependencies.jar   # tracked with DVC (data/synthea.dvc); SHA-256 must equal patients.jar_sha256
   synthea_codes: mappings/synthea_condition_codes.csv       # every SNOMED CT condition code the jar can generate (step 2)
+  chroma_dir: data/vocab/build/chroma      # Chroma index of the slice's SNOMED CT names (local only)
+  embedding_model: all-MiniLM-L6-v2        # Chroma's ONNX default model, pinned by name
+  candidates_k: 10                         # candidate codes returned per condition term
   umls_release: 2026AB            # release.dat umls.release.name
   umls_release_date: "20261009"   # release.dat umls.release.date
   snomed_version: SNOMEDCT_US_2026_09_01   # MRSAB.RRF VSAB, current version (CURVER=Y)

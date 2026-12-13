@@ -9,5 +9,7 @@ Small constructed files in the real UMLS RRF layout, so the ontology tests run w
 - Codes 999999001 and 999999002 are made up: one inactive seed, one concept outside the slice.
 - `synthea_condition_codes.csv`, `conditions_mapping.csv`: the seed files used by `--fixture`; 888888888 is a
   made-up code that is not in the fixture MRCONSO (a missing seed).
+- `terms.csv`: five condition terms for `src/eligo/candidates.py --fixture` (in place of
+  `reports/mapping_coverage.csv`).
 
 Nothing here is copied from a UMLS release file.
