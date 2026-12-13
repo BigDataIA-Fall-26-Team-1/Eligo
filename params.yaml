@@ -82,6 +82,8 @@ ontology:                # Part 3: ontology slice from UMLS. Licensed files stay
   chroma_dir: data/vocab/build/chroma      # Chroma index of the slice's SNOMED CT names (local only)
   embedding_model: all-MiniLM-L6-v2        # Chroma's ONNX default model, pinned by name
   candidates_k: 10                         # candidate codes returned per condition term
+  mapping_v2: mappings/conditions_v2.csv   # person-checked mapping rows (step 7)
+  expanded_mapping: mappings/conditions_v2_expanded.csv   # v2 rows expanded to Synthea codes (step 8)
   umls_release: 2026AB            # release.dat umls.release.name
   umls_release_date: "20261009"   # release.dat umls.release.date
   snomed_version: SNOMEDCT_US_2026_09_01   # MRSAB.RRF VSAB, current version (CURVER=Y)

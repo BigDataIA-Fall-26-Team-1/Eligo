@@ -1,0 +1,57 @@
+rule_term,rule_code,expand,match_on,patient_code,patient_description,distance,via,v2_row
+type 2 diabetes,44054006,self,active,44054006,Diabetes mellitus type 2 (disorder),0,44054006,1
+type 2 diabetes mellitus,44054006,self,active,44054006,Diabetes mellitus type 2 (disorder),0,44054006,2
+t2d,44054006,self,active,44054006,Diabetes mellitus type 2 (disorder),0,44054006,3
+pregestational type 2 diabetes,44054006,self,active,44054006,Diabetes mellitus type 2 (disorder),0,44054006,4
+coronary artery disease,414545008,self,ever,414545008,Ischemic heart disease (disorder),0,414545008,5
+retinopathy,1551000119108,self,active,1551000119108,Nonproliferative diabetic retinopathy due to type II diabetes mellitus,0,1551000119108,6
+retinopathy,1501000119109,self,active,1501000119109,Proliferative diabetic retinopathy due to type II diabetes mellitus,0,1501000119109,7
+retinopathy,97331000119101,self,active,97331000119101,Macular edema and retinopathy due to type 2 diabetes mellitus (disorder),0,97331000119101,8
+diabetic peripheral neuropathy,368581000119106,self,active,368581000119106,Neuropathy due to type 2 diabetes mellitus (disorder),0,368581000119106,9
+stroke,230690007,self,ever,230690007,Cerebrovascular accident (disorder),0,230690007,10
+heart failure,88805009,self,active,88805009,Chronic congestive heart failure (disorder),0,88805009,11
+hiv infection,86406008,self,ever,86406008,Human immunodeficiency virus infection (disorder),0,86406008,12
+hiv infection,62479008,self,ever,62479008,Acquired immune deficiency syndrome (disorder),0,62479008,13
+probable alzheimer's disease,26929004,self,active,26929004,Alzheimer's disease (disorder),0,26929004,14
+heart failure,84114007,children,active,84114007,Heart failure (disorder),0,84114007,15
+heart failure,84114007,children,active,88805009,Chronic congestive heart failure (disorder),2,88805009 > 42343007 > 84114007,15
+diabetes,73211009,children,active,44054006,Diabetes mellitus type 2 (disorder),1,44054006 > 73211009,16
+diabetes,73211009,children,active,427089005,Diabetes mellitus due to cystic fibrosis (disorder),3,427089005 > 5969009 > 8801005 > 73211009,16
+secondary forms of diabetes,8801005,children,active,427089005,Diabetes mellitus due to cystic fibrosis (disorder),2,427089005 > 5969009 > 8801005,17
+malignant disease,363346000,children,active,91861009,Acute myeloid leukemia (disorder),4,91861009 > 91855006 > 93143009 > 127221002 > 363346000,18
+malignant disease,363346000,children,active,93143009,"Leukemia, disease (disorder)",2,93143009 > 127221002 > 363346000,18
+malignant disease,363346000,children,active,93761005,Primary malignant neoplasm of colon (disorder),5,93761005 > 93854002 > 371992003 > 363745004 > 372087000 > 363346000,18
+malignant disease,363346000,children,active,94260004,Metastatic malignant neoplasm to colon (disorder),6,94260004 > 1286863002 > 94365007 > 94346004 > 94313005 > 128462008 > 363346000,18
+malignant disease,363346000,children,active,94503003,Metastatic malignant neoplasm to prostate (disorder),3,94503003 > 94480000 > 363484005 > 363346000,18
+malignant disease,363346000,children,active,109838007,Overlapping malignant neoplasm of colon (disorder),4,109838007 > 109821008 > 187824009 > 448675008 > 363346000,18
+malignant disease,363346000,children,active,109989006,Multiple myeloma (disorder),2,109989006 > 127221002 > 363346000,18
+malignant disease,363346000,children,active,254632001,Small cell carcinoma of lung (disorder),3,254632001 > 448993007 > 722688002 > 363346000,18
+malignant disease,363346000,children,active,254637007,Non-small cell lung cancer (disorder),3,254637007 > 448993007 > 722688002 > 363346000,18
+malignant disease,363346000,children,active,254837009,Malignant neoplasm of breast (disorder),2,254837009 > 188361007 > 363346000,18
+malignant disease,363346000,children,active,363406005,Malignant neoplasm of colon (disorder),6,363406005 > 1286877004 > 363510005 > 363508008 > 255077007 > 448675008 > 363346000,18
+malignant disease,363346000,children,active,422968005,"Non-small cell carcinoma of lung, TNM stage 3 (disorder)",4,422968005 > 254637007 > 448993007 > 722688002 > 363346000,18
+malignant disease,363346000,children,active,423121009,"Non-small cell carcinoma of lung, TNM stage 4 (disorder)",4,423121009 > 254637007 > 448993007 > 722688002 > 363346000,18
+malignant disease,363346000,children,active,424132000,"Non-small cell carcinoma of lung, TNM stage 1 (disorder)",4,424132000 > 254637007 > 448993007 > 722688002 > 363346000,18
+malignant disease,363346000,children,active,425048006,"Non-small cell carcinoma of lung, TNM stage 2 (disorder)",4,425048006 > 254637007 > 448993007 > 722688002 > 363346000,18
+malignant disease,363346000,children,active,67811000119102,"Primary small cell malignant neoplasm of lung, TNM stage 1 (disorder)",4,67811000119102 > 254625005 > 363358000 > 188361007 > 363346000,18
+malignant disease,363346000,children,active,67821000119109,"Primary small cell malignant neoplasm of lung, TNM stage 2 (disorder)",4,67821000119109 > 254625005 > 363358000 > 188361007 > 363346000,18
+malignant disease,363346000,children,active,67831000119107,"Primary small cell malignant neoplasm of lung, TNM stage 3 (disorder)",4,67831000119107 > 254625005 > 363358000 > 188361007 > 363346000,18
+malignant disease,363346000,children,active,67841000119103,"Primary small cell malignant neoplasm of lung, TNM stage 4 (disorder)",4,67841000119103 > 254625005 > 363358000 > 188361007 > 363346000,18
+heart disease,56265001,children,active,4557003,Preinfarction syndrome (disorder),4,4557003 > 194828000 > 414545008 > 86175003 > 56265001,19
+heart disease,56265001,children,active,22298006,Myocardial infarction (disorder),3,22298006 > 251061000 > 86175003 > 56265001,19
+heart disease,56265001,children,active,48724000,Mitral valve regurgitation (disorder),3,48724000 > 11851006 > 368009 > 56265001,19
+heart disease,56265001,children,active,49436004,Atrial fibrillation (disorder),3,49436004 > 17366009 > 870575001 > 56265001,19
+heart disease,56265001,children,active,49915006,Tricuspid valve stenosis (disorder),3,49915006 > 44241007 > 368009 > 56265001,19
+heart disease,56265001,children,active,56786000,Pulmonic valve stenosis (disorder),3,56786000 > 44241007 > 368009 > 56265001,19
+heart disease,56265001,children,active,60234000,Aortic valve regurgitation (disorder),3,60234000 > 40445007 > 368009 > 56265001,19
+heart disease,56265001,children,active,60573004,Aortic valve stenosis (disorder),3,60573004 > 44241007 > 368009 > 56265001,19
+heart disease,56265001,children,active,79619009,Mitral valve stenosis (disorder),3,79619009 > 11851006 > 368009 > 56265001,19
+heart disease,56265001,children,active,84114007,Heart failure (disorder),2,84114007 > 105981003 > 56265001,19
+heart disease,56265001,children,active,86175003,Injury of heart (disorder),1,86175003 > 56265001,19
+heart disease,56265001,children,active,88805009,Chronic congestive heart failure (disorder),3,88805009 > 42343007 > 415991003 > 56265001,19
+heart disease,56265001,children,active,91434003,Pulmonic valve regurgitation (disorder),3,91434003 > 40445007 > 368009 > 56265001,19
+heart disease,56265001,children,active,111287006,Tricuspid valve regurgitation (disorder),3,111287006 > 40445007 > 368009 > 56265001,19
+heart disease,56265001,children,active,129574000,Postoperative myocardial infarction (disorder),2,129574000 > 233816003 > 56265001,19
+heart disease,56265001,children,active,401303003,Acute ST segment elevation myocardial infarction (disorder),4,401303003 > 57054005 > 413439005 > 127337006 > 56265001,19
+heart disease,56265001,children,active,401314000,Acute non-ST segment elevation myocardial infarction (disorder),4,401314000 > 57054005 > 413439005 > 127337006 > 56265001,19
+heart disease,56265001,children,active,414545008,Ischemic heart disease (disorder),2,414545008 > 86175003 > 56265001,19

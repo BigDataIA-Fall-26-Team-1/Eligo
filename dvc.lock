@@ -376,9 +376,9 @@ stages:
       nfiles: 1
     - path: mappings
       hash: md5
-      md5: 18186491874ec12dbce5bec5f6cd7522.dir
-      size: 37827
-      nfiles: 3
+      md5: a57cabdf188d190eb6c288f13d632182.dir
+      size: 45656
+      nfiles: 4
     - path: reports/coverage.csv
       hash: md5
       md5: fcf36cc41c9ce9095d50da4b532434b3

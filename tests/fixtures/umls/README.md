@@ -11,5 +11,6 @@ Small constructed files in the real UMLS RRF layout, so the ontology tests run w
   made-up code that is not in the fixture MRCONSO (a missing seed).
 - `terms.csv`: five condition terms for `src/eligo/candidates.py --fixture` (in place of
   `reports/mapping_coverage.csv`).
+- `conditions_v2.csv`: three constructed mapping rows for `src/eligo/expand_mapping.py --fixture`.
 
 Nothing here is copied from a UMLS release file.
