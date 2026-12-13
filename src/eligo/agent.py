@@ -151,6 +151,7 @@ class AgentState(TypedDict, total=False):
     trace: Annotated[list, operator.add]
     mcp_calls: Annotated[list, operator.add]
     llm_calls: Annotated[list, operator.add]
+    attempts: Annotated[list, operator.add]   # every draft the checks saw, with its failures (evaluation evidence)
 
 
 # ---------------------------------------------------------------- helpers
@@ -341,8 +342,10 @@ class Agent:
                 failures.append(("invalid_output", "the answer does not fit the tool schema: " +
                                  "; ".join(f"{'.'.join(map(str, x['loc'])) or 'answer'}: {x['msg']}"
                                            for x in e.errors(include_url=False))))
+        attempt = {"raw_json": reply.raw_json, "stop_reason": reply.stop_reason}
         if draft is not None and draft.declined:
             return {"draft": draft.model_dump(), "failures": [], "decline": "out_of_scope",
+                    "attempts": [{**attempt, "failures": []}],
                     "trace": ["check_citations: the model declined (out of scope)"]}
         if draft is not None:
             criteria = {n: {ln["line_no"]: ln["text"] for ln in lines} for n, lines in s["criteria"].items()}
@@ -353,6 +356,7 @@ class Agent:
                                                       f"the rule results instead"))
         kinds = sorted({k for k, _ in failures}) or ["pass"]
         return {"draft": draft.model_dump() if draft else None, "failures": failures,
+                "attempts": [{**attempt, "failures": [list(f) for f in failures]}],
                 "trace": [f"check_citations: {', '.join(kinds)}"]}
 
     async def repair(self, s):
@@ -459,7 +463,7 @@ class Agent:
         pid, inline = self.parse_request(patient, question)
         state = {"run_id": uuid.uuid4().hex, "question": question, "patient_id": pid, "patient": inline,
                  "nct_id": nct_id, "criteria": {}, "detail_trials": [], "failures": [], "repairs": 0,
-                 "trace": [], "mcp_calls": [], "llm_calls": []}
+                 "trace": [], "mcp_calls": [], "llm_calls": [], "attempts": []}
         final = await self.graph.ainvoke(state)
         return RunResult(answer=final["answer"], trace=final["trace"], mcp_calls=final["mcp_calls"],
                          llm_calls=final["llm_calls"], state=final)

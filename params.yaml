@@ -128,6 +128,11 @@ agent:                   # Part 7 LangGraph agent (src/eligo/agent.py); explains
   max_repairs: 1         # one repair call after a failed check, then decline
   max_trials_in_detail: 10   # cross-trial questions: trials shown with per-rule results; starting value
   criteria_page_size: 500    # get_criteria page size; must not exceed mcp.criteria_page_max
+  price_per_mtok:            # standard (not batch) price for claude-haiku-5-5; publisher-reported, check the pricing page
+    input: 0.10
+    output: 0.50
+  estimate_chars_per_token: 2.5   # cost estimate only; measured 2.3 to 2.8 on the extraction cache (outputs/cache)
+  estimate_output_tokens: 500     # cost estimate only, per call; not measured
 
 ontology:                # Part 3: ontology slice from UMLS. Licensed files stay local in data/vocab/ (never Git or DVC)
   meta_dir: data/vocab/umls/2026AB/META   # UMLS Metathesaurus files (ignored by Git and DVC)
