@@ -1,0 +1,97 @@
+{
+  "fixture": false,
+  "versions": {
+    "umls_release": "2026AB",
+    "umls_release_date": "20261009",
+    "snomed_version": "SNOMEDCT_US_2026_09_01",
+    "mesh_version": "MSH2027_2026_09_18",
+    "umls_files_sha256": {
+      "MRCONSO.RRF": "9f201ea5bae5b790bd299deede2797f20b39d5dcfcf4d0f27e14fff0be679109",
+      "MRREL.RRF": "1a998b82fb9baf24bd1a75399996d9c38bf03691e372e1efc1738944d54855ae",
+      "MRSAB.RRF": "833cea3cc0ec2da7da63ec866489649bd89ba31b4f222187e8ec7f456b6ef6fe",
+      "MRSTY.RRF": "24b61f6ea7a4e41e545817db1e8b426ba63cd82b474990aa99962c4e71b60518"
+    },
+    "umls_sha256_checked_during_build": true,
+    "synthea_jar_sha256": "1f3db1eba5fc4bb0808e1eab7a863801ddf77887ab71705f142ea9092390c15f"
+  },
+  "synthea": {
+    "condition_codes": 333,
+    "codes_with_living_patients": 153
+  },
+  "slice": {
+    "snomed_codes_in_umls": 543259,
+    "snomed_isa_links_in_umls": 650757,
+    "isa_rows_suppressed_skipped": 615420,
+    "seeds": 333,
+    "seeds_missing": [],
+    "concepts": 1670,
+    "isa_links": 3090,
+    "concepts_with_mesh_heading": 430,
+    "build_seconds": {
+      "mrconso": 38,
+      "mrrel": 93
+    }
+  },
+  "ancestors": {
+    "rows": 24468,
+    "max_depth": 10,
+    "codes_with_more_than_one_parent": 1002,
+    "roots": [
+      "6525002",
+      "46177005",
+      "62106007",
+      "138875005",
+      "274531002",
+      "698303004",
+      "698306007"
+    ],
+    "synthea_codes_under_44054006": []
+  },
+  "inactive_seeds_exact_match_only": [
+    {
+      "snomed_code": "6525002",
+      "synthea_description": "Dependent drug abuse (disorder)",
+      "living_patients": 8,
+      "modules": "modules/opioid_addiction.json"
+    },
+    {
+      "snomed_code": "46177005",
+      "synthea_description": "End-stage renal disease (disorder)",
+      "living_patients": 0,
+      "modules": "modules/metabolic_syndrome/kidney_conditions.json"
+    },
+    {
+      "snomed_code": "62106007",
+      "synthea_description": "Concussion with no loss of consciousness (disorder)",
+      "living_patients": 1,
+      "modules": "modules/injuries.json"
+    },
+    {
+      "snomed_code": "274531002",
+      "synthea_description": "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "living_patients": 12,
+      "modules": "modules/heart/cabg/cabg_referral.json"
+    },
+    {
+      "snomed_code": "698303004",
+      "synthea_description": "Awaiting transplantation of bone marrow (situation)",
+      "living_patients": 1,
+      "modules": "modules/bone_marrow_transplant.json"
+    },
+    {
+      "snomed_code": "698306007",
+      "synthea_description": "Awaiting transplantation of kidney (situation)",
+      "living_patients": 0,
+      "modules": "modules/kidney_transplant.json"
+    }
+  ],
+  "checks": {
+    "Every UMLS row has the expected number of fields": "passed",
+    "UMLS file SHA-256 equals params.yaml": "passed",
+    "Every \"is a\" row's atoms are found in MRCONSO": "passed",
+    "Known pair: 73211009 is an ancestor of 44054006, not the reverse": "passed",
+    "No link to a concept outside the slice": "passed",
+    "No code is its own parent; no loops": "passed",
+    "Known child: 44054006 reaches 73211009 and the top (138875005)": "passed"
+  }
+}
