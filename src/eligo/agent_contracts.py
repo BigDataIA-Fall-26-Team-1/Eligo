@@ -21,6 +21,8 @@ Decline reasons (AgentAnswer.decline_reason; a refusal carries its code after th
     invalid_output            the LLM's output failed AgentDraft, also after the one repair
     citation_failed           a quote is not verbatim in get_criteria, also after the one repair
     decision_language         the answer states a decision ("is eligible"), also after the one repair
+    coverage_not_stated       a question over every trial: the answer does not say how many trials it saw
+                              without per-rule detail, also after the one repair
     out_of_scope              the LLM declined the question as outside what the agent explains
 """
 
@@ -31,7 +33,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from eligo.mcp_contracts import NctId
 
 DECLINE_CODES = ("eligibility_question", "tool_refused", "tool_error", "invalid_output", "citation_failed",
-                 "decision_language", "out_of_scope")
+                 "decision_language", "coverage_not_stated", "out_of_scope")
 
 ELIGIBILITY_DECLINE_MESSAGE = (
     "Eligo does not decide eligibility; the coordinator decides. See the per-rule results from "
@@ -48,6 +50,9 @@ DECLINE_MESSAGES = {
                         "are in outcome_summary."),
     "decision_language": ("No explanation is given: the answer stated an eligibility decision, also after one "
                           "repair. Eligo does not decide eligibility; the coordinator decides."),
+    "coverage_not_stated": ("No explanation is given: the answer did not say how many trials were shown without "
+                            "per-rule detail, also after one repair. The per-rule results from match_patient are in "
+                            "outcome_summary, and the unknown rules of every trial are in missing_information."),
     "out_of_scope": ("This question is outside what the agent explains: why a trial's rules passed, failed or "
                      "are unknown for this patient, and what to collect next."),
 }

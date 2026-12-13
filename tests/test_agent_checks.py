@@ -142,6 +142,37 @@ def test_only_the_own_words_are_flagged_when_both_appear():
     assert checks.decision_language(both) == ["ineligible"]
 
 
+def test_ineligibility_in_own_words_is_flagged_but_eligibility_is_not():
+    assert checks.decision_language(d("The screening does not give a reason for ineligibility beyond this rule.")) \
+        == ["ineligibility"]
+    assert checks.decision_language(d("Eligo does not decide eligibility; the coordinator decides.")) == []
+    assert checks.decision_language(d('Line 5 says "Ineligibility for the prior study".')) == []
+
+
+@pytest.mark.parametrize("quote, mark", [("History of heart failure.", "full stop"),
+                                         ("History of heart failure,", "comma"),
+                                         ("History of heart failure;", "semicolon"),
+                                         ("History of heart failure:", "colon")])
+def test_trailing_punctuation_is_named_but_still_fails(quote, mark):
+    f = checks.check_citations(d(f'It excludes "{quote}"'), CRITERIA)
+    assert len(f) == 1 and f"remove the {mark} inside the quotes" in f[0]
+    f = checks.check_citations(d("x", ("NCT00000001", 6, quote)), CRITERIA)
+    assert len(f) == 1 and f"remove the {mark} inside the quotes" in f[0]
+
+
+def test_other_mismatches_keep_the_plain_message():
+    f = checks.check_citations(d('It excludes "History of cardiac failure."'), CRITERIA)
+    assert len(f) == 1 and "inside the quotes" not in f[0] and "not word for word" in f[0]
+    assert checks.trailing_punctuation("History of heart failure", ["History of heart failure"]) is None
+
+
+@pytest.mark.parametrize("text, n, found", [("20 trials are shown", 20, True), ("120 trials", 20, False),
+                                            ("2.0 kg", 2, False), ("in 1 trial", 1, True), ("age 18", 1, False),
+                                            ("trials (20).", 20, True)])
+def test_states_number(text, n, found):
+    assert checks.states_number(text, n) is found
+
+
 def test_citation_quote_does_not_hide_an_unquoted_claim():
     """A citation's quote is a separate field; it never removes the agent's own words from the check."""
     draft = d("This patient is eligible.", ("NCT00000001", 5, "eligible"))
