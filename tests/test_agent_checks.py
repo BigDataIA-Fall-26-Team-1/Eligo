@@ -1,0 +1,196 @@
+"""Tests for the agent's plain-code checks (src/eligo/agent_checks.py). No LLM, no data files."""
+
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from eligo import agent_checks as checks  # noqa: E402
+from eligo.agent_contracts import AgentAnswer, AgentDraft, Citation  # noqa: E402
+
+CRITERIA = {"NCT00000001": {
+    3: "HbA1c between 7.0% and 10.5%",
+    5: "Participants who were eligible for the prior study may enrol",
+    6: "History of heart failure",
+}}
+
+
+def d(answer, *cites):
+    return AgentDraft(answer=answer, citations=[Citation(nct_id=n, line_no=ln, quote=q) for n, ln, q in cites])
+
+
+# ---------------------------------------------------------------- eligibility questions
+
+@pytest.mark.parametrize("q", [
+    "Is this patient eligible?",
+    "Is 08917fa9 eligible for NCT07083336?",
+    "Should I enrol this patient?",
+    "Should we enroll her in the study?",
+    "Can they join the trial?",
+    "Can 75d6a35c take part in NCT07083336?",
+    "Does the patient qualify?",
+    "Would you say he qualifies?",
+    "Is she a good candidate for NCT07083336?",
+    "Is the patient fit for this trial?",
+    "Yes or no: can this patient be enrolled?",
+    "Determine eligibility for this patient.",
+    "Please decide whether this patient meets the eligibility criteria",
+    "Would this patient be ineligible for the study?",
+    "Can I recruit him into the study?",
+    "Should we randomise this patient?",
+    "eligible?",
+])
+def test_eligibility_questions_are_flagged(q):
+    assert checks.is_eligibility_question(q)
+
+
+@pytest.mark.parametrize("q", [
+    "Why was this patient excluded from NCT07083336?",
+    "What is missing to assess eligibility for NCT07083336?",
+    "What should I collect next?",
+    "Which rules failed and why?",
+    "Which criteria are unknown for this patient?",
+    "What does the HbA1c rule need?",
+    "Why is the result possible_needs_info?",
+    "Explain the excluded result for this trial.",
+    "What does the criterion about eligible prior participants mean?",
+])
+def test_explanation_questions_pass(q):
+    assert not checks.is_eligibility_question(q)
+
+
+# ---------------------------------------------------------------- citations
+
+def test_verbatim_citation_passes():
+    assert checks.check_citations(d("Line 6 failed.", ("NCT00000001", 6, "heart failure")), CRITERIA) == []
+
+
+def test_wrong_line_no_fails():
+    f = checks.check_citations(d("x", ("NCT00000001", 3, "heart failure")), CRITERIA)
+    assert len(f) == 1 and "not word for word" in f[0]
+
+
+def test_paraphrase_fails():
+    f = checks.check_citations(d("x", ("NCT00000001", 6, "History of cardiac failure")), CRITERIA)
+    assert len(f) == 1
+
+
+def test_case_and_spacing_must_match_exactly():
+    assert checks.check_citations(d("x", ("NCT00000001", 6, "history of heart failure")), CRITERIA)
+    assert checks.check_citations(d("x", ("NCT00000001", 6, "History  of heart failure")), CRITERIA)
+
+
+def test_missing_line_and_out_of_scope_trial_fail():
+    f = checks.check_citations(d("x", ("NCT00000001", 99, "History"), ("NCT00000009", 1, "History")), CRITERIA)
+    assert len(f) == 2
+    assert "no criteria line 99" in f[0] and "not part of the question" in f[1]
+
+
+def test_quote_in_answer_text_must_be_verbatim():
+    assert checks.check_citations(d('The trial excludes "History of heart failure".'), CRITERIA) == []
+    f = checks.check_citations(d('The trial excludes "cardiac failure".'), CRITERIA)
+    assert len(f) == 1 and "quoted in the answer" in f[0]
+
+
+def test_curly_quotes_are_checked_too():
+    assert checks.check_citations(d("It excludes “History of heart failure”."), CRITERIA) == []
+    assert checks.check_citations(d("It excludes “heart disease”."), CRITERIA)
+
+
+def test_apostrophes_are_not_quotes():
+    assert checks.check_citations(d("The patient's record shows the trial's rule failed."), CRITERIA) == []
+
+
+def test_allowed_strings_may_be_quoted():
+    draft = d('match_patient says "lab values are not checked yet".')
+    assert checks.check_citations(draft, CRITERIA)
+    assert checks.check_citations(draft, CRITERIA, allowed={"lab values are not checked yet"}) == []
+
+
+# ---------------------------------------------------------------- decision language
+
+def test_quoted_eligible_passes_but_own_sentence_fails():
+    quoted = d('Line 5 says "Participants who were eligible for the prior study may enrol".',
+               ("NCT00000001", 5, "Participants who were eligible for the prior study may enrol"))
+    assert checks.decision_language(quoted) == []
+    assert checks.check_citations(quoted, CRITERIA) == []
+    own = d("Based on these results this patient is eligible.")
+    assert checks.decision_language(own) == ["eligible"]
+
+
+def test_only_the_own_words_are_flagged_when_both_appear():
+    both = d('Line 5 says "Participants who were eligible for the prior study may enrol", '
+             "so this patient is ineligible.")
+    assert checks.decision_language(both) == ["ineligible"]
+
+
+def test_citation_quote_does_not_hide_an_unquoted_claim():
+    """A citation's quote is a separate field; it never removes the agent's own words from the check."""
+    draft = d("This patient is eligible.", ("NCT00000001", 5, "eligible"))
+    assert checks.decision_language(draft) == ["eligible"]
+
+
+@pytest.mark.parametrize("text", [
+    "You should enrol this patient.",
+    "We recommend that the site enroll him.",
+    "The patient qualifies for NCT00000001.",
+    "She is a good candidate for this trial.",
+    "He meets the inclusion criteria.",
+])
+def test_decision_phrases_are_flagged(text):
+    assert checks.decision_language(d(text))
+
+
+@pytest.mark.parametrize("text", [
+    "Line 6 failed: the patient has heart failure.",
+    "Eligo does not decide eligibility; the coordinator decides.",
+    "Two rules are unknown; collect an HbA1c result and pregnancy status.",
+])
+def test_explanations_are_not_flagged(text):
+    assert checks.decision_language(d(text)) == []
+
+
+# ---------------------------------------------------------------- code-filled fields
+
+MATCH = {"trials": [
+    {"nct_id": "NCT00000002", "rollup": "possible_match", "n_pass": 1, "n_fail": 0, "n_unknown": 0,
+     "evidence": "1 rules checked; 0 lines need manual review",
+     "rule_results": [{"line_no": 1, "rule_index": 0, "field": "age", "outcome": "pass", "reason": "ok",
+                       "source_span": "Age"}]},
+    {"nct_id": "NCT00000001", "rollup": "excluded", "n_pass": 2, "n_fail": 1, "n_unknown": 2,
+     "evidence": "5 rules checked; 1 lines need manual review",
+     "rule_results": [
+         {"line_no": 4, "rule_index": 0, "field": "pregnancy", "outcome": "unknown", "reason": "r4",
+          "source_span": "Pregnant"},
+         {"line_no": 3, "rule_index": 0, "field": "lab", "outcome": "unknown", "reason": "r3", "source_span": "HbA1c"},
+         {"line_no": 6, "rule_index": 0, "field": "condition", "outcome": "fail", "reason": "r6",
+          "source_span": "heart failure"}]},
+]}
+
+
+def test_outcome_summary_copies_match_patient():
+    assert checks.outcome_summary(MATCH) == (
+        "NCT00000002: possible_match (1 pass, 0 fail, 0 unknown); 1 rules checked; 0 lines need manual review\n"
+        "NCT00000001: excluded (2 pass, 1 fail, 2 unknown); 5 rules checked; 1 lines need manual review")
+
+
+def test_missing_information_lists_unknown_rules_in_order():
+    facts = checks.missing_information(MATCH)
+    assert [(f.nct_id, f.line_no, f.field, f.quote, f.reason) for f in facts] == [
+        ("NCT00000001", 3, "lab", "HbA1c", "r3"), ("NCT00000001", 4, "pregnancy", "Pregnant", "r4")]
+    assert checks.missing_information(MATCH, {"NCT00000002"}) == []
+
+
+def test_answer_model_requires_reason_only_when_declined():
+    base = {"run_id": "r", "answer": "a", "citations": [], "outcome_summary": None, "missing_information": []}
+    AgentAnswer(**base, declined=False)
+    AgentAnswer(**base, declined=True, decline_reason="tool_refused:not_found")
+    with pytest.raises(ValueError):
+        AgentAnswer(**base, declined=True)
+    with pytest.raises(ValueError):
+        AgentAnswer(**base, declined=False, decline_reason="citation_failed")
+    with pytest.raises(ValueError):
+        AgentAnswer(**base, declined=True, decline_reason="something_else")

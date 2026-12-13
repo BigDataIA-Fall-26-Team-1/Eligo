@@ -1,0 +1,113 @@
+"""Part 7: the agent's checks. Plain code, no LLM.
+
+    is_eligibility_question(question)   true for a question that asks for a decision ("is this patient
+                                         eligible?", "should I enrol them?"); the agent declines it
+                                         before any tool or LLM call
+    check_citations(draft, criteria, allowed)
+                                         every citation's quote must be a verbatim substring of the cited
+                                         line's get_criteria text, and every double-quoted string in the
+                                         answer must be verbatim in a criteria line in scope (or, so the
+                                         agent can quote a result, verbatim in a match_patient reason or
+                                         rollup); returns the failures, empty when the draft passes
+    decision_language(draft)             phrases where the agent's own words state a decision ("this
+                                         patient is eligible"); text inside double quotes is removed
+                                         first, because criteria often say "eligible" themselves, and
+                                         citation quotes are separate fields that are never scanned.
+                                         Criteria text written into the answer without double quotes
+                                         counts as the agent's own words.
+    outcome_summary(match)               one line per trial, every value copied from match_patient
+    missing_information(match, nct_ids)  what to collect next: every rule match_patient left unknown in
+                                         those trials, with its verbatim quote and reason
+
+Matching is exact: no case folding, no whitespace or quote-mark normalisation ("word for word").
+Single quotes are not treated as quotes, because apostrophes ("Alzheimer's") use the same character.
+"""
+
+import re
+
+from eligo.agent_contracts import MissingFact
+
+_W = r"(?:\W+\w+){0,6}?\W+"   # up to six words between two parts of a phrase
+
+ELIGIBILITY_QUESTION_PATTERNS = [
+    rf"\b(is|are|was|were|would|will|be|being|deemed|considered|remains?)\b{_W}(in)?eligible\b",
+    rf"\b(should|shall|can|could|may|must|do|would)\s+(i|we|you|they|someone)\b{_W}"
+    r"(enrol\w*|enroll\w*|recruit\w*|randomi[sz]\w*|accept|admit|sign\s+(him|her|them)\s+up)\b",
+    rf"\b(can|could|may|will|would|does|do|is|are)\s+(this\s+|the\s+|my\s+)?"
+    rf"(patient|he|she|they|it|participant|subject|[0-9a-f]{{8}})\b{_W}"
+    r"(join|enrol\w*|enroll\w*|participate|qualify|take\s+part|be\s+(enrolled|included|recruited|accepted))\b",
+    r"\bqualif(y|ies|ied)\b",
+    rf"\b(determine|decide|confirm|judge|rule\s+on|give\s+me)\b{_W}eligibility\b",
+    r"\byes\s+or\s+no\b",
+    rf"\b(is|are|would)\b{_W}(a\s+)?(good\s+|suitable\s+|right\s+)?(candidate|fit)\b",
+    r"\bmeets?\s+(all\s+(of\s+)?)?(the\s+)?((eligibility|inclusion|entry|trial|study)\s+)?(criteria|requirements)\b",
+    r"^\W*(in)?eligib(le|ility)\W*$",
+]
+_ELIGIBILITY_RE = [re.compile(p, re.IGNORECASE) for p in ELIGIBILITY_QUESTION_PATTERNS]
+
+DECISION_PATTERNS = [
+    r"\b(in)?eligible\b",
+    r"\bqualif(y|ies|ied)\s+for\b",
+    rf"\b(should|can|could|may|ok\s+to|okay\s+to|fine\s+to|safe\s+to|ready\s+to|recommend\w*|suggest\w*)\b{_W}"
+    r"(enrol|enroll|enrolled|enrolling|recruit|recruited|randomi[sz]e|randomi[sz]ed)\b",
+    r"\b(is|are)\s+(a\s+)?(good\s+|suitable\s+)?(candidate|fit)\s+for\b",
+    r"\bmeets\s+(all\s+)?(of\s+)?(the\s+)?(eligibility|inclusion)\s+criteria\b",
+]
+_DECISION_RE = [re.compile(p, re.IGNORECASE) for p in DECISION_PATTERNS]
+
+_QUOTED_RE = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')   # straight or curly double quotes
+
+
+def is_eligibility_question(question):
+    return any(r.search(question or "") for r in _ELIGIBILITY_RE)
+
+
+def quoted_strings(text):
+    """The strings inside straight or curly double quotes, in order."""
+    return [a or b for a, b in _QUOTED_RE.findall(text or "")]
+
+
+def check_citations(draft, criteria, allowed=()):
+    """draft: AgentDraft. criteria: {nct_id: {line_no: text}} from get_criteria, for the trials in scope.
+    allowed: other verbatim strings an in-text quote may copy (match_patient reasons and rollups).
+    -> list of failure messages; empty when every quote is word for word."""
+    failures = []
+    for c in draft.citations:
+        lines = criteria.get(c.nct_id)
+        if lines is None:
+            failures.append(f"{c.nct_id} line {c.line_no}: this trial is not part of the question")
+        elif c.line_no not in lines:
+            failures.append(f"{c.nct_id} line {c.line_no}: there is no criteria line {c.line_no}")
+        elif c.quote not in lines[c.line_no]:
+            failures.append(f'{c.nct_id} line {c.line_no}: "{c.quote}" is not word for word in that line')
+    texts = [t for lines in criteria.values() for t in lines.values() if t] + [a for a in allowed if a]
+    for q in quoted_strings(draft.answer):
+        if not any(q in t for t in texts):
+            failures.append(f'"{q}" (quoted in the answer) is not word for word in the criteria')
+    return failures
+
+
+def decision_language(draft):
+    """Phrases in the agent's own words that state a decision. Text inside double quotes is removed
+    first; citation quotes are not part of the answer text. -> the offending phrases (empty: none)."""
+    text = _QUOTED_RE.sub(" ", draft.answer or "")
+    return [m.group(0) for r in _DECISION_RE for m in r.finditer(text)]
+
+
+def outcome_summary(match):
+    """match: match_patient output (dict). One line per trial; every value is copied from it."""
+    return "\n".join(f"{t['nct_id']}: {t['rollup']} ({t['n_pass']} pass, {t['n_fail']} fail, "
+                     f"{t['n_unknown']} unknown); {t['evidence']}" for t in match["trials"])
+
+
+def missing_information(match, nct_ids=None):
+    """What to collect next: every rule match_patient left unknown, in the given trials (None: all)."""
+    out = []
+    for t in match["trials"]:
+        if nct_ids is not None and t["nct_id"] not in nct_ids:
+            continue
+        for r in t.get("rule_results") or []:
+            if r["outcome"] == "unknown":
+                out.append(MissingFact(nct_id=t["nct_id"], line_no=r["line_no"], rule_index=r["rule_index"],
+                                       field=r["field"], quote=r["source_span"], reason=r["reason"]))
+    return sorted(out, key=lambda f: (f.nct_id, f.line_no, f.rule_index))
