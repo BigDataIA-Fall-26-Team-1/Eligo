@@ -158,6 +158,25 @@ def test_single_trial_has_no_coverage_line():
     assert "<coverage>" not in model.requests[0][0]["content"]
 
 
+def test_rollup_mismatch_is_repaired_with_the_correct_counts():
+    wrong = draft("2 trials are excluded.")
+    right = draft("1 trial is excluded and 1 is possible_match.")
+    result, _, model = run(wrong, right, nct_id=None)
+    message = model.requests[1][2]["content"][0]["content"]
+    assert '"2 trials are excluded" says 2 excluded, but match_patient gives 1 excluded' in message
+    assert "1 excluded (NCT00000001); 1 possible_match (NCT00000002)" in message
+    assert result.state["attempts"][0]["failures"][0][0] == "rollup_mismatch"
+    assert not result.answer.declined
+
+
+def test_rollup_mismatch_twice_declines():
+    wrong = draft("2 trials are excluded.")
+    result, _, model = run(wrong, wrong, nct_id=None)
+    a = result.answer
+    assert a.declined and a.decline_reason == "rollup_mismatch" and len(model.requests) == 2
+    assert a.outcome_summary == T1_SUMMARY + "\n" + T2_SUMMARY and len(a.missing_information) == 2
+
+
 def test_trailing_full_stop_repair_message_then_pass():
     """F04 in v1: a reason quoted with the sentence's full stop inside the quotes. The check stays exact; the
     repair message names the full stop, and a draft that removes it passes."""

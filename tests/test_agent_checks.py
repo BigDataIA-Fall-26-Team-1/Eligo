@@ -173,6 +173,54 @@ def test_states_number(text, n, found):
     assert checks.states_number(text, n) is found
 
 
+F05_MATCH = {"trials": [{"nct_id": n, "rollup": r} for n, r in [
+    ("NCT00052104", "possible_needs_info"), ("NCT03183115", "possible_needs_info"), ("NCT05367635", "possible_needs_info"),
+    ("NCT05893030", "excluded"), ("NCT06610045", "possible_match"), ("NCT07060235", "excluded"),
+    ("NCT07584135", "no_rules")]]}
+F05_V2 = ("Seven trials were screened. Four are possible_needs_info: NCT00052104, NCT03183115, NCT05367635 and "
+          "NCT05893030 is excluded, so the four are NCT00052104, NCT03183115, NCT05367635 and NCT05893030 only "
+          "where noted below.")
+
+
+def test_rollup_claims_f05_v2_fails_on_the_count_and_the_trial():
+    f = checks.rollup_claims(F05_V2, F05_MATCH)
+    assert len(f) == 2
+    assert f[0].startswith('"Four are possible_needs_info" says 4 possible_needs_info, but match_patient gives 3')
+    assert "says NCT05893030 is possible_needs_info, but match_patient gives NCT05893030 excluded" in f[1]
+    assert "3 possible_needs_info (NCT00052104, NCT03183115, NCT05367635)" in f[0]
+
+
+@pytest.mark.parametrize("text", [
+    "Three have possible_needs_info: NCT00052104, NCT03183115 and NCT05367635. NCT05893030 is excluded.",
+    "2 trials are excluded and 1 is possible_match; NCT07584135 is no_rules.",
+    "The rollup for NCT07060235 rolled up to excluded for NCT07060235.",
+    "3 rules passed and the rollup is excluded.",            # "rules" is not a linking word: no claim
+    "Line 45 is excluded from the check.",                   # a line number, not a count
+    "At age 60 is excluded nothing.",                        # an age, not a count
+    'The trial text says "4 are excluded".',                 # inside double quotes: skipped
+    "No rollup is named here.",
+])
+def test_rollup_claims_correct_or_unclaimed_text_passes(text):
+    assert checks.rollup_claims(text, F05_MATCH) == []
+
+
+@pytest.mark.parametrize("text", ["NCT00052104 is excluded.", "possible_match for NCT05893030",
+                                  "THREE are possible_match", "2 are no_rules"])
+def test_rollup_claims_wrong_claims_fail(text):
+    assert len(checks.rollup_claims(text, F05_MATCH)) == 1
+
+
+def test_rollup_claims_accept_counts_over_trials_without_detail():
+    """R08 v2 quotes the code-written <coverage> line: counts over the trials without per-rule detail."""
+    text = "2 trials are shown without per-rule detail (1 excluded, 1 no_rules)."
+    assert checks.rollup_claims(text, F05_MATCH, hidden_ids=["NCT05893030", "NCT07584135"]) == []
+    assert checks.rollup_claims("2 trials (2 possible_needs_info).", F05_MATCH, hidden_ids=["NCT07584135"])
+
+
+def test_rollup_claims_skip_trials_not_in_the_screening():
+    assert checks.rollup_claims("NCT99999999 is excluded.", F05_MATCH) == []
+
+
 def test_citation_quote_does_not_hide_an_unquoted_claim():
     """A citation's quote is a separate field; it never removes the agent's own words from the check."""
     draft = d("This patient is eligible.", ("NCT00000001", 5, "eligible"))

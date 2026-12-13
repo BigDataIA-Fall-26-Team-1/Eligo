@@ -37,9 +37,10 @@ Graph (LangGraph; every node is plain code except explain and repair, which make
                      match_patient's unknown rules in every trial. It does not pause for input.
     explain          one LLM call; the model returns an AgentDraft through one forced tool call
     check_citations  plain code: the draft's form, every quote word for word in the cited get_criteria
-                     line, no decision language in the agent's own words, and (over every trial) the
-                     number of trials shown without per-rule detail, which a code-written <coverage>
-                     line in the LLM's input gives
+                     line, no decision language in the agent's own words, counts and rollups that agree
+                     with match_patient (in the sentence patterns agent_checks.rollup_claims reads),
+                     and (over every trial) the number of trials shown without per-rule detail, which
+                     a code-written <coverage> line in the LLM's input gives
     repair           at most agent.max_repairs (1) more LLM call, listing exactly what failed
     respond          the AgentAnswer
     decline          a fixed message; outcome_summary and missing_information are still filled if
@@ -358,6 +359,8 @@ class Agent:
                 failures.append(("decision_language", f'"{phrase}" states an eligibility decision; describe '
                                                       f"the rule results instead"))
             hidden = self.without_detail(s)
+            for msg in checks.rollup_claims(draft.answer, s["match"], [t["nct_id"] for t in hidden]):
+                failures.append(("rollup_mismatch", msg))
             if hidden and not checks.states_number(draft.answer, len(hidden)):
                 failures.append(("coverage_not_stated", f"the answer must say that {len(hidden)} trials are shown "
                                                         f"without per-rule detail (write the number in digits)"))
@@ -393,8 +396,8 @@ class Agent:
         code = s.get("decline")
         if code is None:   # checks still failing after the last repair
             kinds = {k for k, _ in s["failures"]}
-            code = next(k for k in ("invalid_output", "citation_failed", "decision_language", "coverage_not_stated")
-                        if k in kinds)
+            code = next(k for k in ("invalid_output", "citation_failed", "decision_language", "rollup_mismatch",
+                                    "coverage_not_stated") if k in kinds)
         base = code.split(":", 1)[0]
         match = s.get("match")
         missing = s.get("missing")
