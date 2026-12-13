@@ -117,7 +117,7 @@ mcp:                     # Part 6 MCP server: six read-only tools; the ledger is
 agent:                   # Part 7 LangGraph agent (src/eligo/agent.py); explains match_patient results, never decides
   provider: anthropic
   model: claude-haiku-5-5
-  prompt_version: v2     # prompts/agent_v2.md (v1 is the baseline, kept with its cache and report); bump on any prompt change
+  prompt_version: v3     # prompts/agent_v3.md (v1 and v2 are baselines, kept with their caches and reports); bump on any prompt change
   effort: low
   max_tokens: 2048       # starting value
   max_retries: 5         # starting value
