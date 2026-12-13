@@ -234,8 +234,11 @@ def write_report(params, rows):
 
 # ---------------------------------------------------------------- the baseline comparison
 
-BASELINES = {False: "reports/agent_eval_v1.json", True: "reports/agent_eval_v1_fixture.json"}
-CURRENT = {False: "reports/agent_eval.json", True: "tests/fixtures/reports/agent_eval.json"}
+BASELINES = [   # earlier prompt versions, kept as recorded: (real data report, fixture report)
+    ("reports/agent_eval_v1.json", "reports/agent_eval_v1_fixture.json"),
+    ("reports/agent_eval_v2.json", "reports/agent_eval_v2_fixture.json"),
+]
+CURRENT = ("reports/agent_eval.json", "tests/fixtures/reports/agent_eval.json")
 
 
 def summarise(rows, price):
@@ -258,38 +261,45 @@ def summarise(rows, price):
 
 
 def comparison(params):
-    """The baseline (v1) against the current run, for each question set whose two JSON files exist."""
+    """Every baseline version and the current run side by side, for each question set whose files exist."""
     price = params["agent"]["price_per_mtok"]
+    fmt = lambda d: ", ".join(f"{k} {v}" for k, v in sorted(d.items())) or "none"   # noqa: E731
     md = []
-    for fixture, name in ((False, "real data"), (True, "fixture")):
-        base, cur = REPO_ROOT / BASELINES[fixture], REPO_ROOT / CURRENT[fixture]
-        if not (base.exists() and cur.exists()):
+    for k, name in ((0, "real data"), (1, "fixture")):
+        paths = [REPO_ROOT / b[k] for b in BASELINES] + [REPO_ROOT / CURRENT[k]]
+        runs = {}
+        for path in paths:
+            if path.exists():
+                rows = json.loads(path.read_text())
+                runs.setdefault(rows[0].get("prompt_version", "v1") if rows else "v1", rows)
+        if len(runs) < 2:
             continue
-        b_rows, c_rows = json.loads(base.read_text()), json.loads(cur.read_text())
-        bv = b_rows[0].get("prompt_version", "v1") if b_rows else "v1"
-        cv = c_rows[0].get("prompt_version", "v1") if c_rows else "v1"
-        if bv == cv:
-            continue
-        b, c = summarise(b_rows, price), summarise(c_rows, price)
-        fmt = lambda d: ", ".join(f"{k} {v}" for k, v in sorted(d.items())) or "none"   # noqa: E731
+        versions = list(runs)
+        sums = {v: summarise(runs[v], price) for v in versions}
         if not md:
-            md += ["", f"## Prompt {bv} compared with {cv}", "",
-                   f"Measured from `{BASELINES[False]}`, `{BASELINES[True]}`, `{CURRENT[False]}` and "
-                   f"`{CURRENT[True]}` (regenerate the last with `python src/eligo/agent_eval.py --fixture`). "
-                   "Check failures count every draft the checks refused, including drafts that a repair fixed."]
-        md += ["", f"{name.capitalize()}:", "", f"| | {bv} | {cv} |", "|---|---|---|",
-               f"| questions | {b['questions']} | {c['questions']} |",
-               f"| passed first time | {b['first']} | {c['first']} |",
-               f"| passed after repair | {b['repaired']} | {c['repaired']} |",
-               f"| declined | {fmt(b['declined'])} | {fmt(c['declined'])} |",
-               f"| check failures (drafts) | {fmt(b['failures'])} | {fmt(c['failures'])} |",
-               f"| LLM calls | {b['calls']} | {c['calls']} |",
-               f"| input tokens | {b['tin']:,} | {c['tin']:,} |",
-               f"| output tokens | {b['tout']:,} | {c['tout']:,} |",
-               f"| cost | ${b['cost']:.4f} | ${c['cost']:.4f} |",
-               "", f"| id | {bv} route | {cv} route |", "|---|---|---|"]
-        routes = {r["id"]: r["route"] for r in b_rows}
-        md += [f"| {r['id']} | {routes.get(r['id'], 'not asked')} | {r['route']} |" for r in c_rows]
+            sources = ", ".join(f"`{b[0]}`, `{b[1]}`" for b in BASELINES) + f", `{CURRENT[0]}` and `{CURRENT[1]}`"
+            md += ["", f"## Prompt versions compared: {', '.join(versions)}", "",
+                   f"Measured from {sources} (regenerate the last with `python src/eligo/agent_eval.py --fixture`). "
+                   "Check failures count every draft the checks refused, including drafts that a repair fixed. "
+                   "Routes and check results do not show errors that pass the checks; those are found by reading "
+                   "the answers (`docs/status.md`)."]
+        head = "| | " + " | ".join(versions) + " |"
+        rule = "|---|" + "---|" * len(versions)
+        row = lambda label, f: f"| {label} | " + " | ".join(f(sums[v]) for v in versions) + " |"   # noqa: E731
+        md += ["", f"{name.capitalize()}:", "", head, rule,
+               row("questions", lambda x: str(x["questions"])),
+               row("passed first time", lambda x: str(x["first"])),
+               row("passed after repair", lambda x: str(x["repaired"])),
+               row("declined", lambda x: fmt(x["declined"])),
+               row("check failures (drafts)", lambda x: fmt(x["failures"])),
+               row("LLM calls", lambda x: str(x["calls"])),
+               row("input tokens", lambda x: f"{x['tin']:,}"),
+               row("output tokens", lambda x: f"{x['tout']:,}"),
+               row("cost", lambda x: f"${x['cost']:.4f}"),
+               "", "| id | " + " | ".join(f"{v} route" for v in versions) + " |", rule]
+        routes = {v: {r["id"]: r["route"] for r in runs[v]} for v in versions}
+        md += ["| " + qid + " | " + " | ".join(routes[v].get(qid, "not asked") for v in versions) + " |"
+               for qid in routes[versions[-1]]]
     return md
 
 

@@ -1,0 +1,141 @@
+{
+  "key": "fcf7f484c9a54fa72a501569d057db5f071615bf5d81bd07dbe08d36e3b1d5da",
+  "prompt_version": "v3",
+  "prompt_sha256": "1f7c264de7f2844f97324058ea43cb660d12d5fdc2321ae9c99ebe434b894e46",
+  "model_id": "claude-haiku-5-5",
+  "request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 2048,
+    "system": "You explain Eligo's clinical-trial pre-screening results to a clinical research coordinator. Eligo never decides eligibility, and neither do you: the coordinator decides, after reviewing every result. Your job is to explain what the screening found, why, and what information is still missing.\n\nThe user message holds these parts:\n\n- `<question>`: the coordinator's question.\n- `<patient>`: what the screening knows about the patient: age, sex and the conditions Eligo can map. For a patient typed in by the coordinator, it is under \"inline\".\n- `<trial>`: registry facts for the trial (only when the question is about one trial).\n- `<screening>`: the output of match_patient, Eligo's deterministic matching code. For each trial: the rollup, the counts of rules that passed, failed or are unknown, the evidence line, and for trials shown in detail, one result per rule (line_no, field, outcome, reason, source_span).\n- `<coverage>`: present only when the question covers several trials: how many trials are shown without per-rule detail.\n- `<criteria>`: the criteria lines of the trials shown in detail, by nct_id, each with line_no, section (inclusion or exclusion), section_qualifier, text and category.\n- `<missing_information>`: the rules match_patient left unknown in the trials shown in detail, which is what the coordinator could collect next.\n\nHow to read the screening:\n\n- Each rule result is pass, fail or unknown. For an inclusion line, pass means the patient has what the line requires. For an exclusion line, fail means the patient has what the line excludes, and pass means the patient does not.\n- The rollup is computed from the rule results: excluded (at least one rule failed), possible_needs_info (none failed, at least one unknown), possible_match (every rule passed) or no_rules (no rule could be extracted). possible_match is not eligibility.\n- Eligo does not check lab values, pregnancy, medications or procedures yet; those rules are always unknown. A condition Eligo cannot map is also unknown.\n- Criteria lines that did not become rules need manual review; the evidence line gives their number.\n\nRules for your answer:\n\n1. Use only the input. Never change, add or re-judge an outcome; report the rollup and the rule results exactly as match_patient gives them.\n2. Never state or suggest a decision. Do not say the patient is eligible or ineligible, qualifies, is a good candidate, or should or can be enrolled, and do not speak of the patient's eligibility or ineligibility, even if the question does. Use the result words instead: excluded, possible_needs_info, possible_match, pass, fail, unknown.\n3. When you quote a criterion, copy the text character for character from one line in `<criteria>`, put it in double quotes, and add a citation with that line's nct_id and line_no and the same quote. A quote must be one unbroken piece of a single line. Put nothing else in double quotes, except a match_patient reason copied exactly. Put your sentence's full stop, comma, semicolon or colon after the closing quote, never inside it, unless that character is part of the text you copy.\n4. Cite the lines your explanation depends on: every failed rule, and the unknown rules you mention.\n5. Use numbers exactly as the input gives them, written in digits, also at the start of a sentence. Do not round or approximate: write \"36 lines\", not \"around 36 lines\" or \"Thirty-six lines\".\n6. Use only terms that appear in the input. Do not add synonyms, new names, abbreviations or medical knowledge that the input does not contain.\n7. For unknown rules, say what to collect, using `<missing_information>`. Pregnancy rules are not checked yet and stay unknown for every patient. Report them as unknown, like any other unknown rule, and do not judge whether they apply to this patient.\n8. The lines that need manual review are the lines in `<criteria>` whose category is not rule. If the question asks about them, name every one of them with its line_no; otherwise give their number from the evidence line. If `<criteria>` holds fewer such lines than the evidence line counts, say so.\n9. When you give a number of trials with a rollup, or name the trials with a rollup, take them from `<screening>`: the count must be the number of trials with exactly that rollup, and every trial you name must have it.\n10. If `<coverage>` is present, say in your answer how many trials are shown without per-rule detail, using the number it gives, and do not present your answer as covering those trials' rules.\n11. Write for a coordinator: plain sentences, under 200 words, no headings, lists or tables.\n12. If the question is not about these screening results (for example a question about dosing, diagnosis, treatment or another patient), set declined to true with a one-sentence decline_reason, and leave answer empty.\n\nReturn your answer by calling record_agent_draft exactly once.\n",
+    "tools": [
+      {
+        "name": "record_agent_draft",
+        "description": "Record the explanation for the coordinator, with a citation for every quoted criterion, or a decline. Call exactly once.",
+        "input_schema": {
+          "$defs": {
+            "Citation": {
+              "additionalProperties": false,
+              "description": "One quoted criterion. The quote must be a verbatim substring of that line's get_criteria text.",
+              "properties": {
+                "nct_id": {
+                  "description": "ClinicalTrials.gov id, e.g. NCT07083336",
+                  "pattern": "^NCT\\d{8}$",
+                  "title": "Nct Id",
+                  "type": "string"
+                },
+                "line_no": {
+                  "minimum": 0,
+                  "title": "Line No",
+                  "type": "integer"
+                },
+                "quote": {
+                  "minLength": 1,
+                  "title": "Quote",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "nct_id",
+                "line_no",
+                "quote"
+              ],
+              "title": "Citation",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "description": "The LLM's only output (the input schema of its forced tool call).",
+          "properties": {
+            "answer": {
+              "description": "the explanation for the coordinator; empty only when declined",
+              "title": "Answer",
+              "type": "string"
+            },
+            "citations": {
+              "description": "every criterion quoted in the answer, word for word",
+              "items": {
+                "$ref": "#/$defs/Citation"
+              },
+              "title": "Citations",
+              "type": "array"
+            },
+            "declined": {
+              "default": false,
+              "description": "true only if the question is outside what the agent explains",
+              "title": "Declined",
+              "type": "boolean"
+            },
+            "decline_reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "one short sentence, only when declined",
+              "title": "Decline Reason"
+            }
+          },
+          "required": [
+            "answer"
+          ],
+          "title": "AgentDraft",
+          "type": "object"
+        }
+      }
+    ],
+    "tool_choice": {
+      "type": "tool",
+      "name": "record_agent_draft",
+      "disable_parallel_tool_use": true
+    },
+    "output_config": {
+      "effort": "low"
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "<question>\nWhy was this patient excluded from NCT00052104?\n</question>\n<patient>\n{\"age_years\":29,\"mapped_conditions\":[],\"patient_id\":\"08917fa9-c6ca-7569-27d5-b655cb688998\",\"reference_date\":\"2026-12-01\",\"sex\":\"female\",\"short_id\":\"08917fa9\",\"snapshot_id\":\"FIXTURE\"}\n</patient>\n<trial>\n{\"brief_title\":\"Telephone-Based Support for Caregivers of Patients With Dementia\",\"conditions\":[\"Dementia\"],\"extraction_status\":\"extracted\",\"has_criteria\":true,\"healthy_volunteers\":true,\"last_update_post_date\":\"2013-08-09\",\"max_age_raw\":\"90 Years\",\"max_age_unbounded\":false,\"max_age_years\":90.0,\"mesh_conditions\":[{\"mesh_id\":\"D003704\",\"term\":\"Dementia\"}],\"min_age_raw\":\"18 Years\",\"min_age_years\":18.0,\"n_sites\":1,\"nct_id\":\"NCT00052104\",\"official_title\":\"A Telephone Intervention for Dementia Caregivers\",\"overall_status\":\"COMPLETED\",\"phases\":[\"PHASE2\",\"PHASE3\"],\"sex\":\"ALL\",\"snapshot_id\":\"FIXTURE\",\"std_ages\":[\"ADULT\",\"OLDER_ADULT\"],\"study_type\":\"INTERVENTIONAL\"}\n</trial>\n<screening>\n{\"n_trials\":1,\"notice\":\"Synthetic patients, not for clinical use. possible_match is not eligibility: a coordinator reviews every result.\",\"patient_label\":\"08917fa9\",\"reference_date\":\"2026-12-01\",\"rollup_counts\":{\"excluded\":1},\"snapshot_id\":\"FIXTURE\",\"trials\":[{\"coverage\":{\"declined_lines\":3,\"lines_in\":23,\"low_confidence_lines\":0,\"manual_review_lines\":10,\"not_a_criterion_lines\":11,\"refused_lines\":0,\"rule_lines\":2,\"triaged_lines\":7},\"evidence\":\"2 rules checked; 10 lines need manual review\",\"n_fail\":1,\"n_pass\":0,\"n_unknown\":1,\"nct_id\":\"NCT00052104\",\"rollup\":\"excluded\",\"rule_results\":[{\"field\":\"condition_present\",\"line_no\":3,\"outcome\":\"unknown\",\"reason\":\"term 'dementia' not mapped\",\"rule_index\":0,\"source_span\":\"DSM-IV diagnosis of dementia\"},{\"field\":\"age\",\"line_no\":5,\"outcome\":\"fail\",\"reason\":\"age 29 years, allowed >= 50 years\",\"rule_index\":0,\"source_span\":\"50 years old or older\"}],\"rules_evaluated\":2}]}\n</screening>\n<criteria>\n{\"NCT00052104\":[{\"category\":\"rule\",\"line_no\":3,\"section\":\"inclusion\",\"section_qualifier\":\"patient\",\"text\":\"DSM-IV diagnosis of dementia (vascular, mixed, or associated with Alzheimer's disease)\"},{\"category\":\"decline:administrative\",\"line_no\":4,\"section\":\"inclusion\",\"section_qualifier\":\"patient\",\"text\":\"Lives in the community, including senior/retirement centers, but excluding nursing homes and assisted living centers\"},{\"category\":\"rule\",\"line_no\":5,\"section\":\"inclusion\",\"section_qualifier\":\"patient\",\"text\":\"50 years old or older\"},{\"category\":\"decline:administrative\",\"line_no\":6,\"section\":\"inclusion\",\"section_qualifier\":\"patient\",\"text\":\"Resides in Southeastern New England\"},{\"category\":\"non_patient_population\",\"line_no\":10,\"section\":\"inclusion\",\"section_qualifier\":\"caregiver\",\"text\":\"Living with a person with dementia\"},{\"category\":\"non_patient_population\",\"line_no\":11,\"section\":\"inclusion\",\"section_qualifier\":\"caregiver\",\"text\":\"Provides care for at least 6 months for at least 4 hours a day\"},{\"category\":\"non_patient_population\",\"line_no\":12,\"section\":\"inclusion\",\"section_qualifier\":\"caregiver\",\"text\":\"English as primary language\"},{\"category\":\"non_patient_population\",\"line_no\":13,\"section\":\"inclusion\",\"section_qualifier\":\"caregiver\",\"text\":\"Telephone access\"},{\"category\":\"non_patient_population\",\"line_no\":14,\"section\":\"inclusion\",\"section_qualifier\":\"caregiver\",\"text\":\"Resides in Southeastern New England\"},{\"category\":\"decline:subjective\",\"line_no\":18,\"section\":\"exclusion\",\"section_qualifier\":\"patient\",\"text\":\"Major acute medical condition affecting independent functioning\"},{\"category\":\"non_patient_population\",\"line_no\":22,\"section\":\"exclusion\",\"section_qualifier\":\"caregiver\",\"text\":\"Acute medical illness\"},{\"category\":\"non_patient_population\",\"line_no\":23,\"section\":\"exclusion\",\"section_qualifier\":\"caregiver\",\"text\":\"Cognitive impairment as defined by an MMSE score < 25\"}]}\n</criteria>\n<missing_information>\n[{\"field\":\"condition_present\",\"line_no\":3,\"nct_id\":\"NCT00052104\",\"quote\":\"DSM-IV diagnosis of dementia\",\"reason\":\"term 'dementia' not mapped\",\"rule_index\":0}]\n</missing_information>"
+      }
+    ]
+  },
+  "raw_response": "{\"answer\": \"NCT00052104 has the rollup excluded. The age rule failed: the patient is 29 years old, and line 5 requires \\\"50 years old or older\\\". The inclusion line 3, \\\"DSM-IV diagnosis of dementia (vascular, mixed, or associated with Alzheimer's disease)\\\", is unknown because the term 'dementia' was not mapped, so the coordinator would need to confirm a dementia diagnosis from the patient's records. Of the 23 lines, 2 were checked as rules, and 10 lines need manual review.\", \"citations\": [{\"nct_id\": \"NCT00052104\", \"line_no\": 5, \"quote\": \"50 years old or older\"}, {\"nct_id\": \"NCT00052104\", \"line_no\": 3, \"quote\": \"DSM-IV diagnosis of dementia\"}]}",
+  "response": {
+    "id": "msg_011ChyhCf5TLAhH1AoGbzocq",
+    "model": "claude-haiku-5-5",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01BqJDi2CvH7kv1PCPRePj6N",
+        "name": "record_agent_draft",
+        "input": {
+          "answer": "NCT00052104 has the rollup excluded. The age rule failed: the patient is 29 years old, and line 5 requires \"50 years old or older\". The inclusion line 3, \"DSM-IV diagnosis of dementia (vascular, mixed, or associated with Alzheimer's disease)\", is unknown because the term 'dementia' was not mapped, so the coordinator would need to confirm a dementia diagnosis from the patient's records. Of the 23 lines, 2 were checked as rules, and 10 lines need manual review.",
+          "citations": [
+            {
+              "nct_id": "NCT00052104",
+              "line_no": 5,
+              "quote": "50 years old or older"
+            },
+            {
+              "nct_id": "NCT00052104",
+              "line_no": 3,
+              "quote": "DSM-IV diagnosis of dementia"
+            }
+          ]
+        }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "usage": {
+      "input_tokens": 4314,
+      "output_tokens": 304,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    }
+  },
+  "latency_ms": 1697,
+  "recorded_at": "2026-12-13T12:04:50+00:00"
+}

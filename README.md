@@ -385,10 +385,13 @@ What it does:
 
 - reads data only through the six MCP tools above, over the MCP protocol (the server runs in the same process, so
   every call is in the MCP ledger);
-- makes one LLM call (`claude-haiku-5-5`, prompt `prompts/agent_v2.md`) and at most one repair call;
+- makes one LLM call (`claude-haiku-5-5`, prompt `prompts/agent_v3.md`) and at most one repair call;
 - checks the answer in plain code: every quote must be word for word in the cited criteria line, the answer must not
-  state a decision in its own words, and an answer over many trials must say how many trials it saw without per-rule
-  detail. An answer that still fails after the repair is replaced by a fixed decline message;
+  state a decision in its own words, an answer over many trials must say how many trials it saw without per-rule
+  detail, and rollup claims in a few fixed sentence patterns ("3 possible_needs_info", "NCT05893030 is excluded",
+  "excluded: NCT..., NCT...") must agree with `match_patient`. The rollup check catches count and rollup claims in
+  those patterns only, not every possible misstatement. An answer that still fails after the repair is replaced by
+  a fixed decline message;
 - fills two fields by code, never by the LLM: `outcome_summary` (one line per trial, copied from `match_patient`) and
   `missing_information` (every rule `match_patient` left unknown, in every trial: what to collect next).
 
@@ -428,12 +431,20 @@ agent runs with no API key; a question that was never recorded stops with "no ca
 with --record". Recording calls the API only for questions not yet in the cache and needs `ANTHROPIC_API_KEY` in
 `.env`: `python src/eligo/agent.py ... --record`. CI and the tests only replay.
 
-**Results (prompt v2, measured).** 18 questions, 12 on the real demo pairs and 6 on the fixture
-(`python src/eligo/agent_eval.py`; reports `reports/agent_eval.md` and `reports/agent_eval_v2_fixture.md`): 14 passed
-every check first time with no repair, 1 dosing question declined as out of scope, and 3 eligibility questions
-declined with no LLM call. 15 LLM calls, 120,936 input and 7,505 output tokens, $0.016 at the standard price of $0.10 / $0.50 per million tokens
-(publisher-reported). The v1 baseline and the comparison are in `reports/agent_eval_v1.md` and at the end of
-`reports/agent_eval.md`. Passing the checks does not make an answer right: the answers were also read by hand, and
+**When the recorded answers go stale.** The cache key includes the full request, which holds `match_patient`'s
+output and the criteria text. A change to `match.py`, the condition mapping, the patients or `mcp.rules_paths`
+therefore stops the recorded answers from replaying, and `tests/test_agent_replay.py` fails (in CI for the
+fixture set; locally, with the data pulled, for the real set). That is intended: the explanations are stale and
+must be re-recorded. Report-only stages, the API, the app and deployment do not affect the agent. The re-record
+plan and its owner are under "Next" in `docs/status.md`.
+
+**Results (prompt v3, measured).** 18 questions, 12 on the real demo pairs and 6 on the fixture
+(`python src/eligo/agent_eval.py`; reports `reports/agent_eval.md` and `reports/agent_eval_v3_fixture.md`): 13 passed
+every check first time, 1 passed after one repair (the rollup check refused a wrong count), 1 dosing question
+declined as out of scope, and 3 eligibility questions declined with no LLM call. 16 LLM calls, 153,401 input and
+8,300 output tokens, $0.019 at the standard price of $0.10 / $0.50 per million tokens (publisher-reported). The v1
+and v2 baselines are in `reports/agent_eval_v1.md` and `reports/agent_eval_v2.md`, and the v1 / v2 / v3 comparison is
+at the end of `reports/agent_eval.md`. Passing the checks does not make an answer right: the answers were also read by hand, and
 the errors found are listed in `docs/status.md`.
 
 **Ledgers.** One row per LLM call in `outputs/ledger/agent_ledger.jsonl` (fixture: `tests/fixtures/out/ledger/`), with

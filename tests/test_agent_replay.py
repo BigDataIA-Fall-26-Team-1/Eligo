@@ -138,6 +138,7 @@ def test_every_recorded_answer_passes_the_current_checks(replays):
         assert checks.check_citations(draft, criteria, Agent._allowed_quotes(r.state)) == [], qid
         assert checks.decision_language(draft) == [], qid
         hidden = Agent.without_detail(r.state)
+        assert checks.rollup_claims(draft.answer, r.state["match"], [t["nct_id"] for t in hidden]) == [], qid
         assert not hidden or checks.states_number(draft.answer, len(hidden)), qid
 
 
