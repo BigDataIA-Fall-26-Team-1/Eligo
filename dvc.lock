@@ -437,3 +437,67 @@ stages:
       hash: md5
       md5: 8518348b79cc01740d686da69c321fa3
       size: 126498
+  sample_wide:
+    cmd: python src/eligo/sample_wide.py
+    deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
+    - path: src/eligo/sample.py
+      hash: md5
+      md5: 0b759bbfaa44e50a9c8df4cf56a97cf7
+      size: 4398
+    - path: src/eligo/sample_wide.py
+      hash: md5
+      md5: 2b2698730b828bb2d8d86d3c49e85ad2
+      size: 6858
+    params:
+      params.yaml:
+        sample_wide:
+          status: RECRUITING
+          per_area: 600
+          selection: ORDER BY md5(nct_id) LIMIT per_area, then one trial per 
+            uncovered condition
+          areas:
+          - Neoplasms
+          - Nervous System Diseases
+          - Cardiovascular Diseases
+          - Urogenital Diseases
+          - Digestive System Diseases
+          - Mental Disorders
+          - Immune System Diseases
+          - Respiratory Tract Diseases
+          - Female Urogenital Diseases and Pregnancy Complications
+          - Nutritional and Metabolic Diseases
+          - Skin and Connective Tissue Diseases
+          - Hemic and Lymphatic Diseases
+          - Endocrine System Diseases
+          - Congenital, Hereditary, and Neonatal Diseases and Abnormalities
+          - Infections
+          - Musculoskeletal Diseases
+          - Eye Diseases
+          - Stomatognathic Diseases
+          - Otorhinolaryngologic Diseases
+          - Wounds and Injuries
+          - Chemically-Induced Disorders
+          - Disorders of Environmental Origin
+          - Occupational Diseases
+    outs:
+    - path: reports/sample_wide.json
+      hash: md5
+      md5: 459cddf595b5f61c4966c4c90a2e2376
+      size: 188887
+    - path: reports/sample_wide_areas.csv
+      hash: md5
+      md5: b7ec0a709948f7109842f6bfed6467e5
+      size: 1002
