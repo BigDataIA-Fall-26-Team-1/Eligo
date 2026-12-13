@@ -1,0 +1,261 @@
+{
+  "fixture": false,
+  "versions": {
+    "umls_release": "2026AB",
+    "umls_release_date": "20261009",
+    "snomed_version": "SNOMEDCT_US_2026_09_01",
+    "mesh_version": "MSH2027_2026_09_18",
+    "umls_files_sha256": {
+      "MRCONSO.RRF": "9f201ea5bae5b790bd299deede2797f20b39d5dcfcf4d0f27e14fff0be679109",
+      "MRREL.RRF": "1a998b82fb9baf24bd1a75399996d9c38bf03691e372e1efc1738944d54855ae",
+      "MRSAB.RRF": "833cea3cc0ec2da7da63ec866489649bd89ba31b4f222187e8ec7f456b6ef6fe",
+      "MRSTY.RRF": "24b61f6ea7a4e41e545817db1e8b426ba63cd82b474990aa99962c4e71b60518"
+    },
+    "umls_sha256_checked_during_build": true,
+    "synthea_jar_sha256": "1f3db1eba5fc4bb0808e1eab7a863801ddf77887ab71705f142ea9092390c15f"
+  },
+  "synthea": {
+    "condition_codes": 333,
+    "codes_with_living_patients": 153
+  },
+  "slice": {
+    "snomed_codes_in_umls": 543259,
+    "snomed_isa_links_in_umls": 650757,
+    "isa_rows_suppressed_skipped": 615420,
+    "seeds": 333,
+    "seeds_missing": [],
+    "concepts": 1670,
+    "isa_links": 3090,
+    "concepts_with_mesh_heading": 430,
+    "build_seconds": {
+      "mrconso": 38,
+      "mrrel": 93
+    }
+  },
+  "ancestors": {
+    "rows": 24468,
+    "max_depth": 10,
+    "codes_with_more_than_one_parent": 1002,
+    "roots": [
+      "6525002",
+      "46177005",
+      "62106007",
+      "138875005",
+      "274531002",
+      "698303004",
+      "698306007"
+    ],
+    "synthea_codes_under_44054006": []
+  },
+  "inactive_seeds_exact_match_only": [
+    {
+      "snomed_code": "6525002",
+      "synthea_description": "Dependent drug abuse (disorder)",
+      "living_patients": 8,
+      "modules": "modules/opioid_addiction.json"
+    },
+    {
+      "snomed_code": "46177005",
+      "synthea_description": "End-stage renal disease (disorder)",
+      "living_patients": 0,
+      "modules": "modules/metabolic_syndrome/kidney_conditions.json"
+    },
+    {
+      "snomed_code": "62106007",
+      "synthea_description": "Concussion with no loss of consciousness (disorder)",
+      "living_patients": 1,
+      "modules": "modules/injuries.json"
+    },
+    {
+      "snomed_code": "274531002",
+      "synthea_description": "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+      "living_patients": 12,
+      "modules": "modules/heart/cabg/cabg_referral.json"
+    },
+    {
+      "snomed_code": "698303004",
+      "synthea_description": "Awaiting transplantation of bone marrow (situation)",
+      "living_patients": 1,
+      "modules": "modules/bone_marrow_transplant.json"
+    },
+    {
+      "snomed_code": "698306007",
+      "synthea_description": "Awaiting transplantation of kidney (situation)",
+      "living_patients": 0,
+      "modules": "modules/kidney_transplant.json"
+    }
+  ],
+  "checks": {
+    "Every UMLS row has the expected number of fields": "passed",
+    "UMLS file SHA-256 equals params.yaml": "passed",
+    "Every \"is a\" row's atoms are found in MRCONSO": "passed",
+    "Known pair: 73211009 is an ancestor of 44054006, not the reverse": "passed",
+    "No link to a concept outside the slice": "passed",
+    "No code is its own parent; no loops": "passed",
+    "Known child: 44054006 reaches 73211009 and the top (138875005)": "passed"
+  },
+  "effect_on_matching": {
+    "before_mapping": "mappings/conditions_v1.csv",
+    "after_mapping": "mappings/conditions_v2_expanded.csv",
+    "terms_mapped": {
+      "before": 11,
+      "after": 15
+    },
+    "terms_touched_by_mapping": [
+      "diabetes",
+      "heart disease",
+      "heart failure",
+      "malignant disease",
+      "secondary forms of diabetes"
+    ],
+    "rollups": {
+      "before": {
+        "excluded": 677,
+        "no_rules": 150,
+        "possible_match": 81,
+        "possible_needs_info": 592
+      },
+      "after": {
+        "excluded": 682,
+        "no_rules": 150,
+        "possible_match": 81,
+        "possible_needs_info": 587
+      }
+    },
+    "outcomes": {
+      "before": {
+        "fail": 940,
+        "pass": 2310,
+        "unknown": 5350
+      },
+      "after": {
+        "fail": 963,
+        "pass": 2537,
+        "unknown": 5100
+      }
+    },
+    "rule_outcomes_compared": 8600,
+    "rule_outcomes_changed": 250,
+    "reasons_changed_same_outcome": 200,
+    "changes_by_term": {
+      "diabetes": {
+        "unknown -> fail": 8,
+        "unknown -> pass": 92
+      },
+      "heart disease": {
+        "unknown -> fail": 12,
+        "unknown -> pass": 38
+      },
+      "heart failure": {
+        "reason only": 200
+      },
+      "malignant disease": {
+        "unknown -> fail": 3,
+        "unknown -> pass": 47
+      },
+      "secondary forms of diabetes": {
+        "unknown -> pass": 50
+      }
+    },
+    "patient_trial_pairs": 1500,
+    "rollups_changed": 5,
+    "rollup_transitions": {
+      "possible_needs_info -> excluded": 5
+    },
+    "patients_with_a_changed_rollup": 4,
+    "trials_with_a_changed_rollup": [
+      "NCT06180837",
+      "NCT07911007"
+    ],
+    "checks": {
+      "same_rule_outcomes_and_pairs": "passed",
+      "only_condition_rules_change": "passed",
+      "only_touched_terms_change": "passed",
+      "type_2_diabetes_terms_changes": 0,
+      "no_outcome_becomes_unknown": "passed"
+    },
+    "changed_rows_in_file": 450,
+    "inline_cohort_trials_with_changes": {
+      "NCT05651919": {
+        "why": "two cohorts in one inclusion section: one requires type 2 diabetes, one excludes it",
+        "outcome_changes": 50,
+        "changes": [
+          {
+            "rule_term": "heart disease",
+            "line_no": 48,
+            "change": "unknown -> fail",
+            "rule_outcomes": 12
+          },
+          {
+            "rule_term": "heart disease",
+            "line_no": 48,
+            "change": "unknown -> pass",
+            "rule_outcomes": 38
+          }
+        ]
+      },
+      "NCT07911007": {
+        "why": "three groups written as plain-text labels (line 3 LADA, line 9 T2D, line 14 healthy controls); line 17 \"no previous diagnosis of any form of diabetes\" is the healthy-control rule",
+        "outcome_changes": 50,
+        "changes": [
+          {
+            "rule_term": "diabetes",
+            "line_no": 17,
+            "change": "unknown -> fail",
+            "rule_outcomes": 4
+          },
+          {
+            "rule_term": "diabetes",
+            "line_no": 17,
+            "change": "unknown -> pass",
+            "rule_outcomes": 46
+          }
+        ]
+      }
+    }
+  },
+  "rdf_check": {
+    "fixture": false,
+    "rdflib_version": "7.6.0",
+    "rdf_file": "slice.ttl (local, in ontology.build_dir)",
+    "rdf_classes": 1670,
+    "rdf_subclassof_statements": 3090,
+    "sparql_ancestor_pairs": 24468,
+    "ancestors_csv_pairs": 24468,
+    "pairs_only_in_ancestors_csv": 0,
+    "pairs_only_in_sparql": 0,
+    "codes_compared": 1670,
+    "expanded_mapping_rows_checked": 56,
+    "synthea_codes_under_44054006": [],
+    "prediabetes_in_slice": true,
+    "sparql_seconds": 0.6,
+    "checks": {
+      "RDF file has one subClassOf statement per slice link and one class per code": "passed",
+      "SPARQL ancestors equal ancestors.csv for every code": "passed",
+      "Every expanded mapping row: rule code at or above patient code": "passed",
+      "Direction: no rule code below its patient code": "passed",
+      "Synthea codes under 44054006: SPARQL equals ancestors.csv": "passed",
+      "Prediabetes 714628002 not under 73211009": "passed"
+    },
+    "not_checked": "distances (SPARQL gives the set of ancestors, not the number of steps); ancestors.py checks them"
+  },
+  "crosswalk_sample": {
+    "fixture": false,
+    "umls_release": "2026AB",
+    "snomed_version": "SNOMEDCT_US_2026_09_01",
+    "mesh_version": "MSH2027_2026_09_18",
+    "link": "SNOMED CT code and MeSH main heading in the same UMLS concept (CUI), from ontology.py",
+    "population_pairs": 444,
+    "sample_size": 20,
+    "selection": "ORDER BY md5(snomed_code || '|' || mesh_code), first 20",
+    "verdicts_marked_by": "Verdicts by Claude (LLM), not reviewed by a person.",
+    "verdict_counts": {
+      "same": 16,
+      "broader": 3,
+      "narrower": 1,
+      "wrong": 0
+    },
+    "precision_same": 0.8,
+    "precision_same_text": "16 of 20 pairs same, on a 20-pair sample"
+  }
+}

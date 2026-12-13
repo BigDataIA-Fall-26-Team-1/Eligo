@@ -11,6 +11,10 @@ line_category 'rule' gets pass, fail or unknown, always with a reason:
                         mapped but not in the record -> inclusion fail, exclusion pass;
                         unmapped term -> unknown
     condition_absent    the inverse, same mapping
+                        With the expanded mapping (Part 3, mappings/conditions_v2_expanded.csv) a term's
+                        codes are the union of all its rows; a code reached by several rows counts once,
+                        with its shortest "is a" path. A hit below the rule code names the path:
+                        "found 88805009 (active), a kind of 56265001 (88805009 > 42343007 > 415991003 > 56265001)".
     pregnancy, lab_range, medication_within, procedure_within -> unknown (prototype)
 
 "Not in record" counts as absent: Synthea records are complete for the conditions it
@@ -60,15 +64,28 @@ def completed_units(birth, ref, unit):
 
 
 def load_mapping(path):
-    """rule_term -> {'codes': set, 'match_on': 'active'|'ever'}; one match_on per term."""
+    """rule_term -> {'codes': set, 'match_on': 'active'|'ever', 'paths': {code: (distance, rule_code, via)}}.
+
+    Reads a v1-style file (snomed_code column; every code is its own path, distance 0) or the expanded
+    file from expand_mapping.py (patient_code, rule_code, distance, via columns). One match_on per term.
+    A term's codes are the union of all its rows; a code reached by several rows counts once and keeps
+    its shortest path (on equal distance, the earlier row).
+    """
     out = {}
     with open(path, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             term = r["rule_term"].strip().lower()
-            m = out.setdefault(term, {"codes": set(), "match_on": r["match_on"]})
+            m = out.setdefault(term, {"codes": set(), "match_on": r["match_on"], "paths": {}})
             if m["match_on"] != r["match_on"]:
                 raise ValueError(f"mapping term {term!r} has more than one match_on")
-            m["codes"].add(r["snomed_code"])
+            if "patient_code" in r:
+                code, path = r["patient_code"], (int(r["distance"]), r["rule_code"], r["via"])
+            else:
+                code = r["snomed_code"]
+                path = (0, code, code)
+            m["codes"].add(code)
+            if code not in m["paths"] or path[0] < m["paths"][code][0]:
+                m["paths"][code] = path
     return out
 
 
@@ -115,13 +132,19 @@ def _condition(rule, codes_of_patient, mapping):
     m = mapping.get(term)
     if m is None:
         return "unknown", f"term {term!r} not mapped"
-    hits = sorted(c for c in m["codes"] if c in codes_of_patient
-                  and (m["match_on"] == "ever" or codes_of_patient[c]))
+    paths = m.get("paths", {})
+    # closest code first (fewest "is a" steps); with v1 every distance is 0, so the order is the code order
+    hits = sorted((c for c in m["codes"] if c in codes_of_patient
+                   and (m["match_on"] == "ever" or codes_of_patient[c])),
+                  key=lambda c: (paths.get(c, (0,))[0], c))
     present_wanted = rule["field"] == "condition_present"
     inclusion = rule["section"] == "inclusion"
     if hits:
         how = "active" if m["match_on"] == "active" else "on record"
         reason = f"found {hits[0]} ({how})"
+        distance, rule_code, via = paths.get(hits[0], (0, hits[0], hits[0]))
+        if distance > 0:
+            reason += f", a kind of {rule_code} ({via})"
         satisfied = present_wanted
     else:
         n = len(m["codes"])
@@ -243,7 +266,7 @@ def main():
         f"SELECT * FROM read_parquet('{REPO_ROOT / rules_root / snapshot_id / 'rules.parquet'}')")
     cols = [d[0] for d in cur.description]
     rules = [dict(zip(cols, row)) for row in cur.fetchall()]
-    mapping = load_mapping(REPO_ROOT / pp["conditions_mapping"])
+    mapping = load_mapping(REPO_ROOT / pp["match_mapping"])
     patients = _read_csv(pdir / "patients.csv")
     conditions = _read_csv(pdir / "conditions.csv")
     coverage_rows = _read_csv(reports / "coverage.csv")

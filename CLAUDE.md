@@ -13,8 +13,10 @@ synthetic patients. A clinical research coordinator reviews every result. DAMG 7
   committed fixture and tests; CI; README reproduction section.
 - **In scope now:** the 4 December prototype: rule extraction on a sample, crosscheck, small Synthea matching, a demo
   page, and the README proposal (written by the team, not by Claude).
-- **Not now:** ontology (UMLS licence pending), agent, API, cloud deployment. These come after 4 December.
-- **Part 6 MCP server:** built on branch `part-6-mcp` (see `docs/status.md` and the README section "Running the MCP server").
+- **Not now:** agent, API, cloud deployment.
+- **Part 6 MCP server:** merged into `main` (PR #20; see the README section "Running the MCP server").
+- **Part 3 ontology:** built on branch `part-3-ontology` (see `docs/status.md` and `reports/ontology_audit.md`).
+  Licensed UMLS files and everything built from them stay local in `data/vocab/`.
 - Check `docs/status.md` for the latest state before starting work.
 
 ## Hard rules

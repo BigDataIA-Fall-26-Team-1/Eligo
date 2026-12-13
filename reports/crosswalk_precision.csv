@@ -1,0 +1,21 @@
+rank,snomed_code,synthea_description,mesh_code,mesh_heading,verdict,note
+1,76783007,,D006521,"Hepatitis, Chronic",same,both name long-lasting inflammation of the liver
+2,82423001,Chronic pain (finding),D059350,Chronic Pain,same,both name pain that persists over time
+3,263172003,Fracture of mandible (disorder),D008337,Mandibular Fractures,same,both name a broken lower jaw bone
+4,128241005,,D006505,Hepatitis,same,"hepatitis means inflammation of the liver, which is what the SNOMED concept names"
+5,157265008,Dislocation of hip joint (disorder),D006617,Hip Dislocation,same,both name a dislocated hip joint
+6,69244009,,D014060,Tongue Diseases,same,both are the general group of tongue disorders
+7,66857006,Hemoptysis (finding),D006469,Hemoptysis,same,identical term: coughing up blood
+8,44695005,,D010243,Paralysis,same,identical term: loss of muscle function
+9,365981007,,D000073869,Tobacco Smoking,same,"same behaviour; the SNOMED code records it as a finding about the patient, MeSH names the activity"
+10,125600009,,D025981,Hip Injuries,same,both name injuries of the hip region
+11,248456009,,D012768,Shivering,narrower,the SNOMED concept also covers rigors (severe shaking chills); the MeSH heading names shivering only
+12,373587001,Chiari malformation type II (disorder),D001139,Arnold-Chiari Malformation,broader,the SNOMED concept is type II only; the MeSH heading covers all Chiari malformation types
+13,1230024004,,D038061,"Lower Extremity Deformities, Congenital",same,both name congenital deformities of the lower limb
+14,85769006,,D013290,Streptococcal Infections,same,both name infections caused by streptococci
+15,235595009,Gastroesophageal reflux disease (disorder),D005764,Gastroesophageal Reflux,broader,"the SNOMED concept is the disease; the MeSH heading covers reflux in general, including reflux that is not a disease"
+16,95320005,,D012871,Skin Diseases,same,both are the general group of skin disorders
+17,235919008,Gallbladder calculus (disorder),D041761,Cholecystolithiasis,same,"the code means a stone in the gallbladder (Synthea's description: gallbladder calculus), which is what the MeSH heading names; corrected from narrower"
+18,1003755004,Allergy to Hevea brasiliensis latex protein (finding),D020315,Latex Hypersensitivity,same,both name an allergic reaction to latex
+19,6285003,,D013610,Tachycardia,broader,"the SNOMED concept is an abnormal fast rhythm; the MeSH heading covers any fast heart rate, including normal sinus tachycardia"
+20,76916001,Spina bifida occulta (disorder),D016136,Spina Bifida Occulta,same,identical term: hidden form of spina bifida

@@ -1,0 +1,4 @@
+rule_term,snomed_code,description,match_on,source,checked_by,note,expand,checked_on,compared_against
+type 2 diabetes,44054006,Type 2 diabetes mellitus,active,constructed fixture,fixture,,self,2026-12-12,constructed fixture
+diabetes,73211009,Diabetes mellitus,active,constructed fixture,fixture,,children,2026-12-12,constructed fixture
+stroke,230690007,Cerebrovascular accident,ever,constructed fixture,fixture,,self,2026-12-12,constructed fixture

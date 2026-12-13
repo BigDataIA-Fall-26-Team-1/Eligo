@@ -5,7 +5,8 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
-10 December 2026. Part 6 (MCP server) is built on branch `part-6-mcp`, in review, not yet merged.
+12 December 2026. Part 3 (ontology) is built on branch `part-3-ontology`, PR to `main`. Part 6 (MCP server) is
+merged (PR #20).
 
 ## 2. Built
 
@@ -28,7 +29,8 @@ All numbers are measured unless labelled otherwise.
 | Acquire stage frozen; .gitattributes (LF) | Freeze acquire stage; .gitattributes enforces LF line endings | n/a |
 
 | Synthea patients (`data/patients`, DVC) and `match` stage (`src/eligo/match.py`), Part 5 prototype | not yet merged | 64 patient records, 50 living; 30 trials; 1,500 patient-trial rows; 8,600 rule outcomes (`reports/match_summary.csv`, `reports/match_results.csv`); 35 match tests; 142 tests pass in total (`pytest -q`, run 3 December 2026) |
-| MCP server (`src/eligo/mcp_server.py`, with `mcp_contracts.py`, `mcp_data.py`, `mcp_ledger.py`, `mcp_tools.py`, `mcp_client_demo.py`), Part 6 | not yet merged (branch `part-6-mcp`) | six read-only tools; five refusal codes plus `error`; one ledger row per call (`outputs/ledger/mcp_ledger.jsonl`, ignored by Git); real data: 30 extracted trials, 274 rules, 64 patient records loaded (`--check`); demo client over stdio and HTTP: 9 of 9 calls found in the ledger; `match_patient` gives the same rollups as `tests/fixtures/reports/match_summary.csv`; 79 new tests, 230 tests pass in total (`pytest -q`, run 10 December 2026) |
+| MCP server (`src/eligo/mcp_server.py`, with `mcp_contracts.py`, `mcp_data.py`, `mcp_ledger.py`, `mcp_tools.py`, `mcp_client_demo.py`), Part 6 | PR #20 (merged) | six read-only tools; five refusal codes plus `error`; one ledger row per call (`outputs/ledger/mcp_ledger.jsonl`, ignored by Git); real data: 30 extracted trials, 274 rules, 64 patient records loaded (`--check`); demo client over stdio and HTTP: 9 of 9 calls found in the ledger; `match_patient` gives the same rollups as `tests/fixtures/reports/match_summary.csv`; 79 new tests, 230 tests pass in total (`pytest -q`, run 10 December 2026) |
+| Ontology (Part 3): `synthea_codes.py`, `ontology.py`, `ancestors.py`, `ontology_audit.py`, `candidates.py`, `mapping_review.py`, `expand_mapping.py`, `ontology_match_diff.py`, `ontology_rdf.py`, `crosswalk_sample.py`; matching through `patients.match_mapping` | branch `part-3-ontology` (PR to `main`) | slice 1,670 concepts and 3,090 links; 24,468 ancestor pairs, SPARQL agrees; 56 expanded patient codes; 250 rule outcomes changed, type 2 diabetes terms 0 (see "Part 3 results" below); 349 tests pass (`pytest -q`, run 12 December 2026) |
 
 Part 4 is complete: built, recorded and run on the real 30-trial Type 2 diabetes sample.
 
@@ -304,6 +306,45 @@ MCP server decisions (Part 6):
 - Library: `mcp==1.30.0` (FastMCP). Version 2 renamed FastMCP; the pin changes if the agent's client needs it.
 - Known limit: HTTP has no authentication yet and listens on 127.0.0.1 only; securing it is decided in Part 9.
 
+Part 3 results (ontology; branch `part-3-ontology`; UMLS 2026AB, SNOMEDCT_US_2026_09_01, MSH2027_2026_09_18; numbers
+from `reports/ontology_audit.md` unless another file is named):
+- Seeds: the 333 condition codes Synthea can generate (`mappings/synthea_condition_codes.csv`, from 242 module
+  files; 153 of them occur in the 50 living patients), plus the v1 mapping codes. Codes only, so the slice does not
+  depend on which trials are loaded.
+- Slice from UMLS (SNOMED CT "is a" links only, `SUPPRESS = N` rows only): 1,670 concepts, 3,090 links, 430 concepts
+  with a MeSH heading. 6 Synthea codes are inactive in this release and match only exactly (listed in the audit).
+- Ancestors table: 24,468 rows, longest chain 10 steps, 1,002 codes with more than one parent; 0 Synthea codes have
+  44054006 (type 2 diabetes) as an ancestor.
+- Independent check (`reports/ontology_rdf_check.json`): the slice written as RDF and queried with SPARQL
+  (`rdfs:subClassOf*`, rdflib 7.6.0) gives the same 24,468 pairs, 0 differences; all 56 expanded rows confirmed.
+- Mapping: `mappings/conditions_v2.csv`, 19 rows: the 14 v1 rows unchanged (`expand = self`) and 5 new rows with
+  `expand = children` (heart failure, diabetes, secondary forms of diabetes, malignant disease, heart disease). A
+  person approves every row; the Chroma index (`src/eligo/candidates.py`) only suggests candidates. Expanded to 56
+  patient codes, each with its shortest "is a" path (`mappings/conditions_v2_expanded.csv`).
+- Matching reads `patients.match_mapping` (the expanded file) in `match.py`, the MCP data layer and the app;
+  `patients.conditions_mapping` stays `conditions_v1.csv` for condition labels, patient summaries, ontology seeds and
+  checks, so no new condition is shown to a user. A match below the rule code names the path, for example
+  "found 88805009 (active), a kind of 56265001 (88805009 > 42343007 > 415991003 > 56265001)".
+- Effect on matching (`reports/ontology_match_diff.json`): mapped condition terms 11 to 15 of 42; 250 of 8,600 rule
+  outcomes changed, all from unknown (pass 2,310 to 2,537, fail 940 to 963, unknown 5,350 to 5,100); 5 rollups
+  moved from possible_needs_info to excluded (excluded 677 to 682), for 4 patients in NCT06180837 and NCT07911007;
+  type 2 diabetes terms: 0 changes.
+- Known limit made visible: NCT07911007 line 17 ("no previous diagnosis of any form of diabetes") is the
+  healthy-control rule (line 14 "for healthy controls:") applied to every patient: inline cohorts, as in NCT05651919
+  and NCT07702890. Recorded in the audit; kept out of the demo.
+- MeSH to SNOMED CT crosswalk sample (`reports/crosswalk_precision.json`): 444 pairs in the slice, 20 chosen by md5:
+  16 same, 3 broader, 1 narrower, 0 wrong (precision 0.80). Verdicts by Claude (LLM), not reviewed by a person. Not
+  used in matching.
+- Licence: the UMLS files and everything built from them stay local in `data/vocab/` (ignored by Git and DVC); all
+  349 tests pass with that folder renamed (`pytest -q`, run 12 December 2026). Decided exception: the `description`
+  of the 5 new `conditions_v2.csv` rows is the SNOMED CT preferred term (5 ordinary disease names), so a reviewer can
+  read the row; their `source` column names UMLS.
+- Not done: an OWL reasoner and SHACL checks (they would repeat the SPARQL check and the mapping tests).
+  `tests/test_match.py` keeps `conditions_v1.csv` on purpose: it tests v1 behaviour.
+- Rebuild the slice only when the UMLS release or the Synthea jar changes: `ontology.py`, `ancestors.py`,
+  `expand_mapping.py`, `ontology_rdf.py`, `ontology_audit.py`. After new mapping rows: `expand_mapping.py`,
+  `ontology_match_diff.py`, `dvc repro -s match`, `ontology_rdf.py`, `ontology_audit.py`.
+
 ## 3. In progress
 
 | Who | What |
@@ -319,7 +360,8 @@ MCP server decisions (Part 6):
 
 ## 5. Blockers
 
-- UMLS licence requested 1 December 2026; approval not yet received (blocks Part 3 ontology only, not the prototype).
+- None for Part 3: the UMLS files are used locally under Preksha's licence (confirmed 12 December 2026) and never
+  committed.
 
 ## 6. Open decisions
 
@@ -336,6 +378,6 @@ Decided: disease area Type 2 diabetes (see the disease-area decision above).
 
 ## 7. Not started
 
-Ontology (MeSH, SNOMED CT, UMLS crosswalk), agent, API, app, cloud deployment.
+Agent, API, app, cloud deployment.
 (Rule extraction, crosscheck, and coverage and triage were built in Part 4; prototype patients and matching in
-Part 5; the MCP server in Part 6.)
+Part 5; the MCP server in Part 6; the ontology in Part 3.)

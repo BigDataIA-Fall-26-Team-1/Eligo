@@ -1,0 +1,6 @@
+outs:
+- md5: b0690a6d203cfd7bdb19b1ac54d87c0d.dir
+  size: 197026845
+  nfiles: 1
+  hash: md5
+  path: synthea

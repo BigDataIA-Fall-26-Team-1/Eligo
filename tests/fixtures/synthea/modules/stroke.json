@@ -1,0 +1,37 @@
+{
+  "name": "Fixture excerpt of stroke",
+  "remarks": [
+    "Constructed for tests: the same code in a ConditionOnset state and a Death state."
+  ],
+  "states": {
+    "Initial": {
+      "type": "Initial",
+      "direct_transition": "Stroke"
+    },
+    "Stroke": {
+      "type": "ConditionOnset",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "230690007",
+          "display": "Cerebrovascular accident (disorder)"
+        }
+      ],
+      "direct_transition": "Death"
+    },
+    "Death": {
+      "type": "Death",
+      "codes": [
+        {
+          "system": "SNOMED-CT",
+          "code": "230690007",
+          "display": "Cerebrovascular accident (disorder)"
+        }
+      ],
+      "direct_transition": "Terminal"
+    },
+    "Terminal": {
+      "type": "Terminal"
+    }
+  }
+}

@@ -375,6 +375,37 @@ data would need. All settings are under `mcp:` in `params.yaml`; the page sizes 
 call is then refused and ledgered). With HTTP, `Error in standalone SSE writer` and `ClosedResourceError` can appear
 when a client disconnects; they come from the `mcp` library after the calls have finished.
 
+## Rebuilding the ontology (Part 3)
+
+Part 3 links the condition words in rules to patient codes through the SNOMED CT "is a" hierarchy, so a more specific
+patient code meets a broader rule term ("a kind of"), never the reverse. Matching reads `patients.match_mapping`
+(`mappings/conditions_v2_expanded.csv`); a person approved every row behind it in `mappings/conditions_v2.csv`. The
+results are in `reports/ontology_audit.md`.
+
+Everything matching needs is committed, so `pytest -q`, the app and the MCP server need no UMLS files. Rebuilding the
+ontology needs a UMLS licence and the release pinned in `params.yaml` under `ontology:` (UMLS 2026AB, with the SHA-256
+of every file read). The licensed files and everything built from them stay in `data/vocab/`, which Git and DVC ignore.
+
+```
+# put the UMLS 2026AB META files in data/vocab/umls/2026AB/META/ (ontology.meta_dir)
+dvc pull data/synthea data/patients              # the Synthea jar and the patients generated with it
+python src/eligo/synthea_codes.py                # codes Synthea can generate: mappings/synthea_condition_codes.csv
+python src/eligo/ontology.py                     # slice: seed codes plus every "is a" ancestor (local)
+python src/eligo/ancestors.py                    # ancestors table (local)
+python src/eligo/candidates.py                   # Chroma index of candidate codes for review (local)
+python src/eligo/expand_mapping.py               # mappings/conditions_v2_expanded.csv
+python src/eligo/ontology_match_diff.py          # before and after, rule by rule: reports/ontology_match_diff.*
+dvc repro -s match                               # match with the expanded mapping
+python src/eligo/ontology_rdf.py                 # independent check with RDF and SPARQL: reports/ontology_rdf_check.json
+python src/eligo/ontology_audit.py               # reports/ontology_audit.md and .json
+```
+
+Every script also runs on small constructed files with `--fixture`, with no licence; the tests do this. To add mapping
+rows: review candidates with `python src/eligo/mapping_review.py`, add the approved rows to `mappings/conditions_v2.csv`
+(checked by `tests/test_conditions_v2.py`), then rerun from `expand_mapping.py`. The MeSH to SNOMED CT crosswalk
+sample: `python src/eligo/crosswalk_sample.py` writes a local marking sheet of 20 pairs; once it is marked,
+`--report --marked-by "..."` writes `reports/crosswalk_precision.csv` and `.json`.
+
 ## Reproducing the data pipeline
 
 The pipeline downloads every study from the ClinicalTrials.gov API v2, reconciles the download against the API's own
@@ -470,6 +501,10 @@ snapshot (replacing `data/raw` and `reports/manifest.json`), rerun every later s
 | `reports/extract_stats.json`, `reports/coverage.csv` | Where every criteria line went in the sample; token totals |
 | `reports/agreement.md`, `reports/agreement.csv` | LLM age and sex rules vs the registry's structured fields |
 | `reports/match_summary.csv`, `reports/match_results.csv` | Every patient-trial result and every rule outcome, with reasons |
+| `reports/ontology_audit.md`, `reports/ontology_audit.json` | Ontology build counts and checks, the independent SPARQL check, the crosswalk sample and the effect on matching |
+| `reports/ontology_match_diff.csv`, `reports/ontology_match_diff.json` | Every rule outcome the ontology changed, with the reason before and after |
+| `reports/ontology_rdf_check.json` | SPARQL ancestors compared with the ancestors table, pair by pair |
+| `reports/crosswalk_precision.csv`, `reports/crosswalk_precision.json` | The MeSH to SNOMED CT crosswalk sample, its verdicts and who gave them |
 
 ## Use of generative AI
 

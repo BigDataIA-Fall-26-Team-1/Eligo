@@ -1,0 +1,82 @@
+{
+  "snapshot_id": "20261201T0531Z",
+  "before_mapping": "mappings/conditions_v1.csv",
+  "after_mapping": "mappings/conditions_v2_expanded.csv",
+  "terms_mapped": {
+    "before": 11,
+    "after": 15
+  },
+  "terms_touched_by_mapping": [
+    "diabetes",
+    "heart disease",
+    "heart failure",
+    "malignant disease",
+    "secondary forms of diabetes"
+  ],
+  "rollups": {
+    "before": {
+      "excluded": 677,
+      "no_rules": 150,
+      "possible_match": 81,
+      "possible_needs_info": 592
+    },
+    "after": {
+      "excluded": 682,
+      "no_rules": 150,
+      "possible_match": 81,
+      "possible_needs_info": 587
+    }
+  },
+  "outcomes": {
+    "before": {
+      "fail": 940,
+      "pass": 2310,
+      "unknown": 5350
+    },
+    "after": {
+      "fail": 963,
+      "pass": 2537,
+      "unknown": 5100
+    }
+  },
+  "rule_outcomes_compared": 8600,
+  "rule_outcomes_changed": 250,
+  "reasons_changed_same_outcome": 200,
+  "changes_by_term": {
+    "diabetes": {
+      "unknown -> fail": 8,
+      "unknown -> pass": 92
+    },
+    "heart disease": {
+      "unknown -> fail": 12,
+      "unknown -> pass": 38
+    },
+    "heart failure": {
+      "reason only": 200
+    },
+    "malignant disease": {
+      "unknown -> fail": 3,
+      "unknown -> pass": 47
+    },
+    "secondary forms of diabetes": {
+      "unknown -> pass": 50
+    }
+  },
+  "patient_trial_pairs": 1500,
+  "rollups_changed": 5,
+  "rollup_transitions": {
+    "possible_needs_info -> excluded": 5
+  },
+  "patients_with_a_changed_rollup": 4,
+  "trials_with_a_changed_rollup": [
+    "NCT06180837",
+    "NCT07911007"
+  ],
+  "checks": {
+    "same_rule_outcomes_and_pairs": "passed",
+    "only_condition_rules_change": "passed",
+    "only_touched_terms_change": "passed",
+    "type_2_diabetes_terms_changes": 0,
+    "no_outcome_becomes_unknown": "passed"
+  }
+}
