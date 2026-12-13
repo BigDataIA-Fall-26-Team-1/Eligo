@@ -76,6 +76,16 @@ sample_wide:             # wide sample across every disease area; sample_wide.py
     - "Disorders of Environmental Origin"
     - "Occupational Diseases"
 
+batch:                   # wide-sample recording through the Message Batches API (batch_record.py)
+  cache_dir: outputs/cache_wide   # tracked with dvc add; not committed to Git
+  state_dir: outputs/batches      # batch ids and the lines in each; ignored by Git
+  requests_per_batch: 2000
+  price_per_mtok:                 # batch = half the standard price in proposal section 10; check the pricing page
+    input: 0.05
+    output: 0.25
+    cache_write_multiplier: 2.0   # 1-hour prompt-cache writes; check the pricing page
+    cache_read_multiplier: 0.1    # prompt-cache reads; check the pricing page
+    
 patients:                # Synthea synthetic patients (data/patients, tracked with dvc add)
   dir: data/patients/csv
   seed: 42               # -s

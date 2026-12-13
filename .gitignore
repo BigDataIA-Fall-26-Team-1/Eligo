@@ -238,6 +238,7 @@ __marimo__/
 /tests/fixtures/out/
 /tests/fixtures/reports/*
 !/tests/fixtures/reports/manifest.json
+outputs/batches/
 
 # Local database files
 *.duckdb

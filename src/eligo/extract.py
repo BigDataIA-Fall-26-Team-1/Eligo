@@ -28,6 +28,8 @@ Usage (from the repo root):
     python src/eligo/extract.py --fixture            # every fixture trial, replay
     python src/eligo/extract.py --fixture --record   # record cache misses (needs ANTHROPIC_API_KEY)
     python src/eligo/extract.py                      # real snapshot: the trials in reports/sample.json
+    python src/eligo/extract.py --scope wide         # the trials in reports/sample_wide.json, replayed
+                                                     # from batch.cache_dir (recorded by batch_record.py)
 """
 
 import csv
@@ -212,11 +214,13 @@ def load_lines(flat, fixture, nct_ids):
     return [dict(zip(cols, row)) for row in cur.fetchall()]
 
 
-def sample_nct_ids(reports):
-    """The real run's trials: nct_ids from reports/sample.json, written by the sample stage."""
-    path = Path(reports) / "sample.json"
+def sample_nct_ids(reports, name="sample.json"):
+    """The real run's trials: nct_ids from reports/sample.json (sample stage) or
+    reports/sample_wide.json (sample_wide stage)."""
+    path = Path(reports) / name
     if not path.exists():
-        sys.exit(f"{path} not found: run the sample stage first (python src/eligo/sample.py)")
+        stage = "sample_wide" if name == "sample_wide.json" else "sample"
+        sys.exit(f"{path} not found: run the {stage} stage first (python src/eligo/{stage}.py)")
     return list(json.loads(path.read_text())["nct_ids"])
 
 
@@ -224,23 +228,35 @@ def main():
     import pyarrow as pa
     import pyarrow.parquet as pq
 
-    args = parse_args(lambda ap: ap.add_argument(
-        "--record", action="store_true",
-        help="call the API on cache misses and record them (needs ANTHROPIC_API_KEY in .env)"))
+    def add_args(ap):
+        ap.add_argument("--record", action="store_true",
+                        help="call the API on cache misses and record them (needs ANTHROPIC_API_KEY in .env)")
+        ap.add_argument("--scope", choices=("sample", "wide"), default="sample",
+                        help="sample: reports/sample.json (default); wide: reports/sample_wide.json")
+
+    args = parse_args(add_args)
     params = load_params(fixture=args.fixture)
     fixture = params["data"]["use_fixture"]
+    wide = args.scope == "wide"
+    if wide and fixture:
+        sys.exit("--scope wide runs on the real snapshot only")
+    if wide and args.record:
+        sys.exit("--scope wide records through the Batches API: use src/eligo/batch_record.py")
+    suffix = "_wide" if wide else ""
     reports = REPO_ROOT / params["paths"]["reports"]
     snapshot_id = json.loads((reports / "manifest.json").read_text())["snapshot_id"]
     flat = REPO_ROOT / params["paths"]["flat"] / snapshot_id
     # The fixture path is resolved here, not in config.py: config.py is a dependency of every stage,
     # acquire included, and editing it would make `dvc repro` re-download the snapshot.
-    rules_root = f"{params['data']['fixture_dir']}/out/rules" if fixture else params["paths"]["rules"]
+    rules_root = f"{params['data']['fixture_dir']}/out/rules" if fixture else params["paths"]["rules"] + suffix
     out = REPO_ROOT / rules_root / snapshot_id
     out.mkdir(parents=True, exist_ok=True)
 
     threshold = float(params["review"]["confidence_threshold"])
-    client = LLMClient(params["llm"], mode="record" if args.record else None)
-    lines = load_lines(flat, fixture, [] if fixture else sample_nct_ids(reports))
+    llm = dict(params["llm"], cache_dir=params["batch"]["cache_dir"]) if wide else params["llm"]
+    client = LLMClient(llm, mode="record" if args.record else None)
+    lines = load_lines(flat, fixture, [] if fixture else
+                       sample_nct_ids(reports, "sample_wide.json" if wide else "sample.json"))
     coverage, rules, stats = run_extraction(lines, client, threshold)
 
     pq.write_table(pa.Table.from_pylist(rules, schema=rules_schema()), out / "rules.parquet")
@@ -250,7 +266,8 @@ def main():
                            lineterminator="\n")
         w.writeheader()
         w.writerows(coverage)
-    stats = {"snapshot_id": snapshot_id, "mode": client.mode, "scope": "fixture" if fixture else "sample.json",
+    scope = "fixture" if fixture else ("sample_wide.json" if wide else "sample.json")
+    stats = {"snapshot_id": snapshot_id, "mode": client.mode, "scope": scope,
              "prompt_version": client.prompt_version, "model_id": client.model_id,
              "confidence_threshold": threshold, "confidence_threshold_label": "starting value, not tuned",
              **stats}
