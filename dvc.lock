@@ -306,8 +306,8 @@ stages:
       size: 10475
     - path: src/eligo/crosscheck.py
       hash: md5
-      md5: 989a3caea1019f990ec22f27cab698ea
-      size: 12519
+      md5: 759ccfe6af2b2e7202267a30d5a6e9a1
+      size: 13247
     - path: src/eligo/flatten.py
       hash: md5
       md5: 6ad16b98e75c941f152697c67e8f8e57
@@ -397,16 +397,16 @@ stages:
       size: 10475
     - path: src/eligo/crosscheck.py
       hash: md5
-      md5: 989a3caea1019f990ec22f27cab698ea
-      size: 12519
+      md5: 759ccfe6af2b2e7202267a30d5a6e9a1
+      size: 13247
     - path: src/eligo/flatten.py
       hash: md5
       md5: 6ad16b98e75c941f152697c67e8f8e57
       size: 12276
     - path: src/eligo/match.py
       hash: md5
-      md5: d699bfabb7eaafb3b9745caea44d7918
-      size: 13808
+      md5: 7ce0b351171ceb171f7daf6457408bef
+      size: 15755
     params:
       params.yaml:
         patients:

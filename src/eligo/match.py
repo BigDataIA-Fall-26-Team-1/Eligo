@@ -31,6 +31,9 @@ line coverage from reports/coverage.csv) and reports/mapping_coverage.csv.
 Usage (from the repo root):
     python src/eligo/match.py              # real sample rules x data/patients/csv
     python src/eligo/match.py --fixture    # fixture rules x tests/fixtures/patients
+    python src/eligo/match.py --scope wide # wide sample: data/rules_wide, reports/coverage_wide.csv;
+                                           # writes match_results_wide.csv, match_summary_wide.csv,
+                                           # mapping_coverage_wide.csv
 """
 
 import csv
@@ -253,13 +256,23 @@ def _write_csv(path, rows, fields):
 
 def main():
     import duckdb
-    args = parse_args()
+
+    def add_args(ap):
+        ap.add_argument("--scope", choices=("sample", "wide"), default="sample",
+                        help="sample: data/rules and reports/coverage.csv (default); "
+                             "wide: data/rules_wide and reports/coverage_wide.csv")
+
+    args = parse_args(add_args)
     params = load_params(fixture=args.fixture)
     fixture = params["data"]["use_fixture"]
+    wide = args.scope == "wide"
+    if wide and fixture:
+        sys.exit("--scope wide runs on the real snapshot only")
+    suffix = "_wide" if wide else ""
     pp = params["patients"]
     reports = REPO_ROOT / params["paths"]["reports"]
     snapshot_id = json.loads((reports / "manifest.json").read_text())["snapshot_id"]
-    rules_root = f"{params['data']['fixture_dir']}/out/rules" if fixture else params["paths"]["rules"]
+    rules_root = f"{params['data']['fixture_dir']}/out/rules" if fixture else params["paths"]["rules"] + suffix
     pdir = REPO_ROOT / (f"{params['data']['fixture_dir']}/patients" if fixture else pp["dir"])
 
     cur = duckdb.connect().execute(
@@ -269,21 +282,42 @@ def main():
     mapping = load_mapping(REPO_ROOT / pp["match_mapping"])
     patients = _read_csv(pdir / "patients.csv")
     conditions = _read_csv(pdir / "conditions.csv")
-    coverage_rows = _read_csv(reports / "coverage.csv")
+    coverage_rows = _read_csv(reports / f"coverage{suffix}.csv")
     ref = date.fromisoformat(str(pp["reference_date"]))
 
-    results, summary = match(patients, conditions, rules, mapping, coverage_rows, ref)
-    _write_csv(reports / "match_results.csv", results,
-               ["patient_id", "nct_id", "line_no", "rule_index", "field", "outcome", "reason", "source_span"])
-    _write_csv(reports / "match_summary.csv", summary, list(summary[0]) if summary else
-               ["patient_id", "nct_id", "rollup"])
-    _write_csv(reports / "mapping_coverage.csv", mapping_coverage(rules, mapping),
+    # One living patient at a time, written as it goes, so memory holds one patient's rows
+    # (the wide sample has over a million result rows). match() sorts patients by Id, so the
+    # files come out in the same order and with the same bytes as one call for everyone.
+    alive_patients = sorted((p for p in patients if not p.get("DEATHDATE")), key=lambda p: p["Id"])
+    rollups, outcomes, trials, n_results = Counter(), Counter(), set(), 0
+    with (open(reports / f"match_results{suffix}.csv", "w", newline="", encoding="utf-8") as fr,
+          open(reports / f"match_summary{suffix}.csv", "w", newline="", encoding="utf-8") as fs):
+        wr = csv.DictWriter(fr, fieldnames=["patient_id", "nct_id", "line_no", "rule_index", "field",
+                                            "outcome", "reason", "source_span"],
+                            lineterminator="\n")   # LF: dvc.lock hashes LF bytes
+        wr.writeheader()
+        ws = None
+        for p in alive_patients:
+            results, summary = match([p], conditions, rules, mapping, coverage_rows, ref)
+            wr.writerows(results)
+            if ws is None and summary:
+                ws = csv.DictWriter(fs, fieldnames=list(summary[0]), lineterminator="\n")
+                ws.writeheader()
+            if ws is not None:
+                ws.writerows(summary)
+            n_results += len(results)
+            outcomes.update(r["outcome"] for r in results)
+            rollups.update(s["rollup"] for s in summary)
+            trials.update(s["nct_id"] for s in summary)
+        if ws is None:
+            csv.DictWriter(fs, fieldnames=["patient_id", "nct_id", "rollup"], lineterminator="\n").writeheader()
+    _write_csv(reports / f"mapping_coverage{suffix}.csv", mapping_coverage(rules, mapping),
                ["rule_term", "fields", "mapped", "codes", "match_on", "rules", "trials"])
     alive = sum(1 for p in patients if not p.get("DEATHDATE"))
     print(json.dumps({"patients_records": len(patients), "patients_alive": alive,
-                      "trials": len({s["nct_id"] for s in summary}), "result_rows": len(results),
-                      "rollups": dict(sorted(Counter(s["rollup"] for s in summary).items())),
-                      "outcomes": dict(sorted(Counter(r["outcome"] for r in results).items()))}, indent=2))
+                      "trials": len(trials), "result_rows": n_results,
+                      "rollups": dict(sorted(rollups.items())),
+                      "outcomes": dict(sorted(outcomes.items()))}, indent=2))
 
 
 if __name__ == "__main__":
