@@ -68,7 +68,8 @@ def test_the_request_is_forced_and_has_no_sampling_parameters(tmp_path):
     assert req["model"] == "claude-haiku-5-5" and req["output_config"] == {"effort": "low"}
     assert req["tool_choice"] == {"type": "tool", "name": TOOL_NAME, "disable_parallel_tool_use": True}
     assert req["tools"][0]["input_schema"] == AgentDraft.model_json_schema(mode="validation")
-    assert req["system"] == (ROOT / "prompts" / "agent_v1.md").read_text(encoding="utf-8")
+    version = load_params()["agent"]["prompt_version"]
+    assert req["system"] == (ROOT / "prompts" / f"agent_{version}.md").read_text(encoding="utf-8")
     assert req["messages"] == MESSAGES
 
 

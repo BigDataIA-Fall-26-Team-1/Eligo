@@ -160,7 +160,7 @@ def run_all(params, mode):
         r = anyio.run(lambda: arun(patient, nct_id, question, fixture=fixture, mode=mode))
         a = r.answer
         out.append({
-            "id": qid, "kind": kind, "patient": label(patient), "nct_id": nct_id or "all", "question": question,
+            "prompt_version": params["agent"]["prompt_version"], "id": qid, "kind": kind, "patient": label(patient), "nct_id": nct_id or "all", "question": question,
             "route": route(r), "trace": r.trace,
             "attempts": r.state.get("attempts", []),
             "answer": a.model_dump(mode="json"),
@@ -227,8 +227,70 @@ def write_report(params, rows):
             md.append(f"missing_information ({len(a['missing_information'])} rules, filled by code):")
             md += [f"- {m['nct_id']} line {m['line_no']} [{m['field']}]: \"{m['quote']}\" ({m['reason']})"
                    for m in a["missing_information"]]
+    md += comparison(params)
     (reports / "agent_eval.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     return reports
+
+
+# ---------------------------------------------------------------- the baseline comparison
+
+BASELINES = {False: "reports/agent_eval_v1.json", True: "reports/agent_eval_v1_fixture.json"}
+CURRENT = {False: "reports/agent_eval.json", True: "tests/fixtures/reports/agent_eval.json"}
+
+
+def summarise(rows, price):
+    tin = sum(c["usage"]["input_tokens"] or 0 for r in rows for c in r["llm_calls"])
+    tout = sum(c["usage"]["output_tokens"] or 0 for r in rows for c in r["llm_calls"])
+    fails = {}
+    for r in rows:
+        for a in r["attempts"]:
+            for kind, _ in a["failures"]:
+                fails[kind] = fails.get(kind, 0) + 1
+    declined = {}
+    for r in rows:
+        if r["route"].startswith("declined: "):
+            code = r["route"].split(": ", 1)[1]
+            declined[code] = declined.get(code, 0) + 1
+    return {"questions": len(rows), "first": sum(r["route"] == "passed first time" for r in rows),
+            "repaired": sum(r["route"] == "passed after repair" for r in rows), "declined": declined,
+            "failures": fails, "calls": sum(len(r["llm_calls"]) for r in rows), "tin": tin, "tout": tout,
+            "cost": tin / 1e6 * price["input"] + tout / 1e6 * price["output"]}
+
+
+def comparison(params):
+    """The baseline (v1) against the current run, for each question set whose two JSON files exist."""
+    price = params["agent"]["price_per_mtok"]
+    md = []
+    for fixture, name in ((False, "real data"), (True, "fixture")):
+        base, cur = REPO_ROOT / BASELINES[fixture], REPO_ROOT / CURRENT[fixture]
+        if not (base.exists() and cur.exists()):
+            continue
+        b_rows, c_rows = json.loads(base.read_text()), json.loads(cur.read_text())
+        bv = b_rows[0].get("prompt_version", "v1") if b_rows else "v1"
+        cv = c_rows[0].get("prompt_version", "v1") if c_rows else "v1"
+        if bv == cv:
+            continue
+        b, c = summarise(b_rows, price), summarise(c_rows, price)
+        fmt = lambda d: ", ".join(f"{k} {v}" for k, v in sorted(d.items())) or "none"   # noqa: E731
+        if not md:
+            md += ["", f"## Prompt {bv} compared with {cv}", "",
+                   f"Measured from `{BASELINES[False]}`, `{BASELINES[True]}`, `{CURRENT[False]}` and "
+                   f"`{CURRENT[True]}` (regenerate the last with `python src/eligo/agent_eval.py --fixture`). "
+                   "Check failures count every draft the checks refused, including drafts that a repair fixed."]
+        md += ["", f"{name.capitalize()}:", "", f"| | {bv} | {cv} |", "|---|---|---|",
+               f"| questions | {b['questions']} | {c['questions']} |",
+               f"| passed first time | {b['first']} | {c['first']} |",
+               f"| passed after repair | {b['repaired']} | {c['repaired']} |",
+               f"| declined | {fmt(b['declined'])} | {fmt(c['declined'])} |",
+               f"| check failures (drafts) | {fmt(b['failures'])} | {fmt(c['failures'])} |",
+               f"| LLM calls | {b['calls']} | {c['calls']} |",
+               f"| input tokens | {b['tin']:,} | {c['tin']:,} |",
+               f"| output tokens | {b['tout']:,} | {c['tout']:,} |",
+               f"| cost | ${b['cost']:.4f} | ${c['cost']:.4f} |",
+               "", f"| id | {bv} route | {cv} route |", "|---|---|---|"]
+        routes = {r["id"]: r["route"] for r in b_rows}
+        md += [f"| {r['id']} | {routes.get(r['id'], 'not asked')} | {r['route']} |" for r in c_rows]
+    return md
 
 
 def main():
