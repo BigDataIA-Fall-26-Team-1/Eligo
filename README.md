@@ -404,7 +404,7 @@ What it does not do:
 - wait for input. `missing_information` is a list for the coordinator, not a question.
 
 ```
-python src/eligo/agent.py --fixture                     # the fixture demo pair, replayed from outputs/cache_agent/
+python src/eligo/agent.py --fixture --question "Why was this patient excluded from NCT00052104?"    # a recorded fixture question, replayed from outputs/cache_agent/
 python src/eligo/agent.py --fixture --question "Is this patient eligible?"    # declines with no LLM call
 dvc pull data/flat data/rules data/patients
 python src/eligo/agent.py --patient 75d6a35c-c2e1-5b9f-e7f8-6a5b05af8fc8 --nct-id NCT07083336 \
