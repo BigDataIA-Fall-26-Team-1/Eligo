@@ -70,6 +70,10 @@ From `reports/ontology_rdf_check.json` (`python src/eligo/ontology_rdf.py`, rdfl
 | Synthea codes under 44054006: SPARQL equals ancestors.csv | passed |
 | Prediabetes 714628002 not under 73211009 | passed |
 
+## MeSH to SNOMED CT crosswalk (sample)
+
+From `reports/crosswalk_precision.json` and `.csv` (`python src/eligo/crosswalk_sample.py`): SNOMED CT code and MeSH main heading in the same UMLS concept (CUI), from ontology.py. 444 such pairs in the slice; 20 chosen by ORDER BY md5(snomed_code || '|' || mesh_code), first 20. 16 of 20 pairs same, on a 20-pair sample (precision 0.8); broader 3, narrower 1, wrong 0. Who gave the verdicts: Verdicts by Claude (LLM), not reviewed by a person. Not used in matching: matching uses the person-approved rows of `mappings/conditions_v2.csv`.
+
 ## Effect on matching
 
 From `reports/ontology_match_diff.json` and `.csv` (`python src/eligo/ontology_match_diff.py`): the same rules, patients and code, matched with `mappings/conditions_v1.csv` (before, exact codes) and `mappings/conditions_v2_expanded.csv` (after, the "is a" hierarchy). Matching uses the after mapping (`params.yaml` `patients.match_mapping`).

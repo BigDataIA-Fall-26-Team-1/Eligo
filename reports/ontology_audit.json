@@ -238,5 +238,24 @@
       "Prediabetes 714628002 not under 73211009": "passed"
     },
     "not_checked": "distances (SPARQL gives the set of ancestors, not the number of steps); ancestors.py checks them"
+  },
+  "crosswalk_sample": {
+    "fixture": false,
+    "umls_release": "2026AB",
+    "snomed_version": "SNOMEDCT_US_2026_09_01",
+    "mesh_version": "MSH2027_2026_09_18",
+    "link": "SNOMED CT code and MeSH main heading in the same UMLS concept (CUI), from ontology.py",
+    "population_pairs": 444,
+    "sample_size": 20,
+    "selection": "ORDER BY md5(snomed_code || '|' || mesh_code), first 20",
+    "verdicts_marked_by": "Verdicts by Claude (LLM), not reviewed by a person.",
+    "verdict_counts": {
+      "same": 16,
+      "broader": 3,
+      "narrower": 1,
+      "wrong": 0
+    },
+    "precision_same": 0.8,
+    "precision_same_text": "16 of 20 pairs same, on a 20-pair sample"
   }
 }

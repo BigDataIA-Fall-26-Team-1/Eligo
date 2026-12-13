@@ -11,6 +11,7 @@ Reads:
     params.yaml ontology and patients sections                      (versions and hashes)
     reports/ontology_match_diff.json and .csv                       (step 10, if present: effect on matching)
     reports/ontology_rdf_check.json                                 (step 10a, if present: RDF and SPARQL check)
+    reports/crosswalk_precision.json                                (step 11, if present: crosswalk sample)
 
 Writes (LF line endings):
     reports/ontology_audit.json
@@ -64,7 +65,8 @@ def effect_on_matching(diff_summary, diff_rows):
             "inline_cohort_trials_with_changes": inline}
 
 
-def collect(slice_summary, anc_summary, synthea_rows, onto, patients, fixture, effect=None, rdf_check=None):
+def collect(slice_summary, anc_summary, synthea_rows, onto, patients, fixture, effect=None, rdf_check=None,
+            crosswalk=None):
     for key, summary in (("known_pair_check", slice_summary), ("known_child_check", anc_summary)):
         if not summary.get(key, "").endswith("passed"):
             raise ValueError(f"{key} did not pass in the build summary")
@@ -119,6 +121,7 @@ def collect(slice_summary, anc_summary, synthea_rows, onto, patients, fixture, e
         },
         "effect_on_matching": effect,
         "rdf_check": rdf_check,
+        "crosswalk_sample": crosswalk,
     }
 
 
@@ -142,6 +145,24 @@ def _rdf_lines(r):
     ]
     lines += [f"| {k} | {v} |" for k, v in r["checks"].items()]
     return lines + [""]
+
+
+def _crosswalk_lines(c):
+    if c is None:
+        return ["## MeSH to SNOMED CT crosswalk (sample)", "",
+                "Not measured yet: run `python src/eligo/crosswalk_sample.py`, mark the sheet, then `--report`.", ""]
+    n, counts = c["sample_size"], c["verdict_counts"]
+    return [
+        "## MeSH to SNOMED CT crosswalk (sample)",
+        "",
+        f"From `reports/crosswalk_precision.json` and `.csv` (`python src/eligo/crosswalk_sample.py`): {c['link']}."
+        f" {c['population_pairs']} such pairs in the slice; {n} chosen by {c['selection']}."
+        f" {c['precision_same_text']} (precision {c['precision_same']});"
+        f" broader {counts['broader']}, narrower {counts['narrower']}, wrong {counts['wrong']}."
+        f" Who gave the verdicts: {c['verdicts_marked_by']} Not used in matching: matching uses the"
+        " person-approved rows of `mappings/conditions_v2.csv`.",
+        "",
+    ]
 
 
 def _effect_lines(e):
@@ -269,7 +290,7 @@ def to_markdown(a):
     in_matching = ("" if e is None else
                    f" In matching, type 2 diabetes terms had {e['checks']['type_2_diabetes_terms_changes']}"
                    " changes (`reports/ontology_match_diff.json`).")
-    lines += [""] + _rdf_lines(a.get("rdf_check")) + _effect_lines(e) + [
+    lines += [""] + _rdf_lines(a.get("rdf_check")) + _crosswalk_lines(a.get("crosswalk_sample")) + _effect_lines(e) + [
         "## Type 2 diabetes guard",
         "",
         t2d_text + " The guard: type 2 diabetes terms map to 44054006 only, with `expand = self`, in"
@@ -321,6 +342,8 @@ def main():
     rdf_check = json.loads(rdf_json.read_text(encoding="utf-8")) if rdf_json.exists() else None
     if rdf_check is not None and not all(v.startswith("passed") for v in rdf_check["checks"].values()):
         sys.exit(f"STOP: {rdf_json} has a check that did not pass. Nothing written.")
+    cw_json = out_dir / "crosswalk_precision.json"
+    crosswalk = json.loads(cw_json.read_text(encoding="utf-8")) if cw_json.exists() else None
     diff_json = REPO_ROOT / params["paths"]["reports"] / "ontology_match_diff.json"
     effect = None
     if diff_json.exists():
@@ -332,7 +355,7 @@ def main():
             sys.exit(f"STOP: {e}. Nothing written.")
     try:
         audit = collect(slice_summary, anc_summary, synthea_rows, params["ontology"], params["patients"], fixture,
-                        effect, rdf_check)
+                        effect, rdf_check, crosswalk)
     except ValueError as e:
         sys.exit(f"STOP: {e}. Nothing written.")
 
