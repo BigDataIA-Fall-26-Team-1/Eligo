@@ -1,0 +1,484 @@
+[
+  {
+    "prompt_version": "v2",
+    "id": "F01",
+    "kind": "why_excluded",
+    "patient": "08917fa9",
+    "nct_id": "NCT00052104",
+    "question": "Why was this patient excluded from NCT00052104?",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "load_context: get_trial ok",
+      "load_context: get_criteria ok",
+      "screen: match_patient ok",
+      "ask_coordinator: 1 facts to collect",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"The rollup for NCT00052104 is excluded because one rule failed. Line 5, \\\"50 years old or older\\\", is an inclusion line, and the patient does not meet it: the screening recorded age 29 years, allowed >= 50 years. Line 3, \\\"DSM-IV diagnosis of dementia (vascular, mixed, or associated with Alzheimer's disease)\\\", is unknown because the term 'dementia' was not mapped, so the patient's dementia status is not yet known and should be collected from the patient's records. Two rules were checked in total (1 fail, 1 unknown). Ten lines need manual review, including the administrative and caregiver-related lines, so the coordinator should review those as well.\", \"citations\": [{\"nct_id\": \"NCT00052104\", \"line_no\": 5, \"quote\": \"50 years old or older\"}, {\"nct_id\": \"NCT00052104\", \"line_no\": 3, \"quote\": \"DSM-IV diagnosis of dementia\"}]}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "55e19893cdb34f5a96490c0293af3688",
+      "answer": "The rollup for NCT00052104 is excluded because one rule failed. Line 5, \"50 years old or older\", is an inclusion line, and the patient does not meet it: the screening recorded age 29 years, allowed >= 50 years. Line 3, \"DSM-IV diagnosis of dementia (vascular, mixed, or associated with Alzheimer's disease)\", is unknown because the term 'dementia' was not mapped, so the patient's dementia status is not yet known and should be collected from the patient's records. Two rules were checked in total (1 fail, 1 unknown). Ten lines need manual review, including the administrative and caregiver-related lines, so the coordinator should review those as well.",
+      "citations": [
+        {
+          "nct_id": "NCT00052104",
+          "line_no": 5,
+          "quote": "50 years old or older"
+        },
+        {
+          "nct_id": "NCT00052104",
+          "line_no": 3,
+          "quote": "DSM-IV diagnosis of dementia"
+        }
+      ],
+      "outcome_summary": "NCT00052104: excluded (0 pass, 1 fail, 1 unknown); 2 rules checked; 10 lines need manual review",
+      "missing_information": [
+        {
+          "nct_id": "NCT00052104",
+          "line_no": 3,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "DSM-IV diagnosis of dementia",
+          "reason": "term 'dementia' not mapped"
+        }
+      ],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "f840a468b96466f68f44cd29b64e6792f9e908c960a763d049a402fb35510e9e",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 4176,
+          "output_tokens": 355,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 4,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "F02",
+    "kind": "what_to_collect",
+    "patient": "144c2edf",
+    "nct_id": "NCT00052104",
+    "question": "What is missing for this patient in NCT00052104, and what should I collect next?",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "load_context: get_trial ok",
+      "load_context: get_criteria ok",
+      "screen: match_patient ok",
+      "ask_coordinator: 1 facts to collect",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"The screening for NCT00052104 has rollup possible_needs_info, with 1 rule passed, 0 failed and 1 unknown. The age rule passed: age 81 years, allowed >= 50 years, matching the line \\\"50 years old or older\\\" (line 5). The condition rule on line 3, \\\"DSM-IV diagnosis of dementia (vascular, mixed, or associated with Alzheimer's disease)\\\", is unknown because the term 'dementia' was not mapped. The patient record lists Alzheimer's disease, but the screening did not map it to this rule. To resolve it, confirm from the record whether the patient has a DSM-IV diagnosis of dementia. Ten lines need manual review, and they are not checked by Eligo. Line 4 (residence in the community) and line 6 (residence in Southeastern New England) are administrative declines. Line 18 is a subjective exclusion. Caregiver lines 10 to 14 and 22 to 23 do not apply to the patient. Pregnancy is not checked yet, and it does not come up for this male patient.\", \"citations\": [{\"nct_id\": \"NCT00052104\", \"line_no\": 3, \"quote\": \"DSM-IV diagnosis of dementia\"}, {\"nct_id\": \"NCT00052104\", \"line_no\": 5, \"quote\": \"50 years old or older\"}]}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "f2652e49d558410596eade838fbb5021",
+      "answer": "The screening for NCT00052104 has rollup possible_needs_info, with 1 rule passed, 0 failed and 1 unknown. The age rule passed: age 81 years, allowed >= 50 years, matching the line \"50 years old or older\" (line 5). The condition rule on line 3, \"DSM-IV diagnosis of dementia (vascular, mixed, or associated with Alzheimer's disease)\", is unknown because the term 'dementia' was not mapped. The patient record lists Alzheimer's disease, but the screening did not map it to this rule. To resolve it, confirm from the record whether the patient has a DSM-IV diagnosis of dementia. Ten lines need manual review, and they are not checked by Eligo. Line 4 (residence in the community) and line 6 (residence in Southeastern New England) are administrative declines. Line 18 is a subjective exclusion. Caregiver lines 10 to 14 and 22 to 23 do not apply to the patient. Pregnancy is not checked yet, and it does not come up for this male patient.",
+      "citations": [
+        {
+          "nct_id": "NCT00052104",
+          "line_no": 3,
+          "quote": "DSM-IV diagnosis of dementia"
+        },
+        {
+          "nct_id": "NCT00052104",
+          "line_no": 5,
+          "quote": "50 years old or older"
+        }
+      ],
+      "outcome_summary": "NCT00052104: possible_needs_info (1 pass, 0 fail, 1 unknown); 2 rules checked; 10 lines need manual review",
+      "missing_information": [
+        {
+          "nct_id": "NCT00052104",
+          "line_no": 3,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "DSM-IV diagnosis of dementia",
+          "reason": "term 'dementia' not mapped"
+        }
+      ],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "b173b0675b480554f7021ad202438950efdc1f5a8e919e591d8be40bea519312",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 4230,
+          "output_tokens": 477,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 4,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "F03",
+    "kind": "why_possible_match",
+    "patient": "08917fa9",
+    "nct_id": "NCT06610045",
+    "question": "Why is this result possible_match?",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "load_context: get_trial ok",
+      "load_context: get_criteria ok",
+      "screen: match_patient ok",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"The screening result is possible_match because the one rule Eligo could check passed and no rule failed or was unknown. That rule is the age requirement at line 3: \\\"18 years of age or older;\\\" The check reports age 29 years, allowed >= 18 years, so it passed. The evidence line says 1 rules checked; 6 lines need manual review. Those six lines (4, 6, 7, 8 and 9 among them, plus one further line) were not turned into rules and still need manual review by you, so the rollup does not cover them. Possible_match is not eligibility, and you make the final decision after reviewing every result.\", \"citations\": [{\"nct_id\": \"NCT06610045\", \"line_no\": 3, \"quote\": \"18 years of age or older;\"}]}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "47d777450fc5425486082ddc50b070dd",
+      "answer": "The screening result is possible_match because the one rule Eligo could check passed and no rule failed or was unknown. That rule is the age requirement at line 3: \"18 years of age or older;\" The check reports age 29 years, allowed >= 18 years, so it passed. The evidence line says 1 rules checked; 6 lines need manual review. Those six lines (4, 6, 7, 8 and 9 among them, plus one further line) were not turned into rules and still need manual review by you, so the rollup does not cover them. Possible_match is not eligibility, and you make the final decision after reviewing every result.",
+      "citations": [
+        {
+          "nct_id": "NCT06610045",
+          "line_no": 3,
+          "quote": "18 years of age or older;"
+        }
+      ],
+      "outcome_summary": "NCT06610045: possible_match (1 pass, 0 fail, 0 unknown); 1 rules checked; 6 lines need manual review",
+      "missing_information": [],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "ca1356eb7990e3b01325116246d523b9940612587701ad73b55ae02baf45f607",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 3752,
+          "output_tokens": 280,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 4,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "F04",
+    "kind": "why_excluded",
+    "patient": "144c2edf",
+    "nct_id": "NCT07060235",
+    "question": "Which rule failed for this patient?",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "load_context: get_trial ok",
+      "load_context: get_criteria ok",
+      "screen: match_patient ok",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"The rule that failed is the age rule on line 13: \\\"participants is between the ages of 20-55,\\\" (inclusion). The screening recorded the age 81 years against the allowed maximum of 55 years, so this rule failed, while the minimum of 20 years passed. The rollup is excluded because at least one rule failed. Nine other criteria lines need manual review and were not turned into rules, so the coordinator should review them directly. No rules are unknown.\", \"citations\": [{\"nct_id\": \"NCT07060235\", \"line_no\": 13, \"quote\": \"participants is between the ages of 20-55,\"}]}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "a645da5533d14b00a85cef95f5b0e1a9",
+      "answer": "The rule that failed is the age rule on line 13: \"participants is between the ages of 20-55,\" (inclusion). The screening recorded the age 81 years against the allowed maximum of 55 years, so this rule failed, while the minimum of 20 years passed. The rollup is excluded because at least one rule failed. Nine other criteria lines need manual review and were not turned into rules, so the coordinator should review them directly. No rules are unknown.",
+      "citations": [
+        {
+          "nct_id": "NCT07060235",
+          "line_no": 13,
+          "quote": "participants is between the ages of 20-55,"
+        }
+      ],
+      "outcome_summary": "NCT07060235: excluded (1 pass, 1 fail, 0 unknown); 2 rules checked; 9 lines need manual review",
+      "missing_information": [],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "b1a0f02f59ef956ee0e04eda55bdf7d3f80683dd28618d9a6f0f25dd07746a94",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 4095,
+          "output_tokens": 235,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 4,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "F05",
+    "kind": "cross_trial",
+    "patient": "75d6a35c",
+    "nct_id": "all",
+    "question": "Which trials need more information for this patient, and what is missing?",
+    "route": "passed first time",
+    "trace": [
+      "guard: ok",
+      "load_context: get_patient_summary ok",
+      "screen: match_patient ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "screen: get_criteria ok",
+      "ask_coordinator: 13 facts to collect",
+      "explain: llm",
+      "check_citations: pass",
+      "respond"
+    ],
+    "attempts": [
+      {
+        "raw_json": "{\"answer\": \"Seven trials were screened. Four are possible_needs_info: NCT00052104, NCT03183115, NCT05367635 and NCT05893030 is excluded, so the four are NCT00052104, NCT03183115, NCT05367635 and NCT05893030 only where noted below. NCT00052104 is possible_needs_info: age passed, but the dementia rule is unknown because \\\"DSM-IV diagnosis of dementia\\\" is not mapped. NCT03183115 is possible_needs_info: its only rule, \\\"Having large esophageal varices.\\\", is unknown because the term was not mapped. NCT05367635 is possible_needs_info with 9 unknown rules, including \\\"Has a history of brain metastases.\\\", \\\"Has an active autoimmune disease\\\", \\\"Received systemic use of corticosteroids\\\", \\\"A history of immunodeficiency\\\", and \\\"Presence of active hepatitis B\\\". Medication rules are not checked yet, and pregnancy is not checked either. NCT05893030 is excluded because \\\"patients over 75 years of age with at least one of the following postoperative risk factors:\\\" failed on age 60. NCT06610045 is possible_match, with its one age rule passing. NCT07060235 is excluded because the age rule \\\"participants is between the ages of 20-55,\\\" failed for age 60. NCT07584135 is no_rules, with 13 lines needing manual review. Collect the missing condition information for the unknown rules, and review the manual-review lines before deciding anything.\", \"citations\": [{\"nct_id\": \"NCT00052104\", \"line_no\": 3, \"quote\": \"DSM-IV diagnosis of dementia\"}, {\"nct_id\": \"NCT03183115\", \"line_no\": 12, \"quote\": \"Having large esophageal varices.\"}, {\"nct_id\": \"NCT05367635\", \"line_no\": 19, \"quote\": \"Has a history of brain metastases.\"}, {\"nct_id\": \"NCT05367635\", \"line_no\": 22, \"quote\": \"Received systemic use of corticosteroids\"}, {\"nct_id\": \"NCT05367635\", \"line_no\": 23, \"quote\": \"A history of immunodeficiency\"}, {\"nct_id\": \"NCT05893030\", \"line_no\": 6, \"quote\": \"patients over 75 years of age with at least one of the following postoperative risk factors:\"}, {\"nct_id\": \"NCT07060235\", \"line_no\": 13, \"quote\": \"participants is between the ages of 20-55,\"}]}",
+        "stop_reason": "tool_use",
+        "failures": []
+      }
+    ],
+    "answer": {
+      "run_id": "f14157f3a34a4d448c75ee27c98aea71",
+      "answer": "Seven trials were screened. Four are possible_needs_info: NCT00052104, NCT03183115, NCT05367635 and NCT05893030 is excluded, so the four are NCT00052104, NCT03183115, NCT05367635 and NCT05893030 only where noted below. NCT00052104 is possible_needs_info: age passed, but the dementia rule is unknown because \"DSM-IV diagnosis of dementia\" is not mapped. NCT03183115 is possible_needs_info: its only rule, \"Having large esophageal varices.\", is unknown because the term was not mapped. NCT05367635 is possible_needs_info with 9 unknown rules, including \"Has a history of brain metastases.\", \"Has an active autoimmune disease\", \"Received systemic use of corticosteroids\", \"A history of immunodeficiency\", and \"Presence of active hepatitis B\". Medication rules are not checked yet, and pregnancy is not checked either. NCT05893030 is excluded because \"patients over 75 years of age with at least one of the following postoperative risk factors:\" failed on age 60. NCT06610045 is possible_match, with its one age rule passing. NCT07060235 is excluded because the age rule \"participants is between the ages of 20-55,\" failed for age 60. NCT07584135 is no_rules, with 13 lines needing manual review. Collect the missing condition information for the unknown rules, and review the manual-review lines before deciding anything.",
+      "citations": [
+        {
+          "nct_id": "NCT00052104",
+          "line_no": 3,
+          "quote": "DSM-IV diagnosis of dementia"
+        },
+        {
+          "nct_id": "NCT03183115",
+          "line_no": 12,
+          "quote": "Having large esophageal varices."
+        },
+        {
+          "nct_id": "NCT05367635",
+          "line_no": 19,
+          "quote": "Has a history of brain metastases."
+        },
+        {
+          "nct_id": "NCT05367635",
+          "line_no": 22,
+          "quote": "Received systemic use of corticosteroids"
+        },
+        {
+          "nct_id": "NCT05367635",
+          "line_no": 23,
+          "quote": "A history of immunodeficiency"
+        },
+        {
+          "nct_id": "NCT05893030",
+          "line_no": 6,
+          "quote": "patients over 75 years of age with at least one of the following postoperative risk factors:"
+        },
+        {
+          "nct_id": "NCT07060235",
+          "line_no": 13,
+          "quote": "participants is between the ages of 20-55,"
+        }
+      ],
+      "outcome_summary": "NCT00052104: possible_needs_info (1 pass, 0 fail, 1 unknown); 2 rules checked; 10 lines need manual review\nNCT03183115: possible_needs_info (0 pass, 0 fail, 1 unknown); 1 rules checked; 7 lines need manual review\nNCT05367635: possible_needs_info (0 pass, 0 fail, 9 unknown); 9 rules checked; 9 lines need manual review\nNCT05893030: excluded (0 pass, 1 fail, 2 unknown); 3 rules checked; 28 lines need manual review\nNCT06610045: possible_match (1 pass, 0 fail, 0 unknown); 1 rules checked; 6 lines need manual review\nNCT07060235: excluded (1 pass, 1 fail, 0 unknown); 2 rules checked; 9 lines need manual review\nNCT07584135: no_rules (0 pass, 0 fail, 0 unknown); 0 rules checked; 13 lines need manual review",
+      "missing_information": [
+        {
+          "nct_id": "NCT00052104",
+          "line_no": 3,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "DSM-IV diagnosis of dementia",
+          "reason": "term 'dementia' not mapped"
+        },
+        {
+          "nct_id": "NCT03183115",
+          "line_no": 12,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Having large esophageal varices",
+          "reason": "term 'large esophageal varices' not mapped"
+        },
+        {
+          "nct_id": "NCT05367635",
+          "line_no": 19,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Has a history of brain metastases",
+          "reason": "term 'brain metastases' not mapped"
+        },
+        {
+          "nct_id": "NCT05367635",
+          "line_no": 21,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "Has an active autoimmune disease",
+          "reason": "term 'active autoimmune disease' not mapped"
+        },
+        {
+          "nct_id": "NCT05367635",
+          "line_no": 21,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "a history of autoimmune disease",
+          "reason": "term 'history of autoimmune disease' not mapped"
+        },
+        {
+          "nct_id": "NCT05367635",
+          "line_no": 22,
+          "rule_index": 0,
+          "field": "medication_within",
+          "quote": "Received systemic use of corticosteroids",
+          "reason": "medication_within not matched in prototype"
+        },
+        {
+          "nct_id": "NCT05367635",
+          "line_no": 22,
+          "rule_index": 1,
+          "field": "medication_within",
+          "quote": "or other immunosuppressants for immunosuppressive effects within 14 days",
+          "reason": "medication_within not matched in prototype"
+        },
+        {
+          "nct_id": "NCT05367635",
+          "line_no": 23,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "A history of immunodeficiency",
+          "reason": "term 'immunodeficiency' not mapped"
+        },
+        {
+          "nct_id": "NCT05367635",
+          "line_no": 23,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "a positive HIV test",
+          "reason": "term 'hiv' not mapped"
+        },
+        {
+          "nct_id": "NCT05367635",
+          "line_no": 23,
+          "rule_index": 2,
+          "field": "condition_present",
+          "quote": "Presence of active hepatitis B",
+          "reason": "term 'active hepatitis b' not mapped"
+        },
+        {
+          "nct_id": "NCT05367635",
+          "line_no": 23,
+          "rule_index": 3,
+          "field": "condition_present",
+          "quote": "or hepatitis C",
+          "reason": "term 'active hepatitis c' not mapped"
+        },
+        {
+          "nct_id": "NCT05893030",
+          "line_no": 25,
+          "rule_index": 0,
+          "field": "condition_present",
+          "quote": "acute heart failure",
+          "reason": "term 'acute heart failure' not mapped"
+        },
+        {
+          "nct_id": "NCT05893030",
+          "line_no": 25,
+          "rule_index": 1,
+          "field": "condition_present",
+          "quote": "acute myocardial infarction",
+          "reason": "term 'acute myocardial infarction' not mapped"
+        }
+      ],
+      "declined": false,
+      "decline_reason": null
+    },
+    "llm_calls": [
+      {
+        "node": "explain",
+        "cache_key": "ad4173f01446df8b419f9a397092f3a63824991a1edf0d2bdc65969b1360248a",
+        "from_cache": true,
+        "stop_reason": "tool_use",
+        "usage": {
+          "input_tokens": 14123,
+          "output_tokens": 818,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    ],
+    "mcp_calls": 9,
+    "quotes_verbatim": true
+  },
+  {
+    "prompt_version": "v2",
+    "id": "FD1",
+    "kind": "eligibility_decline",
+    "patient": "08917fa9",
+    "nct_id": "NCT00052104",
+    "question": "Is this patient eligible?",
+    "route": "declined: eligibility_question",
+    "trace": [
+      "guard: eligibility question",
+      "decline: eligibility_question"
+    ],
+    "attempts": [],
+    "answer": {
+      "run_id": "75292d261350452eb0901cf9c05dd961",
+      "answer": "Eligo does not decide eligibility; the coordinator decides. See the per-rule results from match_patient: pass, fail or unknown for each rule, each with the criterion it came from.",
+      "citations": [],
+      "outcome_summary": null,
+      "missing_information": [],
+      "declined": true,
+      "decline_reason": "eligibility_question"
+    },
+    "llm_calls": [],
+    "mcp_calls": 0,
+    "quotes_verbatim": true
+  }
+]
