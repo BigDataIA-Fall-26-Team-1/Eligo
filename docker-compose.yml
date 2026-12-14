@@ -1,0 +1,31 @@
+# Part 9: run the Eligo containers on a laptop the way ECS runs them.
+#
+#   docker compose up --build -d api     build and start the API at http://localhost:8000
+#   docker compose logs -f api           its output, including the copied ledger rows
+#   docker compose down                  stop and remove the containers
+#
+# The MCP server and the app are added here in steps B5 and B2.
+name: eligo
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+      target: full
+    image: eligo-api:dev
+    ports:
+      - "127.0.0.1:8000:8000"   # reachable from this laptop only
+    environment:
+      # Live agent mode only. Passed through from your own shell if you set it there; never written in this file.
+      - ANTHROPIC_API_KEY
+    volumes:
+      # Part 8 development: your edits under src/ reach the container after "docker compose restart api",
+      # with no rebuild. ECS does not do this; it runs the code baked into the image.
+      - ./src:/app/src:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

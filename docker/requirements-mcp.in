@@ -1,0 +1,9 @@
+# Top-level packages the MCP server container imports (src/eligo/mcp_server.py and what it imports).
+# No versions here: the Dockerfile installs this list with requirements.txt as a constraints file,
+# so every version comes from requirements.txt. tests/test_docker_requirements.py checks each name is pinned there.
+mcp
+anyio
+duckdb
+pyarrow
+pydantic
+PyYAML
