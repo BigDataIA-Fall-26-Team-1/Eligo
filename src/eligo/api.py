@@ -13,7 +13,7 @@ Endpoints
     POST /screen                          screen one patient (patient_id or a typed-in patient) against every
                                           extracted trial, or one; returns a screen_id for /why
     GET  /screen/{screen_id}/why          the agent's explanation for that screen (?question=...&nct_id=...)
-    GET  /trials                          the extracted trials
+    GET  /trials                          the extracted trials, with their titles and line coverage
     GET  /trials/{nct_id}                 trial facts, line coverage and extracted rules
     GET  /trials/{nct_id}/criteria        every criteria line with what the pipeline did with it
     GET  /trials/{nct_id}/patients        trial view: every living patient's result for this trial
@@ -55,6 +55,7 @@ from eligo.config import load_params  # noqa: E402
 
 NctId = Annotated[str, StringConstraints(pattern=r"^NCT\d{8}$")]
 ROLLUP_ORDER = ("possible_match", "possible_needs_info", "excluded", "no_rules")
+RULE_DETAIL = ("section", "op", "value_number", "value_text", "unit", "item", "window")   # added to each rule result
 API_DEFAULTS = {"agent_mode": "replay", "max_screens": 1000, "decisions_path": "outputs/ledger/decisions.jsonl",
                 "suggested_questions": []}
 
@@ -203,6 +204,37 @@ def _age_sex(data, p):
             {"M": "male", "F": "female"}.get(p.get("GENDER"), "unknown"))
 
 
+def _titles(data):
+    """brief_title of every extracted trial: one DuckDB query, kept on the data object. A missing flat table gives
+    no titles rather than an error."""
+    titles = getattr(data, "_api_titles", None)
+    if titles is None:
+        paths = getattr(data, "paths", None)
+        if paths is None:   # a data object without file paths (the tests' made-up data)
+            titles = {n: (data.trial(n) or {}).get("brief_title") for n in data.extracted}
+        else:
+            from eligo.mcp_data import _parquet, _query
+            try:
+                rows = _query(f"SELECT nct_id, brief_title FROM read_parquet('{_parquet(paths['flat'] / 'trials.parquet')}') "
+                              "WHERE nct_id IN (SELECT unnest(?::VARCHAR[]))", [list(data.extracted)])
+                titles = {r["nct_id"]: r["brief_title"] for r in rows}
+            except Exception:
+                titles = {}
+        data._api_titles = titles
+    return titles
+
+
+def _add_rule_detail(data, result):
+    """Copy each rule's section, operator and values onto its result, so a client can show the rule without
+    another request. Nothing about the outcome changes."""
+    idx = {(r["nct_id"], r["line_no"], r["rule_index"]): r for r in data.rules}
+    for t in result["trials"]:
+        for x in t["rule_results"] or []:
+            rule = idx.get((t["nct_id"], x["line_no"], x["rule_index"]), {})
+            x.update({k: rule.get(k) for k in RULE_DETAIL})
+    return result
+
+
 # ---------------------------------------------------------------- endpoints: reference data
 
 @app.get("/health")
@@ -238,7 +270,7 @@ def screen(req: ScreenRequest, data=Depends(get_data), settings=Depends(get_sett
     if req.nct_id is not None:
         _check_trial(data, req.nct_id)
     p, conds, agent_patient = _patient_and_conditions(data, req.patient_id, req.patient)
-    result = data.match(p, conds, req.nct_id, include_reasons=req.include_reasons)
+    result = _add_rule_detail(data, data.match(p, conds, req.nct_id, include_reasons=req.include_reasons))
     screen_id = uuid.uuid4().hex
     screens[screen_id] = {"patient": agent_patient, "nct_id": req.nct_id}
     while len(screens) > int(settings["max_screens"]):
@@ -279,8 +311,10 @@ async def why(screen_id: str, question: Annotated[str, Query(min_length=1, max_l
 
 @app.get("/trials")
 def trials(data=Depends(get_data)):
+    titles = _titles(data)
     return {"snapshot_id": data.snapshot_id,
-            "trials": [{"nct_id": n, "coverage": data.coverage_summary(n)} for n in data.extracted]}
+            "trials": [{"nct_id": n, "brief_title": titles.get(n), "coverage": data.coverage_summary(n)}
+                       for n in data.extracted]}
 
 
 @app.get("/trials/{nct_id}")

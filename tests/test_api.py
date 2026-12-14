@@ -165,6 +165,9 @@ def test_screen_by_patient_id_is_the_pipeline_match(env):
     assert r["patient"]["short_id"] == "aaaaaaaa" and r["screen_id"] in env["screens"]
     t1 = next(t for t in r["trials"] if t["nct_id"] == "NCT00000001")
     assert [x["outcome"] for x in t1["rule_results"]] == ["pass", "pass", "unknown"]
+    lab = t1["rule_results"][2]   # the rule's own values are copied onto its result
+    assert (lab["section"], lab["op"], lab["item"], lab["value_number"], lab["unit"]) == ("inclusion", "lte", "HbA1c",
+                                                                                         10.5, "%")
 
 
 def test_screen_typed_in_patient_and_one_trial(env):
@@ -269,7 +272,8 @@ def test_trial_and_criteria(env):
     crit = c.get("/trials/NCT00000001/criteria").json()
     assert [ln["line_no"] for ln in crit["lines"]] == [1, 2, 3, 4, 5, 6]
     assert crit["lines"][5]["category"] == "decline:subjective"
-    assert [x["nct_id"] for x in c.get("/trials").json()["trials"]] == ["NCT00000001", "NCT00000002"]
+    assert [(x["nct_id"], x["brief_title"]) for x in c.get("/trials").json()["trials"]] == [
+        ("NCT00000001", "Trial 1"), ("NCT00000002", "Trial 2")]
 
 
 def test_trial_view_lists_every_living_patient_best_first(env):

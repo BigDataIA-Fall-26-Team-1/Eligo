@@ -1,0 +1,223 @@
+"""Tests for the app (app/streamlit_app.py, app/api_client.py, app/view.py), Part 8 #54 and #55.
+
+The app talks to the real API code (src/eligo/api.py) through FastAPI's TestClient, which is an httpx client, so no
+server is started. The API runs on the made-up data and fake agent from tests/test_api.py. One test checks the app's
+client against the committed reports when the real data is pulled (skipped in CI)."""
+
+import csv
+import sys
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "app"))
+sys.path.insert(0, str(ROOT / "tests"))
+
+import api_client  # noqa: E402
+import view as v  # noqa: E402
+from api_client import ApiError, EligoClient  # noqa: E402
+from eligo import api  # noqa: E402
+from test_api import LIVE_A, LIVE_B, FakeAgent, FakeData  # noqa: E402
+
+APP = str(ROOT / "app" / "streamlit_app.py")
+
+
+@pytest.fixture
+def env(tmp_path, monkeypatch):
+    data, agent, screens = FakeData(tmp_path), FakeAgent(), {}
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    settings = {**api.API_DEFAULTS, "agent_mode": "replay", "reports_dir": reports, "max_screens": 50,
+                "decisions_path": tmp_path / "ledger" / "decisions.jsonl",
+                "suggested_questions": ["What should I collect next for this patient?",
+                                        "Why is this patient possible_needs_info for {nct_id}?"]}
+    api.app.dependency_overrides.update({api.get_data: lambda: data, api.get_settings: lambda: settings,
+                                         api.get_explainer: lambda: agent, api.get_screens: lambda: screens})
+    monkeypatch.setattr(api_client, "HTTP_FACTORY", lambda: TestClient(api.app))
+    yield {"client": EligoClient(), "agent": agent, "settings": settings}
+    api.app.dependency_overrides.clear()
+
+
+# ---------------------------------------------------------------- the client
+
+def test_client_reads_the_api(env):
+    c = env["client"]
+    assert c.health()["extracted_trials"] == 2
+    assert [p["patient_id"] for p in c.patients()] == [LIVE_A, LIVE_B]
+    r = c.screen(patient_id=LIVE_A)
+    assert {t["nct_id"]: t["rollup"] for t in r["trials"]} == {"NCT00000001": "possible_needs_info",
+                                                               "NCT00000002": "possible_match"}
+    assert c.why(r["screen_id"], "What should I collect next for this patient?")["declined"] is False
+    assert [x["nct_id"] for x in c.trials()] == ["NCT00000001", "NCT00000002"]
+    assert c.trial_patients("NCT00000001", "excluded")["patients"][0]["patient_id"] == LIVE_B
+    assert [ln["line_no"] for ln in c.criteria("NCT00000001")["lines"]] == [1, 2, 3, 4, 5, 6]
+
+
+def test_client_turns_refusals_into_api_errors(env):
+    c = env["client"]
+    with pytest.raises(ApiError) as e:
+        c.screen(patient_id="nobody")
+    assert (e.value.status, e.value.code) == (404, "patient_not_found")
+    with pytest.raises(ApiError) as e:
+        c.screen(patient={"age_years": 200, "sex": "female"})
+    assert e.value.status == 422 and "age_years" in e.value.message
+    with pytest.raises(ApiError) as e:
+        c.why("no-such-screen", "Why?")
+    assert e.value.code == "screen_not_found"
+
+
+def test_client_keeps_a_declined_agent_answer(env):
+    from test_api import _declined
+    env["agent"].reply = _declined("tool_refused:not_extracted")
+    c = env["client"]
+    ans = c.why(c.screen(patient_id=LIVE_A)["screen_id"], "Why?")
+    assert ans["declined"] is True and ans["http_status"] == 409 and ans["answer"] == "fixed message"
+
+
+def test_client_reports_an_unreachable_api(monkeypatch):
+    monkeypatch.setenv("ELIGO_API_URL", "http://127.0.0.1:9")
+    with pytest.raises(ApiError) as e:
+        EligoClient().health()
+    assert e.value.code == "api_unreachable" and "127.0.0.1:9" in e.value.message
+
+
+def test_decisions_through_the_client(env):
+    c = env["client"]
+    c.decide("NCT00000001", "confirm", "Preksha", "HbA1c checked", patient_id=LIVE_A)
+    assert [d["reviewer"] for d in c.decisions(nct_id="NCT00000001")] == ["Preksha"]
+
+
+# ---------------------------------------------------------------- labels and tables (#55)
+
+def test_one_label_set_and_no_eligibility_claim():
+    assert set(v.ROLLUP_LABELS) == set(v.ROLLUP_ORDER) == set(v.ROLLUP_HELP)
+    words = " ".join([*v.ROLLUP_LABELS.values(), *v.ROLLUP_HELP.values(), *v.OUTCOME_LABELS.values()]).lower()
+    assert "eligible" not in words
+
+
+def test_plural_cut_and_evidence():
+    assert v.plural(1, "rule") == "1 rule" and v.plural(2, "rule") == "2 rules" and v.plural(0, "line") == "0 lines"
+    assert v.evidence_text({"rules_evaluated": 1, "coverage": {"manual_review_lines": 1}}) == \
+        "1 rule checked; 1 line needs manual review"
+    assert v.evidence_text({"rules_evaluated": 3, "coverage": {"manual_review_lines": 0}}) == \
+        "3 rules checked; 0 lines need manual review"
+    title = "A Study of Semaglutide Once Weekly Versus Placebo in Adults With Type 2 Diabetes and Kidney Disease"
+    short = v.cut(title, 40)
+    assert short.endswith("...") and title.startswith(short[:-3]) and title[len(short) - 3] == " "
+    assert v.cut("Short title", 40) == "Short title"
+
+
+def test_line_and_decline_labels_are_plain_words():
+    codes = ["rule", "low_confidence", "not_a_criterion", "decline:subjective", "decline:out_of_catalog",
+             "schema_refused:both_rule_and_decline", "schema_refused:span_not_found", "inclusion_disjunction",
+             "cohort_specific", "none_declared", "no_section_heading", "non_patient_population", "not_recorded", None]
+    for c in codes:
+        label = v.line_label(c)
+        assert "_" not in label and (":" in label or label.startswith("Not a criterion")), label
+    for c in ["eligibility_question", "out_of_scope", "citation_failed", "tool_refused:not_found",
+              "tool_refused:patient_deceased", "tool_error:FileNotFoundError", "rollup_mismatch"]:
+        assert "_" not in v.agent_decline_label(c), c
+
+
+def test_next_steps_split_ask_from_not_checkable():
+    trials = [
+        {"nct_id": "NCT1", "rollup": "possible_needs_info", "rule_results": [
+            {"field": "lab_range", "item": "HbA1c", "outcome": "unknown", "reason": "lab_range not matched in prototype"},
+            {"field": "condition_present", "value_text": "heart failure", "outcome": "unknown",
+             "reason": "term 'heart failure' not mapped"},
+            {"field": "age", "outcome": "pass", "reason": "age 60"}]},
+        {"nct_id": "NCT2", "rollup": "possible_needs_info", "rule_results": [
+            {"field": "lab_range", "item": "HbA1c", "outcome": "unknown", "reason": "x"},
+            {"field": "pregnancy", "outcome": "unknown", "reason": "x"}]},
+        {"nct_id": "NCT3", "rollup": "excluded", "rule_results": [   # excluded trials need nothing collected
+            {"field": "pregnancy", "outcome": "unknown", "reason": "x"}]},
+    ]
+    ask, not_checkable = v.next_steps(trials)
+    assert [(r["information"], r["trials waiting on it"]) for r in ask] == [("Lab result: HbA1c", 2),
+                                                                           ("Pregnancy status", 1)]
+    assert [r["information"] for r in not_checkable] == ["Condition not yet mapped to codes: heart failure"]
+
+
+def test_review_queue_shows_latest_decision_and_waiting_first():
+    view = {"patients": [
+        {"patient_id": "p1", "short_id": "p1", "age_years": 60, "sex": "female", "rollup": "possible_match",
+         "n_pass": 2, "n_fail": 0, "n_unknown": 0, "rules_evaluated": 2},
+        {"patient_id": "p2", "short_id": "p2", "age_years": 50, "sex": "male", "rollup": "possible_needs_info",
+         "n_pass": 1, "n_fail": 0, "n_unknown": 1, "rules_evaluated": 2},
+        {"patient_id": "p3", "short_id": "p3", "age_years": 40, "sex": "male", "rollup": "excluded",
+         "n_pass": 0, "n_fail": 1, "n_unknown": 0, "rules_evaluated": 2}]}
+    decisions = [{"patient_id": "p1", "nct_id": "NCT1", "decision": "reject", "reviewer": "A", "note": "",
+                  "ts_utc": "2026-12-14T10:00:00.000000Z"},
+                 {"patient_id": "p1", "nct_id": "NCT1", "decision": "confirm", "reviewer": "B", "note": "rechecked",
+                  "ts_utc": "2026-12-14T11:00:00.000000Z"}]
+    q = v.review_queue({"NCT1": view}, decisions, {"NCT1": "Trial one"})
+    assert [(r["patient"], r["status"], r["reviewer"]) for r in q] == [("p2", "Waiting", ""), ("p1", "Confirmed", "B")]
+
+
+# ---------------------------------------------------------------- the page itself, through the API
+
+def _app():
+    from streamlit.testing.v1 import AppTest
+    import streamlit as st
+    st.cache_data.clear()
+    st.cache_resource.clear()
+    return AppTest.from_file(APP, default_timeout=30)
+
+
+def test_app_runs_every_tab_through_the_api(env):
+    at = _app().run()
+    assert not at.exception, at.exception
+    metrics = {m.label: m.value for m in list(at.metric)[:4]}   # tab 1's counters (tab 2 has its own)
+    assert metrics["Possible match"] == "1" and metrics["Needs information"] == "1"   # tab 1, patient LIVE_A
+    headings = [m.value for m in at.markdown if m.value.startswith("#### ")]
+    assert "#### Needs information (1)" in headings and "#### Possible match (1)" in headings   # same labels
+    assert any("eligibility rules extracted from **2 trials**" in m.value for m in at.markdown)
+    tables = [t.value for t in at.dataframe]
+    assert any("Lab result: HbA1c" in t.to_string() for t in tables)        # ask the patient
+    assert any("Waiting" in t.to_string() for t in tables)                  # review queue
+
+
+def test_app_ask_why_and_record_a_decision(env):
+    at = _app().run()
+    next(b for b in at.button if b.label == "Ask").click().run()
+    assert not at.exception, at.exception
+    assert any("HbA1c is not matched yet" in s.value for s in at.success)
+    assert env["agent"].calls[-1][2] == "What should I collect next for this patient?"
+
+    at.text_input(key="reviewer").set_value("Preksha")   # inside the form: sent with the submit click
+    next(b for b in at.button if b.label == "Save decision").click().run()
+    assert not at.exception, at.exception
+    saved = env["settings"]["decisions_path"].read_text().splitlines()
+    assert len(saved) == 1 and '"reviewer": "Preksha"' in saved[0]
+    assert any(s.value.startswith("Saved:") for s in at.success)
+
+
+def test_app_says_so_when_the_api_is_down(monkeypatch):
+    monkeypatch.setattr(api_client, "HTTP_FACTORY", None)
+    monkeypatch.setenv("ELIGO_API_URL", "http://127.0.0.1:9")
+    at = _app().run()
+    assert not at.exception
+    assert any("Cannot reach the Eligo API at http://127.0.0.1:9" in e.value for e in at.error)
+
+
+# ---------------------------------------------------------------- live vs reports through the app's client (#54)
+
+def test_app_client_matches_committed_reports_for_real_patients():
+    """When the real data is pulled: the app's client, through the API, must reproduce reports/match_summary.csv."""
+    needed = ("data/rules/20261201T0531Z/rules.parquet", "data/patients/csv/patients.csv",
+              "data/flat/20261201T0531Z/trials.parquet", "reports/match_summary.csv")
+    if not all((ROOT / n).exists() for n in needed):
+        pytest.skip("real rules, patients, flat tables or match_summary.csv not present")
+    api.app.dependency_overrides.clear()
+    client = EligoClient(http=TestClient(api.app))
+    with open(ROOT / "reports/match_summary.csv", newline="", encoding="utf-8") as f:
+        expected = list(csv.DictReader(f))
+    for pid in sorted({r["patient_id"] for r in expected})[:5]:
+        got = {t["nct_id"]: t["rollup"] for t in client.screen(patient_id=pid)["trials"]}
+        assert got == {r["nct_id"]: r["rollup"] for r in expected if r["patient_id"] == pid}
+    nct = expected[0]["nct_id"]   # the trial view agrees with the same reports
+    tv = {p["patient_id"]: p["rollup"] for p in client.trial_patients(nct)["patients"]}
+    assert tv == {r["patient_id"]: r["rollup"] for r in expected if r["nct_id"] == nct}
