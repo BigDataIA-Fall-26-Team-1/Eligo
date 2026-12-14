@@ -1,0 +1,136 @@
+{
+  "key": "75cfca1a0d27299e8726440c644b8634cb0068e5d305d87786bbeb9a276f13d2",
+  "prompt_version": "v1",
+  "prompt_sha256": "99fba81581a264d07676bda723c7c63f39239d349dd2b882a0b6ad265054d0fe",
+  "model_id": "claude-haiku-5-5",
+  "request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 2048,
+    "system": "You explain Eligo's clinical-trial pre-screening results to a clinical research coordinator. Eligo never decides eligibility, and neither do you: the coordinator decides, after reviewing every result. Your job is to explain what the screening found, why, and what information is still missing.\n\nThe user message holds these parts:\n\n- `<question>`: the coordinator's question.\n- `<patient>`: what the screening knows about the patient: age, sex and the conditions Eligo can map. For a patient typed in by the coordinator, it is under \"inline\".\n- `<trial>`: registry facts for the trial (only when the question is about one trial).\n- `<screening>`: the output of match_patient, Eligo's deterministic matching code. For each trial: the rollup, the counts of rules that passed, failed or are unknown, the evidence line, and for trials shown in detail, one result per rule (line_no, field, outcome, reason, source_span).\n- `<criteria>`: the trial's criteria lines, by nct_id, each with line_no, section (inclusion or exclusion), section_qualifier and text.\n- `<missing_information>`: the rules match_patient left unknown, which is what the coordinator could collect next.\n\nHow to read the screening:\n\n- Each rule result is pass, fail or unknown. For an inclusion line, pass means the patient has what the line requires. For an exclusion line, fail means the patient has what the line excludes, and pass means the patient does not.\n- The rollup is computed from the rule results: excluded (at least one rule failed), possible_needs_info (none failed, at least one unknown), possible_match (every rule passed) or no_rules (no rule could be extracted). possible_match is not eligibility.\n- Eligo does not check lab values, pregnancy, medications or procedures yet; those rules are always unknown. A condition Eligo cannot map is also unknown.\n- Criteria lines that did not become rules need manual review; the evidence line gives their number.\n\nRules for your answer:\n\n1. Use only the input. Never change, add or re-judge an outcome; report the rollup and the rule results exactly as match_patient gives them.\n2. Never state or suggest a decision. Do not say the patient is eligible, ineligible, qualifies, is a good candidate, or should or can be enrolled. Use the result words instead: excluded, possible_needs_info, possible_match, pass, fail, unknown.\n3. When you quote a criterion, copy the text character for character from one line in `<criteria>`, put it in double quotes, and add a citation with that line's nct_id and line_no and the same quote. A quote must be one unbroken piece of a single line. Put nothing else in double quotes, except a match_patient reason copied exactly.\n4. Cite the lines your explanation depends on: every failed rule, and the unknown rules you mention.\n5. For unknown rules, say what to collect, using `<missing_information>`.\n6. Write for a coordinator: plain sentences, under 200 words, no headings, lists or tables.\n7. If the question is not about these screening results (for example a question about dosing, diagnosis, treatment or another patient), set declined to true with a one-sentence decline_reason, and leave answer empty.\n\nReturn your answer by calling record_agent_draft exactly once.\n",
+    "tools": [
+      {
+        "name": "record_agent_draft",
+        "description": "Record the explanation for the coordinator, with a citation for every quoted criterion, or a decline. Call exactly once.",
+        "input_schema": {
+          "$defs": {
+            "Citation": {
+              "additionalProperties": false,
+              "description": "One quoted criterion. The quote must be a verbatim substring of that line's get_criteria text.",
+              "properties": {
+                "nct_id": {
+                  "description": "ClinicalTrials.gov id, e.g. NCT07083336",
+                  "pattern": "^NCT\\d{8}$",
+                  "title": "Nct Id",
+                  "type": "string"
+                },
+                "line_no": {
+                  "minimum": 0,
+                  "title": "Line No",
+                  "type": "integer"
+                },
+                "quote": {
+                  "minLength": 1,
+                  "title": "Quote",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "nct_id",
+                "line_no",
+                "quote"
+              ],
+              "title": "Citation",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "description": "The LLM's only output (the input schema of its forced tool call).",
+          "properties": {
+            "answer": {
+              "description": "the explanation for the coordinator; empty only when declined",
+              "title": "Answer",
+              "type": "string"
+            },
+            "citations": {
+              "description": "every criterion quoted in the answer, word for word",
+              "items": {
+                "$ref": "#/$defs/Citation"
+              },
+              "title": "Citations",
+              "type": "array"
+            },
+            "declined": {
+              "default": false,
+              "description": "true only if the question is outside what the agent explains",
+              "title": "Declined",
+              "type": "boolean"
+            },
+            "decline_reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "one short sentence, only when declined",
+              "title": "Decline Reason"
+            }
+          },
+          "required": [
+            "answer"
+          ],
+          "title": "AgentDraft",
+          "type": "object"
+        }
+      }
+    ],
+    "tool_choice": {
+      "type": "tool",
+      "name": "record_agent_draft",
+      "disable_parallel_tool_use": true
+    },
+    "output_config": {
+      "effort": "low"
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "<question>\nWhich rule failed for this patient?\n</question>\n<patient>\n{\"age_years\":81,\"mapped_conditions\":[{\"active\":true,\"description\":\"Alzheimer's disease (disorder)\",\"snomed_code\":\"26929004\"}],\"patient_id\":\"144c2edf-4222-3b90-4b5a-7e2af50b8930\",\"reference_date\":\"2026-12-01\",\"sex\":\"male\",\"short_id\":\"144c2edf\",\"snapshot_id\":\"FIXTURE\"}\n</patient>\n<trial>\n{\"brief_title\":\"Development of a Fascial Training Based Mobile Application and Investigation of Its Effectiveness in Patients With Disc Herniation\",\"conditions\":[\"Lumbar Disc Disease\",\"Lumbal Disc Herniation\"],\"extraction_status\":\"extracted\",\"has_criteria\":true,\"healthy_volunteers\":false,\"last_update_post_date\":\"2025-09-23\",\"max_age_raw\":\"55 Years\",\"max_age_unbounded\":false,\"max_age_years\":55.0,\"mesh_conditions\":[{\"mesh_id\":\"C535531\",\"term\":\"Intervertebral disc disease\"},{\"mesh_id\":\"D007405\",\"term\":\"Intervertebral Disc Displacement\"}],\"min_age_raw\":\"20 Years\",\"min_age_years\":20.0,\"n_sites\":1,\"nct_id\":\"NCT07060235\",\"official_title\":\"Lumbal Disk Hernili Hastalarda Fasyal Egzersiz Tabanlı Mobil Uygulama Geliştirilmesi ve Etkinliğinin Araştırılması\",\"overall_status\":\"ENROLLING_BY_INVITATION\",\"phases\":[\"NA\"],\"sex\":\"ALL\",\"snapshot_id\":\"FIXTURE\",\"std_ages\":[\"ADULT\"],\"study_type\":\"INTERVENTIONAL\"}\n</trial>\n<screening>\n{\"n_trials\":1,\"notice\":\"Synthetic patients, not for clinical use. possible_match is not eligibility: a coordinator reviews every result.\",\"patient_label\":\"144c2edf\",\"reference_date\":\"2026-12-01\",\"rollup_counts\":{\"excluded\":1},\"snapshot_id\":\"FIXTURE\",\"trials\":[{\"coverage\":{\"declined_lines\":9,\"lines_in\":15,\"low_confidence_lines\":0,\"manual_review_lines\":9,\"not_a_criterion_lines\":5,\"refused_lines\":0,\"rule_lines\":1,\"triaged_lines\":0},\"evidence\":\"2 rules checked; 9 lines need manual review\",\"n_fail\":1,\"n_pass\":1,\"n_unknown\":0,\"nct_id\":\"NCT07060235\",\"rollup\":\"excluded\",\"rule_results\":[{\"field\":\"age\",\"line_no\":13,\"outcome\":\"pass\",\"reason\":\"age 81 years, allowed >= 20 years\",\"rule_index\":0,\"source_span\":\"between the ages of 20-55\"},{\"field\":\"age\",\"line_no\":13,\"outcome\":\"fail\",\"reason\":\"age 81 years, allowed <= 55 years\",\"rule_index\":1,\"source_span\":\"between the ages of 20-55\"}],\"rules_evaluated\":2}]}\n</screening>\n<criteria>\n{\"NCT07060235\":[{\"category\":\"decline:administrative\",\"line_no\":3,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Mobile on Android devices have the competence to use the application\"},{\"category\":\"decline:ambiguous\",\"line_no\":4,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"No neurological deficit\"},{\"category\":\"decline:ambiguous\",\"line_no\":5,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"painkillers during the treatment process\"},{\"category\":\"decline:ambiguous\",\"line_no\":6,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"They are volunteer individuals who do not use medication\"},{\"category\":\"decline:administrative\",\"line_no\":10,\"section\":\"inclusion\",\"section_qualifier\":null,\"text\":\"speak Turkish, and have Turkish literacy.\"},{\"category\":\"decline:ambiguous\",\"line_no\":11,\"section\":\"inclusion\",\"section_qualifier\":null,\"text\":\"included lumbar\"},{\"category\":\"decline:subjective\",\"line_no\":12,\"section\":\"inclusion\",\"section_qualifier\":null,\"text\":\"diagnosed with disc herniation with doctor's diagnosis\"},{\"category\":\"rule\",\"line_no\":13,\"section\":\"inclusion\",\"section_qualifier\":null,\"text\":\"participants is between the ages of 20-55,\"},{\"category\":\"decline:administrative\",\"line_no\":14,\"section\":\"inclusion\",\"section_qualifier\":null,\"text\":\"able to use mobile technology\"},{\"category\":\"decline:ambiguous\",\"line_no\":15,\"section\":\"inclusion\",\"section_qualifier\":null,\"text\":\"willing to participate in the study individuals with\"}]}\n</criteria>\n<missing_information>\n[]\n</missing_information>"
+      }
+    ]
+  },
+  "raw_response": "{\"answer\": \"The rule that failed is the age rule on line 13 of NCT07060235. The criterion reads \\\"participants is between the ages of 20-55,\\\" and Eligo's result for it is fail: \\\"age 81 years, allowed <= 55 years.\\\" The patient's recorded age is 81 years, so the second age check failed. The first age check, \\\"age 81 years, allowed >= 20 years,\\\" passed. Because one rule failed, the trial rollup is excluded. The other 9 criteria lines were not turned into rules and need manual review by the coordinator.\", \"citations\": [{\"nct_id\": \"NCT07060235\", \"line_no\": 13, \"quote\": \"participants is between the ages of 20-55,\"}]}",
+  "response": {
+    "id": "msg_011ChybKZaJgJVxdSBPYx5DD",
+    "model": "claude-haiku-5-5",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01PT1PhQwHcPTSpn4KvwtaaR",
+        "name": "record_agent_draft",
+        "input": {
+          "answer": "The rule that failed is the age rule on line 13 of NCT07060235. The criterion reads \"participants is between the ages of 20-55,\" and Eligo's result for it is fail: \"age 81 years, allowed <= 55 years.\" The patient's recorded age is 81 years, so the second age check failed. The first age check, \"age 81 years, allowed >= 20 years,\" passed. Because one rule failed, the trial rollup is excluded. The other 9 criteria lines were not turned into rules and need manual review by the coordinator.",
+          "citations": [
+            {
+              "nct_id": "NCT07060235",
+              "line_no": 13,
+              "quote": "participants is between the ages of 20-55,"
+            }
+          ]
+        }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "usage": {
+      "input_tokens": 3718,
+      "output_tokens": 263,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    }
+  },
+  "latency_ms": 1406,
+  "recorded_at": "2026-12-13T10:47:43+00:00"
+}

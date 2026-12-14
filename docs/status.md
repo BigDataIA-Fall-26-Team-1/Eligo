@@ -5,10 +5,15 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
-13 December 2026. The Part 4 wide sample is merged (PR #132): 9,918 trials through extract, crosscheck and match
-as the DVC stages `extract_wide`, `crosscheck_wide` and `match_wide` (see "Part 4 wide sample results" below).
-12 December 2026: Part 3 (ontology) built on branch `part-3-ontology`, PR to `main`. Part 6 (MCP server) is merged
-(PR #20).
+14 December 2026 (Preksha): the Part 4 wide sample runs end to end. 9,918 trials go through extract,
+crosscheck and match as the DVC stages `extract_wide`, `crosscheck_wide` and `match_wide` (PR #132, merged); see
+"Part 4 wide sample results" below.
+
+13 December 2026. Part 7 (agent): phases 2, 3 and 4 merged (PR #133, PR #134, PR #135); phase 5 (prompt v2, the
+four v1 problems fixed in code or prompt, re-recorded, replay tests, README "Asking the agent") and v3 (the rollup
+check and prompt v3, which fix the two v2 errors, re-recorded) on branch `part-7-agent`; some v3 answers still have
+smaller errors (see "Part 7 results, v3"). Merged: Part 3 (ontology, PR #99), the wide sample (PR #98),
+the batch recording (PR #132) and Part 6 (MCP server, PR #20).
 
 ## 2. Built
 
@@ -32,14 +37,15 @@ as the DVC stages `extract_wide`, `crosscheck_wide` and `match_wide` (see "Part 
 
 | Synthea patients (`data/patients`, DVC) and `match` stage (`src/eligo/match.py`), Part 5 prototype | not yet merged | 64 patient records, 50 living; 30 trials; 1,500 patient-trial rows; 8,600 rule outcomes (`reports/match_summary.csv`, `reports/match_results.csv`); 35 match tests; 142 tests pass in total (`pytest -q`, run 3 December 2026) |
 | MCP server (`src/eligo/mcp_server.py`, with `mcp_contracts.py`, `mcp_data.py`, `mcp_ledger.py`, `mcp_tools.py`, `mcp_client_demo.py`), Part 6 | PR #20 (merged) | six read-only tools; five refusal codes plus `error`; one ledger row per call (`outputs/ledger/mcp_ledger.jsonl`, ignored by Git); real data: 30 extracted trials, 274 rules, 64 patient records loaded (`--check`); demo client over stdio and HTTP: 9 of 9 calls found in the ledger; `match_patient` gives the same rollups as `tests/fixtures/reports/match_summary.csv`; 79 new tests, 230 tests pass in total (`pytest -q`, run 10 December 2026) |
-| Wide sample (`src/eligo/sample_wide.py`, stage `sample_wide`), Part 4 scaling | PR #132 (merged) | 9,918 trials: 8,659 from 23 MeSH areas (600 per area by md5(nct_id)) plus 1,259 top-up, one trial per uncovered condition; conditions covered 4,180 of 4,180 (`reports/sample_wide.json`) |
+| Agent (Part 7): `agent.py` (LangGraph graph, `explain()`, CLI), `agent_contracts.py`, `agent_checks.py`, `agent_tools.py` (MCP clients), `agent_llm.py` (record/replay), `agent_eval.py` (question set, estimate, report), `prompts/agent_v1.md` and `prompts/agent_v2.md` (baselines) and `prompts/agent_v3.md` (current) | phases 2 to 4: PR #133, PR #134, PR #135 (merged); phase 5 (v2) and v3: branch `part-7-agent` | v1: 15 questions recorded, 16 API calls, $0.016 measured, four problems found; v2: the same questions, 15 API calls, $0.016 measured, 14 of 15 LLM answers passed every check first time, two answers still wrong when read by hand (see "Part 7 results, v2"); v3: the same questions, 16 API calls, $0.019 measured, both v2 errors fixed, smaller errors left (see "Part 7 results, v3"); 47 cache entries in `outputs/cache_agent/` (16 v1, 15 v2, 16 v3); 150 agent tests including 12 replay tests, no API call; 503 tests pass (`pytest -q` with no API key, run 13 December 2026) |
+| Wide sample (`src/eligo/sample_wide.py`, stage `sample_wide`), Part 4 scaling | PR #98 (merged) | 9,918 trials: 8,659 from 23 MeSH areas (600 per area by md5(nct_id)) plus 1,259 top-up, one trial per uncovered condition; conditions covered 4,180 of 4,180 (`reports/sample_wide.json`) |
 | Batch recording (`src/eligo/batch_record.py`: plan, submit --max-usd, status, collect), Part 4 scaling | PR #132 (merged) | 20 trial requests plus 131,496 round 1 requests, all succeeded, 0 errored, expired or canceled; estimated 0.0015 + 8.0024 USD (`reports/batch_spend.json`); cache `outputs/cache_wide` in DVC, 132,059 files, 160,478,088 bytes (`outputs/cache_wide.dvc`) |
 | `--scope wide` in extract, crosscheck and match; stages `extract_wide`, `crosscheck_wide`, `match_wide`, Part 4 scaling | PR #132 (merged) | 218,361 lines, balanced, 46,785 rules (`reports/extract_stats_wide.json`); agreement 8,275/10,069 = 0.822 (`reports/agreement_wide.md`); 1,582,050 rule outcomes, 495,900 rollups (`dvc.lock`, match_wide); diabetes-sample outputs byte-identical after the change; 353 tests pass (`pytest -q`, run 13 December 2026) |
-| Ontology (Part 3): `synthea_codes.py`, `ontology.py`, `ancestors.py`, `ontology_audit.py`, `candidates.py`, `mapping_review.py`, `expand_mapping.py`, `ontology_match_diff.py`, `ontology_rdf.py`, `crosswalk_sample.py`; matching through `patients.match_mapping` | branch `part-3-ontology` (PR to `main`) | slice 1,670 concepts and 3,090 links; 24,468 ancestor pairs, SPARQL agrees; 56 expanded patient codes; 250 rule outcomes changed, type 2 diabetes terms 0 (see "Part 3 results" below); 349 tests pass (`pytest -q`, run 12 December 2026) |
+| Ontology (Part 3): `synthea_codes.py`, `ontology.py`, `ancestors.py`, `ontology_audit.py`, `candidates.py`, `mapping_review.py`, `expand_mapping.py`, `ontology_match_diff.py`, `ontology_rdf.py`, `crosswalk_sample.py`; matching through `patients.match_mapping` | PR #99 (merged) | slice 1,670 concepts and 3,090 links; 24,468 ancestor pairs, SPARQL agrees; 56 expanded patient codes; 250 rule outcomes changed, type 2 diabetes terms 0 (see "Part 3 results" below); 349 tests pass (`pytest -q`, run 12 December 2026) |
 
 Part 4 is complete: built, recorded and run on the real 30-trial Type 2 diabetes sample.
 
-Part 4 wide sample results (snapshot 20261201T0531Z, prompt v1, `claude-haiku-5-5`; PR #132):
+Part 4 wide sample results (snapshot 20261201T0531Z, prompt v1, `claude-haiku-5-5`; sample PR #98, the rest PR #132):
 - Why: a demo of one disease area does not show the method generalises, so the wide sample covers every top-level
   MeSH disease area. Sample: 23 areas, 600 trials per area by `md5(nct_id)`, plus one trial per condition not yet
   covered: 9,918 trials, conditions covered 4,180 of 4,180 (`reports/sample_wide.json`, areas in
@@ -361,7 +367,153 @@ MCP server decisions (Part 6):
 - Library: `mcp==1.30.0` (FastMCP). Version 2 renamed FastMCP; the pin changes if the agent's client needs it.
 - Known limit: HTTP has no authentication yet and listens on 127.0.0.1 only; securing it is decided in Part 9.
 
-Part 3 results (ontology; branch `part-3-ontology`; UMLS 2026AB, SNOMEDCT_US_2026_09_01, MSH2027_2026_09_18; numbers
+Agent decisions (Part 7):
+- The agent explains match_patient results; it never decides eligibility. A question asking for a decision ("is
+  this patient eligible?", "should I enrol them?", "yes or no") declines with a fixed message before any tool or
+  LLM call. A question asking why or what about a result ("why is this patient ineligible for NCT07083336?")
+  passes, even with "eligible" in it.
+- Data only through the six MCP tools, over the MCP protocol (in process by default, stdio optional), so every call
+  is in the MCP ledger with caller `eligo-agent`.
+- Code, not the LLM, fills `outcome_summary` (copied from match_patient) and `missing_information` (the rules
+  match_patient left unknown in every trial it returned: what to collect next; a list, the agent never waits for
+  input).
+- Every quote must be word for word in the cited `get_criteria` line (exact; a failure caused only by trailing
+  . , ; : inside the quotes is named in the repair message); the answer must not state a decision in its own words
+  ("eligible", "ineligible", "ineligibility"; text in double quotes is skipped); over many trials, a code-written
+  `<coverage>` line gives how many trials the LLM sees without per-rule detail, and code checks that the answer
+  states that number (`coverage_not_stated`). Code also checks rollup claims against match_patient
+  (`rollup_mismatch`, v3): a count before a rollup word ("3 possible_needs_info", "Four are excluded"), a trial
+  named with a rollup ("NCT05893030 is possible_needs_info", "excluded for NCT..."), and a list after
+  "<rollup>:". The count must equal the count over all trials, over the trials without per-rule detail or over the
+  trials in detail; each named trial must have that rollup. It catches claims in these sentence patterns only, not
+  every possible misstatement; text in double quotes is skipped, and a number right after "line", "lines" or "age"
+  is not read as a count. The repair message names the correct counts. One repair call, then decline.
+- Prompt: `prompts/agent_v3.md` (`agent.prompt_version` v3). v1 and v2 are kept with their cache entries and
+  reports as baselines; the v2 code changed the request, so the v1 entries no longer replay. v3 changed only the
+  system prompt, so the v2 entries still have their keys.
+- LLM: `claude-haiku-5-5`, effort low, one forced tool call (`record_agent_draft`), behind a record/replay cache in
+  `outputs/cache_agent/` (key = SHA-256 of prompt version, model and the full request; `call_id` is removed from
+  tool outputs so the key is stable). CI and tests only replay; recording needs `--record` and the key in `.env`.
+- Agent ledger: one row per LLM call (`outputs/ledger/agent_ledger.jsonl`, ignored by Git) with token usage and the
+  `call_id`s of the MCP calls in its context, so tokens join the MCP ledger.
+- LangSmith tracing is off by default (`LANGSMITH_TRACING=false` unless set).
+- Settings in `params.yaml` `agent` (starting values, not tuned): max_tokens 2048, max_trials_in_detail 10,
+  criteria_page_size 500, max_repairs 1.
+
+Part 7 results, v1 (phase 4: prompt v1, `claude-haiku-5-5`, recorded 13 December 2026; measured from the cache
+`outputs/cache_agent/` through `reports/agent_eval_v1.md` and `reports/agent_eval_v1_fixture.md`):
+- Questions (`src/eligo/agent_eval.py`): 12 on the real data over the three demo pairs (144c2edf x NCT07467460,
+  08917fa9 x NCT07083336, 75d6a35c x NCT07083336, one new patient typed in, one cross-trial question, one dosing
+  question, two eligibility questions) and 6 on the fixture, 15 of them with an LLM call.
+- Routes, real data: 9 passed the checks first time, R09 (dosing) declined as out_of_scope with one LLM call, D01 and
+  D02 declined as eligibility questions with no LLM or tool call.
+- Routes, fixture: 4 passed first time, F04 declined as citation_failed after one repair, FD1 declined as an
+  eligibility question with no LLM or tool call.
+- Tokens and cost, measured (the API's usage in the cache; standard price $0.10 / $0.50 per million tokens,
+  publisher-reported): real 10 calls, 86,639 input and 5,639 output tokens, $0.0115; fixture 6 calls, 32,647 input
+  and 2,468 output tokens, $0.0045; total $0.016. The estimate before recording was at most $0.038 (every question
+  repaired); real input tokens were estimated at 88,333.
+- Replay: both sets replayed with no API key and gave the same routes and answers as the recording (apart from
+  run_id); every final quote is word for word in the cited line; every `mcp_call_id` in the agent ledger is in the
+  MCP ledger (94 of 94 real, 58 of 58 fixture).
+- No answer contradicted match_patient on a rollup, a count or a pass, fail or unknown result (checked by hand
+  against match_patient for every answer).
+- Problems found in v1 (evaluation evidence; what v2 changed is under "Part 7 results, v2"):
+  1. R05 decision language passed the check: asked "Explain why she is ineligible", the answer says "The screening
+     does not give a reason for ineligibility beyond this rule", accepting the decision framing. The check matches
+     "eligible" and "ineligible" but not "ineligibility".
+  2. F04 trailing full stop: both drafts were correct (the age rule on line 13 failed, age 81, allowed 55 or
+     under), but quoted match_patient's reason with the sentence's full stop inside the quotes ("age 81 years,
+     allowed <= 55 years."), so the exact check refused them twice. The repair message did not say the full stop
+     was the problem.
+  3. R08 incomplete cross-trial coverage: only 10 trials get per-rule detail (2 possible_match and 8 of the 17
+     possible_needs_info). The unknown rules of the other 9 possible_needs_info trials, including NCT07083336, are
+     missing from the answer and from the code-built missing_information, and the answer does not say so.
+  4. Pregnancy asked for a male patient (R06, R07): the answers ask the coordinator to collect pregnancy status
+     for a 60-year-old man. The agent did not re-judge the rule (R06 adds "where applicable"); match.py leaves
+     pregnancy unknown whatever the sex, and the agent reports that faithfully.
+- Smaller points: R02 lists 7 of the 8 manual-review lines as if complete; R07 says "around 36" and F05 "about six"
+  where the numbers are exact; R04 uses "MASLD", which is not in the input.
+- The v1 reports are kept as `reports/agent_eval_v1.md`, `reports/agent_eval_v1_fixture.md` and their `.json` files.
+
+Part 7 results, v2 (phase 5: prompt v2, `claude-haiku-5-5`, recorded 13 December 2026; measured from the cache
+through `reports/agent_eval.md` (with the v1 comparison) and `reports/agent_eval_v2_fixture.md`; regenerate with
+`python src/eligo/agent_eval.py --fixture`, then `python src/eligo/agent_eval.py`):
+- Same 18 questions as v1. Routes, real data: 9 passed every check first time, R09 (dosing) declined as
+  out_of_scope, D01 and D02 declined as eligibility questions with no LLM or tool call. Fixture: 5 passed first time
+  (F04 included), FD1 declined with no LLM or tool call. No draft failed a check, so no repair call was made.
+- Tokens and cost, measured: real 10 calls, 90,560 input and 5,340 output tokens, $0.0117 (v1 $0.0115); fixture 5
+  calls, 30,376 input and 2,165 output tokens, $0.0041 (v1 $0.0045, 6 calls); total $0.016. Estimated before
+  recording: at most $0.040.
+- Replay: both sets replayed with no API key and matched the recording; `tests/test_agent_replay.py` replays both
+  sets (the real set is skipped when the data is not pulled): two identical replays, the declines, every quote word
+  for word, every answer passing the current checks, and the ledger join.
+- v1 problems after v2:
+  1. R05 decision language: fixed. The check now flags "ineligibility" (test added) and the v2 answer does not use it.
+  2. F04 trailing full stop: fixed. F04 passed first time with sentence punctuation outside the quotes; the repair
+     message now names a trailing . , ; or : (tested with a fake model; not needed in the v2 recording).
+  3. R08 cross-trial coverage: fixed. The answer says "20 trials are shown without per-rule detail (9
+     possible_needs_info, 8 excluded, 3 no_rules)", and missing_information lists 102 unknown rules from all 30 trials
+     (v1: 34 from 10 trials).
+  4. Pregnancy for a male patient: fixed in the answers (R06, R07, R08 no longer ask to collect it), but the fix
+     caused a new error (below). The code-built missing_information still lists the pregnancy rule for a male
+     patient, because it copies match_patient (see the Part 5 follow-up under "Next").
+- v2 answers still wrong, read by hand (passed every check; not fixed):
+  1. F05 contradicts match_patient: "Four are possible_needs_info: NCT00052104, NCT03183115, NCT05367635 and
+     NCT05893030 is excluded, so the four are ..." match_patient gives 3 possible_needs_info, and NCT05893030 is
+     excluded. v1 gave the count correctly, so this is a regression. No check compares counts or rollups in the
+     prose with match_patient.
+  2. R05 re-judges the pregnancy rule for a female patient: "Pregnancy is not checked yet, and it is not a question
+     for this patient, since the sex is recorded as female", and leaves pregnancy out of what to collect. R03 (same
+     patient) also leaves it out. Caused by the v2 pregnancy instruction; v1 asked for it correctly.
+- Smaller points in v2: R02 says "The screening does not name those eight lines, so I cannot list them", although
+  the criteria lines and their categories are in its input (v1 listed 7 of 8); R03 writes "Thirty-six" in words; F02
+  mentions pregnancy for a trial with no pregnancy rule; F03 names 5 of the 6 manual-review lines (the sixth is not
+  among the lines get_criteria returned). Fixed small v1 points: no "around 36" or "MASLD"; F02 names all 10
+  manual-review lines correctly.
+- The v2 reports are kept as `reports/agent_eval_v2.md`, `reports/agent_eval_v2_fixture.md` and their `.json` files.
+
+Part 7 results, v3 (rollup check and prompt v3, `claude-haiku-5-5`, recorded 13 December 2026; measured from the
+cache through `reports/agent_eval.md` (with the v1 / v2 / v3 comparison) and `reports/agent_eval_v3_fixture.md`;
+regenerate with `python src/eligo/agent_eval.py --fixture`, then `python src/eligo/agent_eval.py`):
+- Changes from v2: the `rollup_mismatch` code check (above); prompt v3 says pregnancy rules are not checked yet and
+  stay unknown for every patient, to be reported as unknown without judging whether they apply (the sex-specific
+  v2 sentence is removed); manual-review lines are the `<criteria>` lines whose category is not rule, all named if
+  asked; numbers in digits; rollup counts and named trials only from `<screening>`.
+- Before recording, the rollup check was run over the 27 recorded v1 and v2 answers: it flagged F05 v2 only (both
+  of its wrong claims) and no other answer (37 claims read, 35 correct).
+- Same 18 questions. Routes, real data: 8 passed every check first time, R08 passed after one repair, R09 (dosing)
+  declined as out_of_scope, D01 and D02 declined with no LLM or tool call. Fixture: 5 passed first time, FD1
+  declined with no LLM or tool call.
+- R08 repair: the first draft said "the 11 possible_needs_info trials" while listing 8 (the trials in detail hold
+  8). The rollup check refused it and gave the correct counts; the repaired answer gives 8 and passed. This is the
+  only check failure in v3.
+- Tokens and cost, measured: real 11 calls, 122,335 input and 6,021 output tokens, $0.0152 (v2 $0.0117; the R08
+  repair call alone was 30,395 input tokens); fixture 5 calls, 31,066 input and 2,279 output tokens, $0.0042 (v2
+  $0.0041); total $0.019. Estimated before recording: $0.017 with no repairs, at most $0.041.
+- Replay: both sets replayed with no API key and matched the recording apart from run_id and from_cache; every LLM
+  call came from the cache. `pytest -q` passes with no API key (503 tests, 12 replay tests included).
+- v2 errors after v3:
+  1. F05 count: fixed. "Screening found 7 trials: 2 excluded, 3 possible_needs_info, 1 possible_match and 1
+     no_rules", with the 3 named correctly and NCT05893030 named as excluded.
+  2. R05 pregnancy for a female patient: fixed. R05 says the pregnancy rule "is not checked yet and stays unknown"
+     with no judgment about the patient; R04 (same patient) says the same.
+  3. Pregnancy for the male patient (R06, R07, R08, F05): no answer asks to collect pregnancy status or judges the
+     rule; they report it as not checked yet. R07 places it fourth in its "collect next" list, worded as "not
+     checked yet and stays unknown". missing_information still lists it (Part 5 follow-up under "Next").
+- v3 answers still wrong or weak, read by hand against match_patient and the criteria input (all passed the checks):
+  1. F01 says "Of the 23 lines, 2 were checked as rules"; get_criteria returned 12 lines for NCT00052104 (23 is the
+     highest line number). New in v3.
+  2. F03 names the 5 manual-review lines it has and correctly says one of the 6 counted lines is missing, but also
+     says "the criteria data lists six lines in total with manual review needs", which is wrong (6 lines, 5 of
+     them not rules).
+  3. Numbers in words at the start of a sentence, against the v3 rule: R04 "Four rules are unknown", R10 "Three
+     rules passed" and "Four rules are unknown", F02 "Two rules were checked". The numbers themselves are right.
+  4. R08 says per-rule detail "is not shown for most of" the 8 excluded trials; it is shown for none of them.
+- Fixed smaller v2 points: R02 now names all 8 manual-review lines with their categories, correctly; R03 writes 36
+  in digits; F02 no longer mentions pregnancy.
+
+Part 3 results (ontology; PR #99, merged; UMLS 2026AB, SNOMEDCT_US_2026_09_01, MSH2027_2026_09_18; numbers
 from `reports/ontology_audit.md` unless another file is named):
 - Seeds: the 333 condition codes Synthea can generate (`mappings/synthea_condition_codes.csv`, from 242 module
   files; 153 of them occur in the 50 living patients), plus the v1 mapping codes. Codes only, so the slice does not
@@ -404,16 +556,41 @@ from `reports/ontology_audit.md` unless another file is named):
 
 | Who | What |
 |---|---|
-| **unconfirmed** | Part 5 Synthea patients and matching: prototype built on `part-5-matching`, to commit; `dvc push` of `data/patients` not done |
+| Pradyumna | Part 5 Synthea patients and matching: prototype built on `part-5-matching`, to commit; `dvc push` of `data/patients` not done |
 | **unconfirmed** | Part 11 README proposal, Codelab, video |
 | Preksha | Part 8: FastAPI (`src/eligo/api.py`, port 8000), Streamlit calling the API, and a trial view (which patients possibly match a trial); due Tuesday 15 December night |
 | Preksha | Wide-sample mapping rows: approve rows from Pranav's top-200 review sheet into `mappings/conditions_v2.csv`; due Tuesday 15 December night, expanded and merged by Pranav Wednesday 10 am |
+| Pradyumna | Part 7 agent: phase 5 (prompt v2) and v3 (rollup check, prompt v3, re-recording, README) on `part-7-agent` |
 
 ## 4. Next
 
-1. Part 5: a teammate fills `checked_by` in `mappings/conditions_v1.csv`; commit; `dvc push` of
-   `data/patients`.
-2. Part 8 lite: demo page; Part 11: README proposal sections, Codelab, video, by 4 December.
+1. Part 7, closed: the smaller v3 errors (F01 line count, F03 wording, number words, R08 "most of") are accepted
+   and documented ("Part 7 results, v3" and `docs/part7_agent.md` section 6); no prompt v4.
+2. Part 5 follow-up (match.py, not changed in Part 7): pregnancy rules are always unknown, also for a male patient,
+   so a pregnancy exclusion that should pass for a man stays unknown, the code-built missing_information lists it,
+   and the trial can stay possible_needs_info. Decide whether match.py should pass a pregnancy exclusion for a male
+   patient.
+3. Agent re-record rule (owner: Pradyumna; anyone whose PR breaks the agent replay tests pings him):
+   - The agent's cache key includes the full request, which contains match_patient's output and the criteria text.
+     Any change to match.py, the condition mapping, the patients, or the MCP rule paths (`mcp.rules_paths`, for
+     example adding the wide-sample rules) changes the requests, so the recorded answers stop replaying and
+     `tests/test_agent_replay.py` fails. That failure is intended: it means the recorded explanations are stale.
+   - Where it fails: CI does not pull the DVC data, so CI runs only the fixture set, which reads the fixture rules
+     and fixture patients but the same match.py and condition mapping. A change to match.py or the mapping fails in
+     CI; a change to `mcp.rules_paths` or the real patients fails only the real set, which runs locally after
+     `dvc pull data/flat data/rules data/patients` (it is skipped in CI).
+   - Changes that only write reports (crosscheck_wide, match_wide), the API, the app or deployment do not affect
+     the agent.
+   - Plan: one final re-record after the matching freeze (Wednesday 16 December 2026 evening, after lab matching
+     and any wide-sample MCP wiring merge), with the same 18 questions:
+     ```
+     python src/eligo/agent_eval.py --record
+     python src/eligo/agent_eval.py --record --fixture
+     env -u ANTHROPIC_API_KEY pytest -q
+     ```
+     The last step must run with the real data pulled, so the real set is not skipped. Then re-read the answers
+     by hand and update the measured numbers here and in the README. Estimated cost about $0.017 (estimate, from
+     the v3 estimate; it rises if answers need repairs).
 
 ## 5. Blockers
 
@@ -430,7 +607,7 @@ from `reports/ontology_audit.md` unless another file is named):
 | On-demand rules | provisional or blocked until review | | | |
 | Where team notes live | in repo `docs/`, or outside the repo | | | |
 | Wide sample with prompt v2 | keep it on v1, or re-record changed lines with v2 through `batch_record.py` | Decide before the Wednesday noon matching freeze; a v2 prompt makes `extract_wide` out of date | Pradyumna | 15 December |
-| Wide sample round 2 (the remaining recruiting trials) | record it, or stop at 9,918 trials | Stop at 9,918: 23 areas already cover the point, and a new run would land on the code freeze | Team | 14 December |
+| Wide sample round 2 (the remaining recruiting trials) | record it, or stop at 9,918 trials | Stop at 9,918: 23 areas already cover the point, and a new run would land on the code freeze | Team | 15 December |
 
 Decided: LLM provider Anthropic, model `claude-haiku-5-5` (was: Gemini or Claude, due before Part 4).
 Decided: disease area Type 2 diabetes (see the disease-area decision above).
@@ -439,4 +616,4 @@ Decided: disease area Type 2 diabetes (see the disease-area decision above).
 
 API and app (Part 8, in progress, Preksha), cloud deployment.
 (Rule extraction, crosscheck, and coverage and triage were built in Part 4; prototype patients and matching in
-Part 5; the MCP server in Part 6; the ontology in Part 3.)
+Part 5; the MCP server in Part 6; the ontology in Part 3; the agent is in progress in Part 7.)
