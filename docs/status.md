@@ -5,8 +5,10 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
-12 December 2026. Part 3 (ontology) is built on branch `part-3-ontology`, PR to `main`. Part 6 (MCP server) is
-merged (PR #20).
+13 December 2026. The Part 4 wide sample is merged (PR #132): 9,918 trials through extract, crosscheck and match
+as the DVC stages `extract_wide`, `crosscheck_wide` and `match_wide` (see "Part 4 wide sample results" below).
+12 December 2026: Part 3 (ontology) built on branch `part-3-ontology`, PR to `main`. Part 6 (MCP server) is merged
+(PR #20).
 
 ## 2. Built
 
@@ -30,9 +32,62 @@ merged (PR #20).
 
 | Synthea patients (`data/patients`, DVC) and `match` stage (`src/eligo/match.py`), Part 5 prototype | not yet merged | 64 patient records, 50 living; 30 trials; 1,500 patient-trial rows; 8,600 rule outcomes (`reports/match_summary.csv`, `reports/match_results.csv`); 35 match tests; 142 tests pass in total (`pytest -q`, run 3 December 2026) |
 | MCP server (`src/eligo/mcp_server.py`, with `mcp_contracts.py`, `mcp_data.py`, `mcp_ledger.py`, `mcp_tools.py`, `mcp_client_demo.py`), Part 6 | PR #20 (merged) | six read-only tools; five refusal codes plus `error`; one ledger row per call (`outputs/ledger/mcp_ledger.jsonl`, ignored by Git); real data: 30 extracted trials, 274 rules, 64 patient records loaded (`--check`); demo client over stdio and HTTP: 9 of 9 calls found in the ledger; `match_patient` gives the same rollups as `tests/fixtures/reports/match_summary.csv`; 79 new tests, 230 tests pass in total (`pytest -q`, run 10 December 2026) |
+| Wide sample (`src/eligo/sample_wide.py`, stage `sample_wide`), Part 4 scaling | PR #132 (merged) | 9,918 trials: 8,659 from 23 MeSH areas (600 per area by md5(nct_id)) plus 1,259 top-up, one trial per uncovered condition; conditions covered 4,180 of 4,180 (`reports/sample_wide.json`) |
+| Batch recording (`src/eligo/batch_record.py`: plan, submit --max-usd, status, collect), Part 4 scaling | PR #132 (merged) | 20 trial requests plus 131,496 round 1 requests, all succeeded, 0 errored, expired or canceled; estimated 0.0015 + 8.0024 USD (`reports/batch_spend.json`); cache `outputs/cache_wide` in DVC, 132,059 files, 160,478,088 bytes (`outputs/cache_wide.dvc`) |
+| `--scope wide` in extract, crosscheck and match; stages `extract_wide`, `crosscheck_wide`, `match_wide`, Part 4 scaling | PR #132 (merged) | 218,361 lines, balanced, 46,785 rules (`reports/extract_stats_wide.json`); agreement 8,275/10,069 = 0.822 (`reports/agreement_wide.md`); 1,582,050 rule outcomes, 495,900 rollups (`dvc.lock`, match_wide); diabetes-sample outputs byte-identical after the change; 353 tests pass (`pytest -q`, run 13 December 2026) |
 | Ontology (Part 3): `synthea_codes.py`, `ontology.py`, `ancestors.py`, `ontology_audit.py`, `candidates.py`, `mapping_review.py`, `expand_mapping.py`, `ontology_match_diff.py`, `ontology_rdf.py`, `crosswalk_sample.py`; matching through `patients.match_mapping` | branch `part-3-ontology` (PR to `main`) | slice 1,670 concepts and 3,090 links; 24,468 ancestor pairs, SPARQL agrees; 56 expanded patient codes; 250 rule outcomes changed, type 2 diabetes terms 0 (see "Part 3 results" below); 349 tests pass (`pytest -q`, run 12 December 2026) |
 
 Part 4 is complete: built, recorded and run on the real 30-trial Type 2 diabetes sample.
+
+Part 4 wide sample results (snapshot 20261201T0531Z, prompt v1, `claude-haiku-5-5`; PR #132):
+- Why: a demo of one disease area does not show the method generalises, so the wide sample covers every top-level
+  MeSH disease area. Sample: 23 areas, 600 trials per area by `md5(nct_id)`, plus one trial per condition not yet
+  covered: 9,918 trials, conditions covered 4,180 of 4,180 (`reports/sample_wide.json`, areas in
+  `reports/sample_wide_areas.csv`).
+- Recording (`reports/batch_spend.json`): Message Batches API through `src/eligo/batch_record.py`. Trial run 20
+  requests, round 1 131,496 requests, all succeeded. Tokens in round 1: input 33,278,586, output 15,422,014, cache
+  read 496,525,120, cache write 3,776 (one prompt cache write, every other request read it). Cost: estimated 0.0015
+  + 8.0024 USD at `batch.price_per_mtok`; the Anthropic Console bill had not updated on 13 December 2026, to confirm.
+- Cache (`outputs/cache_wide`, DVC): 132,059 files, 160,478,088 bytes. 131,516 batch entries (13 December) and 543
+  recorded one at a time (2 December, most likely the diabetes-sample calls reused for shared lines). All use the
+  same model, prompt (sha256 ec38426db8a0...) and schema (sha256 5bc22bfd63ce...).
+- Coverage (`reports/extract_stats_wide.json`): 218,361 lines in, 218,361 accounted for (balanced), not_recorded 0.
+  - not_a_criterion 64,978; rule 23,802; low_confidence 9,287; declines 101,913 (out_of_catalog 41,391,
+    subjective 21,256, ambiguous 18,385, administrative 17,329, not_patient_criterion 3,552).
+  - schema_refused 7,750 (both_rule_and_decline 6,212, malformed 872, bad_unit 474, span_not_found 192).
+  - triaged before the LLM: no_section_heading 4,847, cohort_specific 4,205, inclusion_disjunction 964,
+    non_patient_population 602, none_declared 13.
+  - 46,785 rules written (`data/rules_wide/20261201T0531Z/rules.parquet`, DVC); 31,641 of them from `rule` lines, in
+    7,889 trials.
+  - both_rule_and_decline is 6,212 of 218,361 lines (2.8%), against 37 of 795 (4.7%) on the 30-trial sample.
+  - Tokens in this file (input 35,469,330, output 15,495,098) count every cache entry used, the 543 earlier ones
+    likely included; use `reports/batch_spend.json` for the round 1 cost.
+- Crosscheck (`reports/agreement_wide.md`): agreement 8,275/10,069 = 0.822 over rows where the LLM produced a rule
+  (age_min 5,463/6,397 = 0.854, age_max 2,450/2,983 = 0.821, sex 362/689 = 0.525); 30-trial sample 32/36 = 0.889.
+- Matching (`dvc.lock` match_wide; `reports/match_summary_wide.csv` and `match_results_wide.csv` in DVC): 50 living
+  patients x 9,918 trials = 495,900 rollups: excluded 89,630, possible_needs_info 237,467, possible_match 67,353,
+  no_rules 101,450 (2,029 trials with no matchable rule). 31,641 rules x 50 = 1,582,050 rule outcomes: pass 444,805,
+  fail 104,645, unknown 1,032,600.
+- Condition terms (read-only query of the wide rules, not a committed report): 4,252 distinct terms in 9,214
+  condition rules; the 15 terms in `mappings/conditions_v2.csv` cover 415. Per-term counts used by matching:
+  `reports/mapping_coverage_wide.csv`.
+
+Wide sample decisions (Part 4 scaling):
+- Same code with `--scope wide` (default `sample`) in `extract.py`, `crosscheck.py` and `match.py`, and separate
+  `_wide` outputs and DVC stages, so the 30-trial sample, its reports and the agent's recorded answers are untouched.
+- Large outputs in DVC (`data/rules_wide`, `reports/coverage_wide.csv`, `agreement_wide.csv`,
+  `match_results_wide.csv` 212 MB, `match_summary_wide.csv`); small reports in Git (`extract_stats_wide.json`,
+  `agreement_wide.md`, `mapping_coverage_wide.csv`).
+- `match.py` `main()` writes one living patient at a time, so 1,582,050 result rows never sit in memory; `match()`,
+  `load_mapping()` and `_condition()` are unchanged. `crosscheck.py` builds the in-scope trial set once.
+- Recording new wide responses goes through `batch_record.py`; `extract.py --scope wide` refuses `--record` and
+  `--fixture`.
+- Fixed in PR #132: the first `--scope wide` wrote `reports/coverage.csv` and `reports/extract_stats.json`. After
+  the fix, `dvc repro -s extract`, `-s crosscheck` and `-s match` give byte-identical diabetes-sample reports
+  (8,600 rule outcomes; excluded 682, possible_needs_info 587, possible_match 81, no_rules 150).
+- The wide rules are not in `mcp.rules_paths`, so the agent and the MCP server still use the 30-trial sample.
+- Known limit: 1,032,600 of 1,582,050 wide rule outcomes are unknown, mainly unmapped condition terms. The 50
+  Synthea patients were generated for the diabetes sample, so many wide areas have no patient with the condition.
 
 Part 5 results on the real sample (prototype; snapshot 20261201T0531Z; 50 living Synthea patients; reference date
 2026-12-01):
@@ -351,6 +406,8 @@ from `reports/ontology_audit.md` unless another file is named):
 |---|---|
 | **unconfirmed** | Part 5 Synthea patients and matching: prototype built on `part-5-matching`, to commit; `dvc push` of `data/patients` not done |
 | **unconfirmed** | Part 11 README proposal, Codelab, video |
+| Preksha | Part 8: FastAPI (`src/eligo/api.py`, port 8000), Streamlit calling the API, and a trial view (which patients possibly match a trial); due Tuesday 15 December night |
+| Preksha | Wide-sample mapping rows: approve rows from Pranav's top-200 review sheet into `mappings/conditions_v2.csv`; due Tuesday 15 December night, expanded and merged by Pranav Wednesday 10 am |
 
 ## 4. Next
 
@@ -372,12 +429,14 @@ from `reports/ontology_audit.md` unless another file is named):
 | Airflow location | MWAA, one EC2 instance | Price both first | | |
 | On-demand rules | provisional or blocked until review | | | |
 | Where team notes live | in repo `docs/`, or outside the repo | | | |
+| Wide sample with prompt v2 | keep it on v1, or re-record changed lines with v2 through `batch_record.py` | Decide before the Wednesday noon matching freeze; a v2 prompt makes `extract_wide` out of date | Pradyumna | 15 December |
+| Wide sample round 2 (the remaining recruiting trials) | record it, or stop at 9,918 trials | Stop at 9,918: 23 areas already cover the point, and a new run would land on the code freeze | Team | 14 December |
 
 Decided: LLM provider Anthropic, model `claude-haiku-5-5` (was: Gemini or Claude, due before Part 4).
 Decided: disease area Type 2 diabetes (see the disease-area decision above).
 
 ## 7. Not started
 
-Agent, API, app, cloud deployment.
+API and app (Part 8, in progress, Preksha), cloud deployment.
 (Rule extraction, crosscheck, and coverage and triage were built in Part 4; prototype patients and matching in
 Part 5; the MCP server in Part 6; the ontology in Part 3.)
