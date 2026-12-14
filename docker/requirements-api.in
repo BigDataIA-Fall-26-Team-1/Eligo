@@ -1,0 +1,14 @@
+# Top-level packages the API container imports: the MCP server list, plus the agent (src/eligo/agent.py)
+# and the web server. fastapi is added when Part 8 pins it in requirements.txt.
+# No versions here: the Dockerfile installs this list with requirements.txt as a constraints file,
+# so every version comes from requirements.txt. tests/test_docker_requirements.py checks each name is pinned there.
+mcp
+anyio
+duckdb
+pyarrow
+pydantic
+PyYAML
+langgraph
+anthropic
+python-dotenv
+uvicorn
