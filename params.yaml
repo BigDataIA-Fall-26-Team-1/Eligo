@@ -153,3 +153,14 @@ ontology:                # Part 3: ontology slice from UMLS. Licensed files stay
     MRREL.RRF: "1a998b82fb9baf24bd1a75399996d9c38bf03691e372e1efc1738944d54855ae"
     MRSAB.RRF: "833cea3cc0ec2da7da63ec866489649bd89ba31b4f222187e8ec7f456b6ef6fe"
     MRSTY.RRF: "24b61f6ea7a4e41e545817db1e8b426ba63cd82b474990aa99962c4e71b60518"
+
+api:                     # Part 8 FastAPI (src/eligo/api.py); run: uvicorn eligo.api:app --app-dir src --port 8000
+  agent_mode: replay     # replay: recorded questions only, no key; record = live (Anthropic API on a cache miss). The environment variable ELIGO_AGENT_MODE overrides this; the deployed API sets record
+  max_screens: 1000      # screens kept in memory for GET /screen/{id}/why, oldest dropped first; starting value
+  decisions_path: outputs/ledger/decisions.jsonl   # coordinator decisions, one JSON line each; ignored by Git
+  suggested_questions:   # offered by the app; {nct_id} is filled in by the app. Recorded for the demo pairs (src/eligo/agent_eval.py)
+  - "What should I collect next for this patient?"
+  - "Which rules are unknown for this patient, and what should I collect next?"
+  - "Why was this patient excluded from {nct_id}?"
+  - "Why is this patient possible_needs_info for {nct_id}?"
+  - "Why does this patient show possible_match for {nct_id}?"
