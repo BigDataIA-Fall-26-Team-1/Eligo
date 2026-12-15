@@ -363,6 +363,11 @@ stages:
   match:
     cmd: python src/eligo/match.py
     deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
     - path: data/patients
       hash: md5
       md5: 7bd3e0b1b4eb5df787ac5309bc1b869a.dir
@@ -404,8 +409,8 @@ stages:
       size: 12276
     - path: src/eligo/match.py
       hash: md5
-      md5: 7ce0b351171ceb171f7daf6457408bef
-      size: 15755
+      md5: 442d40af21c0dd80652e88c0337fbff3
+      size: 19365
     params:
       params.yaml:
         patients:
@@ -431,12 +436,12 @@ stages:
       size: 2200
     - path: reports/match_results.csv
       hash: md5
-      md5: db5e8bbe534ae3cf172f4adfa811a7ec
-      size: 1175131
+      md5: dc3f2166724bdbe6be7789992f55e928
+      size: 1172401
     - path: reports/match_summary.csv
       hash: md5
-      md5: 11afb3e3170310135a05f476ff769cd5
-      size: 126443
+      md5: a23a62c5d358606f6e513f8986fa2c69
+      size: 126313
   sample_wide:
     cmd: python src/eligo/sample_wide.py
     deps:
@@ -629,6 +634,11 @@ stages:
   match_wide:
     cmd: python src/eligo/match.py --scope wide
     deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
     - path: data/patients
       hash: md5
       md5: 7bd3e0b1b4eb5df787ac5309bc1b869a.dir
@@ -670,8 +680,8 @@ stages:
       size: 12276
     - path: src/eligo/match.py
       hash: md5
-      md5: 7ce0b351171ceb171f7daf6457408bef
-      size: 15755
+      md5: 442d40af21c0dd80652e88c0337fbff3
+      size: 19365
     params:
       params.yaml:
         patients:
@@ -697,9 +707,9 @@ stages:
       size: 241354
     - path: reports/match_results_wide.csv
       hash: md5
-      md5: d85edd6249e2a1606c5df3b5559ee48f
-      size: 222214751
+      md5: 39bf43da8d61a860dfe5ea9f68dd1e0a
+      size: 222134257
     - path: reports/match_summary_wide.csv
       hash: md5
-      md5: 4ef74bbb65bce77c1d77708f62ecd0ec
-      size: 42430284
+      md5: a2ccbe5a4648f4981f7e279ccf500272
+      size: 42397064

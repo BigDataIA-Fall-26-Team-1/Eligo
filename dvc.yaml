@@ -184,6 +184,7 @@ stages:
     - src/eligo/flatten.py
     - src/eligo/config.py
     - data/rules
+    - data/flat
     - data/patients
     - mappings
     - reports/coverage.csv
@@ -255,6 +256,7 @@ stages:
     - src/eligo/flatten.py
     - src/eligo/config.py
     - data/rules_wide
+    - data/flat
     - data/patients
     - mappings
     - reports/coverage_wide.csv
