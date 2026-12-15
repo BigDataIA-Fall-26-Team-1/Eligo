@@ -311,8 +311,8 @@ def main():
     rows = classify_all(dis, rules_by_trial)
     by = group(rows)
     effect = matching_effect(con, reports, rules_path, {r["nct_id"] for r in by["all_sub"]})
-    (reports / "sex_disagreement_wide.md").write_text(render_report(rows, by, effect), encoding="utf-8")
-    (reports / "sex_disagreement_check.md").write_text(render_check(by), encoding="utf-8")
+    (reports / "sex_disagreement_wide.md").write_text(render_report(rows, by, effect), encoding="utf-8", newline="\n")
+    (reports / "sex_disagreement_check.md").write_text(render_check(by), encoding="utf-8", newline="\n")
     print(json.dumps({"disagreements": len(rows), "causes": {k: len(v) for k, v in by.items()},
                       "check_rows": allocate({k: len(v) for k, v in by.items()}), "effect": effect}))
 
