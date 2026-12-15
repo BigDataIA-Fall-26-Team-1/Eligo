@@ -17,7 +17,9 @@ services:
     ports:
       - "127.0.0.1:8000:8000"   # reachable from this laptop only
     environment:
-      # Live agent mode only. Passed through from your own shell if you set it there; never written in this file.
+      # Live agent mode only: set both in your own shell before "docker compose up"; never written in this file.
+      # Without them the API runs in replay (recorded questions only, no key, no cost).
+      - ELIGO_AGENT_MODE
       - ANTHROPIC_API_KEY
     volumes:
       # Part 8 development: your edits under src/ reach the container after "docker compose restart api",
