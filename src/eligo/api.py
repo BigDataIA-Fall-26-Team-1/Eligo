@@ -19,13 +19,24 @@ Endpoints
     GET  /trials/{nct_id}/criteria        every criteria line with what the pipeline did with it
     GET  /trials/{nct_id}/patients        trial view: every living patient's result for this trial
                                           (?rollup=possible_match to keep one group)
+    POST /trials/{nct_id}/extract         extract rules for a trial in the snapshot that is not extracted yet, with
+                                          the same routing and contract as extract.py; the rules are held for
+                                          review and matching never reads them (at most api.extract_calls_per_day
+                                          real LLM calls per UTC day; cached lines cost nothing)
+    GET  /trials/{nct_id}/extract         the held result of that extraction
     GET  /evidence                        the checks behind the numbers, read from reports/
     POST /decisions                       a coordinator confirms or rejects a patient-trial result (who, when)
     GET  /decisions                       recorded decisions (?nct_id=..., ?patient_id=...)
 
-Settings: params.yaml api (agent_mode, max_screens, decisions_path, suggested_questions). The environment variable
-ELIGO_AGENT_MODE overrides api.agent_mode: "replay" answers only recorded questions and needs no key; "record" is the
-live mode (calls the Anthropic API on a cache miss, key from ANTHROPIC_API_KEY).
+Settings: params.yaml api (agent_mode, max_screens, decisions_path, suggested_questions, extract_calls_per_day,
+extract_dir). The environment variable ELIGO_AGENT_MODE overrides api.agent_mode: "replay" answers only recorded
+questions and needs no key; "record" is the live mode (calls the Anthropic API on a cache miss, key from
+ANTHROPIC_API_KEY). The same mode applies to POST /trials/{nct_id}/extract: in replay it makes no LLM call, and a
+line with no cached response is marked not_recorded.
+
+Held rules (POST /trials/{nct_id}/extract) are written to <extract_dir>/held/<nct_id>.json with status
+held_for_review. Nothing in the API reads them for matching: the trial stays not extracted and every screen gives
+the same result as before. A person approves held rules outside the API, by adding the trial to the pipeline.
 
 Screens are held in memory (at most api.max_screens, oldest dropped), so a screen_id ends when the process restarts.
 
@@ -37,6 +48,7 @@ import csv
 import json
 import os
 import sys
+import threading
 import uuid
 from collections import Counter, OrderedDict
 from contextlib import asynccontextmanager
@@ -58,7 +70,8 @@ NctId = Annotated[str, StringConstraints(pattern=r"^NCT\d{8}$")]
 ROLLUP_ORDER = ("possible_match", "possible_needs_info", "excluded", "no_rules")
 RULE_DETAIL = ("section", "op", "value_number", "value_text", "unit", "item", "window")   # added to each rule result
 API_DEFAULTS = {"agent_mode": "replay", "max_screens": 1000, "decisions_path": "outputs/ledger/decisions.jsonl",
-                "suggested_questions": []}
+                "suggested_questions": [], "extract_calls_per_day": 0, "extract_dir": "outputs/ledger/extract"}
+EXTRACT_LOCK = threading.Lock()   # one extraction at a time, so two requests cannot both pass the daily cap
 
 # Agent decline codes -> HTTP status (Part 7 hand-off, section 3). Not listed: 200 with the fixed message.
 DECLINE_STATUS = {"tool_refused:not_found": 404, "tool_refused:invalid_input": 422,
@@ -122,6 +135,9 @@ def get_settings():
         raise RuntimeError(f"agent mode must be replay or record, not {api['agent_mode']!r}")
     api["reports_dir"] = REPO_ROOT / p["paths"]["reports"]
     api["decisions_path"] = REPO_ROOT / api["decisions_path"]
+    api["extract_dir"] = REPO_ROOT / api["extract_dir"]
+    api["llm"] = p["llm"]
+    api["confidence_threshold"] = float(p["review"]["confidence_threshold"])
     return api
 
 
@@ -140,6 +156,18 @@ async def _agent_explain(patient, nct_id, question, mode):
 
 def get_explainer():
     return _agent_explain
+
+
+def _extract_client(settings, mode):
+    """The extraction LLM client (llm_client.LLMClient) with its own cache under extract_dir, so the committed
+    caches (outputs/cache, outputs/cache_wide) are never written."""
+    from eligo.llm_client import LLMClient
+    llm = dict(settings["llm"], cache_dir=str(Path(settings["extract_dir"]) / "cache"))
+    return LLMClient(llm, mode=mode)
+
+
+def get_extract_client():
+    return _extract_client
 
 
 @lru_cache(maxsize=1)
@@ -461,3 +489,109 @@ def list_decisions(nct_id: NctId | None = None, patient_id: str | None = None, s
     rows = [r for r in rows if (nct_id is None or r["nct_id"] == nct_id)
             and (patient_id is None or r["patient_id"] == patient_id)]
     return {"decisions": rows}
+
+
+# ---------------------------------------------------------------- endpoints: extract a new trial (held for review)
+
+class _CountingClient:
+    """Wraps an LLMClient and counts the responses that were not in the cache (real API calls)."""
+
+    def __init__(self, client):
+        self._client, self.calls = client, 0
+
+    def extract(self, clean_text, parent_text=None):
+        result = self._client.extract(clean_text, parent_text)
+        if not result.from_cache:
+            self.calls += 1
+        return result
+
+    def __getattr__(self, name):   # key_for, prompt_version, model_id, mode
+        return getattr(self._client, name)
+
+
+def _today():
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+def _calls_used(path, day):
+    counts = _read_json(path) or {}
+    return int(counts.get(day, 0))
+
+
+def _add_calls(path, day, n):
+    counts = _read_json(path) or {}
+    counts[day] = int(counts.get(day, 0)) + n
+    _write_json(path, counts)
+    return counts[day]
+
+
+def _write_json(path, obj):
+    """Write the whole file, then rename it into place, so a reader never sees half a file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".part")
+    tmp.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
+@app.post("/trials/{nct_id}/extract")
+def extract_trial(nct_id: NctId, data=Depends(get_data), settings=Depends(get_settings),
+                  make_client=Depends(get_extract_client)):
+    """Extract rules for one trial that is in the snapshot but not extracted. The rules are held for review: matching
+    never reads them. Lines go through the same routing and contract as extract.py (extract.run_extraction)."""
+    from eligo.extract import run_extraction
+    from eligo.llm_client import PromptChangedError
+    if not data.trial_exists(nct_id):
+        _err(404, "trial_not_found", f"{nct_id} is not in the snapshot")
+    if data.is_extracted(nct_id):
+        _err(409, "already_extracted", f"{nct_id} is already extracted by the pipeline; see GET /trials/{nct_id}")
+    lines = data._load_lines([nct_id]).get(nct_id, [])
+    if not lines:
+        _err(409, "no_criteria", f"{nct_id} has no criteria lines to extract")
+
+    mode = settings["agent_mode"]
+    cap = int(settings["extract_calls_per_day"])
+    threshold = settings["confidence_threshold"]
+    extract_dir = Path(settings["extract_dir"])
+    calls_path = extract_dir / "calls_per_day.json"
+    with EXTRACT_LOCK:
+        day = _today()
+        try:
+            # Pass 1, replay only: which lines would need a real call (no cached response yet)
+            _, _, dry = run_extraction(lines, make_client(settings, "replay"), threshold)
+            needed = dry["not_recorded_unique_keys"]
+            used = _calls_used(calls_path, day)
+            if mode == "record" and needed > cap - used:
+                _err(429, "daily_cap", f"{nct_id} needs {needed} LLM calls but {max(cap - used, 0)} of today's "
+                                       f"{cap} are left (api.extract_calls_per_day); try again tomorrow (UTC)",
+                     calls_needed=needed, calls_used_today=used, calls_per_day=cap)
+            # Pass 2: record mode calls the API only for the lines pass 1 found missing
+            client = _CountingClient(make_client(settings, mode))
+            try:
+                coverage, rules, stats = run_extraction(lines, client, threshold)
+            finally:
+                if client.calls:
+                    used = _add_calls(calls_path, day, client.calls)
+        except PromptChangedError as e:
+            _err(500, "prompt_changed", str(e))
+        except HTTPException:
+            raise
+        except Exception as e:   # the API failed part way; responses already saved are kept and reused next time
+            _err(502, "llm_error", f"extraction stopped: {type(e).__name__}: {e}; saved responses are kept, so "
+                                   f"trying again does not repeat those calls")
+    held = {"nct_id": nct_id, "status": "held_for_review", "snapshot_id": data.snapshot_id,
+            "extracted_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "mode": mode,
+            "prompt_version": client.prompt_version, "model_id": client.model_id,
+            "confidence_threshold": threshold, "llm_calls": client.calls, "calls_used_today": used,
+            "calls_per_day": cap,
+            **{k: stats[k] for k in ("lines_in", "lines_accounted", "balanced", "categories", "rules_written")},
+            "rules": rules, "coverage": coverage}
+    _write_json(extract_dir / "held" / f"{nct_id}.json", held)
+    return held
+
+
+@app.get("/trials/{nct_id}/extract")
+def held_extraction(nct_id: NctId, settings=Depends(get_settings)):
+    held = _read_json(Path(settings["extract_dir"]) / "held" / f"{nct_id}.json")
+    if held is None:
+        _err(404, "not_held", f"no held extraction for {nct_id}; POST /trials/{nct_id}/extract first")
+    return held
