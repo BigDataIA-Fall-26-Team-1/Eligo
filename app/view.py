@@ -61,7 +61,7 @@ TRIAGED_LABELS = {   # set aside before or after extraction (match.TRIAGED)
 }
 # The agent's decline codes (Part 7, agent_contracts.DECLINE_CODES), in plain words.
 AGENT_DECLINE_LABELS = {
-    "eligibility_question": "The question asks for an eligibility decision. Eligo does not decide; the coordinator does.",
+    "eligibility_question": "Declined: the question asks for an eligibility decision.",
     "out_of_scope": "The question is outside what the agent explains.",
     "invalid_output": "The agent's answer did not have the required form.",
     "citation_failed": "The agent's answer quoted text that is not in the criteria.",
