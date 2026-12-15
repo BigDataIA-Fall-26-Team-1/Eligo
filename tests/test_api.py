@@ -58,6 +58,8 @@ PATIENTS = [
 ]
 CONDITIONS = [{"PATIENT": LIVE_A, "CODE": "44054006", "STOP": ""},
               {"PATIENT": LIVE_B, "CODE": "230690007", "STOP": "2019-01-01"}]
+RECORDED = [{"kind": "what_to_collect", "patient_id": LIVE_A, "typed_in_patient": None, "nct_id": "NCT00000001",
+             "question": "What should I collect next for this patient?"}]
 IN_SNAPSHOT = {"NCT00000001", "NCT00000002", "NCT00000099"}   # NCT00000099 exists but is not extracted
 
 
@@ -126,7 +128,8 @@ def env(tmp_path):
                 "decisions_path": tmp_path / "ledger" / "decisions.jsonl",
                 "suggested_questions": ["What should I collect next for this patient?"]}
     api.app.dependency_overrides.update({api.get_data: lambda: data, api.get_settings: lambda: settings,
-                                         api.get_explainer: lambda: agent, api.get_screens: lambda: screens})
+                                         api.get_explainer: lambda: agent, api.get_screens: lambda: screens,
+                                         api.get_recorded: lambda: RECORDED})
     yield {"client": TestClient(api.app), "data": data, "agent": agent, "screens": screens, "settings": settings,
            "reports": reports}
     api.app.dependency_overrides.clear()
@@ -149,7 +152,29 @@ def test_health_and_reference_endpoints(env):
     assert [p["patient_id"] for p in pts] == [LIVE_A, LIVE_B]          # deceased left out
     assert set(pts[0]) == {"patient_id", "short_id", "age_years", "sex"}  # nothing else about a patient
     assert pts[0]["age_years"] == 60 and pts[0]["sex"] == "female"
-    assert c.get("/questions").json()["suggested_questions"] == ["What should I collect next for this patient?"]
+    q = c.get("/questions").json()
+    assert q["suggested_questions"] == ["What should I collect next for this patient?"] and q["recorded"] == RECORDED
+
+
+def test_recorded_questions_come_from_agent_eval(monkeypatch):
+    """GET /questions lists agent_eval.QUESTIONS for the data in use: patient ids, typed-in patients, all-trial
+    questions."""
+    import types
+    fake = types.ModuleType("eligo.agent_eval")
+    fake.QUESTIONS = {False: [("R1", "why", "pid-1", "NCT00000001", "Why?"),
+                              ("R2", "cross", "pid-1", None, "Which trials?"),
+                              ("R3", "new", {"age_years": 45, "sex": "female"}, "NCT00000001", "New?")],
+                      True: [("F1", "why", "pid-2", "NCT00000002", "Fixture?")]}
+    monkeypatch.setitem(sys.modules, "eligo.agent_eval", fake)
+    monkeypatch.setattr(api, "_params", lambda: {"data": {"use_fixture": False}})
+    api._recorded_questions.cache_clear()
+    try:
+        got = api._recorded_questions()
+    finally:
+        api._recorded_questions.cache_clear()
+    assert [(r["patient_id"], r["nct_id"], r["question"]) for r in got] == [
+        ("pid-1", "NCT00000001", "Why?"), ("pid-1", None, "Which trials?"), (None, "NCT00000001", "New?")]
+    assert got[2]["typed_in_patient"] == {"age_years": 45, "sex": "female"}
 
 
 # ---------------------------------------------------------------- POST /screen

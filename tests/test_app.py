@@ -23,6 +23,15 @@ from eligo import api  # noqa: E402
 from test_api import LIVE_A, LIVE_B, FakeAgent, FakeData  # noqa: E402
 
 APP = str(ROOT / "app" / "streamlit_app.py")
+NEW = {"age_years": 45, "sex": "female", "current_conditions": ["Diabetes mellitus type 2 (disorder)"]}
+RECORDED = [   # what agent_eval.QUESTIONS gives through GET /questions: patient, trial (None: all trials), question
+    {"kind": "what_to_collect", "patient_id": LIVE_A, "typed_in_patient": None, "nct_id": None,
+     "question": "What should I collect next for this patient?"},
+    {"kind": "why_excluded", "patient_id": LIVE_B, "typed_in_patient": None, "nct_id": "NCT00000001",
+     "question": "Why was this patient excluded from NCT00000001?"},
+    {"kind": "why_needs_info", "patient_id": None, "typed_in_patient": NEW, "nct_id": "NCT00000001",
+     "question": "Why is this new patient's result possible_needs_info?"},
+]
 
 
 @pytest.fixture
@@ -35,7 +44,8 @@ def env(tmp_path, monkeypatch):
                 "suggested_questions": ["What should I collect next for this patient?",
                                         "Why is this patient possible_needs_info for {nct_id}?"]}
     api.app.dependency_overrides.update({api.get_data: lambda: data, api.get_settings: lambda: settings,
-                                         api.get_explainer: lambda: agent, api.get_screens: lambda: screens})
+                                         api.get_explainer: lambda: agent, api.get_screens: lambda: screens,
+                                         api.get_recorded: lambda: RECORDED})
     monkeypatch.setattr(api_client, "HTTP_FACTORY", lambda: TestClient(api.app))
     yield {"client": EligoClient(), "agent": agent, "settings": settings}
     api.app.dependency_overrides.clear()
@@ -141,6 +151,19 @@ def test_next_steps_split_ask_from_not_checkable():
     assert [r["information"] for r in not_checkable] == ["Condition not yet mapped to codes: heart failure"]
 
 
+def test_only_recorded_questions_are_offered_in_replay():
+    assert v.recorded_for(RECORDED, {"patient_id": LIVE_A}, None) == ["What should I collect next for this patient?"]
+    assert v.recorded_for(RECORDED, {"patient_id": LIVE_A}, "NCT00000001") == []
+    assert v.recorded_for(RECORDED, {"patient_id": LIVE_B}, "NCT00000001") == ["Why was this patient excluded from "
+                                                                              "NCT00000001?"]
+    typed = {**NEW, "past_conditions": []}   # the app always sends both condition lists
+    assert v.recorded_for(RECORDED, {"patient": typed}, "NCT00000001") == [
+        "Why is this new patient's result possible_needs_info?"]
+    assert v.recorded_for(RECORDED, {"patient": {**typed, "age_years": 46}}, "NCT00000001") == []
+    assert v.recorded_pairs(RECORDED) == ("aaaaaaaa with all trials; bbbbbbbb with NCT00000001; "
+                                          "a typed-in patient (45, female) with NCT00000001")
+
+
 def test_review_queue_shows_latest_decision_and_waiting_first():
     view = {"patients": [
         {"patient_id": "p1", "short_id": "p1", "age_years": 60, "sex": "female", "rollup": "possible_match",
@@ -193,6 +216,16 @@ def test_app_ask_why_and_record_a_decision(env):
     saved = env["settings"]["decisions_path"].read_text().splitlines()
     assert len(saved) == 1 and '"reviewer": "Preksha"' in saved[0]
     assert any(s.value.startswith("Saved:") for s in at.success)
+
+
+def test_app_offers_nothing_unrecorded_in_replay(env):
+    at = _app().run()
+    at.selectbox(key="pid").set_value(LIVE_B).run()   # LIVE_B has a recorded question only for NCT00000001
+    assert not at.exception, at.exception
+    assert any("No answers are recorded for this patient and a question about all trials" in i.value
+               and "bbbbbbbb with NCT00000001" in i.value for i in at.info)
+    q = next(s for s in at.selectbox if s.label == "Question")
+    assert q.options == ["Type my own question"]
 
 
 def test_app_says_so_when_the_api_is_down(monkeypatch):

@@ -10,6 +10,7 @@ Endpoints
     GET  /conditions                      the condition labels a typed-in patient may use (closed list)
     GET  /patients                        living synthetic patients: id, short id, age, sex (nothing else)
     GET  /questions                       suggested questions for the agent (params.yaml api.suggested_questions)
+                                          and, for replay mode, the questions actually recorded (agent_eval.py)
     POST /screen                          screen one patient (patient_id or a typed-in patient) against every
                                           extracted trial, or one; returns a screen_id for /why
     GET  /screen/{screen_id}/why          the agent's explanation for that screen (?question=...&nct_id=...)
@@ -141,6 +142,26 @@ def get_explainer():
     return _agent_explain
 
 
+@lru_cache(maxsize=1)
+def _recorded_questions():
+    """The questions recorded into the agent cache: src/eligo/agent_eval.py QUESTIONS for this data (real or
+    fixture). In replay mode these are the only questions the agent answers, each for one patient and trial."""
+    try:
+        from eligo.agent_eval import QUESTIONS
+    except ImportError:   # the agent's packages are not installed, so there is no replay either
+        return []
+    out = []
+    for _qid, kind, patient, nct_id, question in QUESTIONS[bool(_params()["data"].get("use_fixture"))]:
+        out.append({"kind": kind, "patient_id": patient if isinstance(patient, str) else None,
+                    "typed_in_patient": patient if isinstance(patient, dict) else None, "nct_id": nct_id,
+                    "question": question})
+    return out
+
+
+def get_recorded():
+    return _recorded_questions()
+
+
 SCREENS: "OrderedDict[str, dict]" = OrderedDict()
 
 
@@ -258,8 +279,11 @@ def patients(data=Depends(get_data)):
 
 
 @app.get("/questions")
-def questions(settings=Depends(get_settings)):
-    return {"agent_mode": settings["agent_mode"], "suggested_questions": list(settings["suggested_questions"])}
+def questions(settings=Depends(get_settings), recorded=Depends(get_recorded)):
+    """suggested_questions: offered in live mode ({nct_id} filled in by the app). recorded: each recorded question
+    with its patient and trial (nct_id null: a question about every trial); in replay mode only these answer."""
+    return {"agent_mode": settings["agent_mode"], "suggested_questions": list(settings["suggested_questions"]),
+            "recorded": list(recorded)}
 
 
 # ---------------------------------------------------------------- endpoints: screening and the agent
@@ -295,7 +319,8 @@ async def why(screen_id: str, question: Annotated[str, Query(min_length=1, max_l
         answer = await explain(s["patient"], nct, question, mode)
     except CacheMissError:
         _err(404, "not_recorded", "no recorded explanation for this question, patient and trial; the API runs the "
-                                  "agent in replay mode, so only recorded questions are answered")
+                                  "agent in replay mode, so only the questions listed by GET /questions under "
+                                  "recorded are answered")
     except ValueError as e:
         _err(422, "invalid_request", str(e))
     body = answer.model_dump(mode="json")
