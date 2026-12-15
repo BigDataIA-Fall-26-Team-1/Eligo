@@ -5,6 +5,11 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
+15 December 2026 (Pradyumna): Part 4 close-out on branch `part-4-closeout`. The `extract` and `extract_wide` DVC
+stages now depend on `prompts/extract_v1.md` only (outputs byte-identical); two new wide-sample reports (results
+per disease area, and why sex agreement is 0.525) and a hand-check sheet; extraction stays on prompt v1. See "Part 4
+wide sample results" and "Wide sample decisions" below.
+
 14 December 2026 (Preksha): the Part 4 wide sample runs end to end. 9,918 trials go through extract,
 crosscheck and match as the DVC stages `extract_wide`, `crosscheck_wide` and `match_wide` (PR #132, merged); see
 "Part 4 wide sample results" below.
@@ -40,6 +45,7 @@ the batch recording (PR #132) and Part 6 (MCP server, PR #20).
 | Agent (Part 7): `agent.py` (LangGraph graph, `explain()`, CLI), `agent_contracts.py`, `agent_checks.py`, `agent_tools.py` (MCP clients), `agent_llm.py` (record/replay), `agent_eval.py` (question set, estimate, report), `prompts/agent_v1.md` and `prompts/agent_v2.md` (baselines) and `prompts/agent_v3.md` (current) | phases 2 to 4: PR #133, PR #134, PR #135 (merged); phase 5 (v2) and v3: branch `part-7-agent` | v1: 15 questions recorded, 16 API calls, $0.016 measured, four problems found; v2: the same questions, 15 API calls, $0.016 measured, 14 of 15 LLM answers passed every check first time, two answers still wrong when read by hand (see "Part 7 results, v2"); v3: the same questions, 16 API calls, $0.019 measured, both v2 errors fixed, smaller errors left (see "Part 7 results, v3"); 47 cache entries in `outputs/cache_agent/` (16 v1, 15 v2, 16 v3); 150 agent tests including 12 replay tests, no API call; 503 tests pass (`pytest -q` with no API key, run 13 December 2026) |
 | Wide sample (`src/eligo/sample_wide.py`, stage `sample_wide`), Part 4 scaling | PR #98 (merged) | 9,918 trials: 8,659 from 23 MeSH areas (600 per area by md5(nct_id)) plus 1,259 top-up, one trial per uncovered condition; conditions covered 4,180 of 4,180 (`reports/sample_wide.json`) |
 | Batch recording (`src/eligo/batch_record.py`: plan, submit --max-usd, status, collect), Part 4 scaling | PR #132 (merged) | 20 trial requests plus 131,496 round 1 requests, all succeeded, 0 errored, expired or canceled; estimated 0.0015 + 8.0024 USD (`reports/batch_spend.json`); cache `outputs/cache_wide` in DVC, 132,059 files, 160,478,088 bytes (`outputs/cache_wide.dvc`) |
+| Part 4 close-out reports: `src/eligo/area_results.py` (`reports/area_results_wide.csv` and `.md`), `reports/sex_disagreement_wide.md`, `reports/sex_disagreement_check.md` | branch `part-4-closeout` | 24 areas plus a Type 2 diabetes comparison row; every area reconciles with `in_final_sample`; totals equal `reports/agreement_wide.md` and `reports/match_summary_wide.csv`; 327 sex disagreements in 4 causes; 3 area tests on constructed input; 569 tests pass (`pytest -q` with no API key, run 15 December 2026) |
 | `--scope wide` in extract, crosscheck and match; stages `extract_wide`, `crosscheck_wide`, `match_wide`, Part 4 scaling | PR #132 (merged) | 218,361 lines, balanced, 46,785 rules (`reports/extract_stats_wide.json`); agreement 8,275/10,069 = 0.822 (`reports/agreement_wide.md`); 1,582,050 rule outcomes, 495,900 rollups (`dvc.lock`, match_wide); diabetes-sample outputs byte-identical after the change; 353 tests pass (`pytest -q`, run 13 December 2026) |
 | Ontology (Part 3): `synthea_codes.py`, `ontology.py`, `ancestors.py`, `ontology_audit.py`, `candidates.py`, `mapping_review.py`, `expand_mapping.py`, `ontology_match_diff.py`, `ontology_rdf.py`, `crosswalk_sample.py`; matching through `patients.match_mapping` | PR #99 (merged) | slice 1,670 concepts and 3,090 links; 24,468 ancestor pairs, SPARQL agrees; 56 expanded patient codes; 250 rule outcomes changed, type 2 diabetes terms 0 (see "Part 3 results" below); 349 tests pass (`pytest -q`, run 12 December 2026) |
 
@@ -74,6 +80,21 @@ Part 4 wide sample results (snapshot 20261201T0531Z, prompt v1, `claude-haiku-5-
   patients x 9,918 trials = 495,900 rollups: excluded 89,630, possible_needs_info 237,467, possible_match 67,353,
   no_rules 101,450 (2,029 trials with no matchable rule). 31,641 rules x 50 = 1,582,050 rule outcomes: pass 444,805,
   fail 104,645, unknown 1,032,600.
+- Per disease area (`reports/area_results_wide.md`, measured by `src/eligo/area_results.py`): areas overlap (a
+  trial can sit in several), and every area's trial count equals `in_final_sample` in `reports/sample_wide_areas.csv`.
+  Crosscheck agreement over all fields runs from 613/855 = 0.717 (Congenital, Hereditary, and Neonatal Diseases and
+  Abnormalities) to 589/659 = 0.894 (Chemically-Induced Disorders) among the 22 areas with at least 600 trials; sex
+  agreement from 2/21 = 0.095 (Otorhinolaryngologic Diseases) to 150/187 = 0.802 (Urogenital Diseases). The 50
+  Synthea patients were generated for the diabetes sample, so rollups outside diabetes say little; the comparison
+  row "Diabetes Mellitus, Type 2" has 130 trials.
+- Sex agreement 0.525 (`reports/sex_disagreement_wide.md`, measured from `reports/agreement_wide.csv`, the wide rules
+  and `criteria_lines`): of the 327 sex disagreements, 246 (75.2%) are a registry ALL against a sex rule the LLM
+  wrote from a subgroup line (pregnancy, breastfeeding, childbearing potential; 173 of their 252 sex rules on
+  exclusion lines), 32 a registry ALL against a line with no subgroup keyword (the candidates for "text stricter
+  than registry"), 34 cohort lines (rules implying both sexes after polarity) and 15 other. Matching uses these
+  rules: in the 246 trials, 4,158 of 12,250 patient x trial pairs fail on the sex rule alone
+  (`reports/match_results_wide.csv`). 20 of the 327, chosen by md5(nct_id) across the causes, are in
+  `reports/sex_disagreement_check.md` for a person to judge.
 - Condition terms (read-only query of the wide rules, not a committed report): 4,252 distinct terms in 9,214
   condition rules; the 15 terms in `mappings/conditions_v2.csv` cover 415. Per-term counts used by matching:
   `reports/mapping_coverage_wide.csv`.
@@ -92,6 +113,14 @@ Wide sample decisions (Part 4 scaling):
   the fix, `dvc repro -s extract`, `-s crosscheck` and `-s match` give byte-identical diabetes-sample reports
   (8,600 rule outcomes; excluded 682, possible_needs_info 587, possible_match 81, no_rules 150).
 - The wide rules are not in `mcp.rules_paths`, so the agent and the MCP server still use the 30-trial sample.
+- DVC dependency (15 December 2026): `extract` and `extract_wide` depended on the whole `prompts/` folder, so adding
+  the Part 7 agent prompts marked both as changed. Both now depend on `prompts/extract_v1.md` only, the one prompt
+  `llm_client.py` reads (`prompts/extract_{llm.prompt_version}.md`). The lock was refreshed by `dvc repro -s extract`
+  and `-s extract_wide` in replay with no API key (not_recorded 0); every output and report was byte-identical by
+  md5, and `dvc status` shows extract, extract_wide, crosscheck_wide and match_wide up to date.
+- Prompt (decided 15 December 2026): extraction stays on prompt v1 for both samples. The v2 candidates are listed
+  (contract v2 candidates under "Part 4 results on the real sample", and the sex finding above), not built before the
+  final, because a v2 prompt would invalidate both caches and the agent recording.
 - Known limit: 1,032,600 of 1,582,050 wide rule outcomes are unknown, mainly unmapped condition terms. The 50
   Synthea patients were generated for the diabetes sample, so many wide areas have no patient with the condition.
 
@@ -556,7 +585,7 @@ from `reports/ontology_audit.md` unless another file is named):
 
 | Who | What |
 |---|---|
-| Pradyumna | Part 5 Synthea patients and matching: prototype built on `part-5-matching`, to commit; `dvc push` of `data/patients` not done |
+| Pradyumna | Part 5 Synthea patients and matching: merged (PR #8 matching; PR #9 and PR #11 mapping review); `data/patients` pushed (`dvc status -c data/patients.dvc` in sync, 15 December 2026). Remaining before the Wednesday 16 December freeze: the pregnancy fix and lab matching |
 | **unconfirmed** | Part 11 README proposal, Codelab, video |
 | Preksha | Part 8: FastAPI (`src/eligo/api.py`, port 8000), Streamlit calling the API, and a trial view (which patients possibly match a trial); due Tuesday 15 December night |
 | Preksha | Wide-sample mapping rows: approve rows from Pranav's top-200 review sheet into `mappings/conditions_v2.csv`; due Tuesday 15 December night, expanded and merged by Pranav Wednesday 10 am |
@@ -591,6 +620,8 @@ from `reports/ontology_audit.md` unless another file is named):
      The last step must run with the real data pulled, so the real set is not skipped. Then re-read the answers
      by hand and update the measured numbers here and in the README. Estimated cost about $0.017 (estimate, from
      the v3 estimate; it rises if answers need repairs).
+4. Part 4: fill in the two columns of `reports/sex_disagreement_check.md` (who is right, note) for the 20 sex
+   disagreements, then add the result to "Part 4 wide sample results". Owner: Pradyumna.
 
 ## 5. Blockers
 
@@ -606,9 +637,10 @@ from `reports/ontology_audit.md` unless another file is named):
 | Airflow location | MWAA, one EC2 instance | Price both first | | |
 | On-demand rules | provisional or blocked until review | | | |
 | Where team notes live | in repo `docs/`, or outside the repo | | | |
-| Wide sample with prompt v2 | keep it on v1, or re-record changed lines with v2 through `batch_record.py` | Decide before the Wednesday noon matching freeze; a v2 prompt makes `extract_wide` out of date | Pradyumna | 15 December |
 | Wide sample round 2 (the remaining recruiting trials) | record it, or stop at 9,918 trials | Stop at 9,918: 23 areas already cover the point, and a new run would land on the code freeze | Team | 15 December |
 
+Decided: extraction stays on prompt v1 for both samples; v2 candidates listed, not built before the final (it would
+invalidate both caches and the agent recording). 15 December 2026, Pradyumna.
 Decided: LLM provider Anthropic, model `claude-haiku-5-5` (was: Gemini or Claude, due before Part 4).
 Decided: disease area Type 2 diabetes (see the disease-area decision above).
 
