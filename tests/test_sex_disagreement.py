@@ -1,0 +1,53 @@
+"""Tests for the sex disagreement causes and the hand-check sheet (src/eligo/sex_disagreement.py).
+
+Constructed input only (not real trials). No files, no data pull.
+"""
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from eligo.sex_disagreement import (allocate, cell, classify, classify_all, cohort_kinds, group,  # noqa: E402
+                                    render_check)
+
+
+def rule(section, value, text, line_no=3):
+    return {"section": section, "value_text": value, "clean_text": text, "line_no": line_no}
+
+
+def test_classify_order_and_polarity():
+    # inclusion female + exclusion female imply FEMALE and MALE: cohort, whatever the registry says
+    assert classify("ALL", [rule("inclusion", "female", "Women aged 18-50"),
+                            rule("exclusion", "female", "Women older than 50", 9)]) == "cohort"
+    assert classify("ALL", [rule("exclusion", "female", "Females who are pregnant")]) == "all_sub"
+    assert classify("ALL", [rule("exclusion", "female", "Females")]) == "all_whole"
+    assert classify("ALL", [rule("inclusion", "female", "If female, not breast-feeding")]) == "all_sub"
+    # registry FEMALE, exclusion "female" reads as MALE
+    assert classify("FEMALE", [rule("exclusion", "female", "Women with untreated hyperparathyroidism.")]) == "other"
+
+
+def test_allocate_floor_proportion_and_total():
+    assert allocate({"cohort": 34, "all_whole": 32, "all_sub": 246, "other": 15}) == \
+        {"cohort": 3, "all_whole": 3, "all_sub": 11, "other": 3}
+    alloc = allocate({"a": 1, "b": 1, "c": 98})
+    assert sum(alloc.values()) == 20 and min(alloc.values()) >= 2
+
+
+def test_cohort_kinds():
+    both = {"rules": [rule("inclusion", "male", "For men: 13.8"), rule("inclusion", "female", "For women: 12.1")]}
+    one = {"rules": [rule("inclusion", "female", "Women 18-50"), rule("exclusion", "female", "Women over 50")]}
+    assert cohort_kinds([both, one, one]) == (1, 2)
+
+
+def test_render_check_rows_order_and_empty_judgment():
+    dis = [{"nct_id": f"NCT0000000{i}", "registry_value": "ALL", "llm_bound": "MALE"} for i in range(1, 4)]
+    rules = {d["nct_id"]: [rule("exclusion", "female", "Females | pregnant")] for d in dis}
+    by = group(classify_all(dis, rules))
+    assert [r["key"] for r in by["all_sub"]] == sorted(r["key"] for r in by["all_sub"])
+    rows = [line for line in render_check(by).splitlines() if line.startswith("| ") and "NCT" in line]
+    assert len(rows) == 3
+    assert all(line.endswith("| | |") for line in rows)    # the person fills these
+    assert "Females \\| pregnant" in rows[0]                # a pipe in line text is escaped
+    assert cell("a|b\nc") == "a\\|b c"
