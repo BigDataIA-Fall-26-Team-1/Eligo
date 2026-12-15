@@ -131,13 +131,39 @@ All 32 trials, in md5(nct_id) order.
 
 ## Effect on matching (cause 2 (ii))
 
-Matching reads the LLM's sex rules, not the registry sex field (`_sex` in `src/eligo/match.py`; only line_category rule is matched). Measured from `reports/match_results_wide.csv` for the 246 trials of cause 2 (ii), against the 50 living Synthea patients:
+Matching reads the LLM's sex rules, not the registry sex field (`_sex` in `src/eligo/match.py`; only line_category rule is matched). The 246 trials of cause 2 (ii), against the 50 living Synthea patients:
 
-- 199 of the trials have a sex rule that matching uses (line_category rule); the others have only low_confidence sex rules, which matching does not use (`data/rules_wide/.../rules.parquet`).
-- 4,862 of their 12,250 patient x trial pairs have a failed sex rule.
-- In 4,158 pairs the sex rule is the only failed rule, so the sex rule alone makes the rollup excluded.
+Before #145 (measured 15 December 2026 from `reports/match_results_wide.csv`, before the change):
 
-So most of these pairs are excluded because a pregnancy or breastfeeding line became a whole-sex rule. Whether each such rule is wrong is for the hand check.
+- 199 of the trials had a sex rule that matching uses (line_category rule); the others have only low_confidence sex rules, which matching does not use (`data/rules_wide/.../rules.parquet`).
+- 4,862 of their 12,250 patient x trial pairs had a failed sex rule.
+- In 4,158 pairs the sex rule was the only failed rule, so the sex rule alone made the rollup excluded.
+
+Since #145, a sex rule whose whole criteria line matches the keyword list above is unknown, with a reason that asks for the rule to be reviewed (`SUBGROUP_RE` in `src/eligo/match.py`, the same list this report uses). Now (measured from `reports/match_results_wide.csv` after the change):
+
+- 199 of the trials have a sex rule that matching uses.
+- Sex rule outcomes in these trials: pass 24, fail 26, unknown 10,150.
+- 26 of their 12,250 pairs have a failed sex rule; in 21 the sex rule is the only failed rule.
+
+## Cost of the conservative rule
+
+The keyword rule makes every matched sex rule unknown, including real single-sex criteria ("Postmenopausal women aged ≥ 50", NCT07160504 line 3, an inclusion line). All 238 sex rules with line_category rule in the wide sample whose line matches the keyword list, in 232 trials (measured, `data/rules_wide/20261201T0531Z/rules.parquet`, `criteria_lines.parquet` and the registry `sex` in `trials.parquet`). "Registry agrees" counts rules whose sex after polarity equals the registry's single sex: real single-sex criteria that are now unknown instead of decided. That column is the cost. The rest are subgroup lines, where unknown is the intended result. The column can undercount: a real single-sex line in a trial whose registry says ALL is not counted. Keyword is the first keyword in the line.
+
+| keyword | section | sex rules made unknown | registry agrees (cost) |
+|---|---|---|---|
+| pregnan | exclusion | 159 | 0 |
+| pregnan | inclusion | 43 | 8 |
+| lactat | exclusion | 1 | 0 |
+| breastfeed | exclusion | 5 | 0 |
+| breastfeed | inclusion | 1 | 0 |
+| childbearing | exclusion | 2 | 0 |
+| childbearing | inclusion | 8 | 0 |
+| contracep | inclusion | 1 | 0 |
+| menopaus | exclusion | 1 | 0 |
+| menopaus | inclusion | 17 | 13 |
+| total | | 238 | 21 |
+
+Whether each sex rule in the 327 disagreements is right or wrong is for the hand check.
 
 ## What this does not say
 
