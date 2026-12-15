@@ -212,11 +212,10 @@ stages:
       md5: 5a3702aea77bc188e1229d6fa82a776a.dir
       size: 670204
       nfiles: 625
-    - path: prompts
+    - path: prompts/extract_v1.md
       hash: md5
-      md5: 3257f388ec2dd60ee7af52cedf965026.dir
+      md5: 819f8c4b080b368460be91bd1d3fe25d
       size: 7326
-      nfiles: 2
     - path: reports/manifest.json
       hash: md5
       md5: ea63f708d164075069aaf521995574dc
@@ -515,11 +514,10 @@ stages:
       md5: 19f26b22beeca42af118feeaf4d9b468.dir
       size: 160478088
       nfiles: 132059
-    - path: prompts
+    - path: prompts/extract_v1.md
       hash: md5
-      md5: 3257f388ec2dd60ee7af52cedf965026.dir
+      md5: 819f8c4b080b368460be91bd1d3fe25d
       size: 7326
-      nfiles: 2
     - path: reports/manifest.json
       hash: md5
       md5: ea63f708d164075069aaf521995574dc

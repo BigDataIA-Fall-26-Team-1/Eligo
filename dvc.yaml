@@ -136,7 +136,7 @@ stages:
     - src/eligo/llm_client.py
     - src/eligo/flatten.py
     - src/eligo/config.py
-    - prompts
+    - prompts/extract_v1.md
     - outputs/cache
     - data/flat
     - reports/manifest.json
@@ -208,7 +208,7 @@ stages:
     - src/eligo/llm_client.py
     - src/eligo/flatten.py
     - src/eligo/config.py
-    - prompts
+    - prompts/extract_v1.md
     - outputs/cache_wide
     - data/flat
     - reports/manifest.json
