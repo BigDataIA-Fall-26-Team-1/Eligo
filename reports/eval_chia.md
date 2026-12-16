@@ -8,6 +8,11 @@ Scored by `src/eligo/eval_chia.py` on 2026-12-16. Spec: `docs/evaluation_plan.md
 - Licence: CC BY 4.0 (publisher-reported). The download has no licence file of its own.
 - Read from `data/external/chia/without_scope` (git-ignored, never committed): 1,000 trials, 2,000 criteria files (inc and exc), 12,409 non-blank lines (measured).
 
+## Sample used
+
+- **wide**: the section 6 sample. `reports/sample_chia.json` exists, but these do not exist yet: `data/rules_chia/20261201T0531Z/rules.parquet`, `reports/coverage_chia.csv`. So the Chia fallback is not used (record it with batch_record.py --scope chia, then replay extract.py --scope chia).
+- Trials: `reports/sample_wide.json`; Eligo rules: `data/rules_wide/20261201T0531Z/rules.parquet`; line categories: `reports/coverage_wide.csv`.
+
 ## Variant used: without_scope
 
 In with_scope, a temporal or negation is often attached to a Scope that contains the concept, and some temporals are typed Observation, so "Drug with a Temporal" would need Scope traversal. without_scope links the relations to the concept directly.
@@ -134,11 +139,11 @@ Texts mapped to pregnancy:
 |---|---|
 | Chia trials | 1,000 |
 | in our snapshot (`data/flat/20261201T0531Z/trials.parquet`) | 999 |
-| in the wide sample (`reports/sample_wide.json`, 9,918 trials) | 0 |
+| in the sample (wide: `reports/sample_wide.json`, 9,918 trials) | 0 |
 | with any rule in `data/rules_wide/20261201T0531Z/rules.parquet` | 0 |
 | aligned lines (exact after lowercasing and collapsing whitespace) | 0 |
 
-- Diagnostic only, not adopted: 0 more line(s) in the wide-sample trials would match if a trailing ";" or "." were ignored.
+- Diagnostic only, not adopted: 0 more line(s) in the sample's trials would match if a trailing ";" or "." were ignored.
 - Diagnostic only, not the section 6 sample: against every trial in the snapshot, 10,623 of 12,409 non-blank Chia lines match exactly, in 952 trials; 12 more would match with a trailing ";" or "." ignored.
 
 ### Chia file against our section (aligned lines)
