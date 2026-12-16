@@ -6,6 +6,10 @@
     "before": 11,
     "after": 15
   },
+  "mapping_terms": {
+    "before": 11,
+    "after": 107
+  },
   "terms_touched_by_mapping": [
     "diabetes",
     "heart disease",
@@ -13,6 +17,7 @@
     "malignant disease",
     "secondary forms of diabetes"
   ],
+  "mapping_terms_touched": 97,
   "rollups": {
     "before": {
       "excluded": 677,

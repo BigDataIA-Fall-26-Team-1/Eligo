@@ -380,8 +380,8 @@ stages:
       nfiles: 1
     - path: mappings
       hash: md5
-      md5: a57cabdf188d190eb6c288f13d632182.dir
-      size: 45656
+      md5: 6d696bdeb6c89d3a34185e67d7bbc107.dir
+      size: 114389
       nfiles: 4
     - path: reports/coverage.csv
       hash: md5
@@ -651,8 +651,8 @@ stages:
       nfiles: 1
     - path: mappings
       hash: md5
-      md5: a57cabdf188d190eb6c288f13d632182.dir
-      size: 45656
+      md5: 6d696bdeb6c89d3a34185e67d7bbc107.dir
+      size: 114389
       nfiles: 4
     - path: reports/coverage_wide.csv
       hash: md5
@@ -703,13 +703,13 @@ stages:
     outs:
     - path: reports/mapping_coverage_wide.csv
       hash: md5
-      md5: 1ade19ff4b414ee451109e1b9b479152
-      size: 241354
+      md5: 92a5df83150cef1bab836b0ff8619aa3
+      size: 241955
     - path: reports/match_results_wide.csv
       hash: md5
-      md5: 39bf43da8d61a860dfe5ea9f68dd1e0a
-      size: 222134257
+      md5: 8041cda0da5d5dd3056777fab7c4b840
+      size: 222157966
     - path: reports/match_summary_wide.csv
       hash: md5
-      md5: a2ccbe5a4648f4981f7e279ccf500272
-      size: 42397064
+      md5: 61080dcc105bea59165dbf23b4af5a58
+      size: 42237118
