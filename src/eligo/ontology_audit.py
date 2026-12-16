@@ -61,7 +61,8 @@ def effect_on_matching(diff_summary, diff_rows):
             "rule_outcomes_compared", "rule_outcomes_changed", "reasons_changed_same_outcome", "changes_by_term",
             "patient_trial_pairs", "rollups_changed", "rollup_transitions", "patients_with_a_changed_rollup",
             "trials_with_a_changed_rollup", "checks")
-    extra = {k: diff_summary[k] for k in ("unknown_term_not_mapped",) if k in diff_summary}
+    extra = {k: diff_summary[k] for k in ("unknown_term_not_mapped", "mapping_terms", "mapping_terms_touched")
+             if k in diff_summary}
     return {**{k: diff_summary[k] for k in keys}, **extra, "changed_rows_in_file": len(diff_rows),
             "inline_cohort_trials_with_changes": inline}
 
@@ -185,6 +186,10 @@ def _effect_lines(e):
         f"| Condition terms with a mapping | {e['terms_mapped']['before']} | {e['terms_mapped']['after']} |"
         f" {e['terms_mapped']['after'] - e['terms_mapped']['before']:+d} |",
     ]
+    if "mapping_terms" in e:
+        mt = e["mapping_terms"]
+        lines.append(f"| Terms in the mapping file (any sample) | {mt['before']} | {mt['after']} |"
+                     f" {mt['after'] - mt['before']:+d} |")
     for name, b, a in [(f"rollup {k}", rb.get(k, 0), ra.get(k, 0)) for k in sorted(set(rb) | set(ra))] + \
                       [(f"rule outcome {k}", ob.get(k, 0), oa.get(k, 0)) for k in sorted(set(ob) | set(oa))]:
         lines.append(f"| {name} | {b} | {a} | {a - b:+d} |")

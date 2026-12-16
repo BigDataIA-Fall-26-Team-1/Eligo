@@ -47,8 +47,11 @@ def _run(rules, patients, conds, before=V1, after=V2):
 
 
 def test_touched_terms_in_the_committed_mappings():
-    assert d.touched_terms(V1, V2) == ["diabetes", "heart disease", "heart failure", "malignant disease",
-                                       "secondary forms of diabetes"]
+    touched = set(d.touched_terms(V1, V2))
+    # of the v1 terms only heart failure is widened; every other touched term is new in v2 (wide rows included)
+    assert sorted(touched & set(V1)) == ["heart failure"]
+    assert touched - set(V1) == set(V2) - set(V1)
+    assert {"diabetes", "heart disease", "malignant disease", "secondary forms of diabetes"} <= touched
 
 
 def test_newly_mapped_term_changes_unknown_to_pass_with_the_path():
@@ -120,3 +123,11 @@ def test_unknowns_from_unmapped_terms_are_counted_before_and_after():
     rules = [_rule("heart disease"), _rule("nafld", line_no=2)]      # heart disease is mapped only after
     _, s = _run(rules, [_patient("P1")], [_cond("P1", "49436004")])     # atrial fibrillation
     assert s["unknown_term_not_mapped"] == {"before": 2, "after": 1}
+
+
+def test_terms_mapped_counts_only_condition_terms_in_the_rules():
+    _, s = _run([_rule("heart disease"), _age_rule(2)], [_patient("P1")], [])
+    assert s["terms_mapped"] == {"before": 0, "after": 1}           # only "heart disease" is in these rules
+    assert s["mapping_terms"] == {"before": len(V1), "after": len(V2)}
+    assert s["terms_touched_by_mapping"] == ["heart disease"]
+    assert s["mapping_terms_touched"] == len(d.touched_terms(V1, V2))

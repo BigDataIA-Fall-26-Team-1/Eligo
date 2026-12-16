@@ -78,6 +78,9 @@ def compare(rules, before_res, after_res, before_sum, after_sum, before_map, aft
         raise DiffError("the two runs have different patient-trial pairs")
 
     touched = set(touched_terms(before_map, after_map))
+    # condition terms that occur in these rules: "terms_mapped" counts only these, so terms added for
+    # another sample (the wide sample) do not inflate it; the mapping-file totals are reported separately
+    rule_terms = {(r["value_text"] or "").strip().lower() for r in rules if r["field"] in CONDITION_FIELDS}
     rows, by_term = [], defaultdict(Counter)
     for k in sorted(b):
         rb, ra = b[k], a[k]
@@ -102,8 +105,10 @@ def compare(rules, before_res, after_res, before_sum, after_sum, before_map, aft
     rollup_moves = Counter(f"{bs[k]} -> {as_[k]}" for k in bs if bs[k] != as_[k])
     t2d_changes = sum(1 for r in rows if r["rule_term"] in T2D_TERMS)
     summary = {
-        "terms_mapped": {"before": len(before_map), "after": len(after_map)},
-        "terms_touched_by_mapping": sorted(touched),
+        "terms_mapped": {"before": len(rule_terms & set(before_map)), "after": len(rule_terms & set(after_map))},
+        "mapping_terms": {"before": len(before_map), "after": len(after_map)},
+        "terms_touched_by_mapping": sorted(touched & rule_terms),
+        "mapping_terms_touched": len(touched),
         "rollups": {"before": dict(sorted(Counter(bs.values()).items())),
                     "after": dict(sorted(Counter(as_.values()).items()))},
         "outcomes": {"before": dict(sorted(Counter(r["outcome"] for r in before_res).items())),
