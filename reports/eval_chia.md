@@ -285,6 +285,24 @@ Threshold used: 200 aligned lines.
 
 Aligned lines by Eligo line category (`reports/coverage_chia.csv`; a line the router or the LLM declined has no Eligo rule by design): decline:out_of_catalog 2,973; rule 2,015; decline:ambiguous 1,439; decline:subjective 1,377; decline:administrative 920; low_confidence 881; schema_refused:both_rule_and_decline 444; decline:not_patient_criterion 162; schema_refused:malformed 104; cohort_specific 93; no_section_heading 87; schema_refused:bad_unit 60; inclusion_disjunction 46; schema_refused:span_not_found 11; non_patient_population 11.
 
+### On aligned lines Eligo encoded as rules (breakdown, no target)
+
+2,015 of 10,623 aligned lines have Eligo category `rule` in `reports/coverage_chia.csv`. The all-lines table above is the main result; this table only breaks it down.
+
+| Field | Chia | Eligo | Both | Precision | Recall |
+|---|---|---|---|---|---|
+| age | 439 | 454 | 435 | 435 of 454 = 0.958 (95% Wilson interval 0.936 to 0.973) | 435 of 439 = 0.991 (95% Wilson interval 0.977 to 0.996) |
+| sex | 187 | 52 | 42 | 42 of 52 = 0.808 (95% Wilson interval 0.681 to 0.892) | 42 of 187 = 0.225 (95% Wilson interval 0.171 to 0.290) |
+| condition_present | 877 | 725 | 687 | 687 of 725 = 0.948 (95% Wilson interval 0.929 to 0.962) | 687 of 877 = 0.783 (95% Wilson interval 0.755 to 0.809) |
+| condition_absent | 32 | 28 | 19 | 19 of 28 = 0.679 (95% Wilson interval 0.493 to 0.821) | 19 of 32 = 0.594 (95% Wilson interval 0.423 to 0.745) |
+| pregnancy | 203 | 279 | 200 | 200 of 279 = 0.717 (95% Wilson interval 0.661 to 0.766) | 200 of 203 = 0.985 (95% Wilson interval 0.957 to 0.995) |
+| lab_range | 488 | 423 | 408 | 408 of 423 = 0.965 (95% Wilson interval 0.942 to 0.978) | 408 of 488 = 0.836 (95% Wilson interval 0.801 to 0.866) |
+| medication_within | 77 | 115 | 74 | 74 of 115 = 0.643 (95% Wilson interval 0.553 to 0.725) | 74 of 77 = 0.961 (95% Wilson interval 0.892 to 0.987) |
+| procedure_within | 72 | 39 | 36 | 36 of 39 = 0.923 (95% Wilson interval 0.797 to 0.973) | 36 of 72 = 0.500 (95% Wilson interval 0.387 to 0.613) |
+| pooled | 2375 | 2115 | 1901 | 1901 of 2115 = 0.899 (95% Wilson interval 0.885 to 0.911) | 1901 of 2375 = 0.800 (95% Wilson interval 0.784 to 0.816) |
+
+Eligo and Both equal the all-lines table (every Eligo rule is on a rule line), so precision is the same and only Chia and recall differ.
+
 ## Limits
 
 - Chia annotates text spans; Eligo writes typed rules. Only field presence is compared, never values.

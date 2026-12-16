@@ -136,6 +136,27 @@ def test_fixture_metrics_hand_computed(fixture_run):
     assert "Constructed fixture" in md and chr(0x2014) not in md
 
 
+def test_fixture_rule_lines_breakdown(fixture_run):
+    """Hand-computed: 7 of 10 aligned lines are category rule (NCT90000011 line 3 decline:ambiguous and line 9
+    low_confidence, NCT90000012 line 2 decline:out_of_catalog drop out)."""
+    res, md = fixture_run
+    rule_rows = [r for r in res["rows"] if r[4] == "rule"]
+    m = ec.metrics(rule_rows)
+    assert len(rule_rows) == 7
+    assert m["sex"] == (0, 0, 1) and m["procedure_within"] == (0, 0, 0) and m["pooled"] == (6, 7, 7)
+    head = "### On aligned lines Eligo encoded as rules (breakdown, no target)"
+    assert head in md
+    assert "7 of 10 aligned lines have Eligo category `rule`" in md
+    assert "The all-lines table above is the main result" in md
+    part = md[md.index(head):]
+    assert "| sex | 1 | 0 | 0 | 0 of 0 (not defined) | 0 of 1 (count only, fewer than 10) |" in part
+    assert "| procedure_within | 0 | 0 | 0 | 0 of 0 (not defined) | 0 of 0 (not defined) |" in part
+    assert ("| pooled | 7 | 7 | 6 | 6 of 7 = 0.857 (95% Wilson interval 0.487 to 0.974) | "
+            "6 of 7 = 0.857 (95% Wilson interval 0.487 to 0.974) |") in part
+    assert md.index("| pooled | 9 | 7 | 6 |") < md.index(head)    # the all-lines table stays first
+    assert "Eligo and Both equal the all-lines table" in part
+
+
 def test_under_200_stops_with_no_metrics():
     res, md = ec.run(ec.fixture_paths(), min_aligned=ec.MIN_ALIGNED)
     assert "fallback" in res and "rows" not in res

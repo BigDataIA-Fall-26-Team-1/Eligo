@@ -24,7 +24,8 @@ Field map (section 6) in brat terms; a concept is Arg1 of the relation:
     procedure_within    Procedure that has Has_temporal to a Temporal
 Each concept belongs to the line where its first span starts. Metrics are field presence only, per (aligned line,
 field): precision = both / Eligo, recall = both / Chia, where Eligo has a field when data/rules_wide holds a
-rule-category rule of that field on the same nct_id and line_no. No target.
+rule-category rule of that field on the same nct_id and line_no. No target. A second table repeats the metrics on
+the aligned lines whose Eligo coverage category is rule (a breakdown; the all-lines table is the main result).
 
 Usage:
     python src/eligo/eval_chia.py            # real Chia download and snapshot; writes reports/eval_chia.md
@@ -440,6 +441,17 @@ def metrics(rows):
 
 # ---------- report
 
+def metrics_table(m):
+    """The per-field table (header, one row per field, pooled) for metrics() output m."""
+    L = ["| Field | Chia | Eligo | Both | Precision | Recall |", "|---|---|---|---|---|---|"]
+    for f in FIELDS:
+        b, e, c = m[f]
+        L.append(f"| {f} | {c} | {e} | {b} | {fmt(b, e, small_ok=True)} | {fmt(b, c, small_ok=True)} |")
+    b, e, c = m["pooled"]
+    L.append(f"| pooled | {c} | {e} | {b} | {fmt(b, e)} | {fmt(b, c)} |")
+    return L
+
+
 def _counts(c):
     return "; ".join(f"{k} {v:,}" for k, v in c.most_common()) or "none"
 
@@ -545,15 +557,22 @@ def render(paths, res, today):
               f"Unit: an aligned line and a field ({len(rows):,} aligned lines x {len(FIELDS)} fields). Chia has the "
               "field when a concept on the line maps to it; Eligo has it when a rule-category rule of that field is on "
               "the same nct_id and line_no. Precision = both / Eligo; recall = both / Chia. Values are not compared.",
-              f"Threshold used: {res['min_aligned']} aligned lines.", "",
-              "| Field | Chia | Eligo | Both | Precision | Recall |", "|---|---|---|---|---|---|"]
-        for f in FIELDS:
-            b, e, c = m[f]
-            L.append(f"| {f} | {c} | {e} | {b} | {fmt(b, e, small_ok=True)} | {fmt(b, c, small_ok=True)} |")
-        b, e, c = m["pooled"]
-        L += [f"| pooled | {c} | {e} | {b} | {fmt(b, e)} | {fmt(b, c)} |", "",
+              f"Threshold used: {res['min_aligned']} aligned lines.", ""]
+        L += metrics_table(m)
+        L += ["",
               f"Aligned lines by Eligo line category (`{rel(s_used['coverage'])}`; a line the router or the LLM declined has no "
               "Eligo rule by design): " + _counts(Counter(r[4] for r in rows)) + ".", ""]
+        rule_rows = [r for r in rows if r[4] == "rule"]
+        mr = metrics(rule_rows)
+        differ = [f for f in FIELDS if mr[f][:2] != m[f][:2]]
+        L += ["### On aligned lines Eligo encoded as rules (breakdown, no target)", "",
+              f"{len(rule_rows):,} of {len(rows):,} aligned lines have Eligo category `rule` in "
+              f"`{rel(s_used['coverage'])}`. The all-lines table above is the main result; this table only breaks it "
+              "down.", ""]
+        L += metrics_table(mr)
+        L += ["", ("Eligo and Both equal the all-lines table (every Eligo rule is on a rule line), so precision is the "
+                   "same and only Chia and recall differ." if not differ else
+                   "Eligo and Both differ from the all-lines table for: " + ", ".join(differ) + "."), ""]
 
     L += ["## Limits", "",
           "- Chia annotates text spans; Eligo writes typed rules. Only field presence is compared, never values.",
