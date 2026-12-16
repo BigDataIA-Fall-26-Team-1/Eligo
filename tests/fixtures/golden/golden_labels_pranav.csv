@@ -1,0 +1,5 @@
+sheet_id,sample,draw_rank,overlap,nct_id,line_no,section,section_qualifier,depth,parent_text,clean_text,labeller,rules,decline_reason,note
+G001,diabetes30,1,yes,NCT90000001,3,inclusion,,0,,Age 18 to 65 years,Pranav,age | gte | 18 | years | | ; age | lte | 65 | years | |,,
+G002,diabetes30,2,yes,NCT90000001,5,inclusion,,0,,Adults with diabetes or prediabetes,Pranav,condition_present | present | diabetes,,
+G005,wide,1,yes,NCT90000003,4,exclusion,,0,,Insulin within 3 months,Pranav,medication_within | present | insulin | months | | 3,,
+G006,wide,2,yes,NCT90000003,6,inclusion,,0,,Type 2 diabetes,Pranav,condition_present | present | type 2 diabetes mellitus | | |,,

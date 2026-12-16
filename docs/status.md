@@ -5,6 +5,13 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
+16 December 2026 (Pradyumna), Part 10 segments 1 and 2 on branch `part-10-scoring`: `src/eligo/eval_golden.py`
+scores B1, B1-P and B2 as fixed in `docs/evaluation_plan.md` sections 4, 4a and 5. B2 (Cohen's kappa, raw agreement,
+rule-level agreement and the 6 x 6 confusion table) runs on the two labellers' files before reconciliation; without
+`reports/golden_labels.csv` the report marks B1 as waiting. All of it is built and tested on a constructed fixture
+only (`tests/fixtures/golden/`). **No real scoring has run yet**: the label files are not committed, and on the real
+repo the script stops with "labels not committed yet". Every number in `tests/fixtures/golden/out/eval_golden.md` is
+from the constructed fixture, not measured on real labels.
 15 December 2026 (Pradyumna), #145 extended, on branch `part-5-sex-pregnancy-fix` (not merged):
 - **Fix 1:** in `src/eligo/match.py`, a sex rule whose whole criteria line matches the subgroup keyword list is
   unknown.
@@ -61,6 +68,7 @@ the batch recording (PR #132) and Part 6 (MCP server, PR #20).
 | Batch recording (`src/eligo/batch_record.py`: plan, submit --max-usd, status, collect), Part 4 scaling | PR #132 (merged) | 20 trial requests plus 131,496 round 1 requests, all succeeded, 0 errored, expired or canceled; estimated 0.0015 + 8.0024 USD (`reports/batch_spend.json`); cache `outputs/cache_wide` in DVC, 132,059 files, 160,478,088 bytes (`outputs/cache_wide.dvc`) |
 | Part 4 close-out reports: `src/eligo/area_results.py` (`reports/area_results_wide.csv` and `.md`), `src/eligo/sex_disagreement.py` (`reports/sex_disagreement_wide.md`, `reports/sex_disagreement_check.md`) | branch `part-4-closeout` | 24 areas plus a Type 2 diabetes comparison row; every area reconciles with `in_final_sample`; totals equal `reports/agreement_wide.md` and `reports/match_summary_wide.csv`; 327 sex disagreements in 4 causes; 3 area tests and 4 sex tests on constructed input; 578 tests pass (`pytest -q` with no API key, run 15 December 2026) |
 | Part 10 sheets: `src/eligo/golden_sheet.py` (`reports/golden_sheet.csv`, `reports/golden_precision_sheet.csv`); plan `docs/evaluation_plan.md` | branch `part-4-closeout` | B1: 120 lines from 106 trials, 40 marked as the B2 overlap, no AI output; B1-P: 60 lines, 78 rule-category AI rules (`reports/golden_precision_sheet.csv`); 5 tests, one checks the plan quotes both queries word for word |
+| Part 10 scoring: `src/eligo/eval_golden.py` (B1, B1-P and B2; writes `reports/eval_golden.md` and `reports/golden_equivalence_pending.csv`) | branch `part-10-scoring` | Not run on real labels: no real scoring has run yet, and the fixture report's numbers are constructed, not measured. B2 is built and tested on the fixture only. 66 tests on the constructed fixture `tests/fixtures/golden/` (parsing, every validation error, every equivalence rule, one-to-one pairing, declines both ways, the overlap gold standard, Wilson interval, the missing-label message, B1-P met and missed; B2: kappa on a hand example, perfect agreement, the undefined case, invalid rows left out and counted, B2 text-term decisions, the run before reconciliation) |
 | API and app (Part 8): `src/eligo/api.py` (FastAPI) and the Streamlit app calling it | PR #144 (merged 15 December 2026) | n/a |
 | `--scope wide` in extract, crosscheck and match; stages `extract_wide`, `crosscheck_wide`, `match_wide`, Part 4 scaling | PR #132 (merged) | 218,361 lines, balanced, 46,785 rules (`reports/extract_stats_wide.json`); agreement 8,275/10,069 = 0.822 (`reports/agreement_wide.md`); 1,582,050 rule outcomes, 495,900 rollups (`dvc.lock`, match_wide); diabetes-sample outputs byte-identical after the change; 353 tests pass (`pytest -q`, run 13 December 2026) |
 | Ontology (Part 3): `synthea_codes.py`, `ontology.py`, `ancestors.py`, `ontology_audit.py`, `candidates.py`, `mapping_review.py`, `expand_mapping.py`, `ontology_match_diff.py`, `ontology_rdf.py`, `crosswalk_sample.py`; matching through `patients.match_mapping` | PR #99 (merged) | slice 1,670 concepts and 3,090 links; 24,468 ancestor pairs, SPARQL agrees; 56 expanded patient codes; 250 rule outcomes changed, type 2 diabetes terms 0 (see "Part 3 results" below); 349 tests pass (`pytest -q`, run 12 December 2026) |
