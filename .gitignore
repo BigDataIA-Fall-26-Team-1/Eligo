@@ -244,6 +244,7 @@ __marimo__/
 /tests/fixtures/out/
 /tests/fixtures/reports/*
 !/tests/fixtures/reports/manifest.json
+/tests/fixtures/golden/out/
 outputs/batches/
 
 # Local database files
@@ -252,3 +253,4 @@ outputs/batches/
 
 # macOS
 .DS_Store
+/data/external/

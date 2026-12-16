@@ -570,6 +570,11 @@ judging.
 ## 14. Changes after commit
 
 None yet. Any change to a method after 15 December is logged here with the date and the reason (rule 2).
+1. 16 Dec: A reconciled overlap line with no agreement keeps its row with `rules` and `decline_reason` empty and `NO_AGREEMENT` in `note` (the plan didn't say how the file marks it).
+
+2. 16 Dec: A B1-P judge note is treated as an equivalence question only if it contains "?" (the plan defined no marker).
+
+3. 16 Dec: Section 4's paragraph "Why precision is the primary metric" contradicts the metric definition: recall carries the B1 target, and precision's target is measured on B1-P. No target or metric changes.
 
 ---
 
