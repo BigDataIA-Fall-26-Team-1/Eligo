@@ -11,7 +11,8 @@ reports/match_results_wide.csv. Each trial gets one cause, applied in this order
     other       the registry gives one sex and the rules imply the other
 
 Writes reports/sex_disagreement_wide.md (counts, examples, effect on matching) and
-reports/sex_disagreement_check.md (20 trials for a person to judge; the judgment columns stay empty).
+reports/sex_disagreement_check.md (20 trials for a person to judge; the judgment columns stay empty). A sheet
+that already has a filled "who is right" or "note" cell is kept unchanged (delete it to regenerate).
 The wide report also counts every wide-sample sex rule that matching now leaves unknown (#145), by keyword and
 section, and how many of them agree with the registry's single sex (the cost of the conservative rule).
 Read-only on every input.
@@ -299,6 +300,32 @@ def render_check(by):
     return "\n".join(chk) + "\n"
 
 
+_ROW_RE = re.compile(r"^\|\s*\d+\s*\|")
+_CELL_SPLIT_RE = re.compile(r"(?<!\\)\|")   # cells escape a literal bar as \|
+
+
+def judged_rows(text):
+    """How many numbered rows of a check sheet have a non-empty "who is right" or "note" cell (the last two)."""
+    n = 0
+    for line in text.splitlines():
+        if _ROW_RE.match(line):
+            cells = [c.strip() for c in _CELL_SPLIT_RE.split(line.strip())[1:-1]]
+            n += any(cells[-2:])
+    return n
+
+
+def write_check(path, text):
+    """Write the check sheet unless the existing one has judgments. -> None if written, else a one-line message."""
+    path = Path(path)
+    if path.exists():
+        judged = judged_rows(path.read_text(encoding="utf-8"))
+        if judged:
+            return (f"kept {path.name}: {judged} row(s) already judged (who is right / note filled); "
+                    f"delete it to regenerate")
+    path.write_text(text, encoding="utf-8", newline="\n")
+    return None
+
+
 def load(con, reports, flat, rules_path):
     """-> (disagreement rows, {nct_id: sex rules with line text}) from the files named in the module docstring."""
     with open(reports / "agreement_wide.csv", newline="", encoding="utf-8") as f:
@@ -385,7 +412,9 @@ def main():
     sub = subgroup_rules(con, flat, rules_path)
     (reports / "sex_disagreement_wide.md").write_text(render_report(rows, by, effect, sub), encoding="utf-8",
                                                       newline="\n")
-    (reports / "sex_disagreement_check.md").write_text(render_check(by), encoding="utf-8", newline="\n")
+    kept = write_check(reports / "sex_disagreement_check.md", render_check(by))
+    if kept:
+        print(kept)
     print(json.dumps({"disagreements": len(rows), "causes": {k: len(v) for k, v in by.items()},
                       "check_rows": allocate({k: len(v) for k, v in by.items()}), "effect": effect}))
 
