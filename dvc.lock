@@ -713,3 +713,79 @@ stages:
       hash: md5
       md5: a2ccbe5a4648f4981f7e279ccf500272
       size: 42397064
+  extract_chia:
+    cmd: python src/eligo/extract.py --scope chia
+    deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
+    - path: outputs/cache_chia
+      hash: md5
+      md5: 7795ae600b49188244e2b36c1aecf136.dir
+      size: 601909
+      nfiles: 615
+    - path: prompts/extract_v1.md
+      hash: md5
+      md5: 819f8c4b080b368460be91bd1d3fe25d
+      size: 7326
+    - path: reports/manifest.json
+      hash: md5
+      md5: ea63f708d164075069aaf521995574dc
+      size: 100839
+    - path: reports/sample_chia.json
+      hash: md5
+      md5: ea2a820c50c8ced8574d4d5d75d1e60d
+      size: 19582
+    - path: src/eligo/config.py
+      hash: md5
+      md5: f1118beefdc41c3537c91a42f0378e9c
+      size: 1514
+    - path: src/eligo/contract.py
+      hash: md5
+      md5: bd026dbde675aacbdfcac051ffed1f99
+      size: 10475
+    - path: src/eligo/extract.py
+      hash: md5
+      md5: 319a57c2cf3277558661a23a98581ee8
+      size: 15366
+    - path: src/eligo/flatten.py
+      hash: md5
+      md5: 6ad16b98e75c941f152697c67e8f8e57
+      size: 12276
+    - path: src/eligo/llm_client.py
+      hash: md5
+      md5: dc906ed7f929ec71aeb835d8a552b0e9
+      size: 8788
+    params:
+      params.yaml:
+        batch.chia_cache_dir: outputs/cache_chia
+        llm:
+          provider: anthropic
+          model: claude-haiku-5-5
+          prompt_version: v1
+          effort: low
+          max_tokens: 4096
+          max_retries: 5
+          request_delay_s: 0.5
+          cache_dir: outputs/cache
+          mode: replay
+        paths.flat: data/flat
+        paths.rules: data/rules
+        review:
+          confidence_threshold: 0.7
+    outs:
+    - path: data/rules_chia
+      hash: md5
+      md5: 088a88f5f8991a0843679a354694962a.dir
+      size: 33194
+      nfiles: 1
+    - path: reports/coverage_chia.csv
+      hash: md5
+      md5: 755c964bdf3fab1297426a7f382f5b67
+      size: 1408086
+    - path: reports/extract_stats_chia.json
+      hash: md5
+      md5: 20cfd35772aef00f2b744a57b8209f23
+      size: 4656

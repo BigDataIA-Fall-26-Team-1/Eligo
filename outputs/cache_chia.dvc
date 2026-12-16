@@ -1,0 +1,6 @@
+outs:
+- md5: 7795ae600b49188244e2b36c1aecf136.dir
+  size: 601909
+  nfiles: 615
+  hash: md5
+  path: cache_chia

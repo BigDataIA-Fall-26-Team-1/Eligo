@@ -10,8 +10,8 @@ Scored by `src/eligo/eval_chia.py` on 2026-12-16. Spec: `docs/evaluation_plan.md
 
 ## Sample used
 
-- **wide**: the section 6 sample. `reports/sample_chia.json` exists, but these do not exist yet: `data/rules_chia/20261201T0531Z/rules.parquet`, `reports/coverage_chia.csv`. So the Chia fallback is not used (record it with batch_record.py --scope chia, then replay extract.py --scope chia).
-- Trials: `reports/sample_wide.json`; Eligo rules: `data/rules_wide/20261201T0531Z/rules.parquet`; line categories: `reports/coverage_wide.csv`.
+- **chia**: the recorded section 6 fallback: every Chia trial in the snapshot.
+- Trials: `reports/sample_chia.json`; Eligo rules: `data/rules_chia/20261201T0531Z/rules.parquet`; line categories: `reports/coverage_chia.csv`.
 
 ## Variant used: without_scope
 
@@ -139,24 +139,151 @@ Texts mapped to pregnancy:
 |---|---|
 | Chia trials | 1,000 |
 | in our snapshot (`data/flat/20261201T0531Z/trials.parquet`) | 999 |
-| in the sample (wide: `reports/sample_wide.json`, 9,918 trials) | 0 |
-| with any rule in `data/rules_wide/20261201T0531Z/rules.parquet` | 0 |
-| aligned lines (exact after lowercasing and collapsing whitespace) | 0 |
+| in the sample (chia: `reports/sample_chia.json`, 999 trials) | 999 |
+| with any rule in `data/rules_chia/20261201T0531Z/rules.parquet` | 342 |
+| aligned lines (exact after lowercasing and collapsing whitespace) | 10,623 |
 
-- Diagnostic only, not adopted: 0 more line(s) in the sample's trials would match if a trailing ";" or "." were ignored.
+- Diagnostic only, not adopted: 12 more line(s) in the sample's trials would match if a trailing ";" or "." were ignored.
 - Diagnostic only, not the section 6 sample: against every trial in the snapshot, 10,623 of 12,409 non-blank Chia lines match exactly, in 952 trials; 12 more would match with a trailing ";" or "." ignored.
 
 ### Chia file against our section (aligned lines)
 
-- inc on inclusion or exc on exclusion: 0. Mismatch: 0. Other: none.
+- inc on inclusion or exc on exclusion: 10,423. Mismatch: 113. Other: our section is none 87.
 
-## Result: stopped (fewer than 200 aligned lines)
+| nct_id | line_no | Chia file | Our section |
+|---|---|---|---|
+| NCT01009359 | 10 | exc | inclusion |
+| NCT01352598 | 11 | inc | exclusion |
+| NCT01352598 | 12 | inc | exclusion |
+| NCT01352598 | 13 | inc | exclusion |
+| NCT01352598 | 14 | inc | exclusion |
+| NCT01352598 | 15 | inc | exclusion |
+| NCT01352598 | 16 | inc | exclusion |
+| NCT01352598 | 17 | inc | exclusion |
+| NCT01944800 | 7 | inc | exclusion |
+| NCT01944800 | 8 | inc | exclusion |
+| NCT01944800 | 9 | inc | exclusion |
+| NCT01944800 | 10 | inc | exclusion |
+| NCT01944800 | 11 | inc | exclusion |
+| NCT01944800 | 13 | inc | exclusion |
+| NCT01944800 | 14 | inc | exclusion |
+| NCT01944800 | 15 | inc | exclusion |
+| NCT01944800 | 16 | inc | exclusion |
+| NCT01944800 | 17 | inc | exclusion |
+| NCT01944800 | 18 | inc | exclusion |
+| NCT01944800 | 19 | inc | exclusion |
+| NCT01944800 | 20 | inc | exclusion |
+| NCT01944800 | 21 | inc | exclusion |
+| NCT01944800 | 23 | inc | exclusion |
+| NCT01944800 | 24 | inc | exclusion |
+| NCT01944800 | 25 | inc | exclusion |
+| NCT01944800 | 26 | inc | exclusion |
+| NCT01944800 | 27 | inc | exclusion |
+| NCT01944800 | 28 | inc | exclusion |
+| NCT02042287 | 9 | inc | exclusion |
+| NCT02042287 | 10 | inc | exclusion |
+| NCT02042287 | 11 | inc | exclusion |
+| NCT02042287 | 12 | inc | exclusion |
+| NCT02042287 | 13 | inc | exclusion |
+| NCT02256943 | 10 | inc | exclusion |
+| NCT02256943 | 11 | inc | exclusion |
+| NCT02256943 | 12 | inc | exclusion |
+| NCT02256943 | 13 | inc | exclusion |
+| NCT02256943 | 14 | inc | exclusion |
+| NCT02256943 | 15 | inc | exclusion |
+| NCT02256943 | 16 | inc | exclusion |
+| NCT02256943 | 17 | inc | exclusion |
+| NCT02256943 | 18 | inc | exclusion |
+| NCT02256943 | 19 | inc | exclusion |
+| NCT02256943 | 20 | inc | exclusion |
+| NCT02256943 | 21 | inc | exclusion |
+| NCT02256943 | 22 | inc | exclusion |
+| NCT02256943 | 23 | inc | exclusion |
+| NCT02256956 | 10 | inc | exclusion |
+| NCT02256956 | 11 | inc | exclusion |
+| NCT02256956 | 12 | inc | exclusion |
+| NCT02256956 | 13 | inc | exclusion |
+| NCT02256956 | 14 | inc | exclusion |
+| NCT02256956 | 15 | inc | exclusion |
+| NCT02256956 | 16 | inc | exclusion |
+| NCT02256956 | 17 | inc | exclusion |
+| NCT02256956 | 18 | inc | exclusion |
+| NCT02256956 | 19 | inc | exclusion |
+| NCT02256956 | 20 | inc | exclusion |
+| NCT02256956 | 21 | inc | exclusion |
+| NCT02256956 | 22 | inc | exclusion |
+| NCT02256956 | 23 | inc | exclusion |
+| NCT02457442 | 8 | inc | exclusion |
+| NCT02457442 | 9 | inc | exclusion |
+| NCT02457442 | 10 | inc | exclusion |
+| NCT02457442 | 11 | inc | exclusion |
+| NCT02457442 | 12 | inc | exclusion |
+| NCT02457442 | 13 | inc | exclusion |
+| NCT02457442 | 14 | inc | exclusion |
+| NCT02457442 | 15 | inc | exclusion |
+| NCT02457442 | 16 | inc | exclusion |
+| NCT02504203 | 7 | inc | exclusion |
+| NCT02504203 | 8 | inc | exclusion |
+| NCT02944604 | 19 | inc | exclusion |
+| NCT02944604 | 20 | inc | exclusion |
+| NCT02944604 | 21 | inc | exclusion |
+| NCT02944604 | 22 | inc | exclusion |
+| NCT02944604 | 23 | inc | exclusion |
+| NCT03156855 | 7 | inc | exclusion |
+| NCT03156855 | 8 | inc | exclusion |
+| NCT03156855 | 9 | inc | exclusion |
+| NCT03156855 | 10 | inc | exclusion |
+| NCT03156855 | 11 | inc | exclusion |
+| NCT03156855 | 12 | inc | exclusion |
+| NCT03156855 | 13 | inc | exclusion |
+| NCT03156855 | 14 | inc | exclusion |
+| NCT03256864 | 15 | exc | inclusion |
+| NCT03256864 | 16 | exc | inclusion |
+| NCT03256864 | 17 | exc | inclusion |
+| NCT03256864 | 18 | exc | inclusion |
+| NCT03278548 | 12 | inc | exclusion |
+| NCT03278548 | 13 | inc | exclusion |
+| NCT03278548 | 15 | inc | exclusion |
+| NCT03278548 | 16 | inc | exclusion |
+| NCT03278548 | 17 | inc | exclusion |
+| NCT03278548 | 18 | inc | exclusion |
+| NCT03278548 | 19 | inc | exclusion |
+| NCT03278548 | 20 | inc | exclusion |
+| NCT03278548 | 21 | inc | exclusion |
+| NCT03278548 | 22 | inc | exclusion |
+| NCT03278548 | 23 | inc | exclusion |
+| NCT03278548 | 24 | inc | exclusion |
+| NCT03278548 | 25 | inc | exclusion |
+| NCT03278548 | 26 | inc | exclusion |
+| NCT03278548 | 27 | inc | exclusion |
+| NCT03278548 | 28 | inc | exclusion |
+| NCT03350815 | 15 | inc | exclusion |
+| NCT03350815 | 16 | inc | exclusion |
+| NCT03350815 | 17 | inc | exclusion |
+| NCT03350815 | 18 | inc | exclusion |
+| NCT03350815 | 21 | inc | exclusion |
+| NCT03350815 | 22 | inc | exclusion |
+| NCT03350815 | 23 | inc | exclusion |
+| NCT03350815 | 24 | inc | exclusion |
 
-Only 0 line(s) align, fewer than the 200 the plan needs, so no metric is computed. The plan's fallback is to extract the missing Chia trials; it needs the user's cost approval first, and this script does no extraction and no recording.
+## Metrics (field presence only, no target)
 
-- Size of the fallback: 999 Chia trials in the snapshot but not in the wide sample, with 18,734 criteria lines in `data/flat/20261201T0531Z/criteria_lines.parquet` (measured).
-- Cost per line: 8.0024 USD / 131,496 batch entries = 0.0000609 USD (estimate, from `reports/batch_spend.json`).
-- Fallback cost: at most 1.14 USD (estimate; an upper bound, because the router triages some lines before the LLM).
+Unit: an aligned line and a field (10,623 aligned lines x 8 fields). Chia has the field when a concept on the line maps to it; Eligo has it when a rule-category rule of that field is on the same nct_id and line_no. Precision = both / Eligo; recall = both / Chia. Values are not compared.
+Threshold used: 200 aligned lines.
+
+| Field | Chia | Eligo | Both | Precision | Recall |
+|---|---|---|---|---|---|
+| age | 546 | 106 | 98 | 98 of 106 = 0.925 (95% Wilson interval 0.858 to 0.961) | 98 of 546 = 0.179 (95% Wilson interval 0.150 to 0.214) |
+| sex | 396 | 16 | 13 | 13 of 16 = 0.812 (95% Wilson interval 0.570 to 0.934) | 13 of 396 = 0.033 (95% Wilson interval 0.019 to 0.055) |
+| condition_present | 5289 | 48 | 46 | 46 of 48 = 0.958 (95% Wilson interval 0.860 to 0.988) | 46 of 5289 = 0.009 (95% Wilson interval 0.007 to 0.012) |
+| condition_absent | 287 | 0 | 0 | 0 of 0 (not defined) | 0 of 287 = 0.000 (95% Wilson interval 0.000 to 0.013) |
+| pregnancy | 390 | 133 | 106 | 106 of 133 = 0.797 (95% Wilson interval 0.721 to 0.857) | 106 of 390 = 0.272 (95% Wilson interval 0.230 to 0.318) |
+| lab_range | 1604 | 7 | 7 | 7 of 7 (count only, fewer than 10) | 7 of 1604 = 0.004 (95% Wilson interval 0.002 to 0.009) |
+| medication_within | 395 | 0 | 0 | 0 of 0 (not defined) | 0 of 395 = 0.000 (95% Wilson interval 0.000 to 0.010) |
+| procedure_within | 645 | 0 | 0 | 0 of 0 (not defined) | 0 of 645 = 0.000 (95% Wilson interval 0.000 to 0.006) |
+| pooled | 9552 | 310 | 270 | 270 of 310 = 0.871 (95% Wilson interval 0.829 to 0.904) | 270 of 9552 = 0.028 (95% Wilson interval 0.025 to 0.032) |
+
+Aligned lines by Eligo line category (`reports/coverage_chia.csv`; a line the router or the LLM declined has no Eligo rule by design): not_recorded 9,534; rule 302; decline:ambiguous 228; decline:administrative 136; cohort_specific 93; no_section_heading 87; decline:out_of_catalog 65; low_confidence 62; inclusion_disjunction 46; decline:subjective 36; schema_refused:both_rule_and_decline 14; non_patient_population 11; decline:not_patient_criterion 8; schema_refused:bad_unit 1.
 
 ## Limits
 
@@ -165,4 +292,4 @@ Only 0 line(s) align, fewer than the 200 the plan needs, so no metric is compute
 - Chia annotates spans inside OR, AND and cohort-specific lines, which Eligo declines by design.
 - "Men and women" gives Chia sex spans; Eligo writes no sex rule for it (labelling guide rule 6).
 - A text containing "pregnan" maps to pregnancy even when it names a condition (for example a disorder of pregnancy); every such text is listed above.
-- The wide sample holds recruiting trials only (params `sample_wide.status`), while Chia's trials are older; that decides how many trials reach the sample.
+- The chia sample is every Chia trial in the snapshot, extracted only for this comparison (the section 6 fallback), with the same prompt, model and schema as the wide sample; it is not part of the wide sample's results.
