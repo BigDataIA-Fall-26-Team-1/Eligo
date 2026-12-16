@@ -114,3 +114,9 @@ def test_different_rule_outcomes_stop():
     b_res, b_sum = m.match([_patient("P1")], [], rules, V1, [], REF)
     with pytest.raises(d.DiffError, match="different rule outcomes"):
         d.compare(rules, b_res, [], b_sum, b_sum, V1, V2)
+
+
+def test_unknowns_from_unmapped_terms_are_counted_before_and_after():
+    rules = [_rule("heart disease"), _rule("nafld", line_no=2)]      # heart disease is mapped only after
+    _, s = _run(rules, [_patient("P1")], [_cond("P1", "49436004")])     # atrial fibrillation
+    assert s["unknown_term_not_mapped"] == {"before": 2, "after": 1}

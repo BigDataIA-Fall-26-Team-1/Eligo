@@ -14,7 +14,8 @@ Checks (the script stops and writes nothing if one fails):
 
 Writes (LF line endings; codes and Synthea-coded reasons only, as in reports/match_results.csv):
     reports/ontology_match_diff.csv   one row per rule outcome whose outcome or reason changed
-    reports/ontology_match_diff.json  counts before and after, changes by term, rollup transitions, checks
+    reports/ontology_match_diff.json  counts before and after (including unknowns from unmapped condition
+                                      terms), changes by term, rollup transitions, checks
 
 Not a DVC stage: like spot_check.py it reads the local DVC data (data/rules, data/flat, data/patients) directly.
 Rules come from eligo.match.load_rules, as in match.py, so every rule carries its line_text and the
@@ -50,6 +51,11 @@ class DiffError(Exception):
 
 def _key(r):
     return (r["patient_id"], r["nct_id"], int(r["line_no"]), int(r["rule_index"]))
+
+
+def not_mapped_unknowns(results):
+    """Rule outcomes that are unknown because the condition term has no mapping (reason: term '...' not mapped)."""
+    return sum(1 for r in results if r["outcome"] == "unknown" and r["reason"].endswith(" not mapped"))
 
 
 def touched_terms(before_map, after_map):
@@ -102,6 +108,8 @@ def compare(rules, before_res, after_res, before_sum, after_sum, before_map, aft
                     "after": dict(sorted(Counter(as_.values()).items()))},
         "outcomes": {"before": dict(sorted(Counter(r["outcome"] for r in before_res).items())),
                      "after": dict(sorted(Counter(r["outcome"] for r in after_res).items()))},
+        "unknown_term_not_mapped": {"before": not_mapped_unknowns(before_res),
+                                    "after": not_mapped_unknowns(after_res)},
         "rule_outcomes_compared": len(b),
         "rule_outcomes_changed": sum(1 for r in rows if r["outcome_before"] != r["outcome_after"]),
         "reasons_changed_same_outcome": sum(1 for r in rows if r["outcome_before"] == r["outcome_after"]),

@@ -112,26 +112,26 @@
       "before": {
         "excluded": 677,
         "no_rules": 150,
-        "possible_match": 81,
-        "possible_needs_info": 592
+        "possible_match": 107,
+        "possible_needs_info": 566
       },
       "after": {
         "excluded": 682,
         "no_rules": 150,
-        "possible_match": 81,
-        "possible_needs_info": 587
+        "possible_match": 107,
+        "possible_needs_info": 561
       }
     },
     "outcomes": {
       "before": {
         "fail": 940,
-        "pass": 2310,
-        "unknown": 5350
+        "pass": 2596,
+        "unknown": 5064
       },
       "after": {
         "fail": 963,
-        "pass": 2537,
-        "unknown": 5100
+        "pass": 2823,
+        "unknown": 4814
       }
     },
     "rule_outcomes_compared": 8600,
@@ -173,6 +173,10 @@
       "only_touched_terms_change": "passed",
       "type_2_diabetes_terms_changes": 0,
       "no_outcome_becomes_unknown": "passed"
+    },
+    "unknown_term_not_mapped": {
+      "before": 1750,
+      "after": 1500
     },
     "changed_rows_in_file": 450,
     "inline_cohort_trials_with_changes": {

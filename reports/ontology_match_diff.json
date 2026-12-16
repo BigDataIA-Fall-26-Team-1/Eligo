@@ -39,6 +39,10 @@
       "unknown": 4814
     }
   },
+  "unknown_term_not_mapped": {
+    "before": 1750,
+    "after": 1500
+  },
   "rule_outcomes_compared": 8600,
   "rule_outcomes_changed": 250,
   "reasons_changed_same_outcome": 200,
