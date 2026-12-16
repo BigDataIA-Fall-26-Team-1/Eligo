@@ -1,11 +1,14 @@
-"""Part 10: score B1 (golden set) and B1-P (precision sample), as fixed in docs/evaluation_plan.md sections 4 and 4a.
+"""Part 10: score B1 (golden set), B1-P (precision sample) and B2 (inter-labeller agreement), as fixed in
+docs/evaluation_plan.md sections 4, 4a and 5.
 
 Inputs (real run, all under reports/ unless named):
     golden_sheet.csv                 the 120 drawn lines (B1)
     golden_labels_preksha.csv        Preksha's labels, all 120 rows
-    golden_labels_pranav.csv         Pranav's labels, the 40 overlap rows (validated here; B2 uses them)
+    golden_labels_pranav.csv         Pranav's labels, the 40 overlap rows
     golden_labels.csv                the reconciled labels for the 40 overlap rows; a line with no agreement keeps
-                                     rules and decline_reason empty and has NO_AGREEMENT in note
+                                     rules and decline_reason empty and has NO_AGREEMENT in note. Optional for B2:
+                                     the plan runs B2 before reconciliation, so without this file B2 and B1-P are
+                                     written and B1 is marked "waiting for the reconciled overlap labels"
     golden_precision_sheet.csv       the 78 AI rules of B1-P, judged in the columns judge, correct, note
     golden_equivalence.csv           text-term decisions (sheet_id, ai_term, gold_term, same, reason); optional
     coverage.csv, coverage_wide.csv  the AI line decision (category) per line
@@ -26,8 +29,17 @@ unresolved pair goes to the "needs decision" list and to golden_equivalence_pend
 B1-P: a judge note containing "?" is an equivalence question. The row stays unjudged until golden_equivalence.csv
 has a decision for its P sheet_id; then a judged "no" stays no and otherwise the decision decides.
 
+B2 (plan section 5): each overlap line gets one category per labeller, "rules" or one of the 5 decline reasons.
+Cohen's kappa (no Wilson interval: it is not a proportion; "not defined" when expected agreement is 1) and raw
+agreement are computed on the lines with a valid row from both labellers; invalid and missing rows are left out and
+counted. Rule-level agreement on lines where both wrote rules: matched pairs / (matched pairs + unpaired Preksha
+rules + unpaired Pranav rules), paired one to one with the B1 equivalence rules. A term decision applies in either
+column order; an unresolved B2 pair goes to the needs-decision list with Preksha's term as ai_term and Pranav's as
+gold_term. B2 never reads AI output.
+
 Outputs: reports/eval_golden.md and reports/golden_equivalence_pending.csv (with --fixture: under
-tests/fixtures/golden/out/). A missing label file stops the run with "labels not committed yet: <file>" (exit 2).
+tests/fixtures/golden/out/). A missing Preksha or Pranav file stops the run with "labels not committed yet: <file>"
+(exit 2); a missing golden_labels.csv is reported the same way but only holds back B1.
 
 Usage:
     python src/eligo/eval_golden.py            # real labels in reports/
@@ -64,6 +76,9 @@ NOTE_CODES = ("OR", "AND", "COHORT", "PARTIAL")
 NO_AGREEMENT = "NO_AGREEMENT"
 B1_RECALL_TARGET = 0.70
 B1P_PRECISION_TARGET = 0.90
+B2_KAPPA_TARGET = 0.70
+CATEGORIES = ("rules",) + DECLINE_REASONS
+B1_CMP, B2_CMP = "B1: AI vs gold", "B2: Preksha vs Pranav"
 Z = 1.959964
 TOL = 1e-9
 SMALL = 10   # a per-field value with fewer items is a count only (plan rule 5)
@@ -125,18 +140,22 @@ def read_csv(path, required=()):
 
 
 def require_inputs(paths):
-    missing = [rel(paths[k]) for k in ("preksha", "pranav", "reconciled") if not Path(paths[k]).exists()]
-    if missing:
-        raise InputError("\n".join(f"labels not committed yet: {m}" for m in missing))
+    """Stop unless both labellers' files exist. -> True when B1 can run (golden_labels.csv exists)."""
+    missing = [k for k in ("preksha", "pranav", "reconciled") if not Path(paths[k]).exists()]
+    if "preksha" in missing or "pranav" in missing:
+        raise InputError("\n".join(f"labels not committed yet: {rel(paths[k])}" for k in missing))
     for k in ("sheet", "precision"):
         if not Path(paths[k]).exists():
             raise InputError(f"missing sheet: {rel(paths[k])}")
+    if missing:
+        return False   # B2 runs before reconciliation and never reads AI output
     for sample, p in paths["rules"].items():
         if not Path(p).exists():
             raise InputError(f"missing AI rules for {sample}: {rel(p)} (run `dvc pull data/rules data/rules_wide`)")
     for sample, p in paths["coverage"].items():
         if not Path(p).exists():
             raise InputError(f"missing coverage for {sample}: {rel(p)}")
+    return True
 
 
 def load_ai_rules(path, lines):
@@ -518,6 +537,66 @@ def b1p_summary(scored):
     return {"k": k, "n": n, "unjudged": u, "best": best, "worst": worst, "verdict": v}
 
 
+def category(lab):
+    return "rules" if lab.kind == "rules" else lab.decline_reason
+
+
+def cohen_kappa(cats_a, cats_b):
+    """Cohen's kappa in exact integer arithmetic -> dict with n, agree, po, pe, kappa (None if not defined), reason."""
+    n = len(cats_a)
+    agree = sum(a == b for a, b in zip(cats_a, cats_b))
+    row, col = Counter(cats_a), Counter(cats_b)
+    s = sum(row[c] * col[c] for c in row)
+    out = {"n": n, "agree": agree, "po": agree / n if n else None, "pe": s / (n * n) if n else None,
+           "kappa": None, "reason": ""}
+    if n == 0:
+        out["reason"] = "no overlap line has a valid row from both labellers"
+    elif s == n * n:
+        out["reason"] = ("both labellers used the same single category on every line, so expected agreement is 1 "
+                         "and kappa would divide by zero")
+    else:
+        out["kappa"] = (n * agree - s) / (n * n - s)
+    return out
+
+
+def kappa_verdict(k):
+    if k["kappa"] is None:
+        return "target not judged (kappa not defined)"
+    return "target met" if k["kappa"] >= B2_KAPPA_TARGET else "target missed"
+
+
+def score_b2(overlap, preksha, pranav, decisions):
+    """B2 on the overlap lines from the two labellers' files, before reconciliation."""
+    # a B2 comparison has no AI side, so a term decision applies in either column order (the direct order wins)
+    sym = {**{(s, g, a): v for (s, a, g), v in decisions.items()}, **decisions}
+    used, invalid, missing = [], Counter(), 0
+    rule = {"lines": 0, "pairs": 0, "preksha": 0, "pranav": 0, "k": 0, "n": 0}
+    pending = []
+    for sid in sorted(overlap):
+        p, r = preksha.get(sid), pranav.get(sid)
+        if p is None or r is None:
+            missing += 1
+            continue
+        bad = [who for who, lab in (("Preksha", p), ("Pranav", r)) if lab.kind == "invalid"]
+        if bad:
+            invalid[" and ".join(bad)] += 1
+            continue
+        used.append((sid, category(p), category(r)))
+        if p.kind == r.kind == "rules":
+            ok_p, ok_r, pend = score_line(sid, p.rules, r.rules, sym)
+            pairs = sum(ok_p)
+            rule["lines"] += 1
+            rule["pairs"] += pairs
+            rule["preksha"] += len(p.rules)
+            rule["pranav"] += len(r.rules)
+            rule["k"] += pairs
+            rule["n"] += pairs + (len(p.rules) - pairs) + (len(r.rules) - pairs)
+            pending += pend
+    kap = cohen_kappa([c for _, c, _ in used], [c for *_, c in used])
+    return {"overlap": len(overlap), "used": used, "invalid": invalid, "missing": missing, "kappa": kap,
+            "rule": rule, "pending": sorted(set(pending))}
+
+
 # ---------- provenance
 
 def git_info(files):
@@ -552,7 +631,7 @@ def dvc_md5(path):
 
 def run(paths, today=None):
     """Score everything; returns (report markdown, pending rows)."""
-    require_inputs(paths)
+    b1_ready = require_inputs(paths)
     sheet_rows = read_csv(paths["sheet"], ("sheet_id", "sample", "overlap", "nct_id", "line_no", "section"))
     sheet = {r["sheet_id"]: r for r in sheet_rows}
     overlap = {sid for sid, r in sheet.items() if r["overlap"] == "yes"}
@@ -561,12 +640,37 @@ def run(paths, today=None):
     errors += e
     pranav, e = check_label_file(read_csv(paths["pranav"], LABEL_COLUMNS), sheet, overlap, "golden_labels_pranav.csv")
     errors += e
-    reconciled, e = check_label_file(read_csv(paths["reconciled"], LABEL_COLUMNS), sheet, overlap,
-                                     "golden_labels.csv", reconciled=True)
-    errors += e
+    reconciled = {}
+    if b1_ready:
+        reconciled, e = check_label_file(read_csv(paths["reconciled"], LABEL_COLUMNS), sheet, overlap,
+                                         "golden_labels.csv", reconciled=True)
+        errors += e
     decisions, equiv_by_sid, e, equiv_exists = load_equivalence(paths["equivalence"])
     errors += e
 
+    b1 = score_b1_all(paths, sheet_rows, sheet, overlap, preksha, reconciled, decisions) if b1_ready else None
+    b2 = score_b2(overlap, preksha, pranav, decisions)
+
+    # every open text-term pair, once, with the comparison(s) it comes from
+    pending = defaultdict(list)
+    for key in (b1["pending"] if b1 else []):
+        pending[key].append(B1_CMP)
+    for key in b2["pending"]:
+        pending[key].append(B2_CMP)
+    pending = dict(sorted(pending.items()))
+
+    prec_rows = read_csv(paths["precision"], ("sheet_id", "section", "field", "correct", "note"))
+    b1p = score_b1p(prec_rows, equiv_by_sid)
+    b1p_open = [r for r in b1p if r["status"] == "open_question"]
+    pending_rows = ([{"sheet_id": s, "ai_term": a, "gold_term": g, "same": "", "reason": ""} for s, a, g in pending]
+                    + [{"sheet_id": r["sheet_id"], "ai_term": r.get("item") or r.get("value", ""), "gold_term": "",
+                        "same": "", "reason": ""} for r in b1p_open])
+
+    md = render(paths, sheet, errors, b1, b2, pending, b1p, b1p_open, equiv_exists, today or date.today())
+    return md, pending_rows
+
+
+def score_b1_all(paths, sheet_rows, sheet, overlap, preksha, reconciled, decisions):
     gold, counts = {}, Counter()
     for sid in sheet:
         lab = (reconciled if sid in overlap else preksha).get(sid)
@@ -587,18 +691,8 @@ def run(paths, today=None):
     primary = score_b1(sheet, gold, ai, ("rule",), decisions)
     secondary = score_b1(sheet, gold, ai, ("rule", "low_confidence"), decisions)
     loose = score_b1(sheet, gold, ai, ("rule",), decisions, cmp=lenient)
-    pending = sorted(set(primary["pending"]) | set(secondary["pending"]))
-
-    prec_rows = read_csv(paths["precision"], ("sheet_id", "section", "field", "correct", "note"))
-    b1p = score_b1p(prec_rows, equiv_by_sid)
-    b1p_open = [r for r in b1p if r["status"] == "open_question"]
-    pending_rows = ([{"sheet_id": s, "ai_term": a, "gold_term": g, "same": "", "reason": ""} for s, a, g in pending]
-                    + [{"sheet_id": r["sheet_id"], "ai_term": r.get("item") or r.get("value", ""), "gold_term": "",
-                        "same": "", "reason": ""} for r in b1p_open])
-
-    md = render(paths, sheet, gold, counts, errors, primary, secondary, loose, pending, coverage, b1p, b1p_open,
-                equiv_exists, today or date.today())
-    return md, pending_rows
+    return {"gold": gold, "counts": counts, "coverage": coverage, "primary": primary, "secondary": secondary,
+            "loose": loose, "pending": sorted(set(primary["pending"]) | set(secondary["pending"]))}
 
 
 def _by(items, idx):
@@ -608,43 +702,10 @@ def _by(items, idx):
     return dict(sorted(groups.items()))
 
 
-def render(paths, sheet, gold, counts, errors, primary, secondary, loose, pending, coverage, b1p, b1p_open,
-           equiv_exists, today):
-    L = ["# Part 10: B1 golden set and B1-P precision sample", ""]
-    if paths["fixture"]:
-        L += ["**Constructed fixture (tests/fixtures/golden).** Every number below comes from constructed test data, "
-              "not from real labels. Nothing here is a measurement of Eligo.", ""]
-    L += [f"Scored by `src/eligo/eval_golden.py` on {today.isoformat()}. Spec: `docs/evaluation_plan.md` sections 4, "
-          "4a and the appendix. Every number is measured from the input files below.", "",
-          "## Targets (fixed in the plan before labelling)", "",
-          "| Benchmark | Metric | Target |", "|---|---|---|",
-          f"| B1 | primary recall (rule-category AI rules) | at least {B1_RECALL_TARGET:.2f} (target) |",
-          "| B1 | primary precision on the 120 lines (second precision) | none |",
-          f"| B1-P | precision of the 78 judged AI rules | at least {B1P_PRECISION_TARGET:.2f} (target, README 9.1) |",
-          "| B2 | Cohen's kappa on the 40 overlap lines | at least 0.70 (target; segment 2) |", ""]
-    files = [paths[k] for k in ("sheet", "preksha", "pranav", "reconciled", "precision")]
-    files += [paths["equivalence"]] if equiv_exists else []
-    files += list(paths["coverage"].values())
-    if paths["fixture"]:
-        files += list(paths["rules"].values())
-    head, rows = git_info(files)
-    L += ["## Inputs", "", f"HEAD: `{head}`", "", "| File | Last commit | Working tree |", "|---|---|---|"]
-    L += [f"| `{f}` | `{c}` | {s} |" for f, c, s in rows]
-    if not paths["fixture"]:
-        for p in ("data/rules", "data/rules_wide"):
-            L.append(f"| `{rel(paths['rules']['diabetes30' if p == 'data/rules' else 'wide'])}` | DVC md5 "
-                     f"`{dvc_md5(p)}` (dvc.lock) | |")
-    if not equiv_exists:
-        L += ["", f"`{rel(paths['equivalence'])}` does not exist yet, so no text-term decision is applied."]
-
-    L += ["", "## Validation", ""]
-    if errors:
-        L += [f"{len(errors)} problem(s). Invalid rows are left out of scoring; nothing was fixed.", "",
-              "| File | sheet_id | Problem |", "|---|---|---|"]
-        L += [f"| {f} | {s} | {m.replace('|', chr(92) + '|')} |" for f, s, m in errors]
-    else:
-        L.append("No problems found in the label files or the equivalence file.")
-
+def render_b1(sheet, b1):
+    gold, counts, coverage = b1["gold"], b1["counts"], b1["coverage"]
+    primary, secondary, loose, pending = b1["primary"], b1["secondary"], b1["loose"], b1["pending"]
+    L = []
     n_sheet = len(sheet)
     L += ["", "## B1: golden set", "", "### Gold standard (plan section 4)", "",
           f"- Lines in the sheet: {n_sheet}.",
@@ -697,15 +758,67 @@ def render(paths, sheet, gold, counts, errors, primary, secondary, loose, pendin
           + (", ".join(f"{c} {n}" for c, n in sorted(other.items())) if other else "none") + ".",
           "- Note codes on scored gold lines: " + ", ".join(f"{c} {notes[c]}" for c in NOTE_CODES)
           + f"; NO_AGREEMENT lines {counts['no_agreement']}.", ""]
+    return L
+
+
+def render(paths, sheet, errors, b1, b2, pending, b1p, b1p_open, equiv_exists, today):
+    L = ["# Part 10: B1 golden set, B1-P precision sample and B2 inter-labeller agreement", ""]
+    if paths["fixture"]:
+        L += ["**Constructed fixture (tests/fixtures/golden).** Every number below comes from constructed test data, "
+              "not from real labels. Nothing here is a measurement of Eligo.", ""]
+    L += [f"Scored by `src/eligo/eval_golden.py` on {today.isoformat()}. Spec: `docs/evaluation_plan.md` sections 4, "
+          "4a, 5 and the appendix. Every number is measured from the input files below.", "",
+          "## Targets (fixed in the plan before labelling)", "",
+          "| Benchmark | Metric | Target |", "|---|---|---|",
+          f"| B1 | primary recall (rule-category AI rules) | at least {B1_RECALL_TARGET:.2f} (target) |",
+          "| B1 | primary precision on the 120 lines (second precision) | none |",
+          f"| B1-P | precision of the 78 judged AI rules | at least {B1P_PRECISION_TARGET:.2f} (target, README 9.1) |",
+          f"| B2 | Cohen's kappa on the 40 overlap lines | at least {B2_KAPPA_TARGET:.2f} (target) |", ""]
+    files = [paths[k] for k in ("sheet", "preksha", "pranav")]
+    files += [paths["reconciled"]] if b1 else []
+    files += [paths["precision"]]
+    files += [paths["equivalence"]] if equiv_exists else []
+    if b1:
+        files += list(paths["coverage"].values())
+        if paths["fixture"]:
+            files += list(paths["rules"].values())
+    head, rows = git_info(files)
+    L += ["## Inputs", "", f"HEAD: `{head}`", "", "| File | Last commit | Working tree |", "|---|---|---|"]
+    L += [f"| `{f}` | `{c}` | {s} |" for f, c, s in rows]
+    if b1 and not paths["fixture"]:
+        for p in ("data/rules", "data/rules_wide"):
+            L.append(f"| `{rel(paths['rules']['diabetes30' if p == 'data/rules' else 'wide'])}` | DVC md5 "
+                     f"`{dvc_md5(p)}` (dvc.lock) | |")
+    if not b1:
+        L += ["", f"`{rel(paths['reconciled'])}` is not committed yet: B2 and B1-P are scored, B1 waits. The AI rules "
+                  "and coverage were not read."]
+    if not equiv_exists:
+        L += ["", f"`{rel(paths['equivalence'])}` does not exist yet, so no text-term decision is applied."]
+
+    L += ["", "## Validation", ""]
+    if errors:
+        L += [f"{len(errors)} problem(s). Invalid rows are left out of scoring; nothing was fixed.", "",
+              "| File | sheet_id | Problem |", "|---|---|---|"]
+        L += [f"| {f} | {s} | {m.replace('|', chr(92) + '|')} |" for f, s, m in errors]
+    else:
+        L.append("No problems found in the label files or the equivalence file.")
+
+    if b1:
+        L += render_b1(sheet, b1)
+    else:
+        L += ["", "## B1: golden set", "",
+              f"Waiting for the reconciled overlap labels: `{rel(paths['reconciled'])}` is not committed yet. "
+              "B1 is scored after reconciliation (plan section 2).", ""]
 
     L += ["## Needs decision (text terms)", "",
           "The script does not decide synonyms. Decide each pair with the plan's equivalence rules, then copy the row "
           f"into `golden_equivalence.csv` (same = yes or no, with a reason). The list is also in "
-          f"`{rel(paths['out_pending'])}`.", ""]
+          f"`{rel(paths['out_pending'])}`. For a B2 pair, the ai_term column holds Preksha's term and gold_term "
+          "Pranav's; a B2 decision is applied in either column order.", ""]
     if pending or b1p_open:
-        L += ["| sheet_id | AI term | Gold term or question |", "|---|---|---|"]
-        L += [f"| {s} | {a} | {g} |" for s, a, g in pending]
-        L += [f"| {r['sheet_id']} | {r.get('item') or r.get('value', '')} | B1-P judge note: {r['note']} |"
+        L += ["| sheet_id | Compared | ai_term | gold_term or question |", "|---|---|---|---|"]
+        L += [f"| {s} | {' and '.join(c)} | {a} | {g} |" for (s, a, g), c in pending.items()]
+        L += [f"| {r['sheet_id']} | B1-P judge note | {r.get('item') or r.get('value', '')} | {r['note']} |"
               for r in b1p_open]
     else:
         L.append("None.")
@@ -738,10 +851,51 @@ def render(paths, sheet, gold, counts, errors, primary, secondary, loose, pendin
         L += [f"| {r['sheet_id']} | {r['status']} | {r['decided'] or ''} | {r['note'].replace('|', chr(92) + '|')} |"
               for r in noted]
 
-    L += ["", "## B2: inter-labeller agreement (placeholder; segment 2 fills this)", "",
-          "Not computed yet. Segment 2 adds Cohen's kappa on the 40 overlap lines from the two committed label files, "
-          "before reconciliation (plan section 5).", ""]
+    L += render_b2(b2)
     return "\n".join(L)
+
+
+def render_b2(b2):
+    k, rule = b2["kappa"], b2["rule"]
+    left = ", ".join(f"{n} with an invalid row from {who}" for who, n in sorted(b2["invalid"].items()))
+    L = ["", "## B2: inter-labeller agreement (plan section 5)", "",
+         "Preksha's and Pranav's committed label files, before reconciliation. Each line gets one category per "
+         "labeller: rules, or one of the 5 decline reasons.", "",
+         f"- Lines used: n = {k['n']} of {b2['overlap']} overlap lines. Left out: "
+         f"{sum(b2['invalid'].values())} invalid ({left or 'none'}), {b2['missing']} with no usable row in one file "
+         "(see Validation)."]
+    if k["kappa"] is None:
+        L.append(f"- **Cohen's kappa: not defined** ({k['reason']}). **{kappa_verdict(k)}** against "
+                 f"{B2_KAPPA_TARGET:.2f}.")
+    else:
+        L.append(f"- **Cohen's kappa:** {k['kappa']:.3f} (observed agreement {k['po']:.3f}, expected agreement "
+                 f"{k['pe']:.3f}, n = {k['n']}). **{kappa_verdict(k)}** against {B2_KAPPA_TARGET:.2f}.")
+    L += ["- Kappa has no Wilson interval: it is not a proportion.",
+          f"- Raw agreement (no target): {fmt(k['agree'], k['n'])}."]
+    open_b2 = len(b2["pending"])
+    prov = f" (provisional: {open_b2} text-term pair(s) need a decision)" if open_b2 else ""
+    L += [f"- Rule-level agreement on the {rule['lines']} line(s) where both wrote rules (no target): "
+          f"{fmt(rule['k'], rule['n'])}{prov}. Formula: matched pairs / (matched pairs + unpaired Preksha rules + "
+          f"unpaired Pranav rules), paired one to one with the B1 equivalence rules. Preksha {rule['preksha']} "
+          f"rules, Pranav {rule['pranav']} rules, {rule['pairs']} matched pair(s).", "",
+          "Confusion table (rows Preksha, columns Pranav):", "",
+          "| Preksha \\ Pranav | " + " | ".join(CATEGORIES) + " | total |",
+          "|---|" + "---|" * (len(CATEGORIES) + 1)]
+    cells = Counter((p, r) for _, p, r in b2["used"])
+    for p in CATEGORIES:
+        L.append(f"| {p} | " + " | ".join(str(cells[(p, r)]) for r in CATEGORIES)
+                 + f" | {sum(cells[(p, r)] for r in CATEGORIES)} |")
+    L.append("| total | " + " | ".join(str(sum(cells[(p, r)] for p in CATEGORIES)) for r in CATEGORIES)
+             + f" | {len(b2['used'])} |")
+    diff = [(s, p, r) for s, p, r in b2["used"] if p != r]
+    L += ["", "Lines where the categories differ:", ""]
+    if diff:
+        L += ["| sheet_id | Preksha | Pranav |", "|---|---|---|"]
+        L += [f"| {s} | {p} | {r} |" for s, p, r in diff]
+    else:
+        L.append("None.")
+    L.append("")
+    return L
 
 
 def write_outputs(paths, md, pending_rows):
@@ -761,6 +915,9 @@ def run_cli(paths):
         print(str(e), file=sys.stderr)
         return 2
     write_outputs(paths, md, pending_rows)
+    if not Path(paths["reconciled"]).exists():
+        print(f"labels not committed yet: {rel(paths['reconciled'])} (B2 and B1-P written; B1 waits)",
+              file=sys.stderr)
     print(f"wrote {rel(paths['out_md'])} and {rel(paths['out_pending'])} ({len(pending_rows)} pending)")
     return 0
 
