@@ -79,6 +79,8 @@ sample_wide:             # wide sample across every disease area; sample_wide.py
 batch:                   # wide-sample recording through the Message Batches API (batch_record.py)
   cache_dir: outputs/cache_wide   # tracked with dvc add; not committed to Git
   state_dir: outputs/batches      # batch ids and the lines in each; ignored by Git
+  chia_cache_dir: outputs/cache_chia   # --scope chia: the Chia fallback (docs/evaluation_plan.md section 6)
+  chia_state_dir: outputs/batches_chia # --scope chia batch state; ignored by Git
   requests_per_batch: 2000
   price_per_mtok:                 # batch = half the standard price in proposal section 10; check the pricing page
     input: 0.05

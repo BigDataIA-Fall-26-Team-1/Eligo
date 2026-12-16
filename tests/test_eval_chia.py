@@ -115,7 +115,7 @@ def test_alignment_prefers_an_unused_line_of_the_same_section():
 
 def test_fixture_alignment_counts_and_section_mismatch(fixture_run):
     res, md = fixture_run
-    assert (len(res["chia_ids"]), len(res["in_snap"]), len(res["in_wide"]), len(res["aligned"])) == (4, 3, 2, 10)
+    assert (len(res["chia_ids"]), len(res["in_snap"]), len(res["in_sample"]), len(res["aligned"])) == (4, 3, 2, 10)
     assert res["loose"] == 1 and res["diag"] == 12
     assert res["mismatches"] == [("NCT90000011", 9, "exc", "inclusion")]
     assert "| NCT90000011 | 9 | exc | inclusion |" in md

@@ -234,8 +234,8 @@ stages:
       size: 10475
     - path: src/eligo/extract.py
       hash: md5
-      md5: a99cf783f130cbc54fbc048b90b54101
-      size: 14369
+      md5: 319a57c2cf3277558661a23a98581ee8
+      size: 15366
     - path: src/eligo/flatten.py
       hash: md5
       md5: 6ad16b98e75c941f152697c67e8f8e57
@@ -541,8 +541,8 @@ stages:
       size: 10475
     - path: src/eligo/extract.py
       hash: md5
-      md5: a99cf783f130cbc54fbc048b90b54101
-      size: 14369
+      md5: 319a57c2cf3277558661a23a98581ee8
+      size: 15366
     - path: src/eligo/flatten.py
       hash: md5
       md5: 6ad16b98e75c941f152697c67e8f8e57

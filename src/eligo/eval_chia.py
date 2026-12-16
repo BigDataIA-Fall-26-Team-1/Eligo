@@ -5,7 +5,10 @@ Licence CC BY 4.0 (publisher-reported). The download lives in data/external/chia
 this script reads the without_scope variant: brat standoff, NCTxxxxxxxx_inc.txt/.ann and _exc.txt/.ann per trial.
 Files are read with newline="" because the character offsets count the "\\r" of CRLF files.
 
-Sample (section 6): Chia trials in our snapshot and in the wide sample; within them, Chia lines whose text equals
+Sample (section 6): Chia trials in our snapshot and in the wide sample, or, once the section 6 fallback is
+recorded (reports/sample_chia.json, data/rules_chia and reports/coverage_chia.csv all present), the Chia trials in
+reports/sample_chia.json with the chia rules and coverage. The report names the sample used. Within the sample's
+trials, Chia lines whose text equals
 one of our clean_text lines of the same trial after lowercasing and collapsing whitespace. Counts are reported at
 every step. If fewer than 200 lines align, the report says so and stops: the plan's fallback (extracting the Chia
 trials) needs the user's cost approval first. This script makes no LLM call and records nothing.
@@ -76,6 +79,8 @@ def fixture_paths(root=FIXTURE_DIR):
     root = Path(root)
     return {"chia": root / "brat", "trials": root / "trials.csv", "lines": root / "criteria_lines.csv",
             "wide": root / "sample_wide.json", "rules": root / "rules_wide.csv", "coverage": root / "coverage_wide.csv",
+            "chia_sample": root / "sample_chia.json", "chia_rules": root / "rules_chia.csv",
+            "chia_coverage": root / "coverage_chia.csv",
             "spend": root / "batch_spend.json", "out_md": root / "out" / "eval_chia.md",
             "min_aligned": FIXTURE_MIN_ALIGNED, "fixture": True}
 
@@ -89,8 +94,27 @@ def real_paths(params):
     flat = REPO_ROOT / params["paths"]["flat"] / snap
     return {"chia": CHIA_DIR, "trials": flat / "trials.parquet", "lines": flat / "criteria_lines.parquet",
             "wide": reports / "sample_wide.json", "rules": REPO_ROOT / "data" / "rules_wide" / snap / "rules.parquet",
+            "chia_sample": reports / "sample_chia.json",
+            "chia_rules": REPO_ROOT / "data" / "rules_chia" / snap / "rules.parquet",
+            "chia_coverage": reports / "coverage_chia.csv",
             "coverage": reports / "coverage_wide.csv", "spend": reports / "batch_spend.json",
             "out_md": reports / "eval_chia.md", "min_aligned": MIN_ALIGNED, "fixture": False}
+
+
+def choose_sample(paths):
+    """The chia sample when its three files exist (the recorded fallback), else the wide sample.
+    -> {'name', 'sample', 'rules', 'coverage', 'note'}."""
+    chia = [paths.get(k) for k in ("chia_sample", "chia_rules", "chia_coverage")]
+    if all(p is not None and Path(p).exists() for p in chia):
+        return {"name": "chia", "sample": chia[0], "rules": chia[1], "coverage": chia[2],
+                "note": "the recorded section 6 fallback: every Chia trial in the snapshot"}
+    note = "the section 6 sample"
+    if chia[0] is not None and Path(chia[0]).exists():
+        absent = ", ".join(f"`{rel(p)}`" for p in chia[1:] if not Path(p).exists())
+        note += (f". `{rel(chia[0])}` exists, but these do not exist yet: {absent}. So the Chia fallback is not "
+                 "used (record it with batch_record.py --scope chia, then replay extract.py --scope chia)")
+    return {"name": "wide", "sample": paths["wide"], "rules": paths["rules"], "coverage": paths["coverage"],
+            "note": note}
 
 
 def require_inputs(paths):
@@ -98,12 +122,14 @@ def require_inputs(paths):
     if not d.is_dir() or not any(d.glob("*.ann")):
         raise InputError(f"Chia not found: {rel(d)} (unzip chia_without_scope.zip there; it is git-ignored and "
                          "never committed)")
-    for k in ("trials", "lines", "rules"):
-        if not Path(paths[k]).exists():
-            raise InputError(f"missing {rel(paths[k])} (run `dvc pull data/flat data/rules_wide`)")
-    for k in ("wide", "coverage"):
-        if not Path(paths[k]).exists():
-            raise InputError(f"missing {rel(paths[k])}")
+    s = choose_sample(paths)
+    for p in (paths["trials"], paths["lines"], s["rules"]):
+        if not Path(p).exists():
+            raise InputError(f"missing {rel(p)} (run `dvc pull data/flat data/rules_wide`)")
+    for p in (s["sample"], s["coverage"]):
+        if not Path(p).exists():
+            raise InputError(f"missing {rel(p)}")
+    return s
 
 
 # ---------- brat parsing
@@ -332,16 +358,16 @@ def per_entry_cost(path):
 # ---------- run
 
 def run(paths, today=None, min_aligned=None):
-    require_inputs(paths)
+    sample = require_inputs(paths)
     min_aligned = paths["min_aligned"] if min_aligned is None else min_aligned
     docs = load_chia(Path(paths["chia"]) / VARIANT)
     inv = inventory(docs)
     chia_ids = set(docs)
     in_snap = {r[0] for r in query(f"SELECT DISTINCT nct_id FROM {_reader(paths['trials'])} "
                                    f"WHERE nct_id IN ({_ids(chia_ids)})")}
-    wide_ids = set(json.loads(Path(paths["wide"]).read_text())["nct_ids"])
-    in_wide = in_snap & wide_ids
-    in_rules = {r[0] for r in query(f"SELECT DISTINCT nct_id FROM {_reader(paths['rules'])} "
+    sample_ids = set(json.loads(Path(sample["sample"]).read_text())["nct_ids"])
+    in_sample = in_snap & sample_ids
+    in_rules = {r[0] for r in query(f"SELECT DISTINCT nct_id FROM {_reader(sample['rules'])} "
                                     f"WHERE nct_id IN ({_ids(chia_ids)})")}
     ours = defaultdict(list)
     for nct, ln, sec, ct in query(f"SELECT nct_id, CAST(line_no AS INTEGER), section, clean_text "
@@ -349,7 +375,7 @@ def run(paths, today=None, min_aligned=None):
         ours[nct].append((ln, sec, ct))
 
     aligned, loose = [], 0
-    for nct in sorted(in_wide):
+    for nct in sorted(in_sample):
         a, lo = align_trial(chia_lines(docs[nct]), ours.get(nct, []))
         aligned += [(nct, *x) for x in a]
         loose += lo
@@ -363,8 +389,8 @@ def run(paths, today=None, min_aligned=None):
             diag_trials.add(nct)
     n_chia_lines = sum(len(chia_lines(p)) for p in docs.values())
 
-    res = {"docs": docs, "inv": inv, "chia_ids": chia_ids, "in_snap": in_snap, "in_wide": in_wide,
-           "in_rules": in_rules, "n_wide": len(wide_ids), "aligned": aligned, "loose": loose,
+    res = {"docs": docs, "inv": inv, "chia_ids": chia_ids, "in_snap": in_snap, "in_sample": in_sample,
+           "sample": sample, "in_rules": in_rules, "n_sample": len(sample_ids), "aligned": aligned, "loose": loose,
            "diag": diag, "diag_loose": diag_loose, "diag_trials": diag_trials, "n_chia_lines": n_chia_lines,
            "min_aligned": min_aligned, "scope": scope_comparison(paths["chia"])}
     sec = Counter()
@@ -381,17 +407,17 @@ def run(paths, today=None, min_aligned=None):
 
     if len(aligned) < min_aligned:
         cost, usd, entries = per_entry_cost(paths["spend"])
-        missing = in_snap - in_wide
+        missing = in_snap - in_sample
         n_lines = sum(len(ours.get(n, [])) for n in missing)
         res["fallback"] = {"trials": len(missing), "lines": n_lines, "cost": cost, "usd": usd, "entries": entries}
     else:
         eligo = defaultdict(set)
-        for nct, ln, f in query(f"SELECT nct_id, CAST(line_no AS INTEGER), field FROM {_reader(paths['rules'])} "
-                                f"WHERE line_category = 'rule' AND nct_id IN ({_ids(in_wide)})"):
+        for nct, ln, f in query(f"SELECT nct_id, CAST(line_no AS INTEGER), field FROM {_reader(sample['rules'])} "
+                                f"WHERE line_category = 'rule' AND nct_id IN ({_ids(in_sample)})"):
             eligo[(nct, ln)].add(f)
         cov = {(n, int(ln)): c for n, ln, c in query(
-            f"SELECT nct_id, line_no, category FROM {_reader(paths['coverage'])} WHERE nct_id IN ({_ids(in_wide)})")}
-        lf = {(nct, part): line_fields(docs[nct][part]) for nct in in_wide for part in docs[nct]}
+            f"SELECT nct_id, line_no, category FROM {_reader(sample['coverage'])} WHERE nct_id IN ({_ids(in_sample)})")}
+        lf = {(nct, part): line_fields(docs[nct][part]) for nct in in_sample for part in docs[nct]}
         rows = []
         for nct, part, idx, ln, _ in aligned:
             rows.append((nct, ln, lf[(nct, part)].get(idx, set()), eligo.get((nct, ln), set()),
@@ -419,7 +445,7 @@ def _counts(c):
 
 
 def render(paths, res, today):
-    inv = res["inv"]
+    inv, s_used = res["inv"], res["sample"]
     L = ["# Part 10: Chia external comparison", ""]
     if paths["fixture"]:
         L += ["**Constructed fixture (tests/fixtures/chia).** Every number below comes from constructed test data, "
@@ -432,7 +458,11 @@ def render(paths, res, today):
           "- Licence: CC BY 4.0 (publisher-reported). The download has no licence file of its own.",
           f"- Read from `{rel(Path(paths['chia']) / VARIANT)}` (git-ignored, never committed): "
           f"{len(res['chia_ids']):,} trials, {inv['files']:,} criteria files (inc and exc), "
-          f"{res['n_chia_lines']:,} non-blank lines (measured).", ""]
+          f"{res['n_chia_lines']:,} non-blank lines (measured).", "",
+          "## Sample used", "",
+          f"- **{s_used['name']}**: {s_used['note']}.",
+          f"- Trials: `{rel(s_used['sample'])}`; Eligo rules: `{rel(s_used['rules'])}`; line categories: "
+          f"`{rel(s_used['coverage'])}`.", ""]
 
     L += ["## Variant used: without_scope", ""]
     if res["scope"]:
@@ -475,10 +505,11 @@ def render(paths, res, today):
           "| Step | Count |", "|---|---|",
           f"| Chia trials | {len(res['chia_ids']):,} |",
           f"| in our snapshot (`{rel(paths['trials'])}`) | {len(res['in_snap']):,} |",
-          f"| in the wide sample (`{rel(paths['wide'])}`, {res['n_wide']:,} trials) | {len(res['in_wide']):,} |",
-          f"| with any rule in `{rel(paths['rules'])}` | {len(res['in_rules']):,} |",
+          f"| in the sample ({s_used['name']}: `{rel(s_used['sample'])}`, {res['n_sample']:,} trials) | "
+          f"{len(res['in_sample']):,} |",
+          f"| with any rule in `{rel(s_used['rules'])}` | {len(res['in_rules']):,} |",
           f"| aligned lines (exact after lowercasing and collapsing whitespace) | {len(res['aligned']):,} |", "",
-          f"- Diagnostic only, not adopted: {res['loose']:,} more line(s) in the wide-sample trials would match if a "
+          f"- Diagnostic only, not adopted: {res['loose']:,} more line(s) in the sample's trials would match if a "
           "trailing \";\" or \".\" were ignored.",
           f"- Diagnostic only, not the section 6 sample: against every trial in the snapshot, {res['diag']:,} of "
           f"{res['n_chia_lines']:,} non-blank Chia lines match exactly, in {len(res['diag_trials']):,} trials; "
@@ -500,8 +531,8 @@ def render(paths, res, today):
               "metric is computed. The plan's fallback is to extract the missing Chia trials; it needs the user's "
               "cost approval first, and this script does no extraction and no recording."]
         if fb["cost"] is not None:
-            L += ["", f"- Size of the fallback: {fb['trials']:,} Chia trials in the snapshot but not in the wide "
-                      f"sample, with {fb['lines']:,} criteria lines in `{rel(paths['lines'])}` (measured).",
+            L += ["", f"- Size of the fallback: {fb['trials']:,} Chia trials in the snapshot but not in the "
+                      f"{s_used['name']} sample, with {fb['lines']:,} criteria lines in `{rel(paths['lines'])}` (measured).",
                   f"- Cost per line: {fb['usd']} USD / {fb['entries']:,} batch entries = {fb['cost']:.7f} USD "
                   f"(estimate, from `{rel(paths['spend'])}`).",
                   f"- Fallback cost: at most {fb['lines'] * fb['cost']:.2f} USD (estimate; an upper bound, because "
@@ -521,7 +552,7 @@ def render(paths, res, today):
             L.append(f"| {f} | {c} | {e} | {b} | {fmt(b, e, small_ok=True)} | {fmt(b, c, small_ok=True)} |")
         b, e, c = m["pooled"]
         L += [f"| pooled | {c} | {e} | {b} | {fmt(b, e)} | {fmt(b, c)} |", "",
-              "Aligned lines by Eligo line category (`coverage_wide`; a line the router or the LLM declined has no "
+              f"Aligned lines by Eligo line category (`{rel(s_used['coverage'])}`; a line the router or the LLM declined has no "
               "Eligo rule by design): " + _counts(Counter(r[4] for r in rows)) + ".", ""]
 
     L += ["## Limits", "",
@@ -532,8 +563,11 @@ def render(paths, res, today):
           "- \"Men and women\" gives Chia sex spans; Eligo writes no sex rule for it (labelling guide rule 6).",
           "- A text containing \"pregnan\" maps to pregnancy even when it names a condition (for example a disorder "
           "of pregnancy); every such text is listed above.",
-          "- The wide sample holds recruiting trials only (params `sample_wide.status`), while Chia's trials are "
-          "older; that decides how many trials reach the sample.", ""]
+          ("- The wide sample holds recruiting trials only (params `sample_wide.status`), while Chia's trials are "
+           "older; that decides how many trials reach the sample." if s_used["name"] == "wide" else
+           "- The chia sample is every Chia trial in the snapshot, extracted only for this comparison (the section 6 "
+           "fallback), with the same prompt, model and schema as the wide sample; it is not part of the wide "
+           "sample's results."), ""]
     return "\n".join(L)
 
 
