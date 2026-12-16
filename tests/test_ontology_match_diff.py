@@ -131,3 +131,9 @@ def test_terms_mapped_counts_only_condition_terms_in_the_rules():
     assert s["mapping_terms"] == {"before": len(V1), "after": len(V2)}
     assert s["terms_touched_by_mapping"] == ["heart disease"]
     assert s["mapping_terms_touched"] == len(d.touched_terms(V1, V2))
+
+
+def test_terms_mapped_ignores_lines_that_are_not_matched():
+    rules = [_rule("heart disease"), {**_rule("epilepsy", line_no=2), "line_category": "low_confidence"}]
+    _, s = _run(rules, [_patient("P1")], [])
+    assert s["terms_mapped"] == {"before": 0, "after": 1}           # epilepsy is mapped, but its line is not matched

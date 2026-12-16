@@ -78,9 +78,11 @@ def compare(rules, before_res, after_res, before_sum, after_sum, before_map, aft
         raise DiffError("the two runs have different patient-trial pairs")
 
     touched = set(touched_terms(before_map, after_map))
-    # condition terms that occur in these rules: "terms_mapped" counts only these, so terms added for
-    # another sample (the wide sample) do not inflate it; the mapping-file totals are reported separately
-    rule_terms = {(r["value_text"] or "").strip().lower() for r in rules if r["field"] in CONDITION_FIELDS}
+    # condition terms of the matchable rules (line_category 'rule', as match.py and mapping_coverage.csv):
+    # "terms_mapped" counts only these, so terms added for another sample (the wide sample) or found only on
+    # lines that are not matched do not inflate it; the mapping-file totals are reported separately
+    rule_terms = {(r["value_text"] or "").strip().lower() for r in rules
+                  if r["line_category"] == "rule" and r["field"] in CONDITION_FIELDS}
     rows, by_term = [], defaultdict(Counter)
     for k in sorted(b):
         rb, ra = b[k], a[k]
