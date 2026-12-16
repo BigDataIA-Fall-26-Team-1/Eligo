@@ -10,6 +10,14 @@ B1 and B1-P as fixed in `docs/evaluation_plan.md` sections 4 and 4a. It is built
 only (`tests/fixtures/golden/`). **No real scoring has run yet**: the label files are not committed, and on the real
 repo the script stops with "labels not committed yet". Every number in `tests/fixtures/golden/out/eval_golden.md` is
 from the constructed fixture, not measured on real labels. B2 (segment 2) is a placeholder section in the report.
+15 December 2026 (Pradyumna), #145 extended, on branch `part-5-sex-pregnancy-fix` (not merged):
+- **Fix 1:** in `src/eligo/match.py`, a sex rule whose whole criteria line matches the subgroup keyword list is
+  unknown.
+- **Fix 2:** a pregnancy rule passes a male patient when he satisfies it (inclusion absent, exclusion present). The
+  two directions that would fail him stay unknown: AI-assisted first pass, spot check by Pradyumna pending (see
+  `reports/pregnancy_fail_directions.md`), 58 of the 133 such rules on the wide sample were encoded wrong.
+- Both samples were rerun with `dvc repro -s match` and `-s match_wide`; the before and after numbers are below.
+- The real agent replay (R06 to R09) needs the scheduled re-record. See the Part 5 row and "Next".
 
 15 December 2026 (Pradyumna), Part 10: `docs/evaluation_plan.md` fixes every evaluation target, sample, owner and
 date before anyone labels. The B1 and B1-P labelling sheets are built by `src/eligo/golden_sheet.py`. The two sex
@@ -97,10 +105,12 @@ Part 4 wide sample results (snapshot 20261201T0531Z, prompt v1, `claude-haiku-5-
     `reports/sex_disagreement_wide.md`).
   - Age alone (age_min and age_max combined) is 7,913/9,380 = 0.844 (measured, computed from the age_min and age_max
     rows of `reports/agreement_wide.md`), also below the target.
-- Matching (`dvc.lock` match_wide; `reports/match_summary_wide.csv` and `match_results_wide.csv` in DVC): 50 living
-  patients x 9,918 trials = 495,900 rollups: excluded 89,630, possible_needs_info 237,467, possible_match 67,353,
-  no_rules 101,450 (2,029 trials with no matchable rule). 31,641 rules x 50 = 1,582,050 rule outcomes: pass 444,805,
-  fail 104,645, unknown 1,032,600.
+- Matching (`dvc.lock` match_wide; `reports/match_summary_wide.csv` and `match_results_wide.csv` in DVC), after #145:
+  50 living patients x 9,918 trials = 495,900 rollups: excluded 85,033, possible_needs_info 225,579, possible_match
+  83,838, no_rules 101,450 (2,029 trials with no matchable rule). 31,641 rules x 50 = 1,582,050 rule outcomes: pass
+  517,303, fail 98,793, unknown 965,954.
+  - Before #145: excluded 89,630, possible_needs_info 237,467, possible_match 67,353; pass 444,805, fail 104,645,
+    unknown 1,032,600.
 - Per disease area (`reports/area_results_wide.md`, measured by `src/eligo/area_results.py`): areas overlap (a
   trial can sit in several), and every area's trial count equals `in_final_sample` in `reports/sample_wide_areas.csv`.
   Crosscheck agreement over all fields runs from 613/855 = 0.717 (Congenital, Hereditary, and Neonatal Diseases and
@@ -112,9 +122,13 @@ Part 4 wide sample results (snapshot 20261201T0531Z, prompt v1, `claude-haiku-5-
   and `criteria_lines`): of the 327 sex disagreements, 246 (75.2%) are a registry ALL against a sex rule the LLM
   wrote from a subgroup line (pregnancy, breastfeeding, childbearing potential; 173 of their 252 sex rules on
   exclusion lines), 32 a registry ALL against a line with no subgroup keyword (the candidates for "text stricter
-  than registry"), 34 cohort lines (rules implying both sexes after polarity) and 15 other. Matching uses these
-  rules: in the 246 trials, 4,158 of 12,250 patient x trial pairs fail on the sex rule alone
-  (`reports/match_results_wide.csv`). 20 of the 327, chosen by md5(nct_id) across the causes, are in
+  than registry"), 34 cohort lines (rules implying both sexes after polarity) and 15 other.
+  - Matching uses these rules. In the 246 trials, 4,158 of 12,250 patient x trial pairs failed on the sex rule
+    alone before #145, and 21 after (`reports/match_results_wide.csv`).
+  - The report also counts the cost of the #145 rule. 238 sex rules in 232 trials are now unknown, and 21 of them
+    agree with the registry's single sex, so they were probably right (13 "menopausal" inclusion lines, 8
+    "pregnant" inclusion lines).
+  - 20 of the 327, chosen by md5(nct_id) across the causes, are in
   `reports/sex_disagreement_check.md` for a person to judge.
 - Condition terms (read-only query of the wide rules, not a committed report): 4,252 distinct terms in 9,214
   condition rules; the 15 terms in `mappings/conditions_v2.csv` cover 415. Per-term counts used by matching:
@@ -142,14 +156,16 @@ Wide sample decisions (Part 4 scaling):
 - Prompt (decided 15 December 2026): extraction stays on prompt v1 for both samples. The v2 candidates are listed
   (contract v2 candidates under "Part 4 results on the real sample", and the sex finding above), not built before the
   final, because a v2 prompt would invalidate both caches and the agent recording.
-- Known limit: 1,032,600 of 1,582,050 wide rule outcomes are unknown, mainly unmapped condition terms. The 50
+- Known limit: 965,954 of 1,582,050 wide rule outcomes are unknown (after #145), mainly unmapped condition terms. The 50
   Synthea patients were generated for the diabetes sample, so many wide areas have no patient with the condition.
 
 Part 5 results on the real sample (prototype; snapshot 20261201T0531Z; 50 living Synthea patients; reference date
 2026-12-01):
-- The numbers in this section are from mapping v1 (3 December 2026). With the expanded mapping (Part 3, current):
-  excluded 682, possible_needs_info 587, no_rules 150, possible_match 81 (measured, `reports/match_summary.csv`);
-  pass 2,537, fail 963, unknown 5,100 (measured, `reports/match_results.csv`); see "Part 3 results".
+- The numbers in this section are from mapping v1 (3 December 2026). Current values, all measured:
+  - With the expanded mapping (Part 3) and #145: excluded 682, possible_needs_info 561, no_rules 150, possible_match
+    107 (`reports/match_summary.csv`); pass 2,823, fail 963, unknown 4,814 (`reports/match_results.csv`).
+  - Before #145: possible_needs_info 587, possible_match 81; pass 2,537, fail 963, unknown 5,100. See "Part 3
+    results".
 - Rollups (`reports/match_summary.csv`, 50 patients x 30 trials = 1,500 rows):
 
   | rollup | patient-trial pairs |
@@ -177,7 +193,8 @@ Part 5 results on the real sample (prototype; snapshot 20261201T0531Z; 50 living
   - excluded: patient 08917fa9 x NCT07083336, failed only on line 3 "Patients diagnosed with type 2 diabetes"
     ("not in record");
   - possible_needs_info: patient 75d6a35c x NCT07083336, line 3 passes ("found 44054006 (active)"), age 60
-    passes, 4 rules unknown (NAFLD and uncontrolled thyroid dysfunction unmapped, BMI lab_range, pregnancy).
+    passes, 3 rules unknown (NAFLD and uncontrolled thyroid dysfunction unmapped, BMI lab_range). Since #145 the
+    line 45 pregnancy exclusion passes ("GENDER M, not pregnant"); before, it was a fourth unknown.
 
 Matching decisions (Part 5):
 - Matching uses `line_category = 'rule'` only. Every rule gives pass, fail or unknown with a reason, and the
@@ -186,8 +203,37 @@ Matching decisions (Part 5):
 - "Not in record" counts as absent. Why: Synthea generates the complete record for the conditions it models, so a
   mapped code missing from a synthetic record really is absent. Real EHR data is incomplete, so there a missing
   code would have to be unknown, never absent. This rule is for synthetic data only.
-- An unmapped condition term gives unknown, never a guess. pregnancy, lab_range, medication_within and
-  procedure_within give unknown in the prototype.
+- An unmapped condition term gives unknown, never a guess. lab_range, medication_within and procedure_within give
+  unknown in the prototype.
+- Sex and pregnancy (#145, 15 December 2026):
+  - **Subgroup sex rules.** A sex rule whose whole criteria line (`clean_text`, not the `source_span`) matches the
+    subgroup keyword list is unknown. The reason reads "sex rule from a subgroup line (pregnancy, breastfeeding or
+    similar); the rule needs review".
+    - Keyword stems: pregnan, lactat, breastfeed, nursing, childbearing, contracep, menopaus. `SUBGROUP_RE` in
+      `match.py` is the one list, also used by `sex_disagreement.py`.
+    - Why: a whole-sex rule from a subgroup line ("Females who are pregnant") excludes every patient of that sex.
+    - Cost: a real single-sex line ("Postmenopausal women") is also made unknown. It is measured in
+      `reports/sex_disagreement_wide.md`.
+  - **Pregnancy for a man.** A pregnancy rule passes a male patient when he satisfies it, because he is not
+    pregnant:
+    - inclusion absent: pass;
+    - exclusion present: pass;
+    - inclusion present and exclusion absent (the directions that would fail him): unknown, reason "pregnancy rule
+      would exclude a man; not decided, the rule needs review".
+
+    Why: every rule-category pregnancy rule in the two fail directions on the wide sample (15 December 2026) was
+    AI-assisted first pass, spot check by Pradyumna on 16 December 2026, 10 of 10 agreed (see `reports/pregnancy_fail_directions.md`), and 58 of 133 were
+    encoded wrong. Exclusion absent: 28 of 32 wrong, mostly "must not be pregnant" under an
+    exclusion heading, read with literal polarity as "exclude non-pregnant people"; the 4 right ones are in
+    pregnancy-only trials ("Not currently pregnant"). Inclusion present: 30 of 101 wrong, all in trials open to all
+    sexes, mostly exclusion items listed under an inclusion heading ("Pregnancy or lactation"). A fail would have
+    wrongly excluded every man from those trials. GENDER F or missing stays unknown.
+  - **Where match reads the line text.** `match.load_rules()` adds each rule's `line_text` from
+    `criteria_lines.parquet`, and stops with an error if a rule has no criteria line.
+    - `match.py` and the MCP and API data layer (`EligoData`) both load rules through it. On the real data, MCP
+      `match_patient` gives the same rollup as `reports/match_summary.csv` for all 1,500 pairs (checked 15 December
+      2026).
+    - `match` and `match_wide` now depend on `data/flat`.
 - Deceased patients (DEATHDATE set) are left out: 64 records, 50 living (`data/patients/csv/patients.csv`).
 - Age is in completed units of the rule's unit (whole years, months, weeks or days) at
   `patients.reference_date`. Side and strictness come from `crosscheck.AGE_BOUND`, so exclusion flips exactly as in
@@ -513,7 +559,7 @@ through `reports/agent_eval.md` (with the v1 comparison) and `reports/agent_eval
      (v1: 34 from 10 trials).
   4. Pregnancy for a male patient: fixed in the answers (R06, R07, R08 no longer ask to collect it), but the fix
      caused a new error (below). The code-built missing_information still lists the pregnancy rule for a male
-     patient, because it copies match_patient (see the Part 5 follow-up under "Next").
+     patient, because it copies match_patient (fixed in #145: a pregnancy rule a man satisfies now passes).
 - v2 answers still wrong, read by hand (passed every check; not fixed):
   1. F05 contradicts match_patient: "Four are possible_needs_info: NCT00052104, NCT03183115, NCT05367635 and
      NCT05893030 is excluded, so the four are ..." match_patient gives 3 possible_needs_info, and NCT05893030 is
@@ -556,7 +602,7 @@ regenerate with `python src/eligo/agent_eval.py --fixture`, then `python src/eli
      with no judgment about the patient; R04 (same patient) says the same.
   3. Pregnancy for the male patient (R06, R07, R08, F05): no answer asks to collect pregnancy status or judges the
      rule; they report it as not checked yet. R07 places it fourth in its "collect next" list, worded as "not
-     checked yet and stays unknown". missing_information still lists it (Part 5 follow-up under "Next").
+     checked yet and stays unknown". missing_information still listed it then (fixed in #145).
 - v3 answers still wrong or weak, read by hand against match_patient and the criteria input (all passed the checks):
   1. F01 says "Of the 23 lines, 2 were checked as rules"; get_criteria returned 12 lines for NCT00052104 (23 is the
      highest line number). New in v3.
@@ -612,7 +658,7 @@ from `reports/ontology_audit.md` unless another file is named):
 
 | Who | What |
 |---|---|
-| Pradyumna | Part 5 Synthea patients and matching: merged (PR #8 matching; PR #9 and PR #11 mapping review); `data/patients` pushed (`dvc status -c data/patients.dvc` in sync, 15 December 2026). The matching freeze, Wednesday 16 December at noon, is #145 only: a sex rule from a pregnancy, breastfeeding, lactation or childbearing line becomes unknown in `src/eligo/match.py`. Lab matching (#116) and TREC are stretch, not part of the freeze |
+| Pradyumna | Part 5 Synthea patients and matching: merged (PR #8 matching; PR #9 and PR #11 mapping review); `data/patients` pushed (`dvc status -c data/patients.dvc` in sync, 15 December 2026). The freeze (Wednesday 16 December, noon) is #145. It is done on branch `part-5-sex-pregnancy-fix`, not merged: subgroup sex rules are unknown and a pregnancy rule passes a man when he satisfies it, never fails him (see "Matching decisions"). Measured after the rerun: 30-trial sample, 26 pairs moved from possible_needs_info to possible_match, all from the pregnancy fix; wide sample, 21,154 of 495,900 pairs changed rollup (16,521 needs_info to possible_match from the pregnancy fix; 3,675 excluded to needs_info from the sex fix, 922 from both; 36 possible_match to needs_info from the sex fix; none newly excluded), and sex-only exclusions went from 11,451 to 6,854 (from 4,158 to 21 in the 246 subgroup trials of the sex report). `match_wide` outputs need `dvc push`. Lab matching (#116) and TREC are stretch, not part of the freeze |
 | Pradyumna (lead), Preksha, Pranav | Part 10 evaluation: `docs/evaluation_plan.md` committed 15 December 2026, before anyone labels. Targets (all target): B1-P precision at least 0.90 (60 lines, 78 AI rules); B1 recall at least 0.70 (120 lines); B2 Cohen's kappa at least 0.70 (40-line overlap); B3 at least 18 of 20 per outcome; B4 at least 18 of 20 Eligo-only exclusions correct. README section 9.1 lists only the precision and crosscheck targets; the recall and kappa targets are new in the plan. Owners and dates: Preksha labels the 120 B1 lines (Wednesday 16 December) and does B3 extended (Thursday 17 December); Pranav labels the 40 overlap lines (Wednesday) and judges B1-P after the overlap is reconciled (Wednesday); Pradyumna builds the sheets, does all scoring and owns B4, B5, B6, Chia, the sex hand check and the agent re-run, and does not label. All results by Thursday 17 December evening |
 | **unconfirmed** | Part 11 README proposal, Codelab, video |
 | Preksha | Wide-sample mapping rows: approve rows from Pranav's top-200 review sheet into `mappings/conditions_v2.csv`; due Tuesday 15 December night, expanded and merged by Pranav Wednesday 10 am |
@@ -624,14 +670,14 @@ In order, to Thursday 17 December evening. Dates and owners follow `docs/evaluat
 reported as a miss.
 
 1. **#145, Wednesday 16 December at noon: the matching freeze.** Owner: Pradyumna.
-   - In `src/eligo/match.py`, a sex rule whose source line mentions pregnancy, breastfeeding, lactation or
-     childbearing becomes unknown, not pass or fail. Test it on a constructed rule.
-   - Rerun `match` and `match_wide`, and report the change in excluded pairs. Today 4,158 pairs are excluded by such
-     rules alone (measured, `reports/match_results_wide.csv`).
-   - Not in the freeze:
-     - lab matching (#116, stretch);
-     - the earlier Part 5 follow-up: pregnancy rules stay unknown for a male patient, so the code-built
-       missing_information still lists them. This stays a known limit.
+   - Done on branch `part-5-sex-pregnancy-fix`, waiting for review and merge.
+   - A sex rule whose whole criteria line matches the subgroup keyword list is unknown.
+   - The earlier Part 5 follow-up is fixed for the pass directions: a pregnancy rule a man satisfies passes, so it
+     no longer appears in his missing_information. A rule that would fail him stays unknown with a "the rule needs
+     review" reason.
+   - Both samples were rerun, and the measured changes are in the Part 5 row.
+   - After the merge: `dvc push` for the `match_wide` outputs.
+   - Not in the freeze: lab matching (#116, stretch).
 2. **Agent re-record, Wednesday 16 December, after the freeze.** Owner: Pradyumna. Anyone whose PR breaks the
    agent replay tests pings him.
    - The agent's cache key includes the full request, which contains match_patient's output and the criteria text.
@@ -647,6 +693,10 @@ reported as a miss.
    - Plan: one final re-record after the matching freeze (#145, Wednesday 16 December 2026), with the same 18
      questions. If lab matching (#116) or a wide-sample MCP wiring change merges later, replay breaks again and needs
      a further re-record.
+   - After #145 (measured 15 December 2026): the real set misses the cache for R06, R07, R08 and R09. All are about
+     patient 75d6a35c, a man whose NCT07083336 line 45 pregnancy exclusion now passes. The other 8 real questions
+     and the whole fixture set still replay, because the fixture rules have no sex or pregnancy rule. So CI stays
+     green, and `pytest -q` with the real data pulled errors in the 6 real replay tests until the re-record.
      ```
      python src/eligo/agent_eval.py --record
      python src/eligo/agent_eval.py --record --fixture

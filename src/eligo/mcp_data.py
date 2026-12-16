@@ -133,7 +133,7 @@ class EligoData:
         self._line_cat = {(r["nct_id"], int(r["line_no"])): (r["category"], r["detail"] or None)
                           for r in self.coverage_rows}
 
-        self.rules = self._load_rules(self.paths["rules"])
+        self.rules = self._load_rules(self.paths["rules"], self.paths["flat"] / "criteria_lines.parquet")
         self.mapping = m.load_mapping(self.paths["match_mapping"])
         self.mapping_rows = _read_csv(self.paths["mapping"])
         self.labels = condition_labels(self.mapping_rows)
@@ -147,12 +147,18 @@ class EligoData:
     # ---------- loading
 
     @staticmethod
-    def _load_rules(paths):
+    def _load_rules(paths, criteria_lines=None):
+        """Rules from every file in paths. With criteria_lines (as the server loads them), each rule gets its
+        line_text through match.load_rules, the loader match.py uses, so match_patient and the API match exactly
+        as the pipeline does; a rule with no criteria line is an error."""
         rules = []
         for p in paths:
             if not p.exists():
                 raise FileNotFoundError(f"rules file not found: {p}")
-            rules += _query(f"SELECT * FROM read_parquet('{_parquet(p)}')")
+            if criteria_lines is None:
+                rules += _query(f"SELECT * FROM read_parquet('{_parquet(p)}')")
+            else:
+                rules += m.load_rules(p, criteria_lines)
         keys = Counter(tuple(r[k] for k in RULE_KEY) for r in rules)
         dupes = [k for k, n in keys.items() if n > 1]
         if dupes:
