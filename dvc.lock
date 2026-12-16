@@ -380,9 +380,9 @@ stages:
       nfiles: 1
     - path: mappings
       hash: md5
-      md5: a57cabdf188d190eb6c288f13d632182.dir
-      size: 45656
-      nfiles: 4
+      md5: ecdafd9dace6eff9398605ace6a9bf43.dir
+      size: 48846
+      nfiles: 5
     - path: reports/coverage.csv
       hash: md5
       md5: fcf36cc41c9ce9095d50da4b532434b3
@@ -409,8 +409,8 @@ stages:
       size: 12276
     - path: src/eligo/match.py
       hash: md5
-      md5: 442d40af21c0dd80652e88c0337fbff3
-      size: 19365
+      md5: 21546789aacb3cd75255fe5938cf3a47
+      size: 24974
     params:
       params.yaml:
         patients:
@@ -429,6 +429,8 @@ stages:
             --exporter.baseDirectory=./data/patients/ Massachusetts
           conditions_mapping: mappings/conditions_v1.csv
           match_mapping: mappings/conditions_v2_expanded.csv
+          lab_mapping: mappings/labs_v1.csv
+          lab_max_age_days: 365
     outs:
     - path: reports/mapping_coverage.csv
       hash: md5
@@ -436,12 +438,12 @@ stages:
       size: 2200
     - path: reports/match_results.csv
       hash: md5
-      md5: dc3f2166724bdbe6be7789992f55e928
-      size: 1172401
+      md5: 1b64706a2158732ab0ef931286fc9537
+      size: 1209308
     - path: reports/match_summary.csv
       hash: md5
-      md5: a23a62c5d358606f6e513f8986fa2c69
-      size: 126313
+      md5: 24e626d4df75fb9e78dd6bd97e3feb70
+      size: 125468
   sample_wide:
     cmd: python src/eligo/sample_wide.py
     deps:
@@ -651,9 +653,9 @@ stages:
       nfiles: 1
     - path: mappings
       hash: md5
-      md5: a57cabdf188d190eb6c288f13d632182.dir
-      size: 45656
-      nfiles: 4
+      md5: ecdafd9dace6eff9398605ace6a9bf43.dir
+      size: 48846
+      nfiles: 5
     - path: reports/coverage_wide.csv
       hash: md5
       md5: 2c179893c839d4e40ac59ab0e16d2443
@@ -680,8 +682,8 @@ stages:
       size: 12276
     - path: src/eligo/match.py
       hash: md5
-      md5: 442d40af21c0dd80652e88c0337fbff3
-      size: 19365
+      md5: 21546789aacb3cd75255fe5938cf3a47
+      size: 24974
     params:
       params.yaml:
         patients:
@@ -700,6 +702,8 @@ stages:
             --exporter.baseDirectory=./data/patients/ Massachusetts
           conditions_mapping: mappings/conditions_v1.csv
           match_mapping: mappings/conditions_v2_expanded.csv
+          lab_mapping: mappings/labs_v1.csv
+          lab_max_age_days: 365
     outs:
     - path: reports/mapping_coverage_wide.csv
       hash: md5
@@ -707,9 +711,9 @@ stages:
       size: 241354
     - path: reports/match_results_wide.csv
       hash: md5
-      md5: 39bf43da8d61a860dfe5ea9f68dd1e0a
-      size: 222134257
+      md5: 35662896329048df7be7fbe358d14fbd
+      size: 225372251
     - path: reports/match_summary_wide.csv
       hash: md5
-      md5: a2ccbe5a4648f4981f7e279ccf500272
-      size: 42397064
+      md5: c8333a02948bbf98cd3467824298e413
+      size: 42350329
