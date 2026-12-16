@@ -216,7 +216,7 @@ Matching decisions (Part 5):
       would exclude a man; not decided, the rule needs review".
 
     Why: every rule-category pregnancy rule in the two fail directions on the wide sample (15 December 2026) was
-    AI-assisted first pass, spot check by Pradyumna pending (see `reports/pregnancy_fail_directions.md`), and 58 of 133 were
+    AI-assisted first pass, spot check by Pradyumna on 16 December 2026, 10 of 10 agreed (see `reports/pregnancy_fail_directions.md`), and 58 of 133 were
     encoded wrong. Exclusion absent: 28 of 32 wrong, mostly "must not be pregnant" under an
     exclusion heading, read with literal polarity as "exclude non-pregnant people"; the 4 right ones are in
     pregnancy-only trials ("Not currently pregnant"). Inclusion present: 30 of 101 wrong, all in trials open to all

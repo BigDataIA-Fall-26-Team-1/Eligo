@@ -1,6 +1,6 @@
 # Pregnancy rules in the two fail directions for a man (wide sample)
 
-First-pass verdicts by AI-assisted reading on 15 December 2026 (not human labels); spot check by Pradyumna pending (10 rows marked below)
+First-pass verdicts by AI-assisted reading on 15 December 2026 (not human labels); spot check by Pradyumna on 16 December 2026: 10 of 10 agreed (10 rows marked below)
 
 Why this exists: issue #145 Fix 2 first decided pregnancy rules for a male patient in all four directions. These are the two directions that would fail him (inclusion `present`, exclusion `absent`). Each line was read to decide whether the rule is encoded right: a right rule requires pregnancy (inclusion present) or excludes non-pregnant people (exclusion absent). Because 58 of 133 are wrong, `src/eligo/match.py` now leaves these two directions unknown for a man and decides only the two pass directions.
 
@@ -29,21 +29,35 @@ ORDER BY r.section, r.op, md5(r.nct_id || ':' || r.line_no), r.nct_id, r.line_no
 Judgement calls (marked **yes** in the table): rows where the line does not settle the verdict on its own, for example a line that accepts pregnancy or another state (postpartum, breastfeeding, another group), or a line whose section is decided from its neighbours.
 
 ## Spot check
+10 rows for Pradyumna, chosen by `md5(nct_id || ':' || line_no)`: the first 5 with verdict wrong and the first 5 with verdict right in that order. They are marked **yes** in the Spot check column. Checked by Pradyumna on 16 December 2026 by reading each line and its neighbouring lines in `criteria_lines`.
 
-10 rows for Pradyumna, chosen by `md5(nct_id || ':' || line_no)`: the first 5 with verdict wrong and the first 5 with verdict right in that order. They are marked **yes** in the Spot check column. Write agree or disagree (with a reason) in the Pradyumna column, then fill the count in the header.
 
-| # | nct_id | line | Verdict | md5 |
-|---|---|---|---|---|
-| 34 | NCT06676826 | 12 | wrong | `0b5e5cd5f26217c002aa1e82b05a578a` |
-| 1 | NCT06570824 | 18 | wrong | `10da0b7d3112ab3ed6a55fbb039023b6` |
-| 37 | NCT07203391 | 10 | wrong | `124ef81760eacc3abceb91dec805e859` |
-| 39 | NCT06737549 | 9 | wrong | `1616c09c5cc9252def9fce5dc9dfc43f` |
-| 2 | NCT05481658 | 22 | wrong | `1c532e16419397673e7245957bb88d45` |
-| 33 | NCT07422181 | 3 | right | `04553d557b67fddaf3e2dd4581626e0e` |
-| 35 | NCT06777771 | 6 | right | `0d57cfb4201e126ee210678e2c06a029` |
-| 36 | NCT07569783 | 3 | right | `0f1d4d612d6708fcc3c3def892620dc1` |
-| 38 | NCT04252066 | 5 | right | `12628c278daa265e9b15efe31b9507cc` |
-| 40 | NCT03281798 | 3 | right | `1ac360e73e5df6b3065151666471fe88` |
+| # | nct_id | line | Verdict | md5 | Pradyumna |
+|---|---|---|---|---|---|
+| 34 | NCT06676826 | 12 | wrong | `0b5e5cd5f26217c002aa1e82b05a578a` | agree: "Exclusion Criteria" is joined to the end of line 9, so the heading was missed and lines 10 to 15 are exclusions filed as inclusion |
+| 1 | NCT06570824 | 18 | wrong | `10da0b7d3112ab3ed6a55fbb039023b6` | agree: "must not be pregnant" stored as exclusion/absent would fail every man |
+| 37 | NCT07203391 | 10 | wrong | `124ef81760eacc3abceb91dec805e859` | agree: the line says pregnant or lactating women are prohibited, so it is an exclusion |
+| 39 | NCT06737549 | 9 | wrong | `1616c09c5cc9252def9fce5dc9dfc43f` | agree, judgement call: it is in the inclusion list in the source, but the trial enrols men and women aged 18 to 80, so requiring pregnancy makes no sense; likely misplaced by the sponsor |
+| 2 | NCT05481658 | 22 | wrong | `1c532e16419397673e7245957bb88d45` | agree: same pattern as row 1 |
+| 33 | NCT07422181 | 3 | right | `04553d557b67fddaf3e2dd4581626e0e` | agree: the line requires pregnancy |
+| 35 | NCT06777771 | 6 | right | `0d57cfb4201e126ee210678e2c06a029` | agree: the line requires pregnancy at 11 to 22 weeks |
+| 36 | NCT07569783 | 3 | right | `0f1d4d612d6708fcc3c3def892620dc1` | agree: a full-term pregnancy study; registry sex ALL is loose, the rule is fine |
+| 38 | NCT04252066 | 5 | right | `12628c278daa265e9b15efe31b9507cc` | agree: line 3 limits the trial to female patients and line 5 requires pregnancy or breastfeeding, so a man fails correctly |
+| 40 | NCT03281798 | 3 | right | `1ac360e73e5df6b3065151666471fe88` | agree: the line requires pregnancy |
+
+Result: 10 of 10 agreed (1 judgement call, row 39).
+
+Neighbouring lines were read with this query (rows 34, 39 and 38):
+
+```sql
+SELECT line_no, section, kind, clean_text
+FROM 'data/flat/20261201T0531Z/criteria_lines.parquet'
+WHERE nct_id = 'NCT06676826' AND line_no BETWEEN 7 AND 15  -- row 34
+ORDER BY line_no;
+-- same query for NCT06737549 lines 4 to 12 (row 39) and NCT04252066 lines 1 to 8 (row 38)
+```
+
+Finding from row 34: a heading joined to the end of a criterion line (NCT06676826, line 9) is not detected by the flattener, so the lines after it keep the earlier section. How many trials have this pattern is not measured.
 
 ## All 133 rules
 
