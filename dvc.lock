@@ -723,9 +723,9 @@ stages:
       nfiles: 5
     - path: outputs/cache_chia
       hash: md5
-      md5: 7795ae600b49188244e2b36c1aecf136.dir
-      size: 601909
-      nfiles: 615
+      md5: 6e020d20d0e62bcb287fff8a732e0dae.dir
+      size: 14224616
+      nfiles: 12267
     - path: prompts/extract_v1.md
       hash: md5
       md5: 819f8c4b080b368460be91bd1d3fe25d
@@ -778,14 +778,14 @@ stages:
     outs:
     - path: data/rules_chia
       hash: md5
-      md5: 088a88f5f8991a0843679a354694962a.dir
-      size: 33194
+      md5: bb290fb3c51c99114ecc33fef5544c47.dir
+      size: 393420
       nfiles: 1
     - path: reports/coverage_chia.csv
       hash: md5
-      md5: 755c964bdf3fab1297426a7f382f5b67
-      size: 1408086
+      md5: 4d3fca803be51ffd6f37521d55cf4f55
+      size: 2036918
     - path: reports/extract_stats_chia.json
       hash: md5
-      md5: 20cfd35772aef00f2b744a57b8209f23
-      size: 4656
+      md5: 718c7d4576f3e15578a020174169546f
+      size: 1120

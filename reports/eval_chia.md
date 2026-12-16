@@ -140,7 +140,7 @@ Texts mapped to pregnancy:
 | Chia trials | 1,000 |
 | in our snapshot (`data/flat/20261201T0531Z/trials.parquet`) | 999 |
 | in the sample (chia: `reports/sample_chia.json`, 999 trials) | 999 |
-| with any rule in `data/rules_chia/20261201T0531Z/rules.parquet` | 342 |
+| with any rule in `data/rules_chia/20261201T0531Z/rules.parquet` | 883 |
 | aligned lines (exact after lowercasing and collapsing whitespace) | 10,623 |
 
 - Diagnostic only, not adopted: 12 more line(s) in the sample's trials would match if a trailing ";" or "." were ignored.
@@ -273,17 +273,17 @@ Threshold used: 200 aligned lines.
 
 | Field | Chia | Eligo | Both | Precision | Recall |
 |---|---|---|---|---|---|
-| age | 546 | 106 | 98 | 98 of 106 = 0.925 (95% Wilson interval 0.858 to 0.961) | 98 of 546 = 0.179 (95% Wilson interval 0.150 to 0.214) |
-| sex | 396 | 16 | 13 | 13 of 16 = 0.812 (95% Wilson interval 0.570 to 0.934) | 13 of 396 = 0.033 (95% Wilson interval 0.019 to 0.055) |
-| condition_present | 5289 | 48 | 46 | 46 of 48 = 0.958 (95% Wilson interval 0.860 to 0.988) | 46 of 5289 = 0.009 (95% Wilson interval 0.007 to 0.012) |
-| condition_absent | 287 | 0 | 0 | 0 of 0 (not defined) | 0 of 287 = 0.000 (95% Wilson interval 0.000 to 0.013) |
-| pregnancy | 390 | 133 | 106 | 106 of 133 = 0.797 (95% Wilson interval 0.721 to 0.857) | 106 of 390 = 0.272 (95% Wilson interval 0.230 to 0.318) |
-| lab_range | 1604 | 7 | 7 | 7 of 7 (count only, fewer than 10) | 7 of 1604 = 0.004 (95% Wilson interval 0.002 to 0.009) |
-| medication_within | 395 | 0 | 0 | 0 of 0 (not defined) | 0 of 395 = 0.000 (95% Wilson interval 0.000 to 0.010) |
-| procedure_within | 645 | 0 | 0 | 0 of 0 (not defined) | 0 of 645 = 0.000 (95% Wilson interval 0.000 to 0.006) |
-| pooled | 9552 | 310 | 270 | 270 of 310 = 0.871 (95% Wilson interval 0.829 to 0.904) | 270 of 9552 = 0.028 (95% Wilson interval 0.025 to 0.032) |
+| age | 546 | 454 | 435 | 435 of 454 = 0.958 (95% Wilson interval 0.936 to 0.973) | 435 of 546 = 0.797 (95% Wilson interval 0.761 to 0.828) |
+| sex | 396 | 52 | 42 | 42 of 52 = 0.808 (95% Wilson interval 0.681 to 0.892) | 42 of 396 = 0.106 (95% Wilson interval 0.079 to 0.140) |
+| condition_present | 5289 | 725 | 687 | 687 of 725 = 0.948 (95% Wilson interval 0.929 to 0.962) | 687 of 5289 = 0.130 (95% Wilson interval 0.121 to 0.139) |
+| condition_absent | 287 | 28 | 19 | 19 of 28 = 0.679 (95% Wilson interval 0.493 to 0.821) | 19 of 287 = 0.066 (95% Wilson interval 0.043 to 0.101) |
+| pregnancy | 390 | 279 | 200 | 200 of 279 = 0.717 (95% Wilson interval 0.661 to 0.766) | 200 of 390 = 0.513 (95% Wilson interval 0.463 to 0.562) |
+| lab_range | 1604 | 423 | 408 | 408 of 423 = 0.965 (95% Wilson interval 0.942 to 0.978) | 408 of 1604 = 0.254 (95% Wilson interval 0.234 to 0.276) |
+| medication_within | 395 | 115 | 74 | 74 of 115 = 0.643 (95% Wilson interval 0.553 to 0.725) | 74 of 395 = 0.187 (95% Wilson interval 0.152 to 0.229) |
+| procedure_within | 645 | 39 | 36 | 36 of 39 = 0.923 (95% Wilson interval 0.797 to 0.973) | 36 of 645 = 0.056 (95% Wilson interval 0.041 to 0.076) |
+| pooled | 9552 | 2115 | 1901 | 1901 of 2115 = 0.899 (95% Wilson interval 0.885 to 0.911) | 1901 of 9552 = 0.199 (95% Wilson interval 0.191 to 0.207) |
 
-Aligned lines by Eligo line category (`reports/coverage_chia.csv`; a line the router or the LLM declined has no Eligo rule by design): not_recorded 9,534; rule 302; decline:ambiguous 228; decline:administrative 136; cohort_specific 93; no_section_heading 87; decline:out_of_catalog 65; low_confidence 62; inclusion_disjunction 46; decline:subjective 36; schema_refused:both_rule_and_decline 14; non_patient_population 11; decline:not_patient_criterion 8; schema_refused:bad_unit 1.
+Aligned lines by Eligo line category (`reports/coverage_chia.csv`; a line the router or the LLM declined has no Eligo rule by design): decline:out_of_catalog 2,973; rule 2,015; decline:ambiguous 1,439; decline:subjective 1,377; decline:administrative 920; low_confidence 881; schema_refused:both_rule_and_decline 444; decline:not_patient_criterion 162; schema_refused:malformed 104; cohort_specific 93; no_section_heading 87; schema_refused:bad_unit 60; inclusion_disjunction 46; schema_refused:span_not_found 11; non_patient_population 11.
 
 ## Limits
 
