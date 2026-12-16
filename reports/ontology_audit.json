@@ -178,6 +178,11 @@
       "before": 1750,
       "after": 1500
     },
+    "mapping_terms": {
+      "before": 11,
+      "after": 107
+    },
+    "mapping_terms_touched": 97,
     "changed_rows_in_file": 450,
     "inline_cohort_trials_with_changes": {
       "NCT05651919": {
@@ -229,10 +234,10 @@
     "pairs_only_in_ancestors_csv": 0,
     "pairs_only_in_sparql": 0,
     "codes_compared": 1670,
-    "expanded_mapping_rows_checked": 56,
+    "expanded_mapping_rows_checked": 293,
     "synthea_codes_under_44054006": [],
     "prediabetes_in_slice": true,
-    "sparql_seconds": 0.6,
+    "sparql_seconds": 1.9,
     "checks": {
       "RDF file has one subClassOf statement per slice link and one class per code": "passed",
       "SPARQL ancestors equal ancestors.csv for every code": "passed",

@@ -59,7 +59,7 @@ These Synthea codes are inactive in the SNOMED CT release above, so they have no
 
 ## Independent check (RDF and SPARQL)
 
-From `reports/ontology_rdf_check.json` (`python src/eligo/ontology_rdf.py`, rdflib 7.6.0): the slice written as RDF (1670 classes, 3090 `rdfs:subClassOf` statements, codes only; the file stays local in `data/vocab/build/`) and queried with SPARQL (`rdfs:subClassOf*`) gives 24468 code and ancestor pairs; `ancestors.csv` has 24468. Pairs only in `ancestors.csv`: 0; only in SPARQL: 0. All 56 rows of the expanded mapping have the rule code at or above the patient code. Not checked this way: distances (SPARQL gives the set of ancestors, not the number of steps); ancestors.py checks them.
+From `reports/ontology_rdf_check.json` (`python src/eligo/ontology_rdf.py`, rdflib 7.6.0): the slice written as RDF (1670 classes, 3090 `rdfs:subClassOf` statements, codes only; the file stays local in `data/vocab/build/`) and queried with SPARQL (`rdfs:subClassOf*`) gives 24468 code and ancestor pairs; `ancestors.csv` has 24468. Pairs only in `ancestors.csv`: 0; only in SPARQL: 0. All 293 rows of the expanded mapping have the rule code at or above the patient code. Not checked this way: distances (SPARQL gives the set of ancestors, not the number of steps); ancestors.py checks them.
 
 | Check | Result |
 |---|---|
@@ -81,6 +81,7 @@ From `reports/ontology_match_diff.json` and `.csv` (`python src/eligo/ontology_m
 | Item | Before | After | Change |
 |---|---|---|---|
 | Condition terms with a mapping | 11 | 15 | +4 |
+| Terms in the mapping file (any sample) | 11 | 107 | +96 |
 | rollup excluded | 677 | 682 | +5 |
 | rollup no_rules | 150 | 150 | +0 |
 | rollup possible_match | 107 | 107 | +0 |
