@@ -92,12 +92,14 @@ def test_real_excluded_by_not_in_record(real):
 def test_real_possible_needs_info(real):
     summary, rows = real
     s = summary[(P_T2D, "NCT07083336")]
-    assert s["rollup"] == "possible_needs_info" and (s["n_pass"], s["n_fail"], s["n_unknown"]) == (3, 0, 4)
+    # 75d6a35c is male: the line 45 pregnancy exclusion passes (#145), the other 3 rules stay unknown
+    assert s["rollup"] == "possible_needs_info" and (s["n_pass"], s["n_fail"], s["n_unknown"]) == (4, 0, 3)
     got = rows[(P_T2D, "NCT07083336")]
     assert (3, 0, "condition_present", "pass", "found 44054006 (active)") in got
     assert (4, 0, "age", "pass", "age 60 years, allowed >= 18 years") in got
     assert (4, 1, "age", "pass", "age 60 years, allowed <= 75 years") in got
-    assert all(u in got for u in NCT07083336_UNKNOWN)
+    assert (45, 0, "pregnancy", "pass", "GENDER M, not pregnant") in got
+    assert all(u in got for u in NCT07083336_UNKNOWN if u[2] != "pregnancy")
 
 
 def test_real_low_confidence_rules_are_not_evaluated(real):

@@ -6,7 +6,11 @@ line_category 'rule' gets pass, fail or unknown, always with a reason:
     age                 completed units of the rule's unit (whole years, months, weeks or days) at
                         patients.reference_date; side and strictness from crosscheck.AGE_BOUND, so
                         exclusion flips exactly as in the crosscheck; age eq -> unknown
-    sex                 GENDER M/F; inclusion eq female passes F, exclusion flips; missing -> unknown
+    sex                 GENDER M/F; inclusion eq female passes F, exclusion flips; missing -> unknown.
+                        A sex rule whose whole criteria line (line_text, the line's clean_text, not the
+                        source_span) matches SUBGROUP_RE (pregnancy, breastfeeding and similar) -> unknown:
+                        such a line names a subgroup, and a whole-sex rule from it would exclude every
+                        patient of that sex. The rule needs review (issue #145).
     condition_present   mapped code found (per match_on) -> inclusion pass, exclusion fail;
                         mapped but not in the record -> inclusion fail, exclusion pass;
                         unmapped term -> unknown
@@ -15,10 +19,20 @@ line_category 'rule' gets pass, fail or unknown, always with a reason:
                         codes are the union of all its rows; a code reached by several rows counts once,
                         with its shortest "is a" path. A hit below the rule code names the path:
                         "found 88805009 (active), a kind of 56265001 (88805009 > 42343007 > 415991003 > 56265001)".
-    pregnancy, lab_range, medication_within, procedure_within -> unknown (prototype)
+    pregnancy           GENDER M, pass directions only: inclusion absent and exclusion present -> pass
+                        (he is not pregnant). The two fail directions, inclusion present and exclusion
+                        absent, stay unknown: on the wide sample 58 of 133 such rules were encoded wrong
+                        (mostly "must not be pregnant" under an exclusion heading, or exclusion lines under
+                        an inclusion heading), so a fail would wrongly exclude men. The rule needs review.
+                        GENDER F or missing -> unknown (pregnancy status is not in the record)
+    lab_range, medication_within, procedure_within -> unknown (prototype)
 
 "Not in record" counts as absent: Synthea records are complete for the conditions it
 models. Real EHR data would need unknown instead.
+
+Rules come from load_rules(), which adds each rule's line_text from criteria_lines.parquet and stops
+with an error if a rule has no criteria line. A rule dict without line_text (constructed in tests, or
+demo_data.screen) is matched without the subgroup check.
 
 Rollup per patient and trial: any fail -> excluded; else any unknown ->
 possible_needs_info; else possible_match; a trial with no matchable rules -> no_rules.
@@ -38,6 +52,7 @@ Usage (from the repo root):
 
 import csv
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from datetime import date
@@ -48,7 +63,14 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 from eligo.config import load_params, parse_args  # noqa: E402
 from eligo.crosscheck import AGE_BOUND  # noqa: E402
 
-PROTOTYPE_UNKNOWN = ("pregnancy", "lab_range", "medication_within", "procedure_within")
+PROTOTYPE_UNKNOWN = ("lab_range", "medication_within", "procedure_within")
+# Subgroup lines: one keyword list, shared with sex_disagreement.py (the wide-sample sex finding).
+SUBGROUP_TEXT = ("pregnan, lactat, breastfeed / breast feed / breast-feed, nursing, childbearing / child-bearing, "
+                 "contracep, menopaus")
+SUBGROUP_RE = re.compile(r"pregnan|lactat|breast-?\s?feed|nursing|child-?\s?bearing|contracep|menopaus", re.I)
+SUBGROUP_REASON = "sex rule from a subgroup line (pregnancy, breastfeeding or similar); the rule needs review"
+PREGNANCY_UNKNOWN_REASON = "pregnancy not matched in prototype"
+PREGNANCY_MAN_FAIL_REASON = "pregnancy rule would exclude a man; not decided, the rule needs review"
 TRIAGED = ("none_declared", "no_section_heading", "non_patient_population", "cohort_specific",
            "inclusion_disjunction", "not_recorded")
 ROLLUPS = ("excluded", "possible_needs_info", "possible_match", "no_rules")
@@ -120,6 +142,8 @@ def _age(rule, patient, ref):
 
 
 def _sex(rule, patient):
+    if SUBGROUP_RE.search(rule.get("line_text") or ""):
+        return "unknown", SUBGROUP_REASON
     g = patient.get("GENDER")
     want = SEX_OF.get((rule["value_text"] or "").lower())
     if g not in ("M", "F") or want is None:
@@ -128,6 +152,17 @@ def _sex(rule, patient):
     if rule["section"] == "inclusion":
         return ("pass" if same else "fail"), f"GENDER {g}, rule requires {want}"
     return ("fail" if same else "pass"), f"GENDER {g}, rule excludes {want}"
+
+
+def _pregnancy(rule, patient):
+    """Decided for a man only, and only when he passes: he is not pregnant. A rule that would fail him stays
+    unknown, because those rules are often encoded with the wrong polarity (see the module docstring)."""
+    if patient.get("GENDER") != "M":
+        return "unknown", PREGNANCY_UNKNOWN_REASON
+    satisfied = rule["op"] == "absent"
+    if satisfied == (rule["section"] == "inclusion"):
+        return "pass", "GENDER M, not pregnant"
+    return "unknown", PREGNANCY_MAN_FAIL_REASON
 
 
 def _condition(rule, codes_of_patient, mapping):
@@ -163,6 +198,8 @@ def evaluate(rule, patient, codes_of_patient, mapping, ref):
         return _age(rule, patient, ref)
     if f == "sex":
         return _sex(rule, patient)
+    if f == "pregnancy":
+        return _pregnancy(rule, patient)
     if f in ("condition_present", "condition_absent"):
         return _condition(rule, codes_of_patient, mapping)
     if f in PROTOTYPE_UNKNOWN:
@@ -242,6 +279,27 @@ def mapping_coverage(rules, mapping):
     return sorted(rows, key=lambda r: (-r["rules"], r["rule_term"]))
 
 
+def load_rules(rules_path, criteria_lines_path):
+    """Every rule of rules.parquet as a dict, with line_text = the clean_text of its criteria line.
+    Raises ValueError if any rule has no criteria line: the subgroup check must never be skipped silently."""
+    import duckdb
+    rp, cp = Path(rules_path).as_posix(), Path(criteria_lines_path).as_posix()
+    cur = duckdb.connect().execute(
+        f"SELECT r.*, c.clean_text AS line_text, c.nct_id IS NOT NULL AS has_line "
+        f"FROM read_parquet('{rp}') r "
+        f"LEFT JOIN (SELECT nct_id, line_no, clean_text FROM read_parquet('{cp}')) c "
+        f"ON c.nct_id = r.nct_id AND c.line_no = r.line_no")
+    cols = [d[0] for d in cur.description]
+    rules = [dict(zip(cols, row)) for row in cur.fetchall()]
+    missing = [(r["nct_id"], r["line_no"]) for r in rules if not r["has_line"]]
+    if missing:
+        raise ValueError(f"{len(missing)} rule(s) in {rules_path} have no criteria line in {criteria_lines_path}, "
+                         f"e.g. {missing[0]}")
+    for r in rules:
+        del r["has_line"]
+    return rules
+
+
 def _read_csv(path):
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
@@ -255,8 +313,6 @@ def _write_csv(path, rows, fields):
 
 
 def main():
-    import duckdb
-
     def add_args(ap):
         ap.add_argument("--scope", choices=("sample", "wide"), default="sample",
                         help="sample: data/rules and reports/coverage.csv (default); "
@@ -275,10 +331,8 @@ def main():
     rules_root = f"{params['data']['fixture_dir']}/out/rules" if fixture else params["paths"]["rules"] + suffix
     pdir = REPO_ROOT / (f"{params['data']['fixture_dir']}/patients" if fixture else pp["dir"])
 
-    cur = duckdb.connect().execute(
-        f"SELECT * FROM read_parquet('{REPO_ROOT / rules_root / snapshot_id / 'rules.parquet'}')")
-    cols = [d[0] for d in cur.description]
-    rules = [dict(zip(cols, row)) for row in cur.fetchall()]
+    rules = load_rules(REPO_ROOT / rules_root / snapshot_id / "rules.parquet",
+                       REPO_ROOT / params["paths"]["flat"] / snapshot_id / "criteria_lines.parquet")
     mapping = load_mapping(REPO_ROOT / pp["match_mapping"])
     patients = _read_csv(pdir / "patients.csv")
     conditions = _read_csv(pdir / "conditions.csv")

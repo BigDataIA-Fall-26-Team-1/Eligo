@@ -188,7 +188,7 @@ today, dashed = planned):
 | Audited the tables | 25 of 25 checks: schema, row counts, nulls, duplicates, orphans, section labels | `reports/audit_flatten.json`, `reports/audit_flatten.md` |
 | Cleaned with evidence | 8 rules, each with a real example verified in the data | `reports/cleaning_log.csv`, `docs/cleaning_log.md` |
 | Extracted rules (30 Type 2 diabetes trials) | 795 lines in, 795 accounted for; 172 matchable rules in 27 trials | `reports/extract_stats.json` |
-| Matched 50 living patients x 30 trials | 677 excluded, 592 need information, 150 no rules, 81 possible matches | `reports/match_summary.csv` |
+| Matched 50 living patients x 30 trials | 682 excluded, 561 need information, 150 no rules, 107 possible matches | `reports/match_summary.csv` |
 | Built a live screening app | Any typed-in or synthetic patient, screened with the pipeline's own matching code | `app/streamlit_app.py` |
 
 **Examples found in the data:** NCT05893030 ("Non inclusion criteria" means exclusion), NCT06610045 ("No exclusion

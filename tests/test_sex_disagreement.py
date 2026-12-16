@@ -9,8 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from eligo.sex_disagreement import (allocate, cell, classify, classify_all, cohort_kinds, group,  # noqa: E402
-                                    render_check)
+from eligo.sex_disagreement import (allocate, cell, classify, classify_all, cohort_kinds,  # noqa: E402
+                                    first_keyword, group, keyword_table, render_check)
 
 
 def rule(section, value, text, line_no=3):
@@ -51,3 +51,25 @@ def test_render_check_rows_order_and_empty_judgment():
     assert all(line.endswith("| | |") for line in rows)    # the person fills these
     assert "Females \\| pregnant" in rows[0]                # a pipe in line text is escaped
     assert cell("a|b\nc") == "a\\|b c"
+
+
+def test_keyword_list_is_the_one_matching_uses():
+    from eligo import match, sex_disagreement
+    assert sex_disagreement.SUBGROUP_RE is match.SUBGROUP_RE
+    assert sex_disagreement.SUBGROUP_TEXT is match.SUBGROUP_TEXT
+
+
+def test_first_keyword_family():
+    assert first_keyword("Females who are breast-feeding or pregnant") == "breastfeed"
+    assert first_keyword("Women of child bearing potential") == "childbearing"
+    assert first_keyword("women of child-bearing potential") == "childbearing"
+    assert first_keyword("Postmenopausal women") == "menopaus"
+    assert first_keyword("Female participants only") is None
+
+
+def test_keyword_table_counts_registry_agreement_after_polarity():
+    rows = [{"keyword": "menopaus", "section": "inclusion", "value_text": "female", "registry": "FEMALE"},
+            {"keyword": "menopaus", "section": "inclusion", "value_text": "female", "registry": "ALL"},
+            # exclusion "female" reads as MALE, so a FEMALE registry does not agree
+            {"keyword": "pregnan", "section": "exclusion", "value_text": "female", "registry": "FEMALE"}]
+    assert keyword_table(rows) == {("menopaus", "inclusion"): [2, 1], ("pregnan", "exclusion"): [1, 0]}

@@ -12,6 +12,8 @@ reports/match_results_wide.csv. Each trial gets one cause, applied in this order
 
 Writes reports/sex_disagreement_wide.md (counts, examples, effect on matching) and
 reports/sex_disagreement_check.md (20 trials for a person to judge; the judgment columns stay empty).
+The wide report also counts every wide-sample sex rule that matching now leaves unknown (#145), by keyword and
+section, and how many of them agree with the registry's single sex (the cost of the conservative rule).
 Read-only on every input.
 
 Usage (from the repo root, real snapshot only):
@@ -30,10 +32,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 from eligo.config import load_params, parse_args  # noqa: E402
 from eligo.crosscheck import INCLUDED_CATEGORIES, SEX_RULE  # noqa: E402
+from eligo.match import SUBGROUP_RE, SUBGROUP_TEXT  # noqa: E402   one keyword list, shared with matching
 
-SUBGROUP_TEXT = ("pregnan, lactat, breastfeed / breast feed / breast-feed, nursing, childbearing / child-bearing, "
-                 "contracep, menopaus")
-SUBGROUP_RE = re.compile(r"pregnan|lactat|breast-?\s?feed|nursing|child-?\s?bearing|contracep|menopaus", re.I)
 CAUSES = [
     ("cohort", "1. Cohort lines: after polarity the LLM's sex rules imply both sexes"),
     ("all_whole", "2 (i). Registry ALL vs an LLM sex rule, line with no subgroup keyword"),
@@ -41,6 +41,10 @@ CAUSES = [
     ("other", "3. Other: the registry gives one sex, the LLM rules give the other"),
 ]
 CHECK_ROWS, CHECK_FLOOR = 20, 2
+# Measured 15 December 2026 from reports/match_results_wide.csv for the cause 2 (ii) trials, before #145 made sex
+# rules from subgroup lines unknown. Kept as fixed text: the files now hold the outcomes after the change.
+BEFORE_145 = {"trials_with_rule": 199, "pairs": 12250, "sex_fail_pairs": 4862, "only_sex_pairs": 4158}
+KEYWORD_FAMILIES = ("pregnan", "lactat", "breastfeed", "nursing", "childbearing", "contracep", "menopaus")
 
 
 def md5(s):
@@ -109,6 +113,27 @@ def cohort_kinds(rows):
     return both, len(rows) - both
 
 
+def first_keyword(text):
+    """The keyword family of the first SUBGROUP_RE hit in text ('breast-feed' -> 'breastfeed'), or None."""
+    m = SUBGROUP_RE.search(text or "")
+    if not m:
+        return None
+    hit = re.sub(r"[\s-]", "", m.group(0).lower())
+    return next(k for k in KEYWORD_FAMILIES if hit.startswith(k))
+
+
+def keyword_table(rows):
+    """rows: subgroup sex rules (keyword, section, value_text, registry). -> {(keyword, section): [rules, agree]},
+    where agree counts rules whose sex after polarity (crosscheck.SEX_RULE) equals the registry's single sex:
+    a real single-sex criterion the conservative rule now leaves unknown."""
+    out = collections.defaultdict(lambda: [0, 0])
+    for r in rows:
+        c = out[(r["keyword"], r["section"])]
+        c[0] += 1
+        c[1] += SEX_RULE.get((r["section"], r["value_text"])) == r["registry"]
+    return dict(out)
+
+
 def _lines_text(r, sep="<br>"):
     return sep.join(f"line {x['line_no']} ({x['section']}, rule says {x['value_text']}): \"{cell(x['clean_text'])}\""
                     for x in r["rules"])
@@ -125,8 +150,9 @@ def _each(a, b):
     return f"{a} each" if a == b else f"{a} and {b}"
 
 
-def render_report(rows, by, effect):
-    """The text of reports/sex_disagreement_wide.md. effect: dict from matching_effect()."""
+def render_report(rows, by, effect, subgroup_rows):
+    """The text of reports/sex_disagreement_wide.md. effect: dict from matching_effect(); subgroup_rows: from
+    subgroup_rules()."""
     total = len(rows)
     n = {k: len(by[k]) for k, _ in CAUSES}
     pair = collections.Counter(f"{r['registry']} vs {r['llm']}" for r in rows)
@@ -202,17 +228,41 @@ def render_report(rows, by, effect):
         md += [f"### {label}", ""] + _example_table(by[k][:3]) + [""]
     md += ["## Every trial of cause 2 (i)", "",
            f"All {n['all_whole']} trials, in md5(nct_id) order.", ""] + _example_table(by["all_whole"]) + [""]
+    b = BEFORE_145
+    so = effect["sex_outcomes"]
+    kt = keyword_table(subgroup_rows)
     md += ["## Effect on matching (cause 2 (ii))", "",
            "Matching reads the LLM's sex rules, not the registry sex field (`_sex` in `src/eligo/match.py`; only "
-           "line_category rule is matched). Measured from `reports/match_results_wide.csv` for the "
-           f"{n['all_sub']} trials of cause 2 (ii), against the {effect['patients']} living Synthea patients:", "",
-           f"- {effect['trials_with_rule']} of the trials have a sex rule that matching uses (line_category rule); the "
+           f"line_category rule is matched). The {n['all_sub']} trials of cause 2 (ii), against the "
+           f"{effect['patients']} living Synthea patients:", "",
+           "Before #145 (measured 15 December 2026 from `reports/match_results_wide.csv`, before the change):", "",
+           f"- {b['trials_with_rule']} of the trials had a sex rule that matching uses (line_category rule); the "
            "others have only low_confidence sex rules, which matching does not use (`data/rules_wide/.../rules.parquet`).",
-           f"- {effect['sex_fail_pairs']:,} of their {effect['pairs']:,} patient x trial pairs have a failed sex rule.",
-           f"- In {effect['only_sex_pairs']:,} pairs the sex rule is the only failed rule, so the sex rule alone makes "
+           f"- {b['sex_fail_pairs']:,} of their {b['pairs']:,} patient x trial pairs had a failed sex rule.",
+           f"- In {b['only_sex_pairs']:,} pairs the sex rule was the only failed rule, so the sex rule alone made "
            "the rollup excluded.", "",
-           "So most of these pairs are excluded because a pregnancy or breastfeeding line became a whole-sex rule. "
-           "Whether each such rule is wrong is for the hand check.", "",
+           "Since #145, a sex rule whose whole criteria line matches the keyword list above is unknown, with a reason "
+           "that asks for the rule to be reviewed (`SUBGROUP_RE` in `src/eligo/match.py`, the same list this report "
+           "uses). Now (measured from `reports/match_results_wide.csv` after the change):", "",
+           f"- {effect['trials_with_rule']} of the trials have a sex rule that matching uses.",
+           f"- Sex rule outcomes in these trials: pass {so.get('pass', 0):,}, fail {so.get('fail', 0):,}, unknown "
+           f"{so.get('unknown', 0):,}.",
+           f"- {effect['sex_fail_pairs']:,} of their {effect['pairs']:,} pairs have a failed sex rule; in "
+           f"{effect['only_sex_pairs']:,} the sex rule is the only failed rule.", "",
+           "## Cost of the conservative rule", "",
+           f"The keyword rule makes every matched sex rule unknown, including real single-sex criteria (\"Postmenopausal "
+           f"women aged \u2265 50\", NCT07160504 line 3, an inclusion line). All {len(subgroup_rows)} sex rules with line_category rule in the "
+           f"wide sample whose line matches the keyword list, in {len({r['nct_id'] for r in subgroup_rows})} trials "
+           "(measured, `data/rules_wide/20261201T0531Z/rules.parquet`, `criteria_lines.parquet` and the registry `sex` "
+           "in `trials.parquet`). \"Registry agrees\" counts rules whose sex after polarity equals the registry's single "
+           "sex: real single-sex criteria that are now unknown instead of decided. That column is the cost. The rest "
+           "are subgroup lines, where unknown is the intended result. The column can undercount: a real single-sex line in "
+           "a trial whose registry says ALL is not counted. Keyword is the first keyword in the line.", "",
+           "| keyword | section | sex rules made unknown | registry agrees (cost) |", "|---|---|---|---|"]
+    md += [f"| {k} | {sec} | {v[0]} | {v[1]} |" for (k, sec), v in
+           sorted(kt.items(), key=lambda kv: (KEYWORD_FAMILIES.index(kv[0][0]), kv[0][1]))]
+    md += [f"| total | | {sum(v[0] for v in kt.values())} | {sum(v[1] for v in kt.values())} |", "",
+           "Whether each sex rule in the 327 disagreements is right or wrong is for the hand check.", "",
            "## What this does not say", "",
            "- Which side is right for each trial. That needs a person to read the trial; 20 trials are set out for "
            "that in `reports/sex_disagreement_check.md`.", ""]
@@ -292,8 +342,29 @@ def matching_effect(con, reports, rules_path, nct_ids):
     with_rule = con.execute(f"""
         SELECT count(DISTINCT nct_id) FROM read_parquet('{rules_path.as_posix()}') JOIN effect_ids USING (nct_id)
         WHERE field = 'sex' AND line_category = 'rule'""").fetchone()[0]
+    sex_outcomes = dict(con.execute(f"""
+        SELECT outcome, count(*) FROM read_csv('{results}', all_varchar = true) JOIN effect_ids USING (nct_id)
+        WHERE field = 'sex' GROUP BY outcome""").fetchall())
     return {"pairs": pairs, "sex_fail_pairs": sex_fail, "only_sex_pairs": only_sex, "patients": patients,
-            "trials_with_rule": with_rule}
+            "trials_with_rule": with_rule, "sex_outcomes": sex_outcomes}
+
+
+def subgroup_rules(con, flat, rules_path):
+    """Every wide-sample sex rule with line_category rule whose criteria line matches SUBGROUP_RE: the rules
+    matching now leaves unknown. -> dicts with nct_id, section, value_text, keyword, registry (trial sex)."""
+    cur = con.execute(f"""
+        SELECT r.nct_id, r.section, r.value_text, c.clean_text, t.sex AS registry
+        FROM read_parquet('{rules_path.as_posix()}') r
+        JOIN read_parquet('{(flat / 'criteria_lines.parquet').as_posix()}') c USING (nct_id, line_no)
+        JOIN read_parquet('{(flat / 'trials.parquet').as_posix()}') t USING (nct_id)
+        WHERE r.field = 'sex' AND r.line_category = 'rule'""")
+    out = []
+    for nct_id, section, value_text, text, registry in cur.fetchall():
+        k = first_keyword(text)
+        if k:
+            out.append({"nct_id": nct_id, "section": section, "value_text": value_text, "keyword": k,
+                        "registry": registry})
+    return out
 
 
 def main():
@@ -311,7 +382,9 @@ def main():
     rows = classify_all(dis, rules_by_trial)
     by = group(rows)
     effect = matching_effect(con, reports, rules_path, {r["nct_id"] for r in by["all_sub"]})
-    (reports / "sex_disagreement_wide.md").write_text(render_report(rows, by, effect), encoding="utf-8", newline="\n")
+    sub = subgroup_rules(con, flat, rules_path)
+    (reports / "sex_disagreement_wide.md").write_text(render_report(rows, by, effect, sub), encoding="utf-8",
+                                                      newline="\n")
     (reports / "sex_disagreement_check.md").write_text(render_check(by), encoding="utf-8", newline="\n")
     print(json.dumps({"disagreements": len(rows), "causes": {k: len(v) for k, v in by.items()},
                       "check_rows": allocate({k: len(v) for k, v in by.items()}), "effect": effect}))
