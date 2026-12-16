@@ -14,9 +14,12 @@ Checks (the script stops and writes nothing if one fails):
 
 Writes (LF line endings; codes and Synthea-coded reasons only, as in reports/match_results.csv):
     reports/ontology_match_diff.csv   one row per rule outcome whose outcome or reason changed
-    reports/ontology_match_diff.json  counts before and after, changes by term, rollup transitions, checks
+    reports/ontology_match_diff.json  counts before and after (including unknowns from unmapped condition
+                                      terms), changes by term, rollup transitions, checks
 
-Not a DVC stage: like spot_check.py it reads the local DVC data (data/rules, data/patients) directly.
+Not a DVC stage: like spot_check.py it reads the local DVC data (data/rules, data/flat, data/patients) directly.
+Rules come from eligo.match.load_rules, as in match.py, so every rule carries its line_text and the
+subgroup sex check runs in both runs.
 Run it before `dvc repro -s match`: the "after" counts must then equal the new reports/match_summary.csv.
 
 Usage (from the repo root):
@@ -50,6 +53,11 @@ def _key(r):
     return (r["patient_id"], r["nct_id"], int(r["line_no"]), int(r["rule_index"]))
 
 
+def not_mapped_unknowns(results):
+    """Rule outcomes that are unknown because the condition term has no mapping (reason: term '...' not mapped)."""
+    return sum(1 for r in results if r["outcome"] == "unknown" and r["reason"].endswith(" not mapped"))
+
+
 def touched_terms(before_map, after_map):
     """Terms whose codes differ between the two mappings (new terms included)."""
     return sorted(t for t in set(before_map) | set(after_map)
@@ -70,6 +78,11 @@ def compare(rules, before_res, after_res, before_sum, after_sum, before_map, aft
         raise DiffError("the two runs have different patient-trial pairs")
 
     touched = set(touched_terms(before_map, after_map))
+    # condition terms of the matchable rules (line_category 'rule', as match.py and mapping_coverage.csv):
+    # "terms_mapped" counts only these, so terms added for another sample (the wide sample) or found only on
+    # lines that are not matched do not inflate it; the mapping-file totals are reported separately
+    rule_terms = {(r["value_text"] or "").strip().lower() for r in rules
+                  if r["line_category"] == "rule" and r["field"] in CONDITION_FIELDS}
     rows, by_term = [], defaultdict(Counter)
     for k in sorted(b):
         rb, ra = b[k], a[k]
@@ -94,12 +107,16 @@ def compare(rules, before_res, after_res, before_sum, after_sum, before_map, aft
     rollup_moves = Counter(f"{bs[k]} -> {as_[k]}" for k in bs if bs[k] != as_[k])
     t2d_changes = sum(1 for r in rows if r["rule_term"] in T2D_TERMS)
     summary = {
-        "terms_mapped": {"before": len(before_map), "after": len(after_map)},
-        "terms_touched_by_mapping": sorted(touched),
+        "terms_mapped": {"before": len(rule_terms & set(before_map)), "after": len(rule_terms & set(after_map))},
+        "mapping_terms": {"before": len(before_map), "after": len(after_map)},
+        "terms_touched_by_mapping": sorted(touched & rule_terms),
+        "mapping_terms_touched": len(touched),
         "rollups": {"before": dict(sorted(Counter(bs.values()).items())),
                     "after": dict(sorted(Counter(as_.values()).items()))},
         "outcomes": {"before": dict(sorted(Counter(r["outcome"] for r in before_res).items())),
                      "after": dict(sorted(Counter(r["outcome"] for r in after_res).items()))},
+        "unknown_term_not_mapped": {"before": not_mapped_unknowns(before_res),
+                                    "after": not_mapped_unknowns(after_res)},
         "rule_outcomes_compared": len(b),
         "rule_outcomes_changed": sum(1 for r in rows if r["outcome_before"] != r["outcome_after"]),
         "reasons_changed_same_outcome": sum(1 for r in rows if r["outcome_before"] == r["outcome_after"]),
@@ -122,7 +139,6 @@ def _read_csv(path):
 
 
 def main():
-    import duckdb
     args = parse_args()
     params = load_params(fixture=args.fixture)
     fixture = params["data"]["use_fixture"]
@@ -135,9 +151,11 @@ def main():
     if not rules_path.exists():
         sys.exit(f"STOP: {rules_path} not found ({'run extract.py --fixture first' if fixture else 'dvc pull data/rules'}).")
 
-    cur = duckdb.connect().execute(f"SELECT * FROM read_parquet('{rules_path}')")
-    cols = [d[0] for d in cur.description]
-    rules = [dict(zip(cols, row)) for row in cur.fetchall()]
+    lines_path = REPO_ROOT / params["paths"]["flat"] / snapshot_id / "criteria_lines.parquet"
+    if not lines_path.exists():
+        sys.exit(f"STOP: {lines_path} not found ({'run flatten.py --fixture first' if fixture else 'dvc pull data/flat'}).")
+    # the loader match.py uses: each rule gets its line_text, so the subgroup sex check runs here too
+    rules = m.load_rules(rules_path, lines_path)
     patients, conditions = _read_csv(pdir / "patients.csv"), _read_csv(pdir / "conditions.csv")
     coverage = _read_csv(reports / "coverage.csv")
     ref = date.fromisoformat(str(pp["reference_date"]))
