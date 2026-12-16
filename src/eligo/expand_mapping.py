@@ -10,7 +10,8 @@ only), so a match can always be explained: "found 88805009 (active), a kind of 8
 Checks (the script stops and writes nothing if one fails):
     every row reaches at least one code Synthea can generate;
     type 2 diabetes guard: a row for 44054006 or a type 2 diabetes term expands only to 44054006;
-    prediabetes 714628002 is never an expanded patient code.
+    prediabetes 714628002 is never an expanded patient code;
+    history of myocardial infarction 399211009 is never an expanded patient code (never mapped to MI).
 
 Reads: ontology.mapping_v2, ontology.synthea_codes (committed); ontology.build_dir/ancestors.csv and
 slice_isa.csv (local). Writes ontology.expanded_mapping (committed: codes and Synthea's own descriptions only):
@@ -31,6 +32,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 from eligo.config import load_params, parse_args  # noqa: E402
 
 T2D, PREDIABETES = "44054006", "714628002"
+HISTORY_MI = "399211009"     # History of myocardial infarction (situation): never mapped to MI
 T2D_TERMS = {"type 2 diabetes", "type 2 diabetes mellitus", "t2d", "pregestational type 2 diabetes"}
 COLUMNS = ["rule_term", "rule_code", "expand", "match_on", "patient_code", "patient_description", "distance",
            "via", "v2_row"]
@@ -90,6 +92,9 @@ def expand(v2_rows, synthea, ancestor_rows, isa_rows):
             raise ExpandError(f"v2 row {n} ({term} -> {code}) breaks the type 2 diabetes guard: {targets[:5]}")
         if PREDIABETES in targets:
             raise ExpandError(f"v2 row {n} ({term} -> {code}) would map prediabetes {PREDIABETES}")
+        if HISTORY_MI in targets:
+            raise ExpandError(f"v2 row {n} ({term} -> {code}) would map history of myocardial infarction "
+                              f"{HISTORY_MI}; use a narrower code or expand = self")
         for t in targets:
             path = [t] if t == code else shortest_path_up(t, code, parents)
             out.append({"rule_term": term, "rule_code": code, "expand": mode, "match_on": row["match_on"],

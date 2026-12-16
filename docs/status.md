@@ -5,6 +5,21 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
+16 December 2026 (Pranav), Part 3 wide-sample mapping rows (#142) on branch `part-3-wide-mapping`:
+- `mappings/conditions_v2.csv` 19 to 112 rows: 93 rows for 92 wide-sample condition terms, Chroma candidates with
+  a code suggested by Claude, each approved by Preksha ("dialysis" dropped); expanded to 293 patient-code rows. New
+  guard: history of myocardial infarction 399211009 is never mapped or expanded (as prediabetes 714628002).
+- 30-trial sample: no change (`dvc repro -s match` rewrote the three match CSVs byte for byte). Wide sample
+  (`dvc repro -s match_wide`): mapped condition terms 15 to 107 of 4,252 (condition rules 415 to 2,172 of 9,214);
+  unknown rule outcomes 965,954 to 878,104, of which "term not mapped" 439,950 to 352,100; excluded 85,033 to
+  97,019, possible_match 83,838 to 88,724.
+- Fixture: NCT00052104 line 3 "dementia" is now mapped (2 fixture pairs move), so the agent replay fixture set
+  also needs the scheduled re-record (Next, item 2); `tests/test_pipeline_fixture.py` has the new counts.
+- `src/eligo/ontology_match_diff.py` loads rules as `match.py` does (line text, after #145) and reports unknowns
+  from unmapped condition terms (30-trial sample: 1,750 to 1,500, now also in `reports/ontology_audit.md`).
+- `pytest -q` (16 December 2026, with the DVC data): 703 passed, 1 skipped, 12 errors, all in
+  `tests/test_agent_replay.py` before the re-record.
+
 16 December 2026 (Pradyumna), Part 10 segments 1 and 2 on branch `part-10-scoring`: `src/eligo/eval_golden.py`
 scores B1, B1-P and B2 as fixed in `docs/evaluation_plan.md` sections 4, 4a and 5. B2 (Cohen's kappa, raw agreement,
 rule-level agreement and the 6 x 6 confusion table) runs on the two labellers' files before reconciliation; without
@@ -72,7 +87,7 @@ the batch recording (PR #132) and Part 6 (MCP server, PR #20).
 | Part 10 Chia comparison: `src/eligo/eval_chia.py` (plan section 6; writes `reports/eval_chia.md`; reads the git-ignored Chia download in `data/external/chia/without_scope`, no LLM call) | branch `part-10-scoring` | Built and run on the real Chia download: 1,000 Chia trials, 999 in the snapshot, 0 in the wide sample, 0 aligned lines (measured, `reports/eval_chia.md`). Stopped at the plan's under-200 rule; the fallback (extracting the Chia trials, at most 1.14 USD, estimate) waits for a cost decision. 17 tests on the constructed brat fixture `tests/fixtures/chia/` |
 | API and app (Part 8): `src/eligo/api.py` (FastAPI) and the Streamlit app calling it | PR #144 (merged 15 December 2026) | n/a |
 | `--scope wide` in extract, crosscheck and match; stages `extract_wide`, `crosscheck_wide`, `match_wide`, Part 4 scaling | PR #132 (merged) | 218,361 lines, balanced, 46,785 rules (`reports/extract_stats_wide.json`); agreement 8,275/10,069 = 0.822 (`reports/agreement_wide.md`); 1,582,050 rule outcomes, 495,900 rollups (`dvc.lock`, match_wide); diabetes-sample outputs byte-identical after the change; 353 tests pass (`pytest -q`, run 13 December 2026) |
-| Ontology (Part 3): `synthea_codes.py`, `ontology.py`, `ancestors.py`, `ontology_audit.py`, `candidates.py`, `mapping_review.py`, `expand_mapping.py`, `ontology_match_diff.py`, `ontology_rdf.py`, `crosswalk_sample.py`; matching through `patients.match_mapping` | PR #99 (merged) | slice 1,670 concepts and 3,090 links; 24,468 ancestor pairs, SPARQL agrees; 56 expanded patient codes; 250 rule outcomes changed, type 2 diabetes terms 0 (see "Part 3 results" below); 349 tests pass (`pytest -q`, run 12 December 2026) |
+| Ontology (Part 3): `synthea_codes.py`, `ontology.py`, `ancestors.py`, `ontology_audit.py`, `candidates.py`, `mapping_review.py`, `expand_mapping.py`, `ontology_match_diff.py`, `ontology_rdf.py`, `crosswalk_sample.py`; matching through `patients.match_mapping` | PR #99 (merged) | slice 1,670 concepts and 3,090 links; 24,468 ancestor pairs, SPARQL agrees; 56 expanded patient codes (293 after the wide rows, #142); 250 rule outcomes changed, type 2 diabetes terms 0 (see "Part 3 results" below); 349 tests pass (`pytest -q`, run 12 December 2026) |
 
 Part 4 is complete: built, recorded and run on the real 30-trial Type 2 diabetes sample.
 
@@ -108,10 +123,12 @@ Part 4 wide sample results (snapshot 20261201T0531Z, prompt v1, `claude-haiku-5-
     `reports/sex_disagreement_wide.md`).
   - Age alone (age_min and age_max combined) is 7,913/9,380 = 0.844 (measured, computed from the age_min and age_max
     rows of `reports/agreement_wide.md`), also below the target.
-- Matching (`dvc.lock` match_wide; `reports/match_summary_wide.csv` and `match_results_wide.csv` in DVC), after #145:
-  50 living patients x 9,918 trials = 495,900 rollups: excluded 85,033, possible_needs_info 225,579, possible_match
-  83,838, no_rules 101,450 (2,029 trials with no matchable rule). 31,641 rules x 50 = 1,582,050 rule outcomes: pass
-  517,303, fail 98,793, unknown 965,954.
+- Matching (`dvc.lock` match_wide; `reports/match_summary_wide.csv` and `match_results_wide.csv` in DVC), after #145
+  and the Part 3 wide rows (#142): 50 living patients x 9,918 trials = 495,900 rollups: excluded 97,019,
+  possible_needs_info 208,707, possible_match 88,724, no_rules 101,450 (2,029 trials with no matchable rule).
+  31,641 rules x 50 = 1,582,050 rule outcomes: pass 588,857, fail 115,089, unknown 878,104.
+  - Before #142 (after #145): excluded 85,033, possible_needs_info 225,579, possible_match 83,838; pass 517,303,
+    fail 98,793, unknown 965,954.
   - Before #145: excluded 89,630, possible_needs_info 237,467, possible_match 67,353; pass 444,805, fail 104,645,
     unknown 1,032,600.
 - Per disease area (`reports/area_results_wide.md`, measured by `src/eligo/area_results.py`): areas overlap (a
@@ -134,7 +151,8 @@ Part 4 wide sample results (snapshot 20261201T0531Z, prompt v1, `claude-haiku-5-
   - 20 of the 327, chosen by md5(nct_id) across the causes, are in
   `reports/sex_disagreement_check.md` for a person to judge.
 - Condition terms (read-only query of the wide rules, not a committed report): 4,252 distinct terms in 9,214
-  condition rules; the 15 terms in `mappings/conditions_v2.csv` cover 415. Per-term counts used by matching:
+  condition rules; the 107 mapped terms (`mappings/conditions_v2.csv`, 15 before #142) cover 2,172 (415 before).
+  Per-term counts used by matching:
   `reports/mapping_coverage_wide.csv`.
 
 Wide sample decisions (Part 4 scaling):
@@ -159,7 +177,8 @@ Wide sample decisions (Part 4 scaling):
 - Prompt (decided 15 December 2026): extraction stays on prompt v1 for both samples. The v2 candidates are listed
   (contract v2 candidates under "Part 4 results on the real sample", and the sex finding above), not built before the
   final, because a v2 prompt would invalidate both caches and the agent recording.
-- Known limit: 965,954 of 1,582,050 wide rule outcomes are unknown (after #145), mainly unmapped condition terms. The 50
+- Known limit: 878,104 of 1,582,050 wide rule outcomes are unknown (after #145 and #142), 352,100 of them from
+  unmapped condition terms (`reports/match_results_wide.csv`, reason "term ... not mapped"). The 50
   Synthea patients were generated for the diabetes sample, so many wide areas have no patient with the condition.
 
 Part 5 results on the real sample (prototype; snapshot 20261201T0531Z; 50 living Synthea patients; reference date
@@ -628,17 +647,28 @@ from `reports/ontology_audit.md` unless another file is named):
 - Ancestors table: 24,468 rows, longest chain 10 steps, 1,002 codes with more than one parent; 0 Synthea codes have
   44054006 (type 2 diabetes) as an ancestor.
 - Independent check (`reports/ontology_rdf_check.json`): the slice written as RDF and queried with SPARQL
-  (`rdfs:subClassOf*`, rdflib 7.6.0) gives the same 24,468 pairs, 0 differences; all 56 expanded rows confirmed.
+  (`rdfs:subClassOf*`, rdflib 7.6.0) gives the same 24,468 pairs, 0 differences; all 293 expanded rows confirmed
+  (56 before #142).
 - Mapping: `mappings/conditions_v2.csv`, 19 rows: the 14 v1 rows unchanged (`expand = self`) and 5 new rows with
   `expand = children` (heart failure, diabetes, secondary forms of diabetes, malignant disease, heart disease). A
   person approves every row; the Chroma index (`src/eligo/candidates.py`) only suggests candidates. Expanded to 56
   patient codes, each with its shortest "is a" path (`mappings/conditions_v2_expanded.csv`).
+- Wide-sample rows (#142): 93 rows for 92 of the 200 most frequent wide-sample condition terms; each code is a
+  Chroma candidate from the review sheet (`wide_review.py`, local) suggested by Claude and approved by Preksha
+  (`compared_against` names the sheet). "dialysis" was dropped: trial rules mean chronic dialysis and the only
+  Synthea code is acute renal failure on dialysis. `conditions_v2.csv` now has 112 rows, expanded to 293. The
+  `description` is Synthea's own text for Synthea codes and empty for parent codes Synthea never writes, so no new
+  SNOMED CT names are committed. Known limit: five test-result terms (hepatitis B surface antigen, HIV antibody,
+  hepatitis C antibody) map to the diagnosis; Synthea has no test results, and a hepatitis C antibody test also
+  stays positive after a cleared infection.
 - Matching reads `patients.match_mapping` (the expanded file) in `match.py`, the MCP data layer and the app;
   `patients.conditions_mapping` stays `conditions_v1.csv` for condition labels, patient summaries, ontology seeds and
   checks, so no new condition is shown to a user. A match below the rule code names the path, for example
   "found 88805009 (active), a kind of 56265001 (88805009 > 42343007 > 415991003 > 56265001)".
-- Effect on matching (`reports/ontology_match_diff.json`): mapped condition terms 11 to 15 of 42; 250 of 8,600 rule
-  outcomes changed, all from unknown (pass 2,310 to 2,537, fail 940 to 963, unknown 5,350 to 5,100); 5 rollups
+- Effect on matching (`reports/ontology_match_diff.json`, rerun after #145 with the rule loader of `match.py`):
+  mapped condition terms 11 to 15 of 42; 250 of 8,600 rule outcomes changed, all from unknown (pass 2,596 to 2,823,
+  fail 940 to 963, unknown 5,064 to 4,814; unknowns from unmapped terms 1,750 to 1,500); the wide rows (#142) change
+  none of these; 5 rollups
   moved from possible_needs_info to excluded (excluded 677 to 682), for 4 patients in NCT06180837 and NCT07911007;
   type 2 diabetes terms: 0 changes.
 - Known limit made visible: NCT07911007 line 17 ("no previous diagnosis of any form of diabetes") is the
@@ -655,7 +685,8 @@ from `reports/ontology_audit.md` unless another file is named):
   `tests/test_match.py` keeps `conditions_v1.csv` on purpose: it tests v1 behaviour.
 - Rebuild the slice only when the UMLS release or the Synthea jar changes: `ontology.py`, `ancestors.py`,
   `expand_mapping.py`, `ontology_rdf.py`, `ontology_audit.py`. After new mapping rows: `expand_mapping.py`,
-  `ontology_match_diff.py`, `dvc repro -s match`, `ontology_rdf.py`, `ontology_audit.py`.
+  `ontology_match_diff.py`, `dvc repro -s match`, `dvc repro -s match_wide`, `dvc push`, `ontology_rdf.py`,
+  `ontology_audit.py`.
 
 ## 3. In progress
 
@@ -664,7 +695,7 @@ from `reports/ontology_audit.md` unless another file is named):
 | Pradyumna | Part 5 Synthea patients and matching: merged (PR #8 matching; PR #9 and PR #11 mapping review); `data/patients` pushed (`dvc status -c data/patients.dvc` in sync, 15 December 2026). The freeze (Wednesday 16 December, noon) is #145. It is done on branch `part-5-sex-pregnancy-fix`, not merged: subgroup sex rules are unknown and a pregnancy rule passes a man when he satisfies it, never fails him (see "Matching decisions"). Measured after the rerun: 30-trial sample, 26 pairs moved from possible_needs_info to possible_match, all from the pregnancy fix; wide sample, 21,154 of 495,900 pairs changed rollup (16,521 needs_info to possible_match from the pregnancy fix; 3,675 excluded to needs_info from the sex fix, 922 from both; 36 possible_match to needs_info from the sex fix; none newly excluded), and sex-only exclusions went from 11,451 to 6,854 (from 4,158 to 21 in the 246 subgroup trials of the sex report). `match_wide` outputs need `dvc push`. Lab matching (#116) and TREC are stretch, not part of the freeze |
 | Pradyumna (lead), Preksha, Pranav | Part 10 evaluation: `docs/evaluation_plan.md` committed 15 December 2026, before anyone labels. Targets (all target): B1-P precision at least 0.90 (60 lines, 78 AI rules); B1 recall at least 0.70 (120 lines); B2 Cohen's kappa at least 0.70 (40-line overlap); B3 at least 18 of 20 per outcome; B4 at least 18 of 20 Eligo-only exclusions correct. README section 9.1 lists only the precision and crosscheck targets; the recall and kappa targets are new in the plan. Owners and dates: Preksha labels the 120 B1 lines (Wednesday 16 December) and does B3 extended (Thursday 17 December); Pranav labels the 40 overlap lines (Wednesday) and judges B1-P after the overlap is reconciled (Wednesday); Pradyumna builds the sheets, does all scoring and owns B4, B5, B6, Chia, the sex hand check and the agent re-run, and does not label. All results by Thursday 17 December evening |
 | **unconfirmed** | Part 11 README proposal, Codelab, video |
-| Preksha | Wide-sample mapping rows: approve rows from Pranav's top-200 review sheet into `mappings/conditions_v2.csv`; due Tuesday 15 December night, expanded and merged by Pranav Wednesday 10 am |
+| Preksha, Pranav | Wide-sample mapping rows (#142): Preksha approved 93 rows from the top-200 review sheet ("dialysis" dropped); Pranav converted, expanded and checked them and reran `match` and `match_wide` on branch `part-3-wide-mapping`. PR after the agent re-record (Next, item 2), so CI is green at merge |
 | Pradyumna | Part 7 agent: closed (merged; Part 7 closed in PR #138). No prompt v4: v3's smaller errors are accepted and documented. One re-record after the matching freeze (Next, item 2) |
 
 ## 4. Next

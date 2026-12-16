@@ -6,6 +6,10 @@
     "before": 11,
     "after": 15
   },
+  "mapping_terms": {
+    "before": 11,
+    "after": 107
+  },
   "terms_touched_by_mapping": [
     "diabetes",
     "heart disease",
@@ -13,31 +17,36 @@
     "malignant disease",
     "secondary forms of diabetes"
   ],
+  "mapping_terms_touched": 97,
   "rollups": {
     "before": {
       "excluded": 677,
       "no_rules": 150,
-      "possible_match": 81,
-      "possible_needs_info": 592
+      "possible_match": 107,
+      "possible_needs_info": 566
     },
     "after": {
       "excluded": 682,
       "no_rules": 150,
-      "possible_match": 81,
-      "possible_needs_info": 587
+      "possible_match": 107,
+      "possible_needs_info": 561
     }
   },
   "outcomes": {
     "before": {
       "fail": 940,
-      "pass": 2310,
-      "unknown": 5350
+      "pass": 2596,
+      "unknown": 5064
     },
     "after": {
       "fail": 963,
-      "pass": 2537,
-      "unknown": 5100
+      "pass": 2823,
+      "unknown": 4814
     }
+  },
+  "unknown_term_not_mapped": {
+    "before": 1750,
+    "after": 1500
   },
   "rule_outcomes_compared": 8600,
   "rule_outcomes_changed": 250,
