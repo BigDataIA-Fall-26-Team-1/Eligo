@@ -79,6 +79,14 @@ def test_prediabetes_never_expanded():
         em.expand([_row("diabetes", "73211009", "children")], SYN, anc, ISA)
 
 
+def test_history_of_mi_never_expanded():
+    anc = ANC + [{"code": "399211009", "ancestor_code": "399211009"},
+                 {"code": "399211009", "ancestor_code": "22298006"}]     # constructed: not true in SNOMED CT
+    syn = {**SYN, "399211009": "History of myocardial infarction (situation)"}
+    with pytest.raises(em.ExpandError, match="history of myocardial infarction"):
+        em.expand([_row("myocardial infarction", "22298006", "children", "ever")], syn, anc, ISA)
+
+
 def test_fixture_run():
     for script in ("ontology", "ancestors", "expand_mapping"):
         p = subprocess.run([sys.executable, f"src/eligo/{script}.py", "--fixture"], cwd=ROOT,
@@ -105,6 +113,7 @@ def test_committed_expansion_uses_synthea_codes_and_guards():
     for r in _read(EXPANDED):
         assert r["patient_code"] in synthea, r
         assert r["patient_code"] != em.PREDIABETES, r
+        assert r["patient_code"] != em.HISTORY_MI, r
         if r["rule_term"] in em.T2D_TERMS or r["rule_code"] == em.T2D:
             assert r["patient_code"] == em.T2D, r
         if r["expand"] == "self":
