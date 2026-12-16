@@ -1,0 +1,3 @@
+sheet_id,ai_term,gold_term,same,reason
+G006,T2DM,type 2 diabetes mellitus,yes,standard abbreviation
+P011,A1C,HbA1c,yes,A1C and HbA1c are one item (plan section 4)
