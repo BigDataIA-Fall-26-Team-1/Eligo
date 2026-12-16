@@ -1,0 +1,26 @@
+# Part 9: what the Docker build may see. Everything is excluded first, then only what an image needs is let back in.
+# This keeps licensed UMLS files (data/vocab), secrets (.env), raw downloads and the wide-sample outputs out of every
+# image. tests/test_dockerignore.py checks this file.
+*
+
+# Code and settings
+!src/
+!app/
+!prompts/
+!params.yaml
+!requirements.txt
+!docker/
+
+# Inputs the API and MCP server read at run time
+!mappings/
+!outputs/cache_agent/
+!data/flat/20261201T0531Z/
+!data/rules/20261201T0531Z/
+!data/patients/csv/
+!reports/manifest.json
+!reports/coverage.csv
+
+# Never, even inside the folders let back in above
+**/__pycache__
+**/*.pyc
+**/.tmp-*.part
