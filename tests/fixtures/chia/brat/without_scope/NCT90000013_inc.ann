@@ -1,0 +1,3 @@
+T1	Person 0 3	Age
+T2	Value 4 11	over 65
+R1	Has_value Arg1:T1 Arg2:T2	
