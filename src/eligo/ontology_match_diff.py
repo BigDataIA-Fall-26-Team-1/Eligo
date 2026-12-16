@@ -16,7 +16,9 @@ Writes (LF line endings; codes and Synthea-coded reasons only, as in reports/mat
     reports/ontology_match_diff.csv   one row per rule outcome whose outcome or reason changed
     reports/ontology_match_diff.json  counts before and after, changes by term, rollup transitions, checks
 
-Not a DVC stage: like spot_check.py it reads the local DVC data (data/rules, data/patients) directly.
+Not a DVC stage: like spot_check.py it reads the local DVC data (data/rules, data/flat, data/patients) directly.
+Rules come from eligo.match.load_rules, as in match.py, so every rule carries its line_text and the
+subgroup sex check runs in both runs.
 Run it before `dvc repro -s match`: the "after" counts must then equal the new reports/match_summary.csv.
 
 Usage (from the repo root):
@@ -122,7 +124,6 @@ def _read_csv(path):
 
 
 def main():
-    import duckdb
     args = parse_args()
     params = load_params(fixture=args.fixture)
     fixture = params["data"]["use_fixture"]
@@ -135,9 +136,11 @@ def main():
     if not rules_path.exists():
         sys.exit(f"STOP: {rules_path} not found ({'run extract.py --fixture first' if fixture else 'dvc pull data/rules'}).")
 
-    cur = duckdb.connect().execute(f"SELECT * FROM read_parquet('{rules_path}')")
-    cols = [d[0] for d in cur.description]
-    rules = [dict(zip(cols, row)) for row in cur.fetchall()]
+    lines_path = REPO_ROOT / params["paths"]["flat"] / snapshot_id / "criteria_lines.parquet"
+    if not lines_path.exists():
+        sys.exit(f"STOP: {lines_path} not found ({'run flatten.py --fixture first' if fixture else 'dvc pull data/flat'}).")
+    # the loader match.py uses: each rule gets its line_text, so the subgroup sex check runs here too
+    rules = m.load_rules(rules_path, lines_path)
     patients, conditions = _read_csv(pdir / "patients.csv"), _read_csv(pdir / "conditions.csv")
     coverage = _read_csv(reports / "coverage.csv")
     ref = date.fromisoformat(str(pp["reference_date"]))
