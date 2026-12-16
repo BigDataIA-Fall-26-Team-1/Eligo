@@ -576,6 +576,8 @@ None yet. Any change to a method after 15 December is logged here with the date 
 
 3. 16 Dec: Section 4's paragraph "Why precision is the primary metric" contradicts the metric definition: recall carries the B1 target, and precision's target is measured on B1-P. No target or metric changes.
 
+4. 16 December 2026: B2 rule-level agreement is computed as matched pairs / (matched pairs + unpaired Preksha rules + unpaired Pranav rules), with rules paired one to one under the B1 equivalence rules. Reason: section 5 does not fix the formula; this one treats both labellers equally and counts each rule once. It has no target.
+
 ---
 
 # Appendix: B1 labelling guide (one page)
