@@ -25,7 +25,18 @@ line_category 'rule' gets pass, fail or unknown, always with a reason:
                         (mostly "must not be pregnant" under an exclusion heading, or exclusion lines under
                         an inclusion heading), so a fail would wrongly exclude men. The rule needs review.
                         GENDER F or missing -> unknown (pregnancy status is not in the record)
-    lab_range, medication_within, procedure_within -> unknown (prototype)
+    lab_range           with labs (match.py main, and the shared data layer behind the API, MCP server and app):
+                        the rule's item, lowercased with whitespace collapsed, must be a row of patients.lab_mapping
+                        (mappings/labs_v1.csv, every row a human decision: item -> LOINC and the unit Synthea
+                        records, plus listed spellings of that same unit). The rule's unit must equal that unit or
+                        a listed spelling after lowercasing and removing spaces; there is never a conversion. The
+                        patient's most recent result for the LOINC on or before reference_date, no older than
+                        patients.lab_max_age_days, is compared by the rule's op and value; literal polarity:
+                        satisfied -> inclusion pass, exclusion fail. Unmapped item, unit mismatch, no result, a
+                        result too old or two values at the same latest time -> unknown, with the reason. The
+                        reason names the LOINC, value, unit and date used. Without labs (labs=None, the default):
+                        unknown, "lab_range not matched in prototype".
+    medication_within, procedure_within -> unknown (prototype)
 
 "Not in record" counts as absent: Synthea records are complete for the conditions it
 models. Real EHR data would need unknown instead.
@@ -52,6 +63,7 @@ Usage (from the repo root):
 
 import csv
 import json
+import math
 import re
 import sys
 from collections import Counter, defaultdict
@@ -64,6 +76,9 @@ from eligo.config import load_params, parse_args  # noqa: E402
 from eligo.crosscheck import AGE_BOUND  # noqa: E402
 
 PROTOTYPE_UNKNOWN = ("lab_range", "medication_within", "procedure_within")
+LAB_OPS = {"gt": (">", lambda a, b: a > b), "gte": (">=", lambda a, b: a >= b), "lt": ("<", lambda a, b: a < b),
+           "lte": ("<=", lambda a, b: a <= b),
+           "eq": ("=", lambda a, b: math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-9))}
 # Subgroup lines: one keyword list, shared with sex_disagreement.py (the wide-sample sex finding).
 SUBGROUP_TEXT = ("pregnan, lactat, breastfeed / breast feed / breast-feed, nursing, childbearing / child-bearing, "
                  "contracep, menopaus")
@@ -165,6 +180,92 @@ def _pregnancy(rule, patient):
     return "unknown", PREGNANCY_MAN_FAIL_REASON
 
 
+def norm_item(s):
+    return " ".join((s or "").lower().split())
+
+
+def norm_unit(s):
+    return re.sub(r"\s+", "", (s or "").lower())
+
+
+def load_lab_mapping(path):
+    """rule item (normalised) -> {'loinc', 'unit', 'units' (the unit and its listed spellings, normalised)}."""
+    out = {}
+    with open(path, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            item = norm_item(r["rule_item"])
+            if item in out:
+                raise ValueError(f"lab mapping item {item!r} appears twice")
+            spellings = [s for s in (r.get("rule_unit_spellings") or "").split("|") if s.strip()]
+            out[item] = {"loinc": r["loinc"].strip(), "unit": r["unit"].strip(),
+                         "units": {norm_unit(r["unit"])} | {norm_unit(s) for s in spellings}}
+    return out
+
+
+def lab_results(observations, wanted, ref):
+    """patient -> {loinc: (timestamp, [values at that timestamp], unit)}: the most recent numeric result on or
+    before ref, for the wanted LOINCs only (no other result of any patient is kept)."""
+    out = defaultdict(dict)
+    for o in observations:
+        code = o["CODE"]
+        if code not in wanted or (o.get("TYPE") or "numeric") != "numeric":
+            continue
+        ts = o["DATE"]
+        if date.fromisoformat(ts[:10]) > ref:
+            continue
+        try:
+            value = float(o["VALUE"])
+        except (TypeError, ValueError):
+            continue
+        mine = out[o["PATIENT"]]
+        cur = mine.get(code)
+        if cur is None or ts > cur[0]:
+            mine[code] = (ts, [value], o.get("UNITS") or "")
+        elif ts == cur[0] and value not in cur[1]:
+            cur[1].append(value)
+    return out
+
+
+def load_labs(mapping_path, observations_path, ref, max_age_days):
+    """The labs argument of match() and evaluate(); None when observations.csv is absent (the test fixture)."""
+    if not Path(observations_path).exists():
+        return None
+    mapping = load_lab_mapping(mapping_path)
+    with open(observations_path, newline="", encoding="utf-8") as f:
+        results = lab_results(csv.DictReader(f), {m["loinc"] for m in mapping.values()}, ref)
+    return {"mapping": mapping, "results": results, "max_age_days": int(max_age_days)}
+
+
+def _lab(rule, patient, labs, ref):
+    item = norm_item(rule.get("item"))
+    m = labs["mapping"].get(item)
+    if m is None:
+        return "unknown", f"lab item {item!r} not mapped"
+    loinc, unit, rule_unit = m["loinc"], m["unit"], rule.get("unit") or ""
+    if norm_unit(rule_unit) not in m["units"]:
+        return "unknown", f"rule unit {rule_unit!r} differs from the recorded unit {unit!r} ({loinc}); no conversion"
+    res = labs["results"].get(patient["Id"], {}).get(loinc)
+    if res is None:
+        return "unknown", f"no {loinc} result on or before {ref.isoformat()}"
+    ts, values, res_unit = res
+    day = ts[:10]
+    if norm_unit(res_unit) != norm_unit(unit):
+        return "unknown", f"latest {loinc} is recorded in {res_unit!r}, not {unit!r}; no conversion"
+    if len(values) > 1:
+        return "unknown", f"latest {loinc} has {len(values)} different values on {day}"
+    value = values[0]
+    if (ref - date.fromisoformat(day)).days > labs["max_age_days"]:
+        return "unknown", f"latest {loinc} is {value:g} {res_unit} on {day}, older than {labs['max_age_days']} days"
+    if rule["op"] not in LAB_OPS or rule.get("value_number") is None:
+        return "unknown", f"lab_range {rule['op']} not supported"
+    sym, test = LAB_OPS[rule["op"]]
+    rv = float(rule["value_number"])
+    satisfied = test(value, rv)
+    reason = f"{loinc} {value:g} {res_unit} on {day}, rule {sym} {rv:g} {rule_unit}"
+    # satisfied: the patient's value meets the rule; inclusion needs it, exclusion forbids it
+    return ("pass" if satisfied == (rule["section"] == "inclusion") else "fail"), reason
+
+
 def _condition(rule, codes_of_patient, mapping):
     term = (rule["value_text"] or "").strip().lower()
     m = mapping.get(term)
@@ -192,7 +293,7 @@ def _condition(rule, codes_of_patient, mapping):
     return ("pass" if satisfied == inclusion else "fail"), reason
 
 
-def evaluate(rule, patient, codes_of_patient, mapping, ref):
+def evaluate(rule, patient, codes_of_patient, mapping, ref, labs=None):
     f = rule["field"]
     if f == "age":
         return _age(rule, patient, ref)
@@ -202,6 +303,8 @@ def evaluate(rule, patient, codes_of_patient, mapping, ref):
         return _pregnancy(rule, patient)
     if f in ("condition_present", "condition_absent"):
         return _condition(rule, codes_of_patient, mapping)
+    if f == "lab_range" and labs is not None:
+        return _lab(rule, patient, labs, ref)
     if f in PROTOTYPE_UNKNOWN:
         return "unknown", f"{f} not matched in prototype"
     return "unknown", f"field {f} not supported"
@@ -228,8 +331,9 @@ def trial_coverage(coverage_rows):
     return cov
 
 
-def match(patients, conditions, rules, mapping, coverage_rows, ref):
-    """-> (results rows, summary rows). Only living patients; only line_category 'rule'."""
+def match(patients, conditions, rules, mapping, coverage_rows, ref, labs=None):
+    """-> (results rows, summary rows). Only living patients; only line_category 'rule'.
+    labs: from load_labs(); None leaves lab_range rules unknown (prototype)."""
     alive = sorted((p for p in patients if not p.get("DEATHDATE")), key=lambda p: p["Id"])
     rules = sorted((r for r in rules if r["line_category"] == "rule"),
                    key=lambda r: (r["nct_id"], r["line_no"], r["rule_index"]))
@@ -246,7 +350,7 @@ def match(patients, conditions, rules, mapping, coverage_rows, ref):
         for nct in trials:
             outcomes = []
             for r in by_trial.get(nct, []):
-                outcome, reason = evaluate(r, p, mine, mapping, ref)
+                outcome, reason = evaluate(r, p, mine, mapping, ref, labs)
                 outcomes.append(outcome)
                 results.append({"patient_id": p["Id"], "nct_id": nct, "line_no": r["line_no"],
                                 "rule_index": r["rule_index"], "field": r["field"], "outcome": outcome,
@@ -338,6 +442,7 @@ def main():
     conditions = _read_csv(pdir / "conditions.csv")
     coverage_rows = _read_csv(reports / f"coverage{suffix}.csv")
     ref = date.fromisoformat(str(pp["reference_date"]))
+    labs = load_labs(REPO_ROOT / pp["lab_mapping"], pdir / "observations.csv", ref, pp["lab_max_age_days"])
 
     # One living patient at a time, written as it goes, so memory holds one patient's rows
     # (the wide sample has over a million result rows). match() sorts patients by Id, so the
@@ -352,7 +457,7 @@ def main():
         wr.writeheader()
         ws = None
         for p in alive_patients:
-            results, summary = match([p], conditions, rules, mapping, coverage_rows, ref)
+            results, summary = match([p], conditions, rules, mapping, coverage_rows, ref, labs)
             wr.writerows(results)
             if ws is None and summary:
                 ws = csv.DictWriter(fs, fieldnames=list(summary[0]), lineterminator="\n")
