@@ -1,4 +1,4 @@
-"""Tests for src/eligo/eval_golden.py (Part 10 B1 and B1-P scoring) on constructed inputs only.
+"""Tests for src/eligo/eval_golden.py (Part 10 B1, B1-P and B2 scoring) on constructed inputs only.
 
 The fixture in tests/fixtures/golden/ is made up (NCT9xxxxxxx ids); its numbers are not measurements.
 No API key, no AWS, no DVC data.
@@ -233,7 +233,7 @@ def test_fixture_report_numbers(fixture_run):
     assert "PARTIAL 1; NO_AGREEMENT lines 1" in md
     assert {(p["sheet_id"], p["ai_term"], p["gold_term"]) for p in pending} == {
         ("G004", "chronic obstructive pulmonary disease", "COPD"), ("G004", "cardiac failure", "COPD")}
-    assert "## B2: inter-labeller agreement (placeholder; segment 2 fills this)" in md
+    assert "## B2: inter-labeller agreement (plan section 5)" in md and "placeholder" not in md
     assert "Constructed fixture" in md
     assert chr(0x2014) not in md   # no em dashes in the report
 
@@ -306,7 +306,7 @@ def test_b1p_open_question_is_in_needs_decision(tmp_path):
     eq.write_text("\n".join(eq.read_text().splitlines()[:2]) + "\n")   # drop the P011 decision
     md, pending = eg.run(eg.fixture_paths(tmp_path))
     assert ("P011", "A1C") in {(p["sheet_id"], p["ai_term"]) for p in pending}
-    assert "| P011 | A1C | B1-P judge note: Is A1C the same item as HbA1c? |" in md
+    assert "| P011 | B1-P judge note | A1C | Is A1C the same item as HbA1c? |" in md
     assert "provisional, 1 of 11 rows not judged" in md
 
 
@@ -316,3 +316,117 @@ def test_cli_on_the_fixture_writes_the_report():
     assert r.returncode == 0, r.stderr
     md = (FIX / "out" / "eval_golden.md").read_text()
     assert "## B1-P: precision sample" in md and "10 of 11 = 0.909" in md and "**target met**" in md
+
+
+# ---------- B2: inter-labeller agreement
+
+def copy_fixture(tmp_path):
+    for f in FIX.glob("*.csv"):
+        shutil.copy(f, tmp_path / f.name)
+    return tmp_path
+
+
+def test_kappa_hand_example():
+    # 10 lines: A and B each rules 5 and ambiguous 5; they agree on 4 rules and 4 ambiguous lines
+    # p_o = 0.8, p_e = 0.5 * 0.5 + 0.5 * 0.5 = 0.5, kappa = (0.8 - 0.5) / (1 - 0.5) = 0.6
+    a = ["rules"] * 5 + ["ambiguous"] * 5
+    b = ["rules"] * 4 + ["ambiguous"] + ["ambiguous"] * 4 + ["rules"]
+    k = eg.cohen_kappa(a, b)
+    assert (k["n"], k["agree"]) == (10, 8)
+    assert k["po"] == pytest.approx(0.8) and k["pe"] == pytest.approx(0.5) and k["kappa"] == pytest.approx(0.6)
+    assert eg.kappa_verdict(k) == "target missed"
+
+
+def test_kappa_perfect_agreement_is_one():
+    cats = ["rules", "subjective", "ambiguous", "rules", "out_of_catalog"]
+    k = eg.cohen_kappa(cats, list(cats))
+    assert k["kappa"] == 1 and eg.kappa_verdict(k) == "target met"
+
+
+def test_kappa_not_defined_when_expected_agreement_is_one():
+    k = eg.cohen_kappa(["rules"] * 4, ["rules"] * 4)
+    assert k["kappa"] is None and "expected agreement is 1" in k["reason"]
+    assert eg.kappa_verdict(k) == "target not judged (kappa not defined)"
+    k = eg.cohen_kappa([], [])
+    assert k["kappa"] is None and "no overlap line" in k["reason"]
+
+
+def test_kappa_one_labeller_with_one_category_is_zero_not_undefined():
+    k = eg.cohen_kappa(["rules", "ambiguous", "rules", "rules"], ["rules"] * 4)
+    assert k["kappa"] == 0 and k["po"] == pytest.approx(0.75) and k["pe"] == pytest.approx(0.75)
+
+
+def test_b2_fixture_numbers(fixture_run):
+    md, _ = fixture_run
+    assert "Lines used: n = 4 of 4 overlap lines. Left out: 0 invalid (none)" in md
+    assert ("**Cohen's kappa:** 0.000 (observed agreement 0.750, expected agreement 0.750, n = 4). "
+            "**target missed** against 0.70.") in md
+    assert "Kappa has no Wilson interval: it is not a proportion." in md
+    assert "Raw agreement (no target): 3 of 4 = 0.750 (95% Wilson interval 0.301 to 0.954)" in md
+    assert ("where both wrote rules (no target): 2 of 6 = 0.333 (95% Wilson interval 0.097 to 0.700). Formula: "
+            "matched pairs / (matched pairs + unpaired Preksha rules + unpaired Pranav rules)") in md
+    assert "| ambiguous | 1 | 0 | 0 | 0 | 0 | 0 | 1 |" in md
+    assert "| total | 4 | 0 | 0 | 0 | 0 | 0 | 4 |" in md
+    assert "| G002 | ambiguous | rules |" in md
+
+
+def test_b2_invalid_rows_are_left_out_and_counted(tmp_path):
+    copy_fixture(tmp_path)
+    f = tmp_path / "golden_labels_pranav.csv"
+    f.write_text(f.read_text().replace(
+        "Pranav,medication_within | present | insulin | months | | 3,,", "Pranav,,unclear,"))
+    md, _ = eg.run(eg.fixture_paths(tmp_path))
+    assert "Lines used: n = 3 of 4 overlap lines. Left out: 1 invalid (1 with an invalid row from Pranav)" in md
+    assert "| golden_labels_pranav.csv | G005 | decline_reason 'unclear' is not one of" in md
+    # G005 is out, so kappa runs on G001, G002, G006: Preksha rules, ambiguous, rules; Pranav rules on all
+    assert "observed agreement 0.667, expected agreement 0.667, n = 3" in md
+
+
+def test_b2_text_term_pair_needs_decision_and_reverse_order_decides():
+    sheet_overlap = {"G010"}
+    p = {"G010": eg.Label("G010", "rules", rules=[rule("condition_present", "present", "COPD")])}
+    r = {"G010": eg.Label("G010", "rules", rules=[rule("condition_present", "present",
+                                                        "chronic obstructive pulmonary disease")])}
+    out = eg.score_b2(sheet_overlap, p, r, {})
+    assert out["pending"] == [("G010", "COPD", "chronic obstructive pulmonary disease")]
+    assert (out["rule"]["k"], out["rule"]["n"]) == (0, 2)
+    assert "provisional: 1 text-term pair(s) need a decision" in "\n".join(eg.render_b2(out))
+    # a decision written the other way round (Pranav's term first) still decides the B2 pair
+    out = eg.score_b2(sheet_overlap, p, r, {("G010", "chronic obstructive pulmonary disease", "copd"): "yes"})
+    assert out["pending"] == [] and (out["rule"]["k"], out["rule"]["n"]) == (1, 1)
+
+
+def test_b2_pending_pair_reaches_the_report_and_csv(tmp_path):
+    copy_fixture(tmp_path)
+    f = tmp_path / "golden_labels_pranav.csv"
+    f.write_text(f.read_text().replace("Pranav,condition_present | present | type 2 diabetes mellitus | | |",
+                                       "Pranav,condition_present | present | T2D | | |"))
+    md, pending = eg.run(eg.fixture_paths(tmp_path))
+    assert {"sheet_id": "G006", "ai_term": "type 2 diabetes mellitus", "gold_term": "T2D", "same": "",
+            "reason": ""} in pending
+    assert "| G006 | B2: Preksha vs Pranav | type 2 diabetes mellitus | T2D |" in md
+    assert "1 of 7 = 0.143" in md and "(provisional: 1 text-term pair(s) need a decision)" in md
+
+
+def test_run_without_reconciled_labels_writes_b2_and_waits_for_b1(tmp_path, capsys):
+    copy_fixture(tmp_path)
+    (tmp_path / "golden_labels.csv").unlink()
+    for f in ("rules_diabetes30.csv", "rules_wide.csv", "coverage.csv", "coverage_wide.csv"):
+        (tmp_path / f).unlink()   # B2 never reads AI output
+    assert eg.run_cli(eg.fixture_paths(tmp_path)) == 0
+    assert "labels not committed yet: " in capsys.readouterr().err
+    md = (tmp_path / "out" / "eval_golden.md").read_text()
+    assert "Waiting for the reconciled overlap labels" in md
+    assert "### Primary" not in md and "**Recall:**" not in md
+    assert "**Cohen's kappa:** 0.000" in md and "## B1-P: precision sample" in md
+
+
+def test_missing_pranav_and_reconciled_files_exit_2(tmp_path, capsys):
+    copy_fixture(tmp_path)
+    (tmp_path / "golden_labels_pranav.csv").unlink()
+    (tmp_path / "golden_labels.csv").unlink()
+    assert eg.run_cli(eg.fixture_paths(tmp_path)) == 2
+    err = capsys.readouterr().err.strip().splitlines()
+    assert err == ["labels not committed yet: " + str(tmp_path / "golden_labels_pranav.csv"),
+                   "labels not committed yet: " + str(tmp_path / "golden_labels.csv")]
+    assert not (tmp_path / "out").exists()
