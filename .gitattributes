@@ -9,3 +9,4 @@
 *.in text eol=lf
 *.Dockerfile text eol=lf
 .dockerignore text eol=lf
+tests/fixtures/chia/brat/** -text
