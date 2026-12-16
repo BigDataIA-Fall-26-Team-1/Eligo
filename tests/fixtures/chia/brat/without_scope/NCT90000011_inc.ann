@@ -1,0 +1,9 @@
+T1	Person 0 3	Age
+T2	Value 4 21	18 years or older
+T3	Person 22 27	Women
+T4	Person 31 34	men
+T5	Condition 35 39;42 50	Type diabetes
+T6	Measurement 52 57	HbA1c
+T7	Value 58 76	between 7% and 10%
+R1	Has_value Arg1:T1 Arg2:T2	
+R2	Has_value Arg1:T6 Arg2:T7	

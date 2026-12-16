@@ -245,6 +245,7 @@ __marimo__/
 /tests/fixtures/reports/*
 !/tests/fixtures/reports/manifest.json
 /tests/fixtures/golden/out/
+/tests/fixtures/chia/out/
 outputs/batches/
 
 # Local database files

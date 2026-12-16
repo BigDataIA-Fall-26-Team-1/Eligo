@@ -1,0 +1,11 @@
+nct_id,line_no,field,line_category
+NCT90000011,2,age,rule
+NCT90000011,2,age,rule
+NCT90000011,4,condition_present,rule
+NCT90000011,5,lab_range,rule
+NCT90000011,6,condition_absent,rule
+NCT90000011,7,pregnancy,rule
+NCT90000011,8,medication_within,rule
+NCT90000011,9,procedure_within,low_confidence
+NCT90000011,10,condition_present,rule
+NCT90000012,1,condition_present,rule
