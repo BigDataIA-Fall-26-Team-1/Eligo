@@ -1,0 +1,114 @@
+name: Deploy
+
+# Part 9: deploy on merge. Every push to main (a merged pull request) rebuilds the app, API and MCP images with the
+# DVC data inside, pushes them to ECR tagged with the commit, registers a new revision of the ECS task definition
+# from deploy/ecs-taskdef.json and updates the service eligo. It can also be started by hand from the Actions tab.
+# AWS access is through OIDC: no AWS key is stored in GitHub. The role (deploy/github-deploy-trust.json and
+# deploy/github-deploy-policy.json) trusts only runs from main of this repository. Its address is the repository
+# variable AWS_DEPLOY_ROLE_ARN; while that variable is not set, the job is skipped instead of failing.
+
+on:
+  push:
+    branches: [main]
+    # Only when something the images are built from changes (the COPY lines of docker/app.Dockerfile,
+    # docker/api.Dockerfile and docker/mcp.Dockerfile; data changes show up as dvc.lock and data/*.dvc).
+    # Merges that only touch docs, the README or other reports do not deploy. Run by hand from the Actions tab
+    # (workflow_dispatch) whenever needed. If a Dockerfile starts copying a new path, add it here.
+    paths:
+      - "src/**"
+      - "app/**"
+      - "docker/**"
+      - "prompts/**"
+      - "mappings/**"
+      - "outputs/cache_agent/**"
+      - "params.yaml"
+      - "requirements.txt"
+      - ".dockerignore"
+      - "dvc.lock"
+      - "data/*.dvc"
+      - "reports/manifest.json"
+      - "reports/coverage.csv"
+      - "reports/reconcile.json"
+      - "reports/audit_flatten.json"
+      - "reports/extract_stats.json"
+      - "reports/extract_stats_wide.json"
+      - "reports/agreement.csv"
+      - "deploy/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # lets the run ask GitHub for its OIDC token
+  contents: read
+
+concurrency:
+  group: deploy     # one deploy at a time; a newer merge waits for the running one
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-2
+
+jobs:
+  deploy:
+    if: ${{ vars.AWS_DEPLOY_ROLE_ARN != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space (the data and three images need more than the runner's default free space)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: AWS credentials through OIDC (no stored keys)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-duration-seconds: 7200
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Pull the data the images contain (DVC, read-only)
+        run: |
+          pip install "dvc==3.67.1" "dvc-s3==3.3.0" -c requirements.txt
+          # .dvc/config names the AWS profile "eligo"; give that profile the run's temporary credentials.
+          mkdir -p ~/.aws
+          printf '[eligo]\naws_access_key_id = %s\naws_secret_access_key = %s\naws_session_token = %s\n' \
+            "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY" "$AWS_SESSION_TOKEN" > ~/.aws/credentials
+          dvc pull data/patients data/flat data/rules
+          rm -rf .dvc/cache
+          df -h /
+
+      - name: Build and push the app, API and MCP images (tag = short commit)
+        run: |
+          TAG="${GITHUB_SHA::7}"
+          ACCOUNT="$(aws sts get-caller-identity --query Account --output text)"
+          REG="$ACCOUNT.dkr.ecr.$AWS_REGION.amazonaws.com"
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$REG"
+          for n in app api mcp; do
+            docker build -f "docker/$n.Dockerfile" --target full -t "$REG/eligo-$n:$TAG" .
+            docker push "$REG/eligo-$n:$TAG"
+            docker image rm "$REG/eligo-$n:$TAG"
+            docker builder prune -af > /dev/null
+          done
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "ACCOUNT=$ACCOUNT" >> "$GITHUB_ENV"
+
+      - name: New task definition revision and service update
+        run: |
+          sed -e "s/ACCOUNT_ID/$ACCOUNT/g" -e "s/IMAGE_TAG/$TAG/g" deploy/ecs-taskdef.json > /tmp/taskdef.json
+          REV="$(aws ecs register-task-definition --cli-input-json file:///tmp/taskdef.json \
+            --query taskDefinition.taskDefinitionArn --output text)"
+          echo "registered: ${REV##*/}"
+          aws ecs update-service --cluster eligo --service eligo --task-definition "$REV" \
+            --query "service.[serviceName,taskDefinition]" --output text
+
+      - name: Wait until the service is stable on the new revision
+        run: |
+          aws ecs wait services-stable --cluster eligo --services eligo
+          aws ecs describe-services --cluster eligo --services eligo \
+            --query "services[0].[runningCount,desiredCount,deployments[0].rolloutState,taskDefinition]" --output text

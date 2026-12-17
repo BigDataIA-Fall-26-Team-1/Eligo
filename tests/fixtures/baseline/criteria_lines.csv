@@ -1,0 +1,13 @@
+nct_id,line_no,section,clean_text
+NCT90000001,3,inclusion,Age 18 to 65 years
+NCT90000001,4,inclusion,Type 2 diabetes for at least 1 year
+NCT90000001,5,inclusion,HbA1c below 7% at screening
+NCT90000002,2,inclusion,Women only
+NCT90000002,3,inclusion,18 or older
+NCT90000002,6,inclusion,Obesity | BMI over 30
+NCT90000002,7,inclusion,No hypertension
+NCT05651919,3,inclusion,Aged 40 to 85
+NCT05651919,4,inclusion,Cohort A: asthma
+NCT05651919,5,exclusion,Aged 36
+NCT90000003,3,inclusion,Fasting glucose 125 or less
+NCT90000003,4,inclusion,Prediabetes

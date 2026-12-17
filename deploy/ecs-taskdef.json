@@ -1,0 +1,57 @@
+{
+  "family": "eligo",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "4096",
+  "runtimePlatform": {"cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX"},
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/eligo-ecs-task-execution",
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/eligo-api:IMAGE_TAG",
+      "essential": true,
+      "portMappings": [{"containerPort": 8000, "protocol": "tcp"}],
+      "environment": [{"name": "ELIGO_AGENT_MODE", "value": "replay"}],
+      "healthCheck": {
+        "command": ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"],
+        "interval": 15, "timeout": 5, "retries": 3, "startPeriod": 60
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {"awslogs-group": "/ecs/eligo-api", "awslogs-region": "us-east-2", "awslogs-stream-prefix": "api"}
+      }
+    },
+    {
+      "name": "mcp",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/eligo-mcp:IMAGE_TAG",
+      "essential": false,
+      "portMappings": [{"containerPort": 8765, "protocol": "tcp"}],
+      "healthCheck": {
+        "command": ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8765), timeout=3).close()"],
+        "interval": 15, "timeout": 5, "retries": 3, "startPeriod": 60
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {"awslogs-group": "/ecs/eligo-mcp", "awslogs-region": "us-east-2", "awslogs-stream-prefix": "mcp"}
+      }
+    },
+    {
+      "name": "app",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/eligo-app:IMAGE_TAG",
+      "essential": true,
+      "portMappings": [{"containerPort": 8501, "protocol": "tcp"}],
+      "environment": [{"name": "ELIGO_API_URL", "value": "http://localhost:8000"}],
+      "dependsOn": [{"containerName": "api", "condition": "HEALTHY"}],
+      "healthCheck": {
+        "command": ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"],
+        "interval": 15, "timeout": 5, "retries": 3, "startPeriod": 30
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {"awslogs-group": "/ecs/eligo-app", "awslogs-region": "us-east-2", "awslogs-stream-prefix": "app"}
+      }
+    }
+  ],
+  "tags": [{"key": "Project", "value": "eligo"}]
+}

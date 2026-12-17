@@ -1,0 +1,5 @@
+nct_id,sex,min_age_years,max_age_years,max_age_unbounded
+NCT90000001,ALL,18,65,false
+NCT90000002,FEMALE,18,,true
+NCT05651919,ALL,40,85,false
+NCT90000003,ALL,30,,true

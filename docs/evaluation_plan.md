@@ -578,6 +578,8 @@ None yet. Any change to a method after 15 December is logged here with the date 
 
 4. 16 December 2026: B2 rule-level agreement is computed as matched pairs / (matched pairs + unpaired Preksha rules + unpaired Pranav rules), with rules paired one to one under the B1 equivalence rules. Reason: section 5 does not fix the formula; this one treats both labellers equally and counts each rule once. It has no target.
 
+5. 17 December 2026: B4 (and B3 extended) use reports/match_summary.csv as of commit 9b7f814: 189 living patients, lab matching (#116) and the #142 mapping, instead of the frozen file named in sections 8 and 9, because the checks should judge the system as delivered. The freeze file's B4 counts are reported alongside. Section 13's "50 Synthea patients" and "lab matching is stretch" no longer describe these inputs. A pair with several failing rules counts as correct only if every failing rule is right. Decided before any pair was judged.
+
 ---
 
 # Appendix: B1 labelling guide (one page)
