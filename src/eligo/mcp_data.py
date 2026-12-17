@@ -8,7 +8,8 @@ Files read (normal mode; --fixture swaps each for the committed or generated fix
     data/flat/<snapshot>/trials, conditions, mesh, sites, criteria_lines .parquet
     mcp.rules_paths (default data/rules/<snapshot>/rules.parquet)
     reports/coverage.csv, reports/manifest.json
-    data/patients/csv/patients.csv, conditions.csv
+    data/patients/csv/patients.csv, conditions.csv, observations.csv (lab results; the fixture has none)
+    patients.lab_mapping (mappings/labs_v1.csv): lab_range matching, exactly as match.py main() does it
     patients.conditions_mapping (mappings/conditions_v1.csv): condition labels and patient summaries
     patients.match_mapping (mappings/conditions_v2_expanded.csv): matching (Part 3 ontology)
 
@@ -75,7 +76,9 @@ def resolve_paths(params):
         "rules": rules_paths,
         "patients": patients_dir / "patients.csv",
         "conditions": patients_dir / "conditions.csv",
+        "observations": patients_dir / "observations.csv",
         "mapping": REPO_ROOT / params["patients"]["conditions_mapping"],
+        "lab_mapping": REPO_ROOT / params["patients"]["lab_mapping"],
         "match_mapping": REPO_ROOT / params["patients"]["match_mapping"],
     }
 
@@ -117,6 +120,8 @@ def inline_patient(age_years, sex, current, past, labels, ref, pid="new-patient"
 class EligoData:
     """Loads the small files once; reads the large Parquet tables per call with DuckDB."""
 
+    labs = None   # set in __init__; None (no lab results) for a subclass that builds its own rows
+
     def __init__(self, params=None, fixture=False):
         self.params = params or load_params(fixture=fixture)
         self.paths = resolve_paths(self.params)
@@ -142,6 +147,11 @@ class EligoData:
         wanted = set().union(*(v["codes"] for v in self.mapping.values())) if self.mapping else set()
         # Only the mapped codes are kept, as in match.py: no other condition of any patient is held.
         self.conditions = [c for c in _read_csv(self.paths["conditions"]) if c["CODE"] in wanted]
+        # Lab results, loaded as match.py main() loads them: only the mapped LOINCs are kept. None when
+        # observations.csv is absent (the fixture), so lab rules stay unknown as in the prototype. A typed-in
+        # patient has no results here, so their lab rules are unknown with the "no result" reason.
+        self.labs = m.load_labs(self.paths["lab_mapping"], self.paths["observations"], self.ref,
+                                self.params["patients"]["lab_max_age_days"])
         self._extracted_lines = self._load_lines(self.extracted)
 
     # ---------- loading
@@ -281,7 +291,7 @@ class EligoData:
         if nct_id is not None:
             rules = [r for r in rules if r["nct_id"] == nct_id]
             coverage = [r for r in coverage if r["nct_id"] == nct_id]
-        results, summary = m.match([patient], conditions, rules, self.mapping, coverage, self.ref)
+        results, summary = m.match([patient], conditions, rules, self.mapping, coverage, self.ref, self.labs)
         by_trial = defaultdict(list)
         for r in results:
             by_trial[r["nct_id"]].append({k: r[k] for k in ("line_no", "rule_index", "field", "outcome",

@@ -100,9 +100,10 @@ def form_patient(age_years, sex, current, past, options, ref, pid="new-patient")
 
 # ---------- screening ----------
 
-def screen(patient, conditions, rules, mapping, coverage_rows, ref):
-    """Run the pipeline's own matching for one patient -> (results df, summary df)."""
-    results, summary = m.match([patient], conditions, rules, mapping, coverage_rows, ref)
+def screen(patient, conditions, rules, mapping, coverage_rows, ref, labs=None):
+    """Run the pipeline's own matching for one patient -> (results df, summary df).
+    labs: eligo.match.load_labs(), as match.py main() passes it; None leaves lab rules unknown."""
+    results, summary = m.match([patient], conditions, rules, mapping, coverage_rows, ref, labs)
     return pd.DataFrame(results), add_manual_review(pd.DataFrame(summary), coverage_rows)
 
 

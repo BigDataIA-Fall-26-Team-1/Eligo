@@ -113,9 +113,10 @@ def test_live_screen_matches_committed_reports_for_real_patients():
     patients = dd.read_csv_dicts(pdir / "patients.csv")
     conditions = dd.read_csv_dicts(pdir / "conditions.csv")
     expected = pd.read_csv(ROOT / "reports/match_summary.csv", dtype=str)
+    labs = m.load_labs(ROOT / "mappings/labs_v1.csv", pdir / "observations.csv", REF, 365)   # = params patients
     for p in [x for x in patients if not x.get("DEATHDATE")][:5]:
         mine = [c for c in conditions if c["PATIENT"] == p["Id"]]
-        _, summ = dd.screen(p, mine, rules, mapping, coverage, REF)
+        _, summ = dd.screen(p, mine, rules, mapping, coverage, REF, labs)
         got = dict(zip(summ["nct_id"], summ["rollup"]))
         want = expected[expected["patient_id"] == p["Id"]]
         assert got == dict(zip(want["nct_id"], want["rollup"]))
