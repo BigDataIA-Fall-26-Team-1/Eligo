@@ -1,0 +1,397 @@
+{
+  "base_living_patients": 50,
+  "batches": [
+    {
+      "name": "hiv",
+      "seed": 4201,
+      "requested": 12,
+      "codes": [
+        "86406008",
+        "62479008"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 11,
+      "living_with_a_target_code": 11,
+      "per_code": {
+        "86406008": 11,
+        "62479008": 0
+      }
+    },
+    {
+      "name": "type2_diabetes",
+      "seed": 4202,
+      "requested": 12,
+      "codes": [
+        "44054006"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 12,
+      "living_with_a_target_code": 12,
+      "per_code": {
+        "44054006": 12
+      }
+    },
+    {
+      "name": "breast_cancer",
+      "seed": 4203,
+      "requested": 12,
+      "codes": [
+        "254837009"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 7,
+      "living_with_a_target_code": 7,
+      "per_code": {
+        "254837009": 7
+      }
+    },
+    {
+      "name": "colorectal_cancer",
+      "seed": 4204,
+      "requested": 12,
+      "codes": [
+        "363406005",
+        "93761005",
+        "109838007",
+        "94260004"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 10,
+      "living_with_a_target_code": 10,
+      "per_code": {
+        "363406005": 7,
+        "93761005": 1,
+        "109838007": 2,
+        "94260004": 0
+      }
+    },
+    {
+      "name": "lung_cancer_nsclc",
+      "seed": 4205,
+      "requested": 12,
+      "codes": [
+        "254637007",
+        "424132000",
+        "425048006",
+        "422968005",
+        "423121009"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 7,
+      "living_with_a_target_code": 7,
+      "per_code": {
+        "254637007": 7,
+        "424132000": 7,
+        "425048006": 0,
+        "422968005": 0,
+        "423121009": 0
+      }
+    },
+    {
+      "name": "lung_cancer_sclc",
+      "seed": 4206,
+      "requested": 12,
+      "codes": [
+        "254632001",
+        "67811000119102",
+        "67821000119109",
+        "67831000119107",
+        "67841000119103"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 6,
+      "living_with_a_target_code": 6,
+      "per_code": {
+        "254632001": 6,
+        "67811000119102": 6,
+        "67821000119109": 0,
+        "67831000119107": 0,
+        "67841000119103": 0
+      }
+    },
+    {
+      "name": "heart_failure_stroke",
+      "seed": 4208,
+      "requested": 12,
+      "codes": [
+        "88805009",
+        "230690007"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 11,
+      "living_with_a_target_code": 11,
+      "per_code": {
+        "88805009": 11,
+        "230690007": 0
+      }
+    },
+    {
+      "name": "rheumatoid_arthritis_lupus",
+      "seed": 4209,
+      "requested": 12,
+      "codes": [
+        "69896004",
+        "200936003"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 9,
+      "living_with_a_target_code": 9,
+      "per_code": {
+        "69896004": 8,
+        "200936003": 1
+      }
+    },
+    {
+      "name": "epilepsy_dementia",
+      "seed": 4210,
+      "requested": 12,
+      "codes": [
+        "84757009",
+        "128613002",
+        "26929004"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 12,
+      "living_with_a_target_code": 12,
+      "per_code": {
+        "84757009": 3,
+        "128613002": 8,
+        "26929004": 4
+      }
+    },
+    {
+      "name": "substance_use",
+      "seed": 4211,
+      "requested": 12,
+      "codes": [
+        "7200002",
+        "5602001"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 12,
+      "living_with_a_target_code": 12,
+      "per_code": {
+        "7200002": 7,
+        "5602001": 6
+      }
+    },
+    {
+      "name": "kidney_disease_copd",
+      "seed": 4212,
+      "requested": 12,
+      "codes": [
+        "433144002",
+        "431857002",
+        "87433001"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 12,
+      "living_with_a_target_code": 12,
+      "per_code": {
+        "433144002": 9,
+        "431857002": 3,
+        "87433001": 3
+      }
+    },
+    {
+      "name": "hiv_2",
+      "seed": 4213,
+      "requested": 1,
+      "codes": [
+        "86406008",
+        "62479008"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 1,
+      "living_with_a_target_code": 1,
+      "per_code": {
+        "86406008": 1,
+        "62479008": 0
+      }
+    },
+    {
+      "name": "breast_cancer_2",
+      "seed": 4214,
+      "requested": 5,
+      "codes": [
+        "254837009"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 3,
+      "living_with_a_target_code": 3,
+      "per_code": {
+        "254837009": 3
+      }
+    },
+    {
+      "name": "colorectal_cancer_2",
+      "seed": 4215,
+      "requested": 2,
+      "codes": [
+        "363406005",
+        "93761005",
+        "109838007",
+        "94260004"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 2,
+      "living_with_a_target_code": 2,
+      "per_code": {
+        "363406005": 0,
+        "93761005": 0,
+        "109838007": 1,
+        "94260004": 1
+      }
+    },
+    {
+      "name": "lung_cancer_nsclc_2",
+      "seed": 4216,
+      "requested": 5,
+      "codes": [
+        "254637007",
+        "424132000",
+        "425048006",
+        "422968005",
+        "423121009"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 2,
+      "living_with_a_target_code": 2,
+      "per_code": {
+        "254637007": 2,
+        "424132000": 2,
+        "425048006": 0,
+        "422968005": 0,
+        "423121009": 0
+      }
+    },
+    {
+      "name": "lung_cancer_sclc_2",
+      "seed": 4217,
+      "requested": 6,
+      "codes": [
+        "254632001",
+        "67811000119102",
+        "67821000119109",
+        "67831000119107",
+        "67841000119103"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 4,
+      "living_with_a_target_code": 4,
+      "per_code": {
+        "254632001": 4,
+        "67811000119102": 4,
+        "67821000119109": 0,
+        "67831000119107": 0,
+        "67841000119103": 0
+      }
+    },
+    {
+      "name": "heart_failure_stroke_2",
+      "seed": 4218,
+      "requested": 1,
+      "codes": [
+        "88805009",
+        "230690007"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 1,
+      "living_with_a_target_code": 1,
+      "per_code": {
+        "88805009": 1,
+        "230690007": 0
+      }
+    },
+    {
+      "name": "rheumatoid_arthritis_lupus_2",
+      "seed": 4219,
+      "requested": 3,
+      "codes": [
+        "69896004",
+        "200936003"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 2,
+      "living_with_a_target_code": 2,
+      "per_code": {
+        "69896004": 2,
+        "200936003": 0
+      }
+    },
+    {
+      "name": "atrial_fibrillation",
+      "seed": 4220,
+      "requested": 9,
+      "codes": [
+        "49436004"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 6,
+      "living_with_a_target_code": 6,
+      "per_code": {
+        "49436004": 6
+      }
+    },
+    {
+      "name": "major_depression",
+      "seed": 4221,
+      "requested": 9,
+      "codes": [
+        "370143000",
+        "36923009"
+      ],
+      "max_attempts": 5000,
+      "living_patients": 9,
+      "living_with_a_target_code": 9,
+      "per_code": {
+        "370143000": 9,
+        "36923009": 0
+      }
+    }
+  ],
+  "batches_not_generated": [],
+  "living_patients_after_merge": 189,
+  "rows_per_table": {
+    "allergies.csv": 186,
+    "careplans.csv": 948,
+    "claims.csv": 38142,
+    "claims_transactions.csv": 405093,
+    "conditions.csv": 10789,
+    "devices.csv": 1730,
+    "encounters.csv": 16431,
+    "imaging_studies.csv": 110483,
+    "immunizations.csv": 2715,
+    "medications.csv": 21711,
+    "observations.csv": 263110,
+    "organizations.csv": 1095,
+    "patients.csv": 203,
+    "payer_transitions.csv": 12075,
+    "payers.csv": 10,
+    "procedures.csv": 51900,
+    "providers.csv": 1095,
+    "supplies.csv": 8073
+  },
+  "problems": [
+    "hiv: 11 living patients, 12 requested (Synthea ran out of attempts; raise max_attempts_to_keep_patient or accept it)",
+    "breast_cancer: 7 living patients, 12 requested (Synthea ran out of attempts; raise max_attempts_to_keep_patient or accept it)",
+    "colorectal_cancer: 10 living patients, 12 requested (Synthea ran out of attempts; raise max_attempts_to_keep_patient or accept it)",
+    "lung_cancer_nsclc: 7 living patients, 12 requested (Synthea ran out of attempts; raise max_attempts_to_keep_patient or accept it)",
+    "lung_cancer_sclc: 6 living patients, 12 requested (Synthea ran out of attempts; raise max_attempts_to_keep_patient or accept it)",
+    "heart_failure_stroke: 11 living patients, 12 requested (Synthea ran out of attempts; raise max_attempts_to_keep_patient or accept it)",
+    "rheumatoid_arthritis_lupus: 9 living patients, 12 requested (Synthea ran out of attempts; raise max_attempts_to_keep_patient or accept it)",
+    "breast_cancer_2: 3 living patients, 5 requested (Synthea ran out of attempts; raise max_attempts_to_keep_patient or accept it)",
+    "lung_cancer_nsclc_2: 2 living patients, 5 requested (Synthea ran out of attempts; raise max_attempts_to_keep_patient or accept it)",
+    "lung_cancer_sclc_2: 4 living patients, 6 requested (Synthea ran out of attempts; raise max_attempts_to_keep_patient or accept it)",
+    "rheumatoid_arthritis_lupus_2: 2 living patients, 3 requested (Synthea ran out of attempts; raise max_attempts_to_keep_patient or accept it)",
+    "atrial_fibrillation: 6 living patients, 9 requested (Synthea ran out of attempts; raise max_attempts_to_keep_patient or accept it)"
+  ],
+  "settings": {
+    "seed": 42,
+    "clinician_seed": 42,
+    "reference_date": "2026-12-01",
+    "age_range": "18-90",
+    "state": "Massachusetts",
+    "jar_sha256": "1f3db1eba5fc4bb0808e1eab7a863801ddf77887ab71705f142ea9092390c15f"
+  }
+}

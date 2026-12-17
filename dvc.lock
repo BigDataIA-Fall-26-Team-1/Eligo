@@ -370,9 +370,9 @@ stages:
       nfiles: 5
     - path: data/patients
       hash: md5
-      md5: 7bd3e0b1b4eb5df787ac5309bc1b869a.dir
-      size: 68740638
-      nfiles: 21
+      md5: 86f7b9357c9472f13a07cbdc3508ef84.dir
+      size: 655977976
+      nfiles: 481
     - path: data/rules
       hash: md5
       md5: 9b74b7a2a06518cf289bbd346d81a44b.dir
@@ -429,6 +429,143 @@ stages:
             --exporter.baseDirectory=./data/patients/ Massachusetts
           conditions_mapping: mappings/conditions_v1.csv
           match_mapping: mappings/conditions_v2_expanded.csv
+          expansion:
+            max_attempts_to_keep_patient: 5000
+            batches:
+            - name: hiv
+              seed: 4201
+              population: 12
+              codes:
+              - 86406008
+              - 62479008
+            - name: type2_diabetes
+              seed: 4202
+              population: 12
+              codes:
+              - 44054006
+            - name: breast_cancer
+              seed: 4203
+              population: 12
+              codes:
+              - 254837009
+            - name: colorectal_cancer
+              seed: 4204
+              population: 12
+              codes:
+              - 363406005
+              - 93761005
+              - 109838007
+              - 94260004
+            - name: lung_cancer_nsclc
+              seed: 4205
+              population: 12
+              codes:
+              - 254637007
+              - 424132000
+              - 425048006
+              - 422968005
+              - 423121009
+            - name: lung_cancer_sclc
+              seed: 4206
+              population: 12
+              codes:
+              - 254632001
+              - 67811000119102
+              - 67821000119109
+              - 67831000119107
+              - 67841000119103
+            - name: heart_failure_stroke
+              seed: 4208
+              population: 12
+              codes:
+              - 88805009
+              - 230690007
+            - name: rheumatoid_arthritis_lupus
+              seed: 4209
+              population: 12
+              codes:
+              - 69896004
+              - 200936003
+            - name: epilepsy_dementia
+              seed: 4210
+              population: 12
+              codes:
+              - 84757009
+              - 128613002
+              - 26929004
+            - name: substance_use
+              seed: 4211
+              population: 12
+              codes:
+              - 7200002
+              - 5602001
+            - name: kidney_disease_copd
+              seed: 4212
+              population: 12
+              codes:
+              - 433144002
+              - 431857002
+              - 87433001
+            - name: hiv_2
+              seed: 4213
+              population: 1
+              codes:
+              - 86406008
+              - 62479008
+            - name: breast_cancer_2
+              seed: 4214
+              population: 5
+              codes:
+              - 254837009
+            - name: colorectal_cancer_2
+              seed: 4215
+              population: 2
+              codes:
+              - 363406005
+              - 93761005
+              - 109838007
+              - 94260004
+            - name: lung_cancer_nsclc_2
+              seed: 4216
+              population: 5
+              codes:
+              - 254637007
+              - 424132000
+              - 425048006
+              - 422968005
+              - 423121009
+            - name: lung_cancer_sclc_2
+              seed: 4217
+              population: 6
+              codes:
+              - 254632001
+              - 67811000119102
+              - 67821000119109
+              - 67831000119107
+              - 67841000119103
+            - name: heart_failure_stroke_2
+              seed: 4218
+              population: 1
+              codes:
+              - 88805009
+              - 230690007
+            - name: rheumatoid_arthritis_lupus_2
+              seed: 4219
+              population: 3
+              codes:
+              - 69896004
+              - 200936003
+            - name: atrial_fibrillation
+              seed: 4220
+              population: 9
+              codes:
+              - 49436004
+            - name: major_depression
+              seed: 4221
+              population: 9
+              codes:
+              - 370143000
+              - 36923009
     outs:
     - path: reports/mapping_coverage.csv
       hash: md5
@@ -436,12 +573,12 @@ stages:
       size: 2200
     - path: reports/match_results.csv
       hash: md5
-      md5: dc3f2166724bdbe6be7789992f55e928
-      size: 1172401
+      md5: eaa071bf3c7601c6cacdee6cbf15dc57
+      size: 4433412
     - path: reports/match_summary.csv
       hash: md5
-      md5: a23a62c5d358606f6e513f8986fa2c69
-      size: 126313
+      md5: b8818e8b8cd80c170ebdf53675b50174
+      size: 476838
   sample_wide:
     cmd: python src/eligo/sample_wide.py
     deps:
@@ -641,9 +778,9 @@ stages:
       nfiles: 5
     - path: data/patients
       hash: md5
-      md5: 7bd3e0b1b4eb5df787ac5309bc1b869a.dir
-      size: 68740638
-      nfiles: 21
+      md5: 86f7b9357c9472f13a07cbdc3508ef84.dir
+      size: 655977976
+      nfiles: 481
     - path: data/rules_wide
       hash: md5
       md5: cf3ef1c8aec598a507d5fe12c1a4765a.dir
@@ -700,6 +837,143 @@ stages:
             --exporter.baseDirectory=./data/patients/ Massachusetts
           conditions_mapping: mappings/conditions_v1.csv
           match_mapping: mappings/conditions_v2_expanded.csv
+          expansion:
+            max_attempts_to_keep_patient: 5000
+            batches:
+            - name: hiv
+              seed: 4201
+              population: 12
+              codes:
+              - 86406008
+              - 62479008
+            - name: type2_diabetes
+              seed: 4202
+              population: 12
+              codes:
+              - 44054006
+            - name: breast_cancer
+              seed: 4203
+              population: 12
+              codes:
+              - 254837009
+            - name: colorectal_cancer
+              seed: 4204
+              population: 12
+              codes:
+              - 363406005
+              - 93761005
+              - 109838007
+              - 94260004
+            - name: lung_cancer_nsclc
+              seed: 4205
+              population: 12
+              codes:
+              - 254637007
+              - 424132000
+              - 425048006
+              - 422968005
+              - 423121009
+            - name: lung_cancer_sclc
+              seed: 4206
+              population: 12
+              codes:
+              - 254632001
+              - 67811000119102
+              - 67821000119109
+              - 67831000119107
+              - 67841000119103
+            - name: heart_failure_stroke
+              seed: 4208
+              population: 12
+              codes:
+              - 88805009
+              - 230690007
+            - name: rheumatoid_arthritis_lupus
+              seed: 4209
+              population: 12
+              codes:
+              - 69896004
+              - 200936003
+            - name: epilepsy_dementia
+              seed: 4210
+              population: 12
+              codes:
+              - 84757009
+              - 128613002
+              - 26929004
+            - name: substance_use
+              seed: 4211
+              population: 12
+              codes:
+              - 7200002
+              - 5602001
+            - name: kidney_disease_copd
+              seed: 4212
+              population: 12
+              codes:
+              - 433144002
+              - 431857002
+              - 87433001
+            - name: hiv_2
+              seed: 4213
+              population: 1
+              codes:
+              - 86406008
+              - 62479008
+            - name: breast_cancer_2
+              seed: 4214
+              population: 5
+              codes:
+              - 254837009
+            - name: colorectal_cancer_2
+              seed: 4215
+              population: 2
+              codes:
+              - 363406005
+              - 93761005
+              - 109838007
+              - 94260004
+            - name: lung_cancer_nsclc_2
+              seed: 4216
+              population: 5
+              codes:
+              - 254637007
+              - 424132000
+              - 425048006
+              - 422968005
+              - 423121009
+            - name: lung_cancer_sclc_2
+              seed: 4217
+              population: 6
+              codes:
+              - 254632001
+              - 67811000119102
+              - 67821000119109
+              - 67831000119107
+              - 67841000119103
+            - name: heart_failure_stroke_2
+              seed: 4218
+              population: 1
+              codes:
+              - 88805009
+              - 230690007
+            - name: rheumatoid_arthritis_lupus_2
+              seed: 4219
+              population: 3
+              codes:
+              - 69896004
+              - 200936003
+            - name: atrial_fibrillation
+              seed: 4220
+              population: 9
+              codes:
+              - 49436004
+            - name: major_depression
+              seed: 4221
+              population: 9
+              codes:
+              - 370143000
+              - 36923009
     outs:
     - path: reports/mapping_coverage_wide.csv
       hash: md5
@@ -707,9 +981,9 @@ stages:
       size: 241955
     - path: reports/match_results_wide.csv
       hash: md5
-      md5: 8041cda0da5d5dd3056777fab7c4b840
-      size: 222157966
+      md5: 4c2ee2faaa6d2c88d778fdd1119da84d
+      size: 840500868
     - path: reports/match_summary_wide.csv
       hash: md5
-      md5: 61080dcc105bea59165dbf23b4af5a58
-      size: 42237118
+      md5: 1568cfb5df1633ca0e66473c7b95a873
+      size: 159420988
