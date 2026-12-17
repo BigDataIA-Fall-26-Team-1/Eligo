@@ -5,8 +5,8 @@ Each task runs in the repo's own .venv (not Airflow's), so Airflow's packages ne
 
 Run parameter `data`:
     fixture (default)  each stage script with --fixture: the committed 7-trial fixture, no AWS, no network, no key.
-                       The wide stages (extract_wide, crosscheck_wide, match_wide) refuse --fixture by design,
-                       so they are marked skipped.
+                       Stages with a --scope other than sample (extract_wide, crosscheck_wide, match_wide,
+                       extract_chia) refuse --fixture by design, so they are marked skipped.
     real               `dvc repro --single-item <stage>` on the real snapshot: DVC skips a stage whose inputs have
                        not changed, and acquire stays frozen (dvc.yaml), so nothing is downloaded again.
 Tasks run one after another. A task that fails (for example reconcile, which exits 1 when a check fails) stops
@@ -21,6 +21,7 @@ and no DVC data, so only the fixture can run there.
 """
 
 import os
+import re
 import shlex
 from pathlib import Path
 
@@ -29,7 +30,9 @@ import yaml
 REPO = Path(os.environ.get("ELIGO_REPO") or Path(__file__).resolve().parents[1])
 PYTHON = os.environ.get("ELIGO_PYTHON") or str(REPO / ".venv" / "bin" / "python")
 DVC = os.environ.get("ELIGO_DVC") or str(REPO / ".venv" / "bin" / "dvc")
-FIXTURE_REFUSED = "--scope wide"   # these stage commands exit on --fixture (the real snapshot only)
+# A stage run with --scope other than "sample" (wide, chia, ...) works on the real snapshot only: its script exits
+# on --fixture. Matching any such scope, not a fixed list, keeps a new scope from failing the fixture run.
+FIXTURE_REFUSED = re.compile(r"--scope[ =](?!sample\b)\S+")
 SKIP_EXIT_CODE = 99                # BashOperator marks the task skipped on this exit code
 DATA_MODES = [m.strip() for m in (os.environ.get("ELIGO_DATA_MODES") or "fixture,real").split(",") if m.strip()]
 
@@ -42,7 +45,7 @@ def stages(dvc_yaml=REPO / "dvc.yaml"):
 
 def fixture_command(cmd):
     """The stage command on the fixture, with the repo's python; None if the stage refuses --fixture."""
-    if FIXTURE_REFUSED in cmd:
+    if FIXTURE_REFUSED.search(cmd):
         return None
     if not cmd.startswith("python "):
         raise ValueError(f"expected a 'python ...' stage command, got {cmd!r}")

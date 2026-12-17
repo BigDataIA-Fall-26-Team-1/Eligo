@@ -12,7 +12,10 @@ spec = importlib.util.spec_from_file_location("eligo_daily", ROOT / "dags" / "el
 dag_file = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(dag_file)
 
-WIDE = ("extract_wide", "crosscheck_wide", "match_wide")
+# Stages that run on the real snapshot only: a --scope other than sample (wide, chia). Read from dvc.yaml, so a new
+# scope stage is covered; the known ones are checked by name too.
+WIDE = tuple(name for name, cmd in dag_file.stages() if dag_file.FIXTURE_REFUSED.search(cmd))
+KNOWN_REAL_ONLY = {"extract_wide", "crosscheck_wide", "match_wide"}
 
 
 def test_one_task_per_stage_in_dvc_yaml_order():
@@ -50,3 +53,16 @@ def test_every_task_can_be_failed_on_purpose_and_stops_with_an_error():
 
 def test_data_modes_default_to_both():
     assert dag_file.DATA_MODES[0] == "fixture" and set(dag_file.DATA_MODES) <= {"fixture", "real"}
+
+
+def test_every_non_sample_scope_is_skipped_on_the_fixture():
+    assert KNOWN_REAL_ONLY <= set(WIDE)
+    for cmd in ("python src/eligo/extract.py --scope chia", "python src/eligo/match.py --scope wide",
+                "python src/eligo/extract.py --scope=chia"):
+        assert dag_file.fixture_command(cmd) is None, cmd
+    for cmd in ("python src/eligo/extract.py", "python src/eligo/extract.py --scope sample"):
+        assert dag_file.fixture_command(cmd).endswith(" --fixture"), cmd
+    in_yaml = dict(dag_file.stages())
+    for name, cmd in in_yaml.items():   # every --scope stage in dvc.yaml other than sample is in WIDE
+        if "--scope" in cmd and "--scope sample" not in cmd:
+            assert name in WIDE, name
