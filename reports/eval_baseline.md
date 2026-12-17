@@ -10,7 +10,7 @@ Measured 2026-12-17 by `src/eligo/eval_baseline.py`, as fixed in `docs/evaluatio
 
 ## Result
 
-**Not scored yet:** 0 of 20 rows judged in `reports/eval_baseline_check.md`. Target at least 18 of 20 Eligo-only exclusions correct (target).
+**20 of 20 = 1.000 (95% Wilson interval 0.839 to 1.000) Eligo-only exclusions correct. Target at least 18 of 20: target met.** (measured, `reports/eval_baseline_check.md`)
 
 ## Counts on the current input (`reports/match_summary.csv`)
 
@@ -112,9 +112,34 @@ LIMIT 20
 | 19 | 13680ca8 | NCT07467460 |
 | 20 | 96008de5 | NCT07053293 |
 
+### Judged rows (copied from the sheet)
+
+| # | patient | trial | correct | note |
+|---|---|---|---|---|
+| 1 | 62f60bdb | NCT07881458 | yes | Type 2 diabetes is required and is not in the patient's record. |
+| 2 | 62beb9a9 | NCT07549373 | yes | Patient meets the age and sex criteria but lacks the required type 2 diabetes diagnosis. |
+| 3 | e08cd545 | NCT07467460 | yes | Alzheimer's diagnosis is required and absent. The alternative biomarker tests do not replace the diagnosis requirement. |
+| 4 | aee51cc7 | NCT07083336 | yes | Both type 2 diabetes and NAFLD are required. Absence of type 2 diabetes is sufficient to fail. |
+| 5 | 6f45f2e9 | NCT07549373 | yes | Both rules correctly fail: type 2 diabetes is absent and HbA1c 6.2% is below the 6.5% minimum. Lab unit and date are valid. |
+| 6 | 4aaa0001 | NCT07549373 | yes | Patient meets the age and sex criteria but lacks the required type 2 diabetes diagnosis. |
+| 7 | 86694380 | NCT07911007 | yes | Active type 2 diabetes (44054006) is a subtype of diabetes (73211009), violating the requirement of no previous diabetes diagnosis. |
+| 8 | ae9588e2 | NCT07467460 | yes | Alzheimer's diagnosis is required and absent. Alternative biomarker tests do not replace the diagnosis requirement. |
+| 9 | 623d58fd | NCT07662213 | yes | HbA1c 6% is below the 7% lower bound. Lab unit and date are valid. |
+| 10 | 99177594 | NCT07881458 | yes | Type 2 diabetes is required and is not in the patient's record. |
+| 11 | c3197b59 | NCT07662213 | yes | HbA1c 6.4% is below the 7% lower bound. Lab unit and date are valid. |
+| 12 | c0a47dee | NCT04101669 | yes | Both rules correctly fail: type 2 diabetes is absent and HbA1c 6.3% is below the 7.5% minimum. The result from 2025-12-27 is within the one-year window. |
+| 13 | f554427c | NCT07662213 | yes | HbA1c 5.4% is below the 7% lower bound. Lab unit and date are valid. |
+| 14 | 942cb10d | NCT07467460 | yes | Alzheimer's diagnosis is required and absent. Alternative biomarker tests do not replace the diagnosis requirement. |
+| 15 | b848f61c | NCT07889388 | yes | Hematocrit 29.9% is strictly below 30%, correctly triggering the exclusion. Lab unit and date are valid. |
+| 16 | 9d45409f | NCT06180837 | yes | BMI 26.7 kg/m2 is below the 27.5 kg/m2 lower bound. Unit and date are valid. |
+| 17 | 221ab1a1 | NCT04101669 | yes | Both rules correctly fail: type 2 diabetes is absent and BMI 27.8 kg/m2 is below the 30 kg/m2 minimum. Unit and date are valid. |
+| 18 | 8e24bdd8 | NCT06805786 | yes | HbA1c 5.9% is below the 7.5% minimum. Lab unit and date are valid. |
+| 19 | 13680ca8 | NCT07467460 | yes | Alzheimer's diagnosis is required and absent. Alternative biomarker tests do not replace the diagnosis requirement. |
+| 20 | 96008de5 | NCT07053293 | yes | HbA1c 5.8% is below the 7% lower bound. Lab unit and date are valid. |
+
 ## Provenance
 
-Git HEAD when measured: 25baa26.
+Git HEAD when measured: b069953.
 
 | input | last commit or hash | state |
 |---|---|---|
@@ -122,3 +147,5 @@ Git HEAD when measured: 25baa26.
 | reports/match_results.csv | 9b7f814 | clean |
 | data/patients (DVC, data/patients.dvc) | 86f7b9357c9472f13a07cbdc3508ef84.dir | md5 |
 | data/flat (DVC, dvc.lock) | 222b8f8bd4385219cf979c827647a2df.dir | md5 |
+
+kept eval_baseline_check.md: 20 row(s) already judged (who is right / note filled); delete it to regenerate

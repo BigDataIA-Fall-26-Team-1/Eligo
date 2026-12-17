@@ -551,9 +551,154 @@
   ],
   "score": {
     "n": 20,
-    "judged": 0,
+    "judged": 20,
     "invalid": [],
-    "status": "not_scored"
+    "status": "scored",
+    "correct": 20,
+    "proportion": "20 of 20 = 1.000 (95% Wilson interval 0.839 to 1.000)",
+    "verdict": "target met",
+    "rows": [
+      {
+        "row": 1,
+        "patient": "62f60bdb",
+        "nct_id": "NCT07881458",
+        "correct": "yes",
+        "note": "Type 2 diabetes is required and is not in the patient's record."
+      },
+      {
+        "row": 2,
+        "patient": "62beb9a9",
+        "nct_id": "NCT07549373",
+        "correct": "yes",
+        "note": "Patient meets the age and sex criteria but lacks the required type 2 diabetes diagnosis."
+      },
+      {
+        "row": 3,
+        "patient": "e08cd545",
+        "nct_id": "NCT07467460",
+        "correct": "yes",
+        "note": "Alzheimer's diagnosis is required and absent. The alternative biomarker tests do not replace the diagnosis requirement."
+      },
+      {
+        "row": 4,
+        "patient": "aee51cc7",
+        "nct_id": "NCT07083336",
+        "correct": "yes",
+        "note": "Both type 2 diabetes and NAFLD are required. Absence of type 2 diabetes is sufficient to fail."
+      },
+      {
+        "row": 5,
+        "patient": "6f45f2e9",
+        "nct_id": "NCT07549373",
+        "correct": "yes",
+        "note": "Both rules correctly fail: type 2 diabetes is absent and HbA1c 6.2% is below the 6.5% minimum. Lab unit and date are valid."
+      },
+      {
+        "row": 6,
+        "patient": "4aaa0001",
+        "nct_id": "NCT07549373",
+        "correct": "yes",
+        "note": "Patient meets the age and sex criteria but lacks the required type 2 diabetes diagnosis."
+      },
+      {
+        "row": 7,
+        "patient": "86694380",
+        "nct_id": "NCT07911007",
+        "correct": "yes",
+        "note": "Active type 2 diabetes (44054006) is a subtype of diabetes (73211009), violating the requirement of no previous diabetes diagnosis."
+      },
+      {
+        "row": 8,
+        "patient": "ae9588e2",
+        "nct_id": "NCT07467460",
+        "correct": "yes",
+        "note": "Alzheimer's diagnosis is required and absent. Alternative biomarker tests do not replace the diagnosis requirement."
+      },
+      {
+        "row": 9,
+        "patient": "623d58fd",
+        "nct_id": "NCT07662213",
+        "correct": "yes",
+        "note": "HbA1c 6% is below the 7% lower bound. Lab unit and date are valid."
+      },
+      {
+        "row": 10,
+        "patient": "99177594",
+        "nct_id": "NCT07881458",
+        "correct": "yes",
+        "note": "Type 2 diabetes is required and is not in the patient's record."
+      },
+      {
+        "row": 11,
+        "patient": "c3197b59",
+        "nct_id": "NCT07662213",
+        "correct": "yes",
+        "note": "HbA1c 6.4% is below the 7% lower bound. Lab unit and date are valid."
+      },
+      {
+        "row": 12,
+        "patient": "c0a47dee",
+        "nct_id": "NCT04101669",
+        "correct": "yes",
+        "note": "Both rules correctly fail: type 2 diabetes is absent and HbA1c 6.3% is below the 7.5% minimum. The result from 2025-12-27 is within the one-year window."
+      },
+      {
+        "row": 13,
+        "patient": "f554427c",
+        "nct_id": "NCT07662213",
+        "correct": "yes",
+        "note": "HbA1c 5.4% is below the 7% lower bound. Lab unit and date are valid."
+      },
+      {
+        "row": 14,
+        "patient": "942cb10d",
+        "nct_id": "NCT07467460",
+        "correct": "yes",
+        "note": "Alzheimer's diagnosis is required and absent. Alternative biomarker tests do not replace the diagnosis requirement."
+      },
+      {
+        "row": 15,
+        "patient": "b848f61c",
+        "nct_id": "NCT07889388",
+        "correct": "yes",
+        "note": "Hematocrit 29.9% is strictly below 30%, correctly triggering the exclusion. Lab unit and date are valid."
+      },
+      {
+        "row": 16,
+        "patient": "9d45409f",
+        "nct_id": "NCT06180837",
+        "correct": "yes",
+        "note": "BMI 26.7 kg/m2 is below the 27.5 kg/m2 lower bound. Unit and date are valid."
+      },
+      {
+        "row": 17,
+        "patient": "221ab1a1",
+        "nct_id": "NCT04101669",
+        "correct": "yes",
+        "note": "Both rules correctly fail: type 2 diabetes is absent and BMI 27.8 kg/m2 is below the 30 kg/m2 minimum. Unit and date are valid."
+      },
+      {
+        "row": 18,
+        "patient": "8e24bdd8",
+        "nct_id": "NCT06805786",
+        "correct": "yes",
+        "note": "HbA1c 5.9% is below the 7.5% minimum. Lab unit and date are valid."
+      },
+      {
+        "row": 19,
+        "patient": "13680ca8",
+        "nct_id": "NCT07467460",
+        "correct": "yes",
+        "note": "Alzheimer's diagnosis is required and absent. Alternative biomarker tests do not replace the diagnosis requirement."
+      },
+      {
+        "row": 20,
+        "patient": "96008de5",
+        "nct_id": "NCT07053293",
+        "correct": "yes",
+        "note": "HbA1c 5.8% is below the 7% lower bound. Lab unit and date are valid."
+      }
+    ]
   },
   "target": "at least 18 of 20 Eligo-only exclusions correct",
   "freeze_input": "git show 77c2b80:reports/match_summary.csv"
