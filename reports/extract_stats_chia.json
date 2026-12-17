@@ -1,0 +1,40 @@
+{
+  "snapshot_id": "20261201T0531Z",
+  "mode": "replay",
+  "scope": "sample_chia.json",
+  "prompt_version": "v1",
+  "model_id": "claude-haiku-5-5",
+  "confidence_threshold": 0.7,
+  "confidence_threshold_label": "starting value, not tuned",
+  "trials_in": 999,
+  "lines_in": 18734,
+  "lines_accounted": 18734,
+  "balanced": true,
+  "categories": {
+    "cohort_specific": 139,
+    "decline:administrative": 1104,
+    "decline:ambiguous": 1787,
+    "decline:not_patient_criterion": 225,
+    "decline:out_of_catalog": 3684,
+    "decline:subjective": 1668,
+    "inclusion_disjunction": 60,
+    "low_confidence": 1064,
+    "no_section_heading": 164,
+    "non_patient_population": 11,
+    "not_a_criterion": 5541,
+    "rule": 2507,
+    "schema_refused:bad_unit": 71,
+    "schema_refused:both_rule_and_decline": 564,
+    "schema_refused:malformed": 131,
+    "schema_refused:span_not_found": 14
+  },
+  "llm_lines": 12819,
+  "rules_written": 4992,
+  "unique_cache_keys_used": 12267,
+  "not_recorded_unique_keys": 0,
+  "not_recorded_keys_first_50": [],
+  "tokens": {
+    "input_tokens": 3028785,
+    "output_tokens": 1425876
+  }
+}
