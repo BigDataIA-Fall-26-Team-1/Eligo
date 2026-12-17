@@ -1,0 +1,21 @@
+# Build context for docker/airflow.Dockerfile only (Docker uses this file instead of the root .dockerignore).
+# Allowlist: nothing gets in unless listed below, and the list matches the Dockerfile's COPY lines.
+*
+!requirements.txt
+!params.yaml
+!dvc.yaml
+!src
+!prompts
+!mappings
+!outputs/cache
+!tests/fixtures
+!docker/airflow_start.py
+!dags/eligo_daily.py
+
+# Never in this image, even inside an allowed folder
+**/__pycache__
+**/*.pyc
+tests/fixtures/out
+.env
+**/.env
+data
