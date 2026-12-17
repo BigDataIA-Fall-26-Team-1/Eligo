@@ -30,7 +30,9 @@ COPY reports/manifest.json reports/coverage.csv reports/
 # GET /evidence (Part 8) reads these five
 COPY reports/reconcile.json reports/audit_flatten.json reports/extract_stats.json reports/extract_stats_wide.json reports/agreement.csv reports/
 COPY mappings/ mappings/
-COPY prompts/agent_v3.md prompts/
+# Every prompt file: the agent's (params.yaml agent.prompt_version, v4 after PR #158) and the
+# extraction prompt (llm.prompt_version) read by POST /trials/{nct_id}/extract.
+COPY prompts/ prompts/
 COPY outputs/cache_agent/ outputs/cache_agent/
 COPY params.yaml ./
 COPY src/ src/
