@@ -1,0 +1,18 @@
+patient_id,nct_id,line_no,rule_index,field,outcome,reason,source_span
+b4f00001-0000-4000-8000-000000000001,NCT90000001,3,0,age,fail,"age 66 years, allowed <= 65 years",Age 18 to 65
+b4f00002-0000-4000-8000-000000000002,NCT90000001,3,0,age,pass,"age 18 years, allowed >= 18 years",Age 18 to 65
+b4f00002-0000-4000-8000-000000000002,NCT90000001,4,0,condition_present,fail,"not in record (active, 1 mapped code)",Type 2 diabetes
+b4f00004-0000-4000-8000-000000000004,NCT90000001,3,0,age,pass,"age 36 years, allowed <= 65 years",Age 18 to 65
+b4f00004-0000-4000-8000-000000000004,NCT90000001,5,0,lab_range,fail,"4548-4 8.2 % on 2026-05-01, allowed < 7 %",HbA1c below 7%
+b4f00004-0000-4000-8000-000000000004,NCT90000001,4,0,condition_present,fail,"not in record (active, 1 mapped code)",Type 2 diabetes
+b4f00001-0000-4000-8000-000000000001,NCT90000002,2,0,sex,fail,"GENDER M, rule requires F",Women
+b4f00002-0000-4000-8000-000000000002,NCT90000002,6,0,condition_present,fail,"not in record (active, 1 mapped code)",Obesity | BMI over 30
+b4f00003-0000-4000-8000-000000000003,NCT90000002,7,0,condition_absent,fail,found 38341003 (active),No hypertension
+b4f00004-0000-4000-8000-000000000004,NCT90000002,3,0,age,pass,"age 36 years, allowed >= 18 years",18 or older
+b4f00001-0000-4000-8000-000000000001,NCT05651919,4,0,condition_present,fail,"not in record (active, 1 mapped code)",Cohort A: asthma
+b4f00002-0000-4000-8000-000000000002,NCT05651919,3,0,age,fail,"age 18 years, allowed >= 40 years",Aged 40 to 85
+b4f00003-0000-4000-8000-000000000003,NCT05651919,4,0,condition_present,fail,"not in record (active, 1 mapped code)",Cohort A: asthma
+b4f00004-0000-4000-8000-000000000004,NCT05651919,5,0,age,unknown,age eq not supported,Aged 36
+b4f00003-0000-4000-8000-000000000003,NCT90000003,3,0,lab_range,fail,"2345-7 130 mg/dL on 2026-02-02, allowed <= 125 mg/dL",Fasting glucose 125 or less
+b4f00004-0000-4000-8000-000000000004,NCT90000003,4,0,condition_present,fail,"not in record (active, 1 mapped code)",Prediabetes
+b4f00005-0000-4000-8000-000000000005,NCT90000003,4,0,condition_present,fail,"not in record (active, 1 mapped code)",Prediabetes

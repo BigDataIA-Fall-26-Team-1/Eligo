@@ -247,6 +247,7 @@ __marimo__/
 !/tests/fixtures/reports/manifest.json
 /tests/fixtures/golden/out/
 /tests/fixtures/chia/out/
+/tests/fixtures/baseline/out/
 outputs/batches/
 outputs/batches_chia/
 
