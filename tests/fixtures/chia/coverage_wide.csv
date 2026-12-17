@@ -1,0 +1,13 @@
+nct_id,line_no,category,detail,cache_key
+NCT90000011,1,not_a_criterion,,
+NCT90000011,2,rule,,
+NCT90000011,3,decline:ambiguous,,
+NCT90000011,4,rule,,
+NCT90000011,5,rule,,
+NCT90000011,6,rule,,
+NCT90000011,7,rule,,
+NCT90000011,8,rule,,
+NCT90000011,9,low_confidence,,
+NCT90000011,10,rule,,
+NCT90000012,1,rule,,
+NCT90000012,2,decline:out_of_catalog,,

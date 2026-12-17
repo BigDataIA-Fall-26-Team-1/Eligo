@@ -22,8 +22,8 @@ unless a line reaches the last step):
 Writes rules.parquet (one row per rule; rules from low_confidence lines are kept and
 marked by line_category, and matching uses line_category 'rule' only),
 reports/coverage.csv (one row per line) and reports/extract_stats.json (with --scope wide:
-reports/coverage_wide.csv and reports/extract_stats_wide.json). Exits non-zero
-if lines in != lines accounted for.
+reports/coverage_wide.csv and reports/extract_stats_wide.json; with --scope chia: the same with _chia).
+Exits non-zero if lines in != lines accounted for.
 
 Usage (from the repo root):
     python src/eligo/extract.py --fixture            # every fixture trial, replay
@@ -31,6 +31,8 @@ Usage (from the repo root):
     python src/eligo/extract.py                      # real snapshot: the trials in reports/sample.json
     python src/eligo/extract.py --scope wide         # the trials in reports/sample_wide.json, replayed
                                                      # from batch.cache_dir (recorded by batch_record.py)
+    python src/eligo/extract.py --scope chia         # the Chia trials in reports/sample_chia.json, replayed
+                                                     # from batch.chia_cache_dir (batch_record.py --scope chia)
 """
 
 import csv
@@ -216,13 +218,24 @@ def load_lines(flat, fixture, nct_ids):
 
 
 def sample_nct_ids(reports, name="sample.json"):
-    """The real run's trials: nct_ids from reports/sample.json (sample stage) or
-    reports/sample_wide.json (sample_wide stage)."""
+    """The real run's trials: nct_ids from reports/sample.json (sample stage), reports/sample_wide.json
+    (sample_wide stage) or reports/sample_chia.json (sample_chia.py, which needs the local Chia download)."""
     path = Path(reports) / name
     if not path.exists():
+        if name == "sample_chia.json":
+            sys.exit(f"{path} not found: run python src/eligo/sample_chia.py first (needs the local Chia download)")
         stage = "sample_wide" if name == "sample_wide.json" else "sample"
         sys.exit(f"{path} not found: run the {stage} stage first (python src/eligo/{stage}.py)")
     return list(json.loads(path.read_text())["nct_ids"])
+
+
+def scope_settings(params, scope):
+    """-> (sample file, output suffix, cache dir) for --scope sample, wide or chia."""
+    if scope == "wide":
+        return "sample_wide.json", "_wide", params["batch"]["cache_dir"]
+    if scope == "chia":
+        return "sample_chia.json", "_chia", params["batch"]["chia_cache_dir"]
+    return "sample.json", "", params["llm"]["cache_dir"]
 
 
 def main():
@@ -232,18 +245,20 @@ def main():
     def add_args(ap):
         ap.add_argument("--record", action="store_true",
                         help="call the API on cache misses and record them (needs ANTHROPIC_API_KEY in .env)")
-        ap.add_argument("--scope", choices=("sample", "wide"), default="sample",
-                        help="sample: reports/sample.json (default); wide: reports/sample_wide.json")
+        ap.add_argument("--scope", choices=("sample", "wide", "chia"), default="sample",
+                        help="sample: reports/sample.json (default); wide: reports/sample_wide.json; "
+                             "chia: reports/sample_chia.json")
 
     args = parse_args(add_args)
     params = load_params(fixture=args.fixture)
     fixture = params["data"]["use_fixture"]
-    wide = args.scope == "wide"
-    if wide and fixture:
-        sys.exit("--scope wide runs on the real snapshot only")
-    if wide and args.record:
-        sys.exit("--scope wide records through the Batches API: use src/eligo/batch_record.py")
-    suffix = "_wide" if wide else ""
+    batch_scope = args.scope in ("wide", "chia")
+    if batch_scope and fixture:
+        sys.exit(f"--scope {args.scope} runs on the real snapshot only")
+    if batch_scope and args.record:
+        hint = "" if args.scope == "wide" else " --scope chia"
+        sys.exit(f"--scope {args.scope} records through the Batches API: use src/eligo/batch_record.py{hint}")
+    sample_file, suffix, cache_dir = scope_settings(params, args.scope)
     reports = REPO_ROOT / params["paths"]["reports"]
     snapshot_id = json.loads((reports / "manifest.json").read_text())["snapshot_id"]
     flat = REPO_ROOT / params["paths"]["flat"] / snapshot_id
@@ -254,10 +269,9 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     threshold = float(params["review"]["confidence_threshold"])
-    llm = dict(params["llm"], cache_dir=params["batch"]["cache_dir"]) if wide else params["llm"]
+    llm = dict(params["llm"], cache_dir=cache_dir) if batch_scope else params["llm"]
     client = LLMClient(llm, mode="record" if args.record else None)
-    lines = load_lines(flat, fixture, [] if fixture else
-                       sample_nct_ids(reports, "sample_wide.json" if wide else "sample.json"))
+    lines = load_lines(flat, fixture, [] if fixture else sample_nct_ids(reports, sample_file))
     coverage, rules, stats = run_extraction(lines, client, threshold)
 
     pq.write_table(pa.Table.from_pylist(rules, schema=rules_schema()), out / "rules.parquet")
@@ -267,7 +281,7 @@ def main():
                            lineterminator="\n")
         w.writeheader()
         w.writerows(coverage)
-    scope = "fixture" if fixture else ("sample_wide.json" if wide else "sample.json")
+    scope = "fixture" if fixture else sample_file
     stats = {"snapshot_id": snapshot_id, "mode": client.mode, "scope": scope,
              "prompt_version": client.prompt_version, "model_id": client.model_id,
              "confidence_threshold": threshold, "confidence_threshold_label": "starting value, not tuned",

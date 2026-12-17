@@ -13,7 +13,7 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DOCKER_DIR = REPO_ROOT / "docker"
-EXPECTED_LISTS = ("requirements-api.in", "requirements-mcp.in")
+EXPECTED_LISTS = ("requirements-api.in", "requirements-app.in", "requirements-mcp.in")
 
 
 def _normalise(name):

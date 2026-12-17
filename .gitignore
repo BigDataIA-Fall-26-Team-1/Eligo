@@ -231,6 +231,7 @@ __marimo__/
 /data/patients/
 /data/rules/
 /data/rules_wide/
+/data/rules_chia/
 # Licensed vocabulary files (UMLS, SNOMED CT, MeSH): local only, never Git or the DVC bucket
 /data/vocab/
 # Synthea jar that generated data/patients (tracked with DVC, SHA-256 in params.yaml patients.jar_sha256)
@@ -245,7 +246,9 @@ __marimo__/
 /tests/fixtures/reports/*
 !/tests/fixtures/reports/manifest.json
 /tests/fixtures/golden/out/
+/tests/fixtures/chia/out/
 outputs/batches/
+outputs/batches_chia/
 
 # Local database files
 *.duckdb

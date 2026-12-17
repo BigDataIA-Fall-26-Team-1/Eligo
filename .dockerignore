@@ -19,6 +19,12 @@
 !data/patients/csv/
 !reports/manifest.json
 !reports/coverage.csv
+# Read by the API's GET /evidence (Part 8); all small and in Git
+!reports/reconcile.json
+!reports/audit_flatten.json
+!reports/extract_stats.json
+!reports/extract_stats_wide.json
+!reports/agreement.csv
 
 # Never, even inside the folders let back in above
 **/__pycache__

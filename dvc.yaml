@@ -226,6 +226,34 @@ stages:
     - reports/extract_stats_wide.json:
         cache: false
 
+  extract_chia:
+    # Chia fallback (docs/evaluation_plan.md section 6): the trials in reports/sample_chia.json, replayed from
+    # outputs/cache_chia (tracked by outputs/cache_chia.dvc). Recording is
+    # src/eligo/batch_record.py --scope chia, never dvc repro.
+    cmd: python src/eligo/extract.py --scope chia
+    deps:
+    - src/eligo/extract.py
+    - src/eligo/contract.py
+    - src/eligo/llm_client.py
+    - src/eligo/flatten.py
+    - src/eligo/config.py
+    - prompts/extract_v1.md
+    - outputs/cache_chia
+    - data/flat
+    - reports/manifest.json
+    - reports/sample_chia.json
+    params:
+    - llm
+    - review
+    - paths.flat
+    - paths.rules
+    - batch.chia_cache_dir
+    outs:
+    - data/rules_chia
+    - reports/coverage_chia.csv
+    - reports/extract_stats_chia.json:
+        cache: false
+
   crosscheck_wide:
     # The crosscheck on the wide sample: same code, --scope wide.
     cmd: python src/eligo/crosscheck.py --scope wide

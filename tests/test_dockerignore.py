@@ -13,7 +13,12 @@ NEVER = ("data/vocab", ".env", "data/raw", "outputs/cache/", "outputs/cache_wide
          "outputs/ledger", "data/rules_wide", "_wide", ".venv", ".git/")
 NEEDED = ("src/", "app/", "prompts/", "params.yaml", "requirements.txt", "docker/", "mappings/",
           "outputs/cache_agent/", "data/flat/20261201T0531Z/", "data/rules/20261201T0531Z/",
-          "data/patients/csv/", "reports/manifest.json", "reports/coverage.csv")
+          "data/patients/csv/", "reports/manifest.json", "reports/coverage.csv",
+          # GET /evidence in src/eligo/api.py (Part 8)
+          "reports/reconcile.json", "reports/audit_flatten.json", "reports/extract_stats.json",
+          "reports/extract_stats_wide.json", "reports/agreement.csv")
+# Small wide-sample report files that an image may hold, by exact name (the large wide outputs stay out).
+ALLOWED_WIDE = {"reports/extract_stats_wide.json"}
 
 
 def _rules():
@@ -32,6 +37,8 @@ def test_everything_is_excluded_first():
 def test_nothing_forbidden_is_let_back_in():
     let_in = [r[1:] for r in _rules() if r.startswith("!")]
     for rule in let_in:
+        if rule in ALLOWED_WIDE:
+            continue
         for bad in NEVER:
             assert bad not in rule, f".dockerignore lets in '{rule}', which matches the forbidden '{bad}'"
     assert "data/" not in let_in and "outputs/" not in let_in and "reports/" not in let_in, (

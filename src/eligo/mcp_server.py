@@ -107,8 +107,12 @@ def main():
     args = parse_args(lambda ap: (
         ap.add_argument("--transport", choices=["stdio", "http"], default=None,
                         help="default: params.yaml mcp.transport"),
-        ap.add_argument("--check", action="store_true", help="load the data, list the six tools, and exit")))
+        ap.add_argument("--check", action="store_true", help="load the data, list the six tools, and exit"),
+        ap.add_argument("--host", default=None,
+                        help="HTTP address to listen on (default: params.yaml mcp.http_host; 0.0.0.0 in a container)")))
     params = load_params(fixture=args.fixture)
+    if args.host:
+        params["mcp"]["http_host"] = args.host
     data = EligoData(params)
     ledger = Ledger.from_params(params, data.snapshot_id)
     server = build_server(EligoTools(data, ledger), params)

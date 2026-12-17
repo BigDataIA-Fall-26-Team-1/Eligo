@@ -30,11 +30,12 @@ def test_script_hands_over_to_the_server_with_exec():
 
 @pytest.mark.skipif(sys.platform == "win32" or not all(shutil.which(t) for t in ("sh", "tail", "sed")),
                     reason="needs a POSIX shell with tail and sed (Linux)")
-def test_new_ledger_rows_reach_stdout_with_their_ledger_name(tmp_path):
+def test_new_ledger_and_decision_rows_reach_stdout_with_their_file_name(tmp_path):
     ledger_dir = tmp_path / "ledger"
     writer = ("import time, pathlib; d = pathlib.Path(r'%s'); time.sleep(0.5); "
               "open(d / 'mcp_ledger.jsonl', 'a').write('{\"call_id\": \"c1\"}\\n'); "
-              "open(d / 'agent_ledger.jsonl', 'a').write('{\"run_id\": \"r1\"}\\n'); time.sleep(1.0)") % ledger_dir
+              "open(d / 'agent_ledger.jsonl', 'a').write('{\"run_id\": \"r1\"}\\n'); "
+              "open(d / 'decisions.jsonl', 'a').write('{\"decision_id\": \"d1\"}\\n'); time.sleep(1.0)") % ledger_dir
     env = dict(os.environ, ELIGO_LEDGER_DIR=str(ledger_dir))
     proc = subprocess.Popen(["sh", str(SCRIPT), sys.executable, "-c", writer], stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, env=env, start_new_session=True)
@@ -46,4 +47,5 @@ def test_new_ledger_rows_reach_stdout_with_their_ledger_name(tmp_path):
     out = proc.stdout.read().decode()
     assert '[mcp_ledger] {"call_id": "c1"}' in out
     assert '[agent_ledger] {"run_id": "r1"}' in out
+    assert '[decisions] {"decision_id": "d1"}' in out
     assert (ledger_dir / "mcp_ledger.jsonl").read_text() == '{"call_id": "c1"}\n'  # the file itself is unchanged

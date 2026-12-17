@@ -35,6 +35,25 @@
       },
       "estimated_usd": 8.0024,
       "note": "estimate at batch.price_per_mtok; the Anthropic Console bill is the authority"
+    },
+    {
+      "collected_at": "2026-12-16T20:47:09+00:00",
+      "scope": "chia",
+      "entries_written": 11652,
+      "results": {
+        "succeeded": 11652,
+        "errored": 0,
+        "expired": 0,
+        "canceled": 0
+      },
+      "tokens": {
+        "input_tokens": 2854919,
+        "output_tokens": 1365759,
+        "cache_creation_input_tokens": 3776,
+        "cache_read_input_tokens": 43994176
+      },
+      "estimated_usd": 0.7045,
+      "note": "estimate at batch.price_per_mtok; the Anthropic Console bill is the authority"
     }
   ]
 }
