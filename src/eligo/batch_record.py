@@ -12,6 +12,12 @@ Commands (from the repo root; submit, status and collect need ANTHROPIC_API_KEY 
     python src/eligo/batch_record.py status
     python src/eligo/batch_record.py collect                    # write finished results into the cache
 
+--scope chia (the Chia fallback, docs/evaluation_plan.md section 6) does the same for the trials in
+reports/sample_chia.json, with batch.chia_cache_dir and batch.chia_state_dir; it also copies answers already
+recorded in batch.cache_dir. Without --scope every command is the wide sample, as before:
+    python src/eligo/batch_record.py plan --scope chia
+    python src/eligo/batch_record.py submit --scope chia --max-usd 2.00
+
 Batch state (batch ids and the lines in each) lives in batch.state_dir, ignored by Git. Requests that
 errored or expired stay missing, so the next submit sends them again. Collect also writes
 reports/batch_spend.json: tokens by type and an estimated cost; the Anthropic Console bill is the authority.
@@ -35,9 +41,38 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def find_missing(lines, client, threshold, main_cache_dir):
+SCOPES = {"wide": ("cache_dir", "state_dir", "sample_wide.json"),
+          "chia": ("chia_cache_dir", "chia_state_dir", "sample_chia.json")}
+
+
+def scope_paths(params, scope="wide"):
+    """-> (cache dir, state dir, sample file, caches to copy recorded answers from) for a scope."""
+    b = params["batch"]
+    cache_key, state_key, sample = SCOPES[scope]
+    sources = [params["llm"]["cache_dir"]] + ([b["cache_dir"]] if scope == "chia" else [])
+    return b[cache_key], b[state_key], sample, sources
+
+
+def copy_recorded(key, sources, cache_dir):
+    """Copy an answer already recorded under the same key from the first source that has it.
+    -> 'present' (already in cache_dir), 'copied' or 'missing'."""
+    dst = Path(cache_dir) / f"{key}.json"
+    if dst.exists():
+        return "present"
+    for src_dir in sources:
+        src = Path(src_dir) / f"{key}.json"
+        if src.exists():
+            Path(cache_dir).mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+            return "copied"
+    return "missing"
+
+
+def find_missing(lines, client, threshold, main_cache_dirs):
     """Route every line in replay. -> (missing {key: (clean_text, parent_text)}, keys copied from the
-    main cache). Lines that never reach the model are skipped exactly as extract.py skips them."""
+    main caches). Lines that never reach the model are skipped exactly as extract.py skips them."""
+    if isinstance(main_cache_dirs, (str, Path)):
+        main_cache_dirs = [main_cache_dirs]
     lines = sorted(lines, key=lambda r: (r["nct_id"], r["line_no"]))
     text_of = {(r["nct_id"], r["line_no"]): r["clean_text"] for r in lines}
     missing, copied = {}, 0
@@ -49,13 +84,10 @@ def find_missing(lines, client, threshold, main_cache_dir):
         if routed.category != "not_recorded":
             continue
         key = routed.cache_key
-        src = Path(main_cache_dir) / f"{key}.json"
-        dst = client.cache_dir / f"{key}.json"
-        if src.exists() and not dst.exists():
-            client.cache_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(src, dst)
+        got = copy_recorded(key, main_cache_dirs, client.cache_dir)
+        if got == "copied":
             copied += 1
-        elif not dst.exists():
+        elif got == "missing":
             missing[key] = (line["clean_text"], parent)
     return missing, copied
 
@@ -166,29 +198,33 @@ def real_api(llm):
     return anthropic.Anthropic(max_retries=int(llm["max_retries"]))
 
 
-def setup():
+def setup(scope="wide"):
     params = load_params()
     b = params["batch"]
+    cache_dir, state_dir, sample, sources = scope_paths(params, scope)
     reports = REPO_ROOT / params["paths"]["reports"]
     snapshot_id = json.loads((reports / "manifest.json").read_text())["snapshot_id"]
     flat = REPO_ROOT / params["paths"]["flat"] / snapshot_id
-    client = LLMClient(dict(params["llm"], cache_dir=b["cache_dir"]), mode="replay")
-    return params, b, reports, flat, client
+    client = LLMClient(dict(params["llm"], cache_dir=cache_dir), mode="replay")
+    paths = {"state_dir": REPO_ROOT / state_dir, "sample": sample, "sources": [REPO_ROOT / s for s in sources]}
+    return params, b, reports, flat, client, paths
 
 
 def cmd_plan_or_submit(args, submit):
-    params, b, reports, flat, client = setup()
-    lines = load_lines(flat, False, sample_nct_ids(reports, "sample_wide.json"))
+    params, b, reports, flat, client, paths = setup(args.scope)
+    lines = load_lines(flat, False, sample_nct_ids(reports, paths["sample"]))
     missing, copied = find_missing(lines, client, float(params["review"]["confidence_threshold"]),
-                                   REPO_ROOT / params["llm"]["cache_dir"])
-    state = State(REPO_ROOT / b["state_dir"])
+                                   paths["sources"])
+    state = State(paths["state_dir"])
     in_flight = state.in_flight_keys()
     todo = sorted((k, v) for k, v in missing.items() if k not in in_flight)
     if args.limit:
         todo = todo[:args.limit]
     avg_in, avg_out = average_usage(REPO_ROOT / params["llm"]["cache_dir"])
     est = estimate_usd(len(todo), avg_in, avg_out, b["price_per_mtok"])
-    print(json.dumps({"lines": len(lines), "copied_from_main_cache": copied, "missing_unique_keys": len(missing),
+    head = {} if args.scope == "wide" else {"scope": args.scope, "cache_dir": str(client.cache_dir)}
+    print(json.dumps({**head, "lines": len(lines), "copied_from_main_cache": copied,
+                      "missing_unique_keys": len(missing),
                       "already_in_flight": len(in_flight), "to_submit": len(todo),
                       "avg_tokens_per_request": {"input": round(avg_in), "output": round(avg_out)},
                       "estimated_usd_no_cache_hits": round(est, 2)}, indent=2))
@@ -207,8 +243,8 @@ def cmd_plan_or_submit(args, submit):
 
 
 def cmd_status(args):
-    params, b, *_ = setup()
-    state = State(REPO_ROOT / b["state_dir"])
+    params, b, *_, paths = setup(args.scope)
+    state = State(paths["state_dir"])
     api = real_api(params["llm"])
     for rec in state.data["batches"]:
         if rec["collected"]:
@@ -219,8 +255,8 @@ def cmd_status(args):
 
 
 def cmd_collect(args):
-    params, b, reports, flat, client = setup()
-    state = State(REPO_ROOT / b["state_dir"])
+    params, b, reports, flat, client, paths = setup(args.scope)
+    state = State(paths["state_dir"])
     api = real_api(params["llm"])
     written, results = [], {"succeeded": 0, "errored": 0, "expired": 0, "canceled": 0}
     for rec in state.data["batches"]:
@@ -250,24 +286,42 @@ def cmd_collect(args):
     spend_path = reports / "batch_spend.json"
     log = json.loads(spend_path.read_text()) if spend_path.exists() else {"runs": []}
     if written:
-        tok, usd = spend(written, b["price_per_mtok"])
-        log["runs"].append({"collected_at": now(), "entries_written": len(written), "results": results,
-                            "tokens": tok, "estimated_usd": usd,
-                            "note": "estimate at batch.price_per_mtok; the Anthropic Console bill is the authority"})
+        add_spend_run(log, spend_run(written, results, b["price_per_mtok"], args.scope))
         spend_path.write_text(json.dumps(log, indent=2) + "\n")
     print(json.dumps({"entries_written": len(written), "results": results}, indent=2))
 
 
-def main():
+def spend_run(written, results, price, scope):
+    """One new run for reports/batch_spend.json, tagged with its scope."""
+    tok, usd = spend(written, price)
+    return {"collected_at": now(), "scope": scope, "entries_written": len(written), "results": results,
+            "tokens": tok, "estimated_usd": usd,
+            "note": "estimate at batch.price_per_mtok; the Anthropic Console bill is the authority"}
+
+
+def add_spend_run(log, run):
+    """Append a run; the runs already in the log are never modified."""
+    log.setdefault("runs", []).append(run)
+    return log
+
+
+def build_parser():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--scope", choices=tuple(SCOPES), default="wide",
+                        help="wide: reports/sample_wide.json (default); chia: reports/sample_chia.json")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("plan")
-    s = sub.add_parser("submit")
+    sub.add_parser("plan", parents=[common])
+    s = sub.add_parser("submit", parents=[common])
     s.add_argument("--max-usd", type=float, required=True, help="refuse to submit above this estimate")
     s.add_argument("--limit", type=int, default=0, help="submit only the first N missing keys")
-    sub.add_parser("status")
-    sub.add_parser("collect")
-    args = ap.parse_args()
+    sub.add_parser("status", parents=[common])
+    sub.add_parser("collect", parents=[common])
+    return ap
+
+
+def main():
+    args = build_parser().parse_args()
     if args.cmd == "plan":
         args.limit = 0
         cmd_plan_or_submit(args, submit=False)

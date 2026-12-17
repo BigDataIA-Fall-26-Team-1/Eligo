@@ -98,7 +98,7 @@ decision; the system pre-screens.
 | Source | Access | Volume | Role |
 |---|---|---|---|
 | ClinicalTrials.gov API v2 | Public REST API, paged JSON | 613,955 studies; 10,640,562,479 bytes (`reports/manifest.json`) | Structured fields and free-text criteria |
-| Synthea | Open-source generator, fixed seed | 64 records, 50 living (`data/patients`, `src/eligo/match.py`) | Synthetic patients with SNOMED-coded conditions |
+| Synthea | Open-source generator, fixed seed | 203 records, 189 living: the 50 original plus 139 condition-targeted (`data/patients`, `reports/patient_expansion.json`, `src/eligo/match.py`) | Synthetic patients with SNOMED-coded conditions |
 | MeSH, SNOMED CT, UMLS | NLM; UMLS licence requested 1 December 2026 | Not measured yet (planned) | Hierarchy so related codes match |
 
 **Why this is big data:** 10.6 GB of deeply nested JSON across 613,955 records, a long tail of very large records,
@@ -188,7 +188,7 @@ today, dashed = planned):
 | Audited the tables | 25 of 25 checks: schema, row counts, nulls, duplicates, orphans, section labels | `reports/audit_flatten.json`, `reports/audit_flatten.md` |
 | Cleaned with evidence | 8 rules, each with a real example verified in the data | `reports/cleaning_log.csv`, `docs/cleaning_log.md` |
 | Extracted rules (30 Type 2 diabetes trials) | 795 lines in, 795 accounted for; 172 matchable rules in 27 trials | `reports/extract_stats.json` |
-| Matched 50 living patients x 30 trials | 682 excluded, 561 need information, 150 no rules, 107 possible matches | `reports/match_summary.csv` |
+| Matched 189 living patients x 30 trials | 2,959 excluded, 1,716 need information, 567 no rules, 428 possible matches | `reports/match_summary.csv` |
 | Built a live screening app | Any typed-in or synthetic patient, screened with the pipeline's own matching code | `app/streamlit_app.py` |
 
 **Examples found in the data:** NCT05893030 ("Non inclusion criteria" means exclusion), NCT06610045 ("No exclusion
@@ -385,7 +385,7 @@ What it does:
 
 - reads data only through the six MCP tools above, over the MCP protocol (the server runs in the same process, so
   every call is in the MCP ledger);
-- makes one LLM call (`claude-haiku-5-5`, prompt `prompts/agent_v3.md`) and at most one repair call;
+- makes one LLM call (`claude-haiku-5-5`, prompt `prompts/agent_v4.md`) and at most one repair call;
 - checks the answer in plain code: every quote must be word for word in the cited criteria line, the answer must not
   state a decision in its own words, an answer over many trials must say how many trials it saw without per-rule
   detail, and rollup claims in a few fixed sentence patterns ("3 possible_needs_info", "NCT05893030 is excluded",
@@ -438,13 +438,13 @@ fixture set; locally, with the data pulled, for the real set). That is intended:
 must be re-recorded. Report-only stages, the API, the app and deployment do not affect the agent. The re-record
 plan and its owner are under "Next" in `docs/status.md`.
 
-**Results (prompt v3, measured).** 18 questions, 12 on the real demo pairs and 6 on the fixture
-(`python src/eligo/agent_eval.py`; reports `reports/agent_eval.md` and `reports/agent_eval_v3_fixture.md`): 13 passed
-every check first time, 1 passed after one repair (the rollup check refused a wrong count), 1 dosing question
-declined as out of scope, and 3 eligibility questions declined with no LLM call. 16 LLM calls, 153,401 input and
-8,300 output tokens, $0.019 at the standard price of $0.10 / $0.50 per million tokens (publisher-reported). The v1
-and v2 baselines are in `reports/agent_eval_v1.md` and `reports/agent_eval_v2.md`, and the v1 / v2 / v3 comparison is
-at the end of `reports/agent_eval.md`. Passing the checks does not make an answer right: the answers were also read by hand, and
+**Results (prompt v4, measured).** 18 questions, 12 on the real demo pairs and 6 on the fixture
+(`python src/eligo/agent_eval.py`; reports `reports/agent_eval.md` and `reports/agent_eval_v4_fixture.md`): 14 passed
+every check first time with no repair, 1 dosing question declined as out of scope, and 3 eligibility questions
+declined with no LLM call. 15 LLM calls, 122,013 input and 7,398 output tokens, $0.0159 at the standard price of
+$0.10 / $0.50 per million tokens (publisher-reported). The v1, v2 and v3 baselines are in `reports/agent_eval_v1.md`,
+`reports/agent_eval_v2.md` and `reports/agent_eval_v3.md`, and the v1 / v2 / v3 / v4 comparison is at the end of
+`reports/agent_eval.md`. Passing the checks does not make an answer right: the answers were also read by hand, and
 the errors found are listed in `docs/status.md`.
 
 **Ledgers.** One row per LLM call in `outputs/ledger/agent_ledger.jsonl` (fixture: `tests/fixtures/out/ledger/`), with

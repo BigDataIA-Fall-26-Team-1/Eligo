@@ -1,0 +1,24 @@
+rule_item,loinc,synthea_description,unit,rule_unit_spellings,note
+hba1c,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,%,percentage,HbA1c in percent (NGSP); mmol/mol (IFCC) is a different unit and stays unknown
+glycated hemoglobin (hba1c),4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,%,percentage,HbA1c in percent (NGSP); mmol/mol (IFCC) is a different unit and stays unknown
+hba1c (glycated haemoglobin),4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,%,percentage,HbA1c in percent (NGSP); mmol/mol (IFCC) is a different unit and stays unknown
+hemoglobin a1c,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,%,percentage,HbA1c in percent (NGSP); mmol/mol (IFCC) is a different unit and stays unknown
+hemoglobin a1c (hba1c),4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,%,percentage,HbA1c in percent (NGSP); mmol/mol (IFCC) is a different unit and stays unknown
+a1c,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,%,percentage,HbA1c in percent (NGSP); mmol/mol (IFCC) is a different unit and stays unknown
+glycosylated hemoglobin (hba1c),4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,%,percentage,HbA1c in percent (NGSP); mmol/mol (IFCC) is a different unit and stays unknown
+hgba1c,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,%,percentage,HbA1c in percent (NGSP); mmol/mol (IFCC) is a different unit and stays unknown
+glycated haemoglobin (hba1c),4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,%,percentage,HbA1c in percent (NGSP); mmol/mol (IFCC) is a different unit and stays unknown
+bmi,39156-5,Body mass index (BMI) [Ratio],kg/m2,kg/m^2|kg/m²,kg/m^2 and kg/m² are spellings of kg/m2
+body mass index,39156-5,Body mass index (BMI) [Ratio],kg/m2,kg/m^2|kg/m²,kg/m^2 and kg/m² are spellings of kg/m2
+body mass index (bmi),39156-5,Body mass index (BMI) [Ratio],kg/m2,kg/m^2|kg/m²,kg/m^2 and kg/m² are spellings of kg/m2
+bmi (body mass index),39156-5,Body mass index (BMI) [Ratio],kg/m2,kg/m^2|kg/m²,kg/m^2 and kg/m² are spellings of kg/m2
+body weight,29463-7,Body Weight,kg,,lbs is a different unit and stays unknown
+weight,29463-7,Body Weight,kg,,lbs is a different unit and stays unknown
+hemoglobin,718-7,Hemoglobin [Mass/volume] in Blood,g/dL,gm/dL,"blood hemoglobin, not HbA1c; g/L and mmol/L are different units and stay unknown"
+haemoglobin,718-7,Hemoglobin [Mass/volume] in Blood,g/dL,gm/dL,"blood hemoglobin, not HbA1c; g/L and mmol/L are different units and stay unknown"
+hemoglobin (hb),718-7,Hemoglobin [Mass/volume] in Blood,g/dL,gm/dL,"blood hemoglobin, not HbA1c; g/L and mmol/L are different units and stay unknown"
+hemoglobin (hgb),718-7,Hemoglobin [Mass/volume] in Blood,g/dL,gm/dL,"blood hemoglobin, not HbA1c; g/L and mmol/L are different units and stay unknown"
+hgb,718-7,Hemoglobin [Mass/volume] in Blood,g/dL,gm/dL,"blood hemoglobin, not HbA1c; g/L and mmol/L are different units and stay unknown"
+hematocrit,4544-3,Hematocrit [Volume Fraction] of Blood by Automated count,%,,
+triglyceride,2571-8,Triglyceride [Mass/volume] in Serum or Plasma,mg/dL,,"serum or plasma, fasting not recorded; mmol/L stays unknown"
+triglycerides,2571-8,Triglyceride [Mass/volume] in Serum or Plasma,mg/dL,,"serum or plasma, fasting not recorded; mmol/L stays unknown"

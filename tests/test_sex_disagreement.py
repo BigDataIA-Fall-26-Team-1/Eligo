@@ -1,6 +1,6 @@
 """Tests for the sex disagreement causes and the hand-check sheet (src/eligo/sex_disagreement.py).
 
-Constructed input only (not real trials). No files, no data pull.
+Constructed input only (not real trials). No data pull; the only files written are in pytest's tmp_path.
 """
 
 import sys
@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from eligo.sex_disagreement import (allocate, cell, classify, classify_all, cohort_kinds,  # noqa: E402
-                                    first_keyword, group, keyword_table, render_check)
+                                    first_keyword, group, judged_rows, keyword_table, render_check,
+                                    write_check)
 
 
 def rule(section, value, text, line_no=3):
@@ -73,3 +74,39 @@ def test_keyword_table_counts_registry_agreement_after_polarity():
             # exclusion "female" reads as MALE, so a FEMALE registry does not agree
             {"keyword": "pregnan", "section": "exclusion", "value_text": "female", "registry": "FEMALE"}]
     assert keyword_table(rows) == {("menopaus", "inclusion"): [2, 1], ("pregnan", "exclusion"): [1, 0]}
+
+
+def _sheet():
+    """A constructed check sheet with 3 empty rows; the LLM column holds an escaped bar, as real sheets do."""
+    dis = [{"nct_id": f"NCT0000000{i}", "registry_value": "ALL", "llm_bound": "MALE"} for i in range(1, 4)]
+    rules = {d["nct_id"]: [rule("exclusion", "female", "Females | pregnant")] for d in dis}
+    return render_check(group(classify_all(dis, rules)))
+
+
+def test_empty_or_missing_sheet_is_written(tmp_path):
+    new = _sheet()
+    assert judged_rows(new) == 0
+    path = tmp_path / "sex_disagreement_check.md"
+    assert write_check(path, new) is None and path.read_text(encoding="utf-8") == new        # missing: written
+    path.write_text("old empty sheet\n| 1 | x | NCT00000001 | ALL | FEMALE \\| MALE | s | t | | |\n", encoding="utf-8")
+    assert write_check(path, new) is None and path.read_text(encoding="utf-8") == new        # empty: overwritten
+
+
+def test_filled_sheet_is_kept_byte_for_byte(tmp_path):
+    lines = _sheet().splitlines(keepends=True)
+    rows = [i for i, line in enumerate(lines) if line.startswith("| ") and "NCT" in line]
+    lines[rows[0]] = lines[rows[0]].rstrip("\n")[:-len("| | |")] + "| registry | |\n"     # who is right filled
+    lines[rows[2]] = lines[rows[2]].rstrip("\n")[:-len("| | |")] + "| | a note |\n"       # note filled
+    filled = "".join(lines)
+    assert judged_rows(filled) == 2
+    path = tmp_path / "sex_disagreement_check.md"
+    path.write_bytes(filled.encode("utf-8"))
+    msg = write_check(path, _sheet())
+    assert msg == ("kept sex_disagreement_check.md: 2 row(s) already judged (who is right / note filled); "
+                   "delete it to regenerate")
+    assert path.read_bytes() == filled.encode("utf-8")
+
+
+def test_committed_sheet_counts_as_judged():
+    """reports/sex_disagreement_check.md holds Pradyumna's 20 judgments (#146), so a rerun keeps it."""
+    assert judged_rows((ROOT / "reports" / "sex_disagreement_check.md").read_text(encoding="utf-8")) == 20

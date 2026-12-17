@@ -5,6 +5,23 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
+17 December 2026 (Pradyumna), agent re-record (Part 7, Next item 2) on branch `part-5-lab-matching`:
+- Recorded once with prompt v4, `claude-haiku-5-5`, the same 18 questions as v3 (`python src/eligo/agent_eval.py
+  --record --fixture`, then `--record`). Measured from `reports/agent_eval.md` and `reports/agent_eval_v4_fixture.md`:
+  15 LLM calls, no repair, 122,013 input and 7,398 output tokens, $0.0159 at the standard price (real set 10 calls,
+  91,303 / 5,118, $0.0117; fixture 5 calls, 30,710 / 2,280, $0.0042). Estimate before recording: $0.0164 without
+  repairs. Routes: 14 passed first time, 1 dosing question declined as out of scope, 3 eligibility questions declined
+  with no LLM call. Every citation is word for word.
+- The recording reads this branch's data: lab matching (#116), the sex and pregnancy fixes (#145), the #142 mapping
+  rows (merged as #156 before the re-record) and 189 living Synthea patients (203 records: the 50 original
+  unchanged plus 139 condition-targeted, `reports/patient_expansion.json`).
+- `tests/test_agent_replay.py`: 12 passed, twice, with no key (`env -u ANTHROPIC_API_KEY`).
+- Answers read by hand against match_patient (see "Part 7 results, v4" below): lab and pregnancy statements match
+  the per-rule results; one count error (F03) and two vague manual-review sentences (R08, R10). The fixture changes
+  (F01, F02, F05) come from the #142 dementia mapping, not from the prompt.
+- `src/eligo/ontology_match_diff.py` docstring: its "after" counts match without labs, so they differ from
+  `reports/match_summary.csv` on lab_range rules.
+
 16 December 2026 (Pranav), Part 3 wide-sample mapping rows (#142) on branch `part-3-wide-mapping`:
 - `mappings/conditions_v2.csv` 19 to 112 rows: 93 rows for 92 wide-sample condition terms, Chroma candidates with
   a code suggested by Claude, each approved by Preksha ("dialysis" dropped); expanded to 293 patient-code rows. New
@@ -76,15 +93,17 @@ the batch recording (PR #132) and Part 6 (MCP server, PR #20).
 | `sample` stage (`src/eligo/sample.py`), disease-area sample | PR #7 (merged) | real snapshot: 720 recruiting trials with MeSH condition term "Diabetes Mellitus, Type 2", 30 selected by md5(nct_id) (`reports/sample.json`); recorded and replayed: see "Part 4 results on the real sample" below; 5 sample tests; 105 tests pass in total (`pytest -q`, run 2 December 2026) |
 | Acquire stage frozen; .gitattributes (LF) | Freeze acquire stage; .gitattributes enforces LF line endings | n/a |
 
-| Synthea patients (`data/patients`, DVC) and `match` stage (`src/eligo/match.py`), Part 5 prototype | PR #8 (merged) | 64 patient records, 50 living; 30 trials; 1,500 patient-trial rows; 8,600 rule outcomes (`reports/match_summary.csv`, `reports/match_results.csv`); 35 match tests; 142 tests pass in total (`pytest -q`, run 3 December 2026) |
+| Synthea patients (`data/patients`, DVC) and `match` stage (`src/eligo/match.py`), Part 5 prototype | PR #8 (merged) | Now 203 patient records, 189 living (the 50 original unchanged plus 139 condition-targeted, `reports/patient_expansion.json`; 30 trials x 189 = 5,670 patient-trial rows in `reports/match_summary.csv`, measured 17 December 2026). At PR #8: 64 patient records, 50 living; 30 trials; 1,500 patient-trial rows; 8,600 rule outcomes (`reports/match_summary.csv`, `reports/match_results.csv`); 35 match tests; 142 tests pass in total (`pytest -q`, run 3 December 2026) |
 | MCP server (`src/eligo/mcp_server.py`, with `mcp_contracts.py`, `mcp_data.py`, `mcp_ledger.py`, `mcp_tools.py`, `mcp_client_demo.py`), Part 6 | PR #20 (merged) | six read-only tools; five refusal codes plus `error`; one ledger row per call (`outputs/ledger/mcp_ledger.jsonl`, ignored by Git); real data: 30 extracted trials, 274 rules, 64 patient records loaded (`--check`); demo client over stdio and HTTP: 9 of 9 calls found in the ledger; `match_patient` gives the same rollups as `tests/fixtures/reports/match_summary.csv`; 79 new tests, 230 tests pass in total (`pytest -q`, run 10 December 2026) |
 | Agent (Part 7): `agent.py` (LangGraph graph, `explain()`, CLI), `agent_contracts.py`, `agent_checks.py`, `agent_tools.py` (MCP clients), `agent_llm.py` (record/replay), `agent_eval.py` (question set, estimate, report), `prompts/agent_v1.md` and `prompts/agent_v2.md` (baselines) and `prompts/agent_v3.md` (current) | phases 2 to 4: PR #133, PR #134, PR #135; phase 5 (v2): PR #136; v3: PR #137; Part 7 closed: PR #138 (all merged) | v1: 15 questions recorded, 16 API calls, $0.016 measured, four problems found; v2: the same questions, 15 API calls, $0.016 measured, 14 of 15 LLM answers passed every check first time, two answers still wrong when read by hand (see "Part 7 results, v2"); v3: the same questions, 16 API calls, $0.019 measured, both v2 errors fixed, smaller errors left (see "Part 7 results, v3"); 47 cache entries in `outputs/cache_agent/` (16 v1, 15 v2, 16 v3); 150 agent tests including 12 replay tests, no API call; 503 tests pass (`pytest -q` with no API key, run 13 December 2026) |
 | Wide sample (`src/eligo/sample_wide.py`, stage `sample_wide`), Part 4 scaling | PR #98 (merged) | 9,918 trials: 8,659 from 23 MeSH areas (600 per area by md5(nct_id)) plus 1,259 top-up, one trial per uncovered condition; conditions covered 4,180 of 4,180 (`reports/sample_wide.json`) |
 | Batch recording (`src/eligo/batch_record.py`: plan, submit --max-usd, status, collect), Part 4 scaling | PR #132 (merged) | 20 trial requests plus 131,496 round 1 requests, all succeeded, 0 errored, expired or canceled; estimated 0.0015 + 8.0024 USD (`reports/batch_spend.json`); cache `outputs/cache_wide` in DVC, 132,059 files, 160,478,088 bytes (`outputs/cache_wide.dvc`) |
-| Part 4 close-out reports: `src/eligo/area_results.py` (`reports/area_results_wide.csv` and `.md`), `src/eligo/sex_disagreement.py` (`reports/sex_disagreement_wide.md`, `reports/sex_disagreement_check.md`) | branch `part-4-closeout` | 24 areas plus a Type 2 diabetes comparison row; every area reconciles with `in_final_sample`; totals equal `reports/agreement_wide.md` and `reports/match_summary_wide.csv`; 327 sex disagreements in 4 causes; 3 area tests and 4 sex tests on constructed input; 578 tests pass (`pytest -q` with no API key, run 15 December 2026) |
+| Part 4 close-out reports: `src/eligo/area_results.py` (`reports/area_results_wide.csv` and `.md`), `src/eligo/sex_disagreement.py` (`reports/sex_disagreement_wide.md`, `reports/sex_disagreement_check.md`) | branch `part-4-closeout` | 24 areas plus a Type 2 diabetes comparison row; every area reconciles with `in_final_sample`; totals equal `reports/agreement_wide.md` and `reports/match_summary_wide.csv`; 327 sex disagreements in 4 causes; 3 area tests and 4 sex tests on constructed input; 578 tests pass (`pytest -q` with no API key, run 15 December 2026). `sex_disagreement.py` keeps an existing check sheet unchanged when any "who is right" or "note" cell is filled (it prints why and still writes `sex_disagreement_wide.md`), so the #146 hand judgments survive a rerun |
 | Part 10 sheets: `src/eligo/golden_sheet.py` (`reports/golden_sheet.csv`, `reports/golden_precision_sheet.csv`); plan `docs/evaluation_plan.md` | branch `part-4-closeout` | B1: 120 lines from 106 trials, 40 marked as the B2 overlap, no AI output; B1-P: 60 lines, 78 rule-category AI rules (`reports/golden_precision_sheet.csv`); 5 tests, one checks the plan quotes both queries word for word |
 | Part 10 scoring: `src/eligo/eval_golden.py` (B1, B1-P and B2; writes `reports/eval_golden.md` and `reports/golden_equivalence_pending.csv`) | branch `part-10-scoring` | Not run on real labels: no real scoring has run yet, and the fixture report's numbers are constructed, not measured. B2 is built and tested on the fixture only. 66 tests on the constructed fixture `tests/fixtures/golden/` (parsing, every validation error, every equivalence rule, one-to-one pairing, declines both ways, the overlap gold standard, Wilson interval, the missing-label message, B1-P met and missed; B2: kappa on a hand example, perfect agreement, the undefined case, invalid rows left out and counted, B2 text-term decisions, the run before reconciliation) |
-| Part 10 Chia comparison: `src/eligo/eval_chia.py` (plan section 6; writes `reports/eval_chia.md`; reads the git-ignored Chia download in `data/external/chia/without_scope`, no LLM call) | branch `part-10-scoring` | Built and run on the real Chia download: 1,000 Chia trials, 999 in the snapshot, 0 in the wide sample, 0 aligned lines (measured, `reports/eval_chia.md`). Stopped at the plan's under-200 rule; the fallback (extracting the Chia trials, at most 1.14 USD, estimate) waits for a cost decision. 17 tests on the constructed brat fixture `tests/fixtures/chia/` |
+| Part 10 Chia comparison: `src/eligo/eval_chia.py` (plan section 6; writes `reports/eval_chia.md`; reads the git-ignored Chia download in `data/external/chia/without_scope`, no LLM call) | branch `part-10-scoring` | Run on the real Chia download with the recorded chia sample (the section 6 fallback; on the wide sample 0 lines aligned): 10,623 aligned lines (measured, `reports/eval_chia.md`). Main result, all aligned lines, pooled over 8 fields: precision 1,901 of 2,115 = 0.899 (95% Wilson 0.885 to 0.911), recall 1,901 of 9,552 = 0.199 (0.191 to 0.207). Plus a breakdown table, no target, on the 2,015 aligned lines Eligo encoded as rules: precision is the same (every Eligo rule is on a rule line), recall 1,901 of 2,375 = 0.800 (0.784 to 0.816). 18 tests on the constructed brat fixture `tests/fixtures/chia/` |
+| Part 10 Chia fallback scope: `src/eligo/sample_chia.py` (`reports/sample_chia.json`), `extract.py --scope chia`, `batch_record.py --scope chia` (`outputs/cache_chia`, `outputs/batches_chia`), `eval_chia.py` picks the chia sample once its rules exist | branch `part-10-scoring` | Built and recorded. Batch run (scope chia, `reports/batch_spend.json`, measured): 11,652 entries written, 0 errored, 0 expired, 0 canceled; 0.7045 USD (estimate at `batch.price_per_mtok`; the Anthropic Console bill is the authority). Extraction (`reports/extract_stats_chia.json`, measured): 18,734 lines in, all accounted for; 2,507 in the rule category; 4,992 rules written. `reports/sample_chia.json`: 999 of 1,000 Chia trials in the snapshot, 18,734 criteria lines, 10,623 Chia lines align exactly in 952 trials (measured). `batch_record.py plan --scope chia`, before recording: 11,652 requests to submit, 615 answers copied from existing caches, 2.72 USD with no prompt-cache hits (estimate). The `extract_chia` DVC stage is added with the recorded cache. `extract` and `extract_wide` were replayed after the change: every output md5 in `dvc.lock` is unchanged |
+| Part 5 lab matching (#116): `match.py` decides `lab_range` rules from `mappings/labs_v1.csv` (23 hand-made rows: item to LOINC and the unit Synthea records, plus listed spellings of the same unit, never a conversion; HbA1c 4548-4, BMI 39156-5, body weight 29463-7, hemoglobin 718-7, hematocrit 4544-3, triglyceride 2571-8) and `data/patients/csv/observations.csv`; params `patients.lab_mapping` and `patients.lab_max_age_days: 365` (a choice, not tuned). Live paths screen with labs too: `mcp_data.EligoData` loads them once, so the API, MCP server, app and agent match exactly like `match.py`; a typed-in patient has no results, so their lab rules are unknown | branch `part-5-lab-matching` | Measured from `reports/match_results*.csv` and `match_summary*.csv`, before and after. 30-trial sample: lab results 2,650 unknown before; after, pass 984, fail 271, unknown 1,395 (item not mapped 600, no result 384, older than 365 days 261, rule unit differs 150); rollups excluded 682 to 750, possible_match 107 to 126, possible_needs_info 561 to 474, no_rules 150 unchanged (68 pairs needs_info to excluded, 19 needs_info to possible_match, no other move). Wide sample: lab results 313,700 unknown before; after, pass 38,430, fail 5,828, unknown 269,442 (item not mapped 233,500, older than 365 days 20,071, rule unit differs 10,750, no result 5,121); rollups excluded 85,033 to 87,999, possible_match 83,838 to 86,456, possible_needs_info 225,579 to 219,995, no_rules 101,450 unchanged (2,966 needs_info to excluded, 2,618 needs_info to possible_match, no other move). No same-timestamp conflict and no result recorded in another unit occurred. Every non-lab result row is unchanged in both samples. `reports/area_results_wide` regenerated (rollup columns only); `sex_disagreement_wide.md` unchanged. The API and `EligoData` reproduce `reports/match_results.csv` and `match_summary.csv` for all 50 living patients. Known limit: no subgroup check for labs, so a sex-split threshold (for example "weight not less than 50 kg for male and 45 kg for female") applies to everyone; 51 of the wide sample's decided lab rules come from lines that name a sex, most of them "male and female participants". 16 tests (`tests/test_match_labs.py`) |
 | API and app (Part 8): `src/eligo/api.py` (FastAPI) and the Streamlit app calling it | PR #144 (merged 15 December 2026) | n/a |
 | `--scope wide` in extract, crosscheck and match; stages `extract_wide`, `crosscheck_wide`, `match_wide`, Part 4 scaling | PR #132 (merged) | 218,361 lines, balanced, 46,785 rules (`reports/extract_stats_wide.json`); agreement 8,275/10,069 = 0.822 (`reports/agreement_wide.md`); 1,582,050 rule outcomes, 495,900 rollups (`dvc.lock`, match_wide); diabetes-sample outputs byte-identical after the change; 353 tests pass (`pytest -q`, run 13 December 2026) |
 | Ontology (Part 3): `synthea_codes.py`, `ontology.py`, `ancestors.py`, `ontology_audit.py`, `candidates.py`, `mapping_review.py`, `expand_mapping.py`, `ontology_match_diff.py`, `ontology_rdf.py`, `crosswalk_sample.py`; matching through `patients.match_mapping` | PR #99 (merged) | slice 1,670 concepts and 3,090 links; 24,468 ancestor pairs, SPARQL agrees; 56 expanded patient codes (293 after the wide rows, #142); 250 rule outcomes changed, type 2 diabetes terms 0 (see "Part 3 results" below); 349 tests pass (`pytest -q`, run 12 December 2026) |
@@ -225,8 +244,10 @@ Matching decisions (Part 5):
 - "Not in record" counts as absent. Why: Synthea generates the complete record for the conditions it models, so a
   mapped code missing from a synthetic record really is absent. Real EHR data is incomplete, so there a missing
   code would have to be unknown, never absent. This rule is for synthetic data only.
-- An unmapped condition term gives unknown, never a guess. lab_range, medication_within and procedure_within give
-  unknown in the prototype.
+- An unmapped condition term gives unknown, never a guess. medication_within and procedure_within give unknown in
+  the prototype. lab_range is decided since #116 (see the Part 5 lab matching row): mapped item, same unit or a
+  listed spelling, the latest result on or before the reference date and no older than 365 days, literal polarity;
+  anything else is unknown with the reason.
 - Sex and pregnancy (#145, 15 December 2026):
   - **Subgroup sex rules.** A sex rule whose whole criteria line (`clean_text`, not the `source_span`) matches the
     subgroup keyword list is unknown. The reason reads "sex rule from a subgroup line (pregnancy, breastfeeding or
@@ -256,7 +277,8 @@ Matching decisions (Part 5):
       `match_patient` gives the same rollup as `reports/match_summary.csv` for all 1,500 pairs (checked 15 December
       2026).
     - `match` and `match_wide` now depend on `data/flat`.
-- Deceased patients (DEATHDATE set) are left out: 64 records, 50 living (`data/patients/csv/patients.csv`).
+- Deceased patients (DEATHDATE set) are left out: 203 records, 189 living (`data/patients/csv/patients.csv`, since
+  the population expansion; 64 records and 50 living before it).
 - Age is in completed units of the rule's unit (whole years, months, weeks or days) at
   `patients.reference_date`. Side and strictness come from `crosscheck.AGE_BOUND`, so exclusion flips exactly as in
   the crosscheck. Age eq gives unknown.
@@ -512,8 +534,10 @@ Agent decisions (Part 7):
   trials in detail; each named trial must have that rollup. It catches claims in these sentence patterns only, not
   every possible misstatement; text in double quotes is skipped, and a number right after "line", "lines" or "age"
   is not read as a count. The repair message names the correct counts. One repair call, then decline.
-- Prompt: `prompts/agent_v3.md` (`agent.prompt_version` v3). v1 and v2 are kept with their cache entries and
-  reports as baselines; the v2 code changed the request, so the v1 entries no longer replay. v3 changed only the
+- Prompt: `prompts/agent_v4.md` (`agent.prompt_version` v4, recorded 17 December 2026; see "Part 7 results, v4").
+  v3 was the last recorded prompt; its report is kept as `reports/agent_eval_v3.json` and `.md` (copies of
+  `reports/agent_eval.json` and `.md`) and added to `BASELINES` in `agent_eval.py`. v1 and v2 are kept with their
+  cache entries and reports as baselines; the v2 code changed the request, so the v1 entries no longer replay. v3 changed only the
   system prompt, so the v2 entries still have their keys.
 - LLM: `claude-haiku-5-5`, effort low, one forced tool call (`record_agent_draft`), behind a record/replay cache in
   `outputs/cache_agent/` (key = SHA-256 of prompt version, model and the full request; `call_id` is removed from
@@ -597,9 +621,46 @@ through `reports/agent_eval.md` (with the v1 comparison) and `reports/agent_eval
   manual-review lines correctly.
 - The v2 reports are kept as `reports/agent_eval_v2.md`, `reports/agent_eval_v2_fixture.md` and their `.json` files.
 
+Part 7 results, v4 (prompt v4, `claude-haiku-5-5`, recorded 17 December 2026 on branch `part-5-lab-matching`;
+measured from the cache through `reports/agent_eval.md` (with the v1 / v2 / v3 / v4 comparison) and
+`reports/agent_eval_v4_fixture.md`; regenerate with `python src/eligo/agent_eval.py --fixture`, then
+`python src/eligo/agent_eval.py`):
+- Changes from v3: prompt line 17 (labs decided for the listed tests, the latest result within 365 days in the same
+  unit; a pregnancy rule passes a man when not being pregnant satisfies it) and rule 7 (unknown pregnancy rules
+  reported like any other unknown rule). The data changed too: lab matching (#116), #145, the #142 rows (#156) and
+  189 living patients.
+- Routes, real data: 9 passed every check first time (v3: 8 plus R08 after a repair), R09 declined as out_of_scope,
+  D01 and D02 declined with no LLM call. Fixture: 5 passed first time, FD1 declined with no LLM call. No check
+  failure, no repair. Every citation word for word.
+- Tokens and cost, measured: real 10 calls, 91,303 input and 5,118 output tokens, $0.0117; fixture 5 calls, 30,710
+  input and 2,280 output tokens, $0.0042; total $0.0159. Estimated before recording: $0.0164 with no repairs, at
+  most $0.0402.
+- Replay: `tests/test_agent_replay.py` 12 passed, twice, with no API key.
+- Lab and pregnancy statements, read against match_patient: correct in every answer. R05 and R06 give the BMI value
+  and date the rule used; R10 (typed-in patient) gives "no BMI result on or before 2026-12-01"; R06 and R07 report
+  the line 45 pregnancy rule as passed for the male patient ("GENDER M, not pregnant") and no longer ask to collect
+  it; R08 says the NCT06694155 hemoglobin is unknown because the latest value is older than 365 days.
+- Changed by the data, not the prompt: R03 to R07 have one or two fewer unknown rules (BMI decided; for 75d6a35c
+  also pregnancy). F01, F02 and F05 change because the #142 dementia mapping decides NCT00052104 line 3 (fail for
+  08917fa9 and 75d6a35c, pass for 144c2edf, so F02 is now possible_match with nothing to collect).
+- v4 answers wrong or weak (all passed the checks):
+  1. F03 says "the criteria listing shows 6 non-rule lines" and lists 5 (4, 6, 7, 8, 9). get_criteria returned 5
+     non-rule lines; the evidence line counts 6. Rule 8 asks to say that fewer lines are present; v3 did, v4 does
+     not.
+  2. R08 ends "Lines needing manual review were not listed in the criteria, so the evidence-line counts are the
+     reference" without giving any count.
+  3. R10 says the 36 manual-review lines are "not in the criteria list as rules", which is garbled (they are in
+     `<criteria>`, as non-rule lines).
+  4. Numbers in words at the start of a sentence, against rule 5 (the numbers are right): R03 "Three rules are
+     unknown", R04 "Three rules are unknown", R05 "Three rules passed" and "Three rules are unknown", F05 "Two
+     trials are possible_needs_info".
+- v3 errors after v4: F01 "Of the 23 lines" is gone (F01 now gives the count of 10 manual-review lines); R08 no longer
+  claims per-rule detail for excluded trials (it lists only the needs-information trials).
+- The v3 reports are kept as `reports/agent_eval_v3.md`, `reports/agent_eval_v3_fixture.md` and their `.json` files.
+
 Part 7 results, v3 (rollup check and prompt v3, `claude-haiku-5-5`, recorded 13 December 2026; measured from the
-cache through `reports/agent_eval.md` (with the v1 / v2 / v3 comparison) and `reports/agent_eval_v3_fixture.md`;
-regenerate with `python src/eligo/agent_eval.py --fixture`, then `python src/eligo/agent_eval.py`):
+cache through `reports/agent_eval_v3.md` (then `reports/agent_eval.md`, with the v1 / v2 / v3 comparison) and
+`reports/agent_eval_v3_fixture.md`):
 - Changes from v2: the `rollup_mismatch` code check (above); prompt v3 says pregnancy rules are not checked yet and
   stay unknown for every patient, to be reported as unknown without judging whether they apply (the sex-specific
   v2 sentence is removed); manual-review lines are the `<criteria>` lines whose category is not rule, all named if
@@ -695,8 +756,8 @@ from `reports/ontology_audit.md` unless another file is named):
 | Pradyumna | Part 5 Synthea patients and matching: merged (PR #8 matching; PR #9 and PR #11 mapping review); `data/patients` pushed (`dvc status -c data/patients.dvc` in sync, 15 December 2026). The freeze (Wednesday 16 December, noon) is #145. It is done on branch `part-5-sex-pregnancy-fix`, not merged: subgroup sex rules are unknown and a pregnancy rule passes a man when he satisfies it, never fails him (see "Matching decisions"). Measured after the rerun: 30-trial sample, 26 pairs moved from possible_needs_info to possible_match, all from the pregnancy fix; wide sample, 21,154 of 495,900 pairs changed rollup (16,521 needs_info to possible_match from the pregnancy fix; 3,675 excluded to needs_info from the sex fix, 922 from both; 36 possible_match to needs_info from the sex fix; none newly excluded), and sex-only exclusions went from 11,451 to 6,854 (from 4,158 to 21 in the 246 subgroup trials of the sex report). `match_wide` outputs need `dvc push`. Lab matching (#116) and TREC are stretch, not part of the freeze |
 | Pradyumna (lead), Preksha, Pranav | Part 10 evaluation: `docs/evaluation_plan.md` committed 15 December 2026, before anyone labels. Targets (all target): B1-P precision at least 0.90 (60 lines, 78 AI rules); B1 recall at least 0.70 (120 lines); B2 Cohen's kappa at least 0.70 (40-line overlap); B3 at least 18 of 20 per outcome; B4 at least 18 of 20 Eligo-only exclusions correct. README section 9.1 lists only the precision and crosscheck targets; the recall and kappa targets are new in the plan. Owners and dates: Preksha labels the 120 B1 lines (Wednesday 16 December) and does B3 extended (Thursday 17 December); Pranav labels the 40 overlap lines (Wednesday) and judges B1-P after the overlap is reconciled (Wednesday); Pradyumna builds the sheets, does all scoring and owns B4, B5, B6, Chia, the sex hand check and the agent re-run, and does not label. All results by Thursday 17 December evening |
 | **unconfirmed** | Part 11 README proposal, Codelab, video |
-| Preksha, Pranav | Wide-sample mapping rows (#142): Preksha approved 93 rows from the top-200 review sheet ("dialysis" dropped); Pranav converted, expanded and checked them and reran `match` and `match_wide` on branch `part-3-wide-mapping`. PR after the agent re-record (Next, item 2), so CI is green at merge |
-| Pradyumna | Part 7 agent: closed (merged; Part 7 closed in PR #138). No prompt v4: v3's smaller errors are accepted and documented. One re-record after the matching freeze (Next, item 2) |
+| Preksha, Pranav | Wide-sample mapping rows (#142): Preksha approved 93 rows from the top-200 review sheet ("dialysis" dropped); Pranav converted, expanded and checked them and reran `match` and `match_wide` on branch `part-3-wide-mapping`. Merged as #156 before the agent re-record, which recorded against these rows |
+| Pradyumna | Part 7 agent: closed (merged; Part 7 closed in PR #138). Prompt v4 (`prompts/agent_v4.md`, `agent.prompt_version` v4) only updates what the agent is told about matching (labs decided since #116, pregnancy partly since #145): line 17 and rule 7 differ from v3, nothing else. It does not fix v3's documented answer errors, which stay accepted. Re-recorded with v4 on 17 December 2026 (Next, item 2): 15 LLM calls, 122,013 input and 7,398 output tokens, $0.0159 (measured, `reports/agent_eval.md` and `reports/agent_eval_v4_fixture.md`); all 12 replay tests pass with no key |
 
 ## 4. Next
 
@@ -711,9 +772,12 @@ reported as a miss.
      review" reason.
    - Both samples were rerun, and the measured changes are in the Part 5 row.
    - After the merge: `dvc push` for the `match_wide` outputs.
-   - Not in the freeze: lab matching (#116, stretch).
-2. **Agent re-record, Wednesday 16 December, after the freeze.** Owner: Pradyumna. Anyone whose PR breaks the
+   - Not in the freeze: lab matching (#116). Built on branch `part-5-lab-matching`, before the agent re-record on
+     purpose, so the re-record captures it. After the merge: `dvc push` for the `match_wide` outputs.
+2. **Agent re-record: done 17 December 2026 with prompt v4 (see section 1).** Owner: Pradyumna. Anyone whose PR breaks the
    agent replay tests pings him.
+   - Recorded prompt v4 with lab matching (#116), #145, #142 (#156) and 189 living patients. README updated;
+     `docs/evaluation_plan.md` section 14 is Pradyumna's to update.
    - The agent's cache key includes the full request, which contains match_patient's output and the criteria text.
      Any change to match.py, the condition mapping, the patients, or the MCP rule paths (`mcp.rules_paths`, for
      example adding the wide-sample rules) changes the requests, so the recorded answers stop replaying and
