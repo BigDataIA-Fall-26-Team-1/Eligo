@@ -1,10 +1,14 @@
-"""Labels and tables for the app (app/streamlit_app.py). Plain functions over the API's JSON: no Streamlit, no
-HTTP, no pandas, so tests/test_app.py checks each one directly.
+"""Labels, tables and small HTML pieces for the app (app/streamlit_app.py). Plain functions over the API's JSON: no
+Streamlit, no HTTP, no pandas, so tests/test_app.py checks each one directly.
 
-One set of labels is used everywhere a result is named (counters, section headings, tables), and no label says a
-patient is eligible: Eligo gives pass, fail or unknown per rule, and a coordinator decides.
+Wording rules (docs: eligo_ui_plan.md, section 5):
+- one set of result labels everywhere, and no label says a patient is eligible: Eligo gives meets, does not meet or
+  needs information per rule, and a person decides;
+- names are written for a coordinator, not copied from data columns;
+- only a short patient id, age and sex are shown, never names or other identity details.
 """
 
+import html
 from collections import Counter, defaultdict
 
 ROLLUP_ORDER = ("possible_match", "possible_needs_info", "excluded", "no_rules")
@@ -15,17 +19,26 @@ ROLLUP_LABELS = {
     "no_rules": "Review manually",
 }
 ROLLUP_HELP = {
-    "possible_match": "No rule failed and none is unknown. A coordinator still reviews it, and the lines without a "
-                      "rule still need a manual read.",
+    "possible_match": "No rule failed and none is missing information. A person still reviews it, and lines that "
+                      "did not become rules still need a read.",
     "possible_needs_info": "No rule failed, but at least one could not be checked from the record.",
     "excluded": "At least one rule failed.",
-    "no_rules": "None of this trial's lines became a rule the code can check. Read the criteria by hand.",
+    "no_rules": "None of this trial's lines became a rule Eligo can check. Read the criteria by hand.",
 }
-OUTCOME_LABELS = {"pass": "Meets", "fail": "Does not meet", "unknown": "Not checked: needs information"}
+ROLLUP_COLORS = {   # one colour per result, used everywhere a result appears
+    "possible_match": "#1E7A4F",
+    "possible_needs_info": "#A86A0B",
+    "excluded": "#B0344A",
+    "no_rules": "#5B6472",
+}
+OUTCOME_LABELS = {"pass": "Meets", "fail": "Does not meet", "unknown": "Needs information"}
 OP_SYMBOL = {"gte": ">=", "gt": ">", "lte": "<=", "lt": "<", "eq": "=", "present": "present", "absent": "absent"}
+SECTION_LABELS = {"inclusion": "Inclusion", "exclusion": "Exclusion"}
+FIELD_LABELS = {"age": "Age", "sex": "Sex", "condition_present": "Has condition", "condition_absent": "Does not have",
+                "pregnancy": "Pregnancy", "lab_range": "Lab result", "medication_within": "Medication",
+                "procedure_within": "Procedure"}
 
-# The three demo pairs from the Parts 4-5 document (patient ids are prefixes). Copied from eligo.demo_data,
-# which the app no longer imports.
+# The three demo pairs from the Parts 4-5 document (patient ids are prefixes).
 DEMO_PAIRS = [
     ("144c2edf", "NCT07467460", "Possible match resting on one rule"),
     ("08917fa9", "NCT07083336", "Same trial, non-diabetic patient: excluded"),
@@ -33,33 +46,36 @@ DEMO_PAIRS = [
 ]
 
 # What happened to a criteria line (reports/coverage.csv category), in plain words.
-LINE_LABELS = {
-    "rule": "Rule: used in matching",
-    "low_confidence": "Rule with low confidence: held for a person to review, not used",
-    "not_a_criterion": "Not a criterion (heading or blank)",
+LINE_GROUPS = {   # group key -> (label, one-sentence meaning), in the order they are shown
+    "used": ("Used in matching", "The line became a rule, and Eligo checks it against each patient."),
+    "held": ("Held back for review", "The line became a rule, but the model was unsure of it, so it is not used "
+                                     "until a person checks it."),
+    "person": ("Left for a person to read", "Eligo did not turn the line into a rule it can check. A coordinator "
+                                            "reads the original text."),
+    "heading": ("Heading or blank", "Section headings and empty lines. Nothing to check."),
 }
-DECLINE_LABELS = {   # decline:<code>, the model said no rule can be written
-    "subjective": "needs a clinician's judgement",
-    "ambiguous": "the wording is ambiguous",
-    "administrative": "administrative, not about the patient's health",
-    "not_patient_criterion": "not about the patient",
-    "out_of_catalog": "asks for something Eligo cannot check",
+DECLINE_LABELS = {   # decline:<code>: the model said no rule can be written
+    "subjective": "it needs a clinician's judgement",
+    "ambiguous": "the wording can be read more than one way",
+    "administrative": "it is administrative, not about the patient's health",
+    "not_patient_criterion": "it is about someone other than the patient",
+    "out_of_catalog": "it asks for something Eligo cannot check yet",
 }
-REFUSED_LABELS = {   # schema_refused:<code>, the contract rejected the model's answer
-    "both_rule_and_decline": "the model gave a rule and a decline for the same line",
-    "span_not_found": "the quoted text is not in the line",
-    "malformed": "the model's answer had the wrong form",
-    "bad_unit": "the unit was not recognised",
+REFUSED_LABELS = {   # schema_refused:<code>: our checks rejected the model's answer
+    "both_rule_and_decline": "the model gave a rule and a refusal for the same line",
+    "span_not_found": "the model quoted text that is not in the line",
+    "malformed": "the model's answer was not in the required form",
+    "bad_unit": "the model used a unit Eligo does not recognise",
+    "unknown_field": "the model used a rule type that does not exist",
 }
-TRIAGED_LABELS = {   # set aside before or after extraction (match.TRIAGED)
-    "none_declared": "the line says there are none",
-    "no_section_heading": "not under an inclusion or exclusion heading",
-    "non_patient_population": "about people other than the patient",
-    "cohort_specific": "applies to one cohort or arm only",
-    "inclusion_disjunction": "an either/or inclusion list (matching does not handle OR yet)",
-    "not_recorded": "no record from the pipeline",
+TRIAGED_LABELS = {   # set aside before the model saw the line
+    "none_declared": "the line says there are no criteria of this kind",
+    "no_section_heading": "it is not under an inclusion or exclusion heading",
+    "non_patient_population": "it is about other people, such as caregivers or donors",
+    "cohort_specific": "it applies to one study group only",
+    "inclusion_disjunction": "it is an either/or list, which Eligo cannot check yet",
+    "not_recorded": "no model answer was recorded for this line",
 }
-# The agent's decline codes (Part 7, agent_contracts.DECLINE_CODES), in plain words.
 AGENT_DECLINE_LABELS = {
     "eligibility_question": "Declined: the question asks for an eligibility decision.",
     "out_of_scope": "The question is outside what the agent explains.",
@@ -70,11 +86,24 @@ AGENT_DECLINE_LABELS = {
     "coverage_not_stated": "The agent's answer did not say how many trials it covered.",
     "tool_refused:not_found": "The patient or trial was not found.",
     "tool_refused:invalid_input": "The patient or question was not accepted.",
-    "tool_refused:not_extracted": "This trial's criteria have not been extracted.",
+    "tool_refused:not_extracted": "This trial's criteria have not been turned into rules yet.",
     "tool_refused:patient_deceased": "Deceased patients are left out of matching.",
     "tool_error": "A data tool failed.",
 }
-ASK_FIELDS = ("lab_range", "pregnancy", "medication_within", "procedure_within")
+AGENT_MODE_TEXT = {
+    "replay": "Agent mode: replay. Only questions recorded in advance can be answered.",
+    "record": "Agent mode: live. Any question is answered by the model; its quotes are checked by code.",
+}
+
+# Review queue: what a coordinator records (the API stores confirm or reject).
+DECISION_LABELS = {"confirm": "Advance to investigator review", "reject": "Pre-screen exclude"}
+STATUS_WORDS = {"confirm": "Advanced", "reject": "Pre-screen excluded"}
+REASONS = ("Failed criterion", "Missing information", "Rule looks misparsed", "Out of scope", "Other")
+NCT_PATTERN = r"^NCT\d{8}$"
+
+
+def esc(text):
+    return html.escape(str(text if text is not None else ""))
 
 
 def plural(n, word, many=None):
@@ -98,16 +127,31 @@ def evidence_text(trial):
     return f"{plural(trial['rules_evaluated'], 'rule')} checked; {plural(manual, 'line')} {verb} manual review"
 
 
-def line_label(category, detail=None):
+def line_group(category):
     c = category or "not_recorded"
-    if c in LINE_LABELS:
-        return LINE_LABELS[c]
+    if c == "rule":
+        return "used"
+    if c == "low_confidence":
+        return "held"
+    if c == "not_a_criterion":
+        return "heading"
+    return "person"
+
+
+def line_label(category, detail=None):
+    """What happened to one criteria line, in a full plain sentence."""
+    c = category or "not_recorded"
+    group = line_group(c)
+    if group != "person":
+        return LINE_GROUPS[group][0]
     kind, _, code = c.partition(":")
     if kind == "decline":
-        return "Declined by the model: " + DECLINE_LABELS.get(code, code.replace("_", " "))
-    if kind == "schema_refused":
-        return "Refused by the contract: " + REFUSED_LABELS.get(code, code.replace("_", " "))
-    return "Set aside, not sent to matching: " + TRIAGED_LABELS.get(c, c.replace("_", " "))
+        why = DECLINE_LABELS.get(code, code.replace("_", " "))
+    elif kind == "schema_refused":
+        why = REFUSED_LABELS.get(code, code.replace("_", " "))
+    else:
+        why = TRIAGED_LABELS.get(c, c.replace("_", " "))
+    return f"Left for a person: {why}"
 
 
 def agent_decline_label(code):
@@ -122,22 +166,66 @@ def agent_decline_label(code):
 
 
 def format_rule(r):
-    """One rule as short text, e.g. 'age >= 18 years' or 'lab HbA1c <= 10.5 %' (same as demo_data.format_rule)."""
+    """One rule as short text a coordinator can read, e.g. 'Age >= 18 years' or 'Lab result HbA1c <= 10.5 %'."""
     f, op = r.get("field"), OP_SYMBOL.get(r.get("op"), r.get("op") or "")
     val = r.get("value_text") if r.get("value_text") not in (None, "") else r.get("value_number")
     if isinstance(val, float) and val == int(val):
         val = int(val)
     unit = r.get("unit") or ""
     if f == "lab_range":
-        text = f"lab {r.get('item') or ''} {op} {val} {unit}"
+        text = f"Lab result {r.get('item') or ''} {op} {val} {unit}"
     elif f in ("medication_within", "procedure_within"):
         w = r.get("window")
-        text = f"{f.split('_')[0]} {val} {op}" + (f" within {w:g} {unit}" if w is not None and w == w else "")
+        verb = "Took" if f == "medication_within" else "Had"
+        neg = "" if r.get("op") == "present" else "No: "
+        text = f"{neg}{verb} {val}" + (f" in the last {w:g} {unit}" if w is not None and w == w else "")
     elif f == "pregnancy":
-        text = f"pregnancy {op}"
+        text = "Pregnant" if r.get("op") == "present" else "Not pregnant"
+    elif f == "condition_present":
+        text = f"Has {val}"
+    elif f == "condition_absent":
+        text = f"Does not have {val}"
+    elif f == "sex":
+        text = f"Sex is {val}"
     else:
-        text = f"{f} {op} {'' if val is None else val} {unit}"
-    return " ".join(text.split())
+        text = f"{FIELD_LABELS.get(f, f)} {op} {'' if val is None else val} {unit}"
+    return " ".join(str(text).split())
+
+
+# ---------- the page header and result cards (HTML; the app adds the styles)
+
+def header_html(health):
+    trials = plural(health.get("extracted_trials", 0), "trial")
+    return (
+        '<div class="eligo-head">'
+        '<div class="eligo-mark">Eligo</div>'
+        '<div class="eligo-tag">Pre-screen patients against clinical trial criteria, with the reason behind every '
+        'result.</div>'
+        f'<div class="eligo-sub">Synthetic patients only, not for clinical use. Rules extracted from {esc(trials)}, '
+        f'ClinicalTrials.gov snapshot {esc(health.get("snapshot_id", ""))}.</div>'
+        '</div>')
+
+
+def result_cards_html(counts):
+    """Four result cards in the result colours, with a plain explanation under each number."""
+    cells = []
+    for r in ROLLUP_ORDER:
+        cells.append(
+            f'<div class="rcard" style="--c:{ROLLUP_COLORS[r]}" data-rollup="{r}" title="{esc(ROLLUP_HELP[r])}">'
+            f'<div class="rlabel">{esc(ROLLUP_LABELS[r])}</div><div class="rnum">{int(counts.get(r, 0))}</div>'
+            f'<div class="rhelp">{esc(ROLLUP_HELP[r])}</div></div>')
+    return '<div class="rcards">' + "".join(cells) + "</div>"
+
+
+def stat_cards_html(items):
+    """Small neutral number cards: items are (label, number, help)."""
+    cells = [f'<div class="scard" title="{esc(h)}"><div class="snum">{int(n)}</div><div class="slabel">{esc(lbl)}</div>'
+             f'</div>' for lbl, n, h in items]
+    return '<div class="scards">' + "".join(cells) + "</div>"
+
+
+def result_badge(rollup):
+    return f'<span class="badge" style="--c:{ROLLUP_COLORS[rollup]}">{esc(ROLLUP_LABELS[rollup])}</span>'
 
 
 # ---------- screening results
@@ -157,16 +245,27 @@ def group_trials(trials):
 
 def rule_rows(trial):
     """Per-rule evidence for one screened trial."""
-    return [{"line": x["line_no"], "section": x.get("section") or "", "rule": format_rule(x),
-             "outcome": OUTCOME_LABELS[x["outcome"]], "reason": x["reason"], "criterion (quoted)": x["source_span"]}
+    return [{"Line": x["line_no"], "Section": SECTION_LABELS.get(x.get("section"), x.get("section") or ""),
+             "Rule checked": format_rule(x), "Result": OUTCOME_LABELS[x["outcome"]], "Why": x["reason"],
+             "Original criterion text": x["source_span"]}
             for x in sorted(trial.get("rule_results") or [], key=lambda x: (x["line_no"], x["rule_index"]))]
+
+
+def first_fail(trial):
+    """The first failed rule of a trial (by line), as one line of text; None if no rule failed."""
+    fails = sorted((x for x in trial.get("rule_results") or [] if x["outcome"] == "fail"),
+                   key=lambda x: (x["line_no"], x["rule_index"]))
+    if not fails:
+        return None
+    x = fails[0]
+    return f'Line {x["line_no"]}: "{cut(x["source_span"], 90)}" ({x["reason"]})'
 
 
 def lines_not_used(coverage):
     c = coverage or {}
-    return (f"Lines not used in matching: {c.get('declined_lines', 0)} declined by the model, "
-            f"{c.get('low_confidence_lines', 0)} low confidence, {c.get('triaged_lines', 0)} set aside, "
-            f"{c.get('refused_lines', 0)} refused by the contract.")
+    left = sum(int(c.get(k, 0)) for k in ("declined_lines", "triaged_lines", "refused_lines"))
+    return (f"Not used in matching: {plural(left, 'line')} left for a person to read, "
+            f"{plural(c.get('low_confidence_lines', 0), 'rule')} held back for review.")
 
 
 def _need(x):
@@ -183,15 +282,18 @@ def _need(x):
     if f in ("age", "sex") and "not supported" not in (x.get("reason") or ""):
         return "ask", "Age" if f == "age" else "Sex"
     if f in ("condition_present", "condition_absent"):
-        return "not_checkable", f"Condition not yet mapped to codes: {x.get('value_text') or ''}".strip()
-    return "not_checkable", f"Rule type not supported yet: {format_rule(x)}"
+        return "not_checkable", f"Condition the trial asks about: {x.get('value_text') or 'unnamed'}"
+    return "not_checkable", f"Rule type Eligo cannot check yet: {format_rule(x)}"
+
+
+NEED_COLS = ("What to find out", "Trials waiting on it", "Trial IDs")
 
 
 def next_steps(trials):
     """What would move 'Needs information' trials forward, split in two:
-    ask   - information a coordinator can get from the patient or the chart (Eligo does not read it yet)
-    not_checkable - rules Eligo cannot check at all yet (a person reads the quoted criterion)
-    Each row counts the trials waiting on that item; other unknowns in the same trial may still remain."""
+    ask           - information a coordinator can get from the patient or the chart
+    not_checkable - rules Eligo cannot check yet (a person reads the original criterion)
+    Each row counts the trials waiting on that item; other open items in the same trial may remain."""
     need = {"ask": defaultdict(set), "not_checkable": defaultdict(set)}
     for t in trials:
         if t["rollup"] != "possible_needs_info":
@@ -202,9 +304,8 @@ def next_steps(trials):
                 need[group][label].add(t["nct_id"])
     out = {}
     for group, items in need.items():
-        rows = [{"information": k, "trials waiting on it": len(v), "trials": ", ".join(sorted(v))}
-                for k, v in items.items()]
-        out[group] = sorted(rows, key=lambda r: (-r["trials waiting on it"], r["information"]))
+        rows = [{NEED_COLS[0]: k, NEED_COLS[1]: len(v), NEED_COLS[2]: ", ".join(sorted(v))} for k, v in items.items()]
+        out[group] = sorted(rows, key=lambda r: (-r[NEED_COLS[1]], r[NEED_COLS[0]]))
     return out["ask"], out["not_checkable"]
 
 
@@ -240,47 +341,103 @@ def fill_question(question, nct_id):
     return question
 
 
+def patient_label(p):
+    return f"Patient {p['short_id']}, {p['age_years']}, {p['sex']}"
+
+
 # ---------- trials
 
 def trial_choice_label(trial, limit=70):
-    return f"{trial['nct_id']}  {cut(trial.get('brief_title') or '', limit)}".strip()
+    title = cut(trial.get("brief_title") or "", limit)
+    return f"{trial['nct_id']}: {title}" if title else trial["nct_id"]
 
 
-def coverage_rows(coverage):
-    """What happened to a trial's lines, as a small table."""
+def coverage_cards(coverage):
+    """The four numbers that summarise what happened to a trial's lines."""
     c = coverage or {}
-    rows = [("Rules used in matching", c.get("rule_lines", 0)),
-            ("Rules with low confidence, held for review", c.get("low_confidence_lines", 0)),
-            ("Declined by the model", c.get("declined_lines", 0)),
-            ("Set aside, not sent to matching", c.get("triaged_lines", 0)),
-            ("Refused by the contract", c.get("refused_lines", 0)),
-            ("Not a criterion (heading or blank)", c.get("not_a_criterion_lines", 0))]
-    out = [{"what happened": k, "lines": int(v)} for k, v in rows]
-    out.append({"what happened": "Total lines", "lines": int(c.get("lines_in", 0))})
-    return out
+    person = sum(int(c.get(k, 0)) for k in ("declined_lines", "triaged_lines", "refused_lines"))
+    return [("Criteria lines in total", int(c.get("lines_in", 0)), "Every line of the trial's eligibility text."),
+            ("Used in matching", int(c.get("rule_lines", 0)), LINE_GROUPS["used"][1]),
+            ("Held back for review", int(c.get("low_confidence_lines", 0)), LINE_GROUPS["held"][1]),
+            ("Left for a person to read", person, LINE_GROUPS["person"][1])]
 
 
-def criteria_rows(criteria, rules):
-    """Every criteria line with what the pipeline did with it and the rules it became."""
+def criteria_rows(criteria, rules, section=None, groups=None):
+    """Criteria lines with what Eligo did with each and the rules it became; optionally one section and some
+    LINE_GROUPS keys only."""
     by_line = defaultdict(list)
     for r in rules:
         by_line[int(r["line_no"])].append(format_rule(r))
-    return [{"line": x["line_no"], "section": x["section"], "criterion": x.get("text") or "",
-             "what happened": line_label(x.get("category"), x.get("category_detail")),
-             "rules extracted": "; ".join(by_line.get(int(x["line_no"]), []))}
-            for x in criteria["lines"]]
+    rows = []
+    for x in criteria["lines"]:
+        if section and x["section"] != section:
+            continue
+        if groups is not None and line_group(x.get("category")) not in groups:
+            continue
+        rows.append({"Line": x["line_no"], "Criterion": x.get("text") or "",
+                     "What Eligo did with it": line_label(x.get("category"), x.get("category_detail")),
+                     "Rule(s) it became": "; ".join(by_line.get(int(x["line_no"]), []))})
+    return rows
 
 
 def trial_view_rows(view):
-    return [{"patient": p["short_id"], "age": p["age_years"], "sex": p["sex"], "result": ROLLUP_LABELS[p["rollup"]],
-             "rules met": p["n_pass"], "not met": p["n_fail"], "not checked": p["n_unknown"],
-             "rules checked": p["rules_evaluated"]}
+    return [{"Patient": p["short_id"], "Age": p["age_years"], "Sex": p["sex"], "Result": ROLLUP_LABELS[p["rollup"]],
+             "Rules met": p["n_pass"], "Rules not met": p["n_fail"], "Rules needing information": p["n_unknown"],
+             "Rules checked": p["rules_evaluated"]}
             for p in view["patients"]]
+
+
+def trial_facts(trial):
+    """Facts a coordinator checks first about a trial, as (label, value) pairs; empty values left out."""
+    ages = " to ".join(x for x in (trial.get("min_age_raw"), trial.get("max_age_raw")) if x) or "Not stated"
+    sex = {"ALL": "All", "FEMALE": "Female", "MALE": "Male"}.get(trial.get("sex") or "", trial.get("sex") or "")
+    status = (trial.get("overall_status") or "").replace("_", " ").capitalize()
+    pairs = [("Status in the snapshot", status), ("Last updated", trial.get("last_update_post_date") or ""),
+             ("Ages", ages), ("Sex", sex), ("Phase", ", ".join(p.replace("_", " ").title()
+                                                                for p in trial.get("phases") or [])),
+             ("Conditions", ", ".join(trial.get("conditions") or [])),
+             ("Study sites", str(trial.get("n_sites", "")) if trial.get("n_sites") is not None else "")]
+    return [(k, v) for k, v in pairs if v]
+
+
+def held_rule_rows(held):
+    """The rules of a held extraction (POST or GET /trials/{nct_id}/extract)."""
+    return [{"Line": r["line_no"], "Section": SECTION_LABELS.get(r.get("section"), r.get("section") or ""),
+             "Rule": format_rule(r), "Original criterion text": r.get("source_span") or "",
+             "Model confidence": round(float(r["confidence"]), 2) if r.get("confidence") is not None else None,
+             "Status": "Held back: model unsure" if r.get("line_category") == "low_confidence" else "Held for review"}
+            for r in sorted(held.get("rules") or [], key=lambda r: (r["line_no"], r.get("rule_index", 0)))]
+
+
+def held_summary(held):
+    c = Counter()
+    for k, n in (held.get("categories") or {}).items():
+        c[line_group(k)] += int(n)
+    return [("Criteria lines in total", int(held.get("lines_in", 0)), "Every line of the trial's eligibility text."),
+            ("Became rules", int(held.get("rules_written", 0)), "Rules written by the model, held for review."),
+            ("Left for a person to read", c["person"], LINE_GROUPS["person"][1]),
+            ("Model calls made", int(held.get("llm_calls", 0)), "New calls to the model; saved answers cost nothing.")]
 
 
 # ---------- review queue
 
 QUEUE_ROLLUPS = ("possible_match", "possible_needs_info")
+
+
+def note_with_reason(decision, reason, note):
+    """The note saved with a decision: '[Pre-screen exclude: rule looks misparsed] the rest of the note'."""
+    head = DECISION_LABELS[decision] + (f": {reason.lower()}" if reason else "")
+    return f"[{head}] {note.strip()}".strip()
+
+
+def split_reason(note):
+    """(reason, note) from a saved note; reason is '' if the note has no '[...: reason]' prefix."""
+    note = note or ""
+    if note.startswith("[") and "]" in note:
+        head, rest = note[1:].split("]", 1)
+        reason = head.split(":", 1)[1].strip() if ":" in head else ""
+        return reason, rest.strip()
+    return "", note
 
 
 def latest_decisions(decisions):
@@ -294,7 +451,7 @@ def latest_decisions(decisions):
 
 def review_queue(views, decisions, titles=None):
     """Every possible match and needs-information result across the trial views, with its latest decision.
-    views: nct_id -> GET /trials/{nct_id}/patients body."""
+    views: nct_id -> GET /trials/{nct_id}/patients body. Keys starting with '_' are for the app, not for display."""
     titles, latest = titles or {}, latest_decisions(decisions)
     rows = []
     for nct, view in sorted(views.items()):
@@ -302,19 +459,54 @@ def review_queue(views, decisions, titles=None):
             if p["rollup"] not in QUEUE_ROLLUPS:
                 continue
             d = latest.get((p["patient_id"], nct))
-            rows.append({"patient_id": p["patient_id"], "patient": p["short_id"], "age": p["age_years"],
-                         "sex": p["sex"], "nct_id": nct, "trial": cut(titles.get(nct) or "", 60),
-                         "result": ROLLUP_LABELS[p["rollup"]], "rollup": p["rollup"],
-                         "rules met": p["n_pass"], "not checked": p["n_unknown"],
-                         "status": {"confirm": "Confirmed", "reject": "Rejected"}[d["decision"]] if d else "Waiting",
-                         "reviewer": d["reviewer"] if d else "", "decided (UTC)": d["ts_utc"][:16].replace("T", " ") if d else "",
-                         "note": d["note"] if d else ""})
-    rows.sort(key=lambda r: (r["status"] != "Waiting", QUEUE_ROLLUPS.index(r["rollup"]), r["nct_id"], r["patient"]))
+            reason, note = split_reason(d["note"]) if d else ("", "")
+            rows.append({"_patient_id": p["patient_id"], "_rollup": p["rollup"],
+                         "Status": STATUS_WORDS[d["decision"]] if d else "Waiting",
+                         "Patient": p["short_id"], "Age": p["age_years"], "Sex": p["sex"], "Trial ID": nct,
+                         "Trial": cut(titles.get(nct) or "", 60), "Result": ROLLUP_LABELS[p["rollup"]],
+                         "Rules met": p["n_pass"], "Rules needing information": p["n_unknown"],
+                         "Reason": reason, "Reviewer": d["reviewer"] if d else "",
+                         "Decided (UTC)": d["ts_utc"][:16].replace("T", " ") if d else "", "Note": note})
+    rows.sort(key=lambda r: (r["Status"] != "Waiting", QUEUE_ROLLUPS.index(r["_rollup"]), r["Trial ID"], r["Patient"]))
     return rows
 
 
+def shown(row):
+    return {k: v for k, v in row.items() if not k.startswith("_")}
+
+
 def decision_rows(decisions):
-    return [{"time (UTC)": d["ts_utc"][:19].replace("T", " "), "reviewer": d["reviewer"],
-             "patient": (d.get("patient_id") or "")[:8] or "typed-in patient", "trial": d["nct_id"],
-             "decision": {"confirm": "Confirmed", "reject": "Rejected"}[d["decision"]], "note": d.get("note", "")}
-            for d in sorted(decisions, key=lambda d: d["ts_utc"], reverse=True)]
+    out = []
+    for d in sorted(decisions, key=lambda d: d["ts_utc"], reverse=True):
+        reason, note = split_reason(d.get("note", ""))
+        out.append({"Time (UTC)": d["ts_utc"][:19].replace("T", " "), "Reviewer": d["reviewer"],
+                    "Patient": (d.get("patient_id") or "")[:8] or "typed-in patient", "Trial ID": d["nct_id"],
+                    "Decision": STATUS_WORDS[d["decision"]], "Reason": reason, "Note": note})
+    return out
+
+
+LOG_COLUMNS = ("Patient", "NCT ID", "Result", "Decision", "Reason", "Reviewer", "Time (UTC)", "Note")
+
+
+def log_rows(decisions, results=None):
+    """The pre-screening log: one row per recorded decision, short patient id only (no identity columns).
+    results: (patient_id, nct_id) -> rollup label, from the queue."""
+    results = results or {}
+    out = []
+    for d in sorted(decisions, key=lambda d: d["ts_utc"]):
+        reason, note = split_reason(d.get("note", ""))
+        out.append({"Patient": (d.get("patient_id") or "")[:8] or "typed-in patient", "NCT ID": d["nct_id"],
+                    "Result": results.get((d.get("patient_id"), d["nct_id"]), ""),
+                    "Decision": STATUS_WORDS[d["decision"]], "Reason": reason, "Reviewer": d["reviewer"],
+                    "Time (UTC)": d["ts_utc"][:19].replace("T", " "), "Note": note})
+    return out
+
+
+def log_csv(rows):
+    import csv
+    import io
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=list(LOG_COLUMNS), lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    return buf.getvalue()

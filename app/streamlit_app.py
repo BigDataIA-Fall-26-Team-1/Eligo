@@ -9,6 +9,7 @@ Run from the repo root, with the API already running:
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -18,13 +19,59 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import view as v  # noqa: E402
 from api_client import ApiError, EligoClient  # noqa: E402
 
-st.set_page_config(page_title="Eligo", layout="wide")
-WIDE = {"rule": st.column_config.TextColumn(width="large"),   # wide enough to read a whole rule
-        "reason": st.column_config.TextColumn(width="large"),
-        "criterion (quoted)": st.column_config.TextColumn(width="large"),
-        "criterion": st.column_config.TextColumn(width="large"),
-        "what happened": st.column_config.TextColumn(width="large"),
-        "rules extracted": st.column_config.TextColumn(width="medium")}
+st.set_page_config(page_title="Eligo: trial pre-screening", layout="wide")
+
+# One typeface chosen for legibility (Atkinson Hyperlegible, made for low-vision readers), one ink colour, and the four
+# result colours as the only strong colour on the page. The font loads from Google Fonts; without it the system
+# sans-serif is used.
+STYLE = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+:root { --ink:#1C2B39; --muted:#5B6472; --line:#DCE3E8; --panel:#F3F6F8; --accent:#24566B; }
+html, body, p, li, label, input, textarea, select, button, td, th, h1, h2, h3, h4, .stMarkdown {
+  font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+[data-testid="stIconMaterial"] { font-family: 'Material Symbols Rounded' !important; }
+.block-container { padding-top: 4.2rem; max-width: 1280px; }
+.st-key-nav div[role="radiogroup"] { gap: .4rem; flex-wrap: wrap; }
+.st-key-nav div[role="radiogroup"] label { border: 1px solid var(--line); border-radius: 6px;
+  padding: .35rem .8rem; margin: 0; background: #fff; }
+.st-key-nav div[role="radiogroup"] label:has(input:checked) { border-color: var(--accent); background: #EAF1F4; }
+.st-key-nav { border-bottom: 1px solid var(--line); padding-bottom: .6rem; margin-bottom: .8rem; }
+h1, h2, h3, h4 { color: var(--ink); letter-spacing: 0; }
+.eligo-head { border-left: 6px solid var(--accent); padding: .3rem 0 .5rem 1.1rem; margin-bottom: .6rem; }
+.eligo-mark { font-size: 2.6rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.eligo-tag { font-size: 1.15rem; color: var(--ink); margin: .25rem 0 .6rem; max-width: 62ch; }
+.eligo-sub { font-size: .9rem; color: var(--muted); }
+.lead { color: var(--muted); font-size: 1rem; margin: -.2rem 0 .8rem; max-width: 75ch; }
+.rcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin: .4rem 0 1rem; }
+.rcard { border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 6px; padding: .6rem .8rem;
+  background: #fff; }
+.rlabel { font-weight: 700; color: var(--c); font-size: .95rem; }
+.rnum { font-size: 2rem; font-weight: 700; color: var(--ink); line-height: 1.15; }
+.rhelp { font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.scards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: .3rem 0 .9rem; }
+.scard { background: var(--panel); border-radius: 6px; padding: .55rem .8rem; }
+.snum { font-size: 1.6rem; font-weight: 700; color: var(--ink); }
+.slabel { font-size: .85rem; color: var(--muted); }
+.badge { display: inline-block; font-size: .8rem; font-weight: 700; color: #fff; background: var(--c);
+  padding: .08rem .5rem; border-radius: 4px; }
+.group-head { display: flex; align-items: baseline; gap: .6rem; margin: 1.1rem 0 .1rem; }
+.group-head .bar { width: 10px; height: 10px; border-radius: 2px; background: var(--c); display: inline-block; }
+@media (max-width: 800px) { .rcards, .scards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+"""
+st.markdown(STYLE, unsafe_allow_html=True)
+
+COLS = {   # wide text columns, so a whole rule or criterion can be read
+    "Rule checked": st.column_config.TextColumn(width="medium"),
+    "Why": st.column_config.TextColumn(width="medium"),
+    "Original criterion text": st.column_config.TextColumn(width="large"),
+    "Criterion": st.column_config.TextColumn(width="large"),
+    "What Eligo did with it": st.column_config.TextColumn(width="medium"),
+    "Rule(s) it became": st.column_config.TextColumn(width="medium"),
+    "Rule": st.column_config.TextColumn(width="medium"),
+    "Trial": st.column_config.TextColumn(width="medium"),
+}
 
 
 @st.cache_resource
@@ -49,6 +96,16 @@ def show_error(e, what):
         st.error(f"{what}: {e.message} (HTTP {e.status}, {e.code})")
 
 
+def lead(text):
+    st.markdown(f'<div class="lead">{v.esc(text)}</div>', unsafe_allow_html=True)
+
+
+def group_heading(rollup, n):
+    """'#### Possible match (n)' with the result colour beside it (the text stays a plain heading)."""
+    st.markdown(f"#### {v.ROLLUP_LABELS[rollup]} ({n})")
+    st.caption(v.ROLLUP_HELP[rollup])
+
+
 def screen_once(**kw):
     """POST /screen once per patient and trial choice in this browser session (the API keeps the screen_id)."""
     key = json.dumps(kw, sort_keys=True)
@@ -70,10 +127,36 @@ def ask_agent(key, kw, question, nct_id):
         return api.why(store[key]["screen_id"], question, nct_id)
 
 
-def open_in_tab1(pid, nct_id):
-    """Runs before the next rerun, so it may set the tab 1 widgets' values."""
+PAGES = ("Screen a patient", "Patients for a trial", "Trial criteria", "Look up any trial", "Review queue",
+         "How results are checked")
+
+
+def open_in_screen_tab(pid, nct_id):
+    """Runs before the next rerun: selects the patient, opens the trial and goes to Screen a patient."""
     st.session_state["mode"], st.session_state["pid"], st.session_state["focus"] = (
         "Pick a synthetic patient", pid, nct_id)
+    st.session_state["page"] = PAGES[0]
+
+
+def what_to_find_out(trials):
+    """The open items behind this patient's Needs information results, shown right under that group."""
+    ask, not_checkable = v.next_steps(trials)
+    if not (ask or not_checkable):
+        return
+    n = sum(t["rollup"] == "possible_needs_info" for t in trials)
+    st.markdown("#### What to find out for this patient")
+    st.caption(f"From the {v.plural(n, 'trial')} above where this patient's result is Needs information. Each row "
+               "is a rule Eligo could not check from the patient's record, with the trials waiting on it.")
+    if ask:
+        st.markdown("**Ask the patient or check the chart**")
+        st.dataframe(ask, hide_index=True, width="stretch")
+    if not_checkable:
+        st.markdown("**Eligo cannot look these up in a record yet: read the original criterion in the trial**")
+        st.dataframe(not_checkable, hide_index=True, width="stretch")
+
+
+def trial_table(rows):
+    st.dataframe(rows, hide_index=True, width="stretch", column_config=COLS)
 
 
 try:
@@ -86,31 +169,24 @@ titles = {t["nct_id"]: t.get("brief_title") or "" for t in trials}
 trial_ids = [t["nct_id"] for t in trials]
 trial_label = {t["nct_id"]: v.trial_choice_label(t) for t in trials}
 
-# ---------------------------------------------------------------- header
-st.title("Eligo: clinical trial pre-screening")
-st.markdown(
-    f"Screens a patient against eligibility rules extracted from **{v.plural(health['extracted_trials'], 'trial')}** "
-    f"(registry snapshot `{health['snapshot_id']}`). An LLM read each criteria line and either wrote it as a rule "
-    "or declined; code then checks each rule against the patient and gives **meets**, **does not meet** or **not "
-    "checked**, with the criterion it came from. Lines that did not become a rule are counted and left for a person "
-    "to read.")
-st.warning("Synthetic patients (Synthea), not real people. Not for clinical use. Eligo does not decide eligibility: "
-           "a coordinator reviews every result.")
-st.caption(f"API {api.base_url} · agent mode: {health['agent_mode']}")
+# ---------------------------------------------------------------- header (every tab)
+st.markdown(v.header_html(health), unsafe_allow_html=True)
 
-tab_screen, tab_view, tab_trial, tab_queue, tab_proof = st.tabs(
-    ["1. Screen a patient", "2. Trial view", "3. Inside a trial", "4. Review queue", "5. How we check it"])
+with st.container(key="nav"):
+    page = st.radio("Page", PAGES, horizontal=True, key="page", label_visibility="collapsed")
+try:
+    patients = cached("patients")
+    options = cached("conditions")
+except ApiError as e:
+    show_error(e, "Could not load patients")
+    st.stop()
+by_id = {p["patient_id"]: p for p in patients}
 
-# ---------------------------------------------------------------- 1. Screen a patient
-with tab_screen:
-    try:
-        patients = cached("patients")
-        options = cached("conditions")
-    except ApiError as e:
-        show_error(e, "Could not load patients")
-        st.stop()
-    by_id = {p["patient_id"]: p for p in patients}
-    left, right = st.columns([1, 2])
+# ---------------------------------------------------------------- Screen a patient
+if page == PAGES[0]:
+    lead("Pick a patient to see which trials could fit, the criterion that excludes the others, and what to find "
+         "out next.")
+    left, right = st.columns([1, 2.6], gap="large")
     with left:
         mode = st.radio("Patient", ["Pick a synthetic patient", "Describe a new patient"], key="mode")
         if mode == "Describe a new patient":
@@ -118,24 +194,27 @@ with tab_screen:
             sex = st.radio("Sex", ["female", "male"], horizontal=True)
             current = st.multiselect("Current conditions", options)
             past = st.multiselect("Past conditions (resolved)", [o for o in options if o not in current])
-            st.caption(f"Only conditions the rules can check are listed ({len(options)}). Labs, medications, "
-                       "procedures and pregnancy are not read yet, so rules on them show as not checked.")
+            st.caption(f"Only conditions the rules can check are listed ({len(options)}). Lab results, medications, "
+                       "procedures and pregnancy are not read yet, so rules on them show as needing information.")
             kw = {"patient": {"age_years": int(age), "sex": sex, "current_conditions": current,
                               "past_conditions": past}}
-            who = f"new patient, {int(age)}, {sex}"
+            who = f"a new patient, {int(age)}, {sex}"
         else:
-            st.markdown("**Demo pairs**")
-            for prefix, nct, text in v.DEMO_PAIRS:
-                hits = [p for p in by_id if p.startswith(prefix)]
-                if st.button(f"{prefix} · {nct}", help=text, disabled=len(hits) != 1, key=f"pair_{prefix}"):
-                    st.session_state["pid"], st.session_state["focus"] = hits[0], nct
-            labels = {p["patient_id"]: f"{p['short_id']} · {p['age_years']} · {p['sex']}" for p in patients}
+            labels = {p["patient_id"]: v.patient_label(p) for p in patients}
             if st.session_state.get("pid") not in labels:
                 st.session_state["pid"] = patients[0]["patient_id"]
-            pid = st.selectbox("Synthetic patient (short id · age · sex)", list(labels), format_func=labels.get,
+            pid = st.selectbox(f"Synthetic patient ({len(patients)} living)", list(labels), format_func=labels.get,
                                key="pid")
             kw = {"patient_id": pid}
-            who = labels[pid]
+            who = labels[pid].replace("Patient ", "patient ")
+            with st.expander("Worked examples"):
+                st.caption("Three patient and trial pairs that show the main kinds of result.")
+                for prefix, nct, text in v.DEMO_PAIRS:
+                    hits = [p for p in by_id if p.startswith(prefix)]
+                    if st.button(text, help=f"Patient {prefix} with {nct}", disabled=len(hits) != 1,
+                                 key=f"pair_{prefix}", width="stretch"):
+                        st.session_state["pid"], st.session_state["focus"] = hits[0], nct
+                        st.rerun()
 
     with right:
         try:
@@ -145,43 +224,35 @@ with tab_screen:
             st.stop()
         st.subheader(f"Results for {who}")
         counts = v.rollup_counts(res["trials"])
-        for col, r in zip(st.columns(4), v.ROLLUP_ORDER):
-            col.metric(v.ROLLUP_LABELS[r], counts[r], help=v.ROLLUP_HELP[r])
-
-        ask, not_checkable = v.next_steps(res["trials"])
-        if ask or not_checkable:
-            st.markdown("**What to collect next** (for the *Needs information* trials)")
-            a, b = st.columns(2)
-            with a:
-                st.markdown("Ask the patient or check the chart")
-                if ask:
-                    st.dataframe(ask, hide_index=True)
-                else:
-                    st.caption("Nothing to ask.")
-                st.caption("Eligo does not read these from the record yet. Compare the answer with the quoted "
-                           "criterion by hand.")
-            with b:
-                st.markdown("Not checkable yet")
-                if not_checkable:
-                    st.dataframe(not_checkable, hide_index=True)
-                else:
-                    st.caption("None.")
-                st.caption("Eligo cannot check these rules yet. A person reads the quoted criterion.")
+        st.markdown(v.result_cards_html(counts), unsafe_allow_html=True)
 
         focus = st.session_state.get("focus")
         for rollup, group in v.group_trials(res["trials"]):
-            st.markdown(f"#### {v.ROLLUP_LABELS[rollup]} ({len(group)})")
-            st.caption(v.ROLLUP_HELP[rollup])
+            if rollup == "excluded":   # ruled out first: collapsed, one failed criterion per trial
+                open_it = any(t["nct_id"] == focus for t in group)
+                with st.expander(f"Excluded ({len(group)}): show the trials and the criterion that ruled each out",
+                                 expanded=open_it):
+                    st.caption(v.ROLLUP_HELP[rollup])
+                    for t in group:
+                        with st.expander(f"{t['nct_id']}: {v.cut(titles.get(t['nct_id']), 60)}",
+                                         expanded=t["nct_id"] == focus):
+                            st.markdown(f"**First criterion not met.** {v.first_fail(t) or ''}")
+                            trial_table(v.rule_rows(t))
+                            st.caption(f"{v.evidence_text(t)}. {v.lines_not_used(t['coverage'])}")
+                continue
+            group_heading(rollup, len(group))
             for t in group:
-                with st.expander(f"{t['nct_id']}  {v.cut(titles.get(t['nct_id']), 70)}  ·  {v.evidence_text(t)}",
+                with st.expander(f"{t['nct_id']}: {v.cut(titles.get(t['nct_id']), 70)} ({v.evidence_text(t)})",
                                  expanded=t["nct_id"] == focus):
-                    st.dataframe(v.rule_rows(t), hide_index=True, column_config=WIDE)
-                    st.caption(v.lines_not_used(t["coverage"]) + " Tab 3 shows every line of this trial.")
-        st.caption("Matching by POST /screen, the same code (src/eligo/match.py) that writes reports/match_results.csv.")
+                    trial_table(v.rule_rows(t))
+                    st.caption(v.lines_not_used(t["coverage"]) + " The Trial criteria page shows every line.")
+            if rollup == "possible_needs_info":
+                what_to_find_out(res["trials"])
 
         # ---- the agent
         st.markdown("---")
         st.markdown("#### Ask why")
+        st.caption(v.AGENT_MODE_TEXT.get(health["agent_mode"], f"Agent mode: {health['agent_mode']}."))
         try:
             q = cached("questions")
         except ApiError as e:
@@ -199,14 +270,10 @@ with tab_screen:
             offered = [x for x in (v.fill_question(s, nct_q) for s in q["suggested_questions"]) if x]
         picked = st.selectbox("Question", offered + ["Type my own question"])
         question = st.text_input("Your question") if picked == "Type my own question" else picked
-        if replay and offered:
-            st.caption("Replay mode: these questions were recorded in advance for this patient and trial, and their "
-                       "answers are played back. A question of your own is answered only if it was recorded.")
-        elif replay:
+        if replay and not offered:
             st.info("No answers are recorded for this patient and "
-                    f"{'trial' if nct_q else 'a question about all trials'}. In replay mode the agent answers only "
-                    f"recorded questions, which exist for: {v.recorded_pairs(q.get('recorded', []))}. "
-                    "In live mode (ELIGO_AGENT_MODE=record) it answers any question.")
+                    f"{'trial' if nct_q else 'a question about all trials'}. Recorded answers exist for: "
+                    f"{v.recorded_pairs(q.get('recorded', []))}.")
         if st.button("Ask", disabled=not question):
             with st.spinner("Asking the agent"):
                 try:
@@ -214,8 +281,8 @@ with tab_screen:
                 except ApiError as e:
                     ans = None
                     if e.code == "not_recorded":
-                        st.info("This exact question has no recorded answer for this patient and trial, and the "
-                                "API runs the agent in replay mode. Pick one of the listed questions.")
+                        st.info("This exact question has no recorded answer for this patient and trial. Pick one "
+                                "of the listed questions.")
                     else:
                         show_error(e, "The agent did not answer")
             if ans is not None:
@@ -224,21 +291,22 @@ with tab_screen:
                 else:
                     st.success(ans["answer"])
                 if ans.get("citations"):
-                    st.markdown("Criteria quoted")
-                    st.dataframe([{"trial": c["nct_id"], "line": c["line_no"], "quote": c["quote"]}
-                                  for c in ans["citations"]], hide_index=True)
+                    st.markdown("**Criteria the answer quotes**")
+                    st.dataframe([{"Trial ID": c["nct_id"], "Line": c["line_no"], "Quoted text": c["quote"]}
+                                  for c in ans["citations"]], hide_index=True, width="stretch")
                 if ans.get("missing_information"):
-                    st.markdown("Rules not checked")
-                    st.dataframe([{"trial": m["nct_id"], "line": m["line_no"], "rule": m["field"],
-                                   "criterion (quoted)": m["quote"], "reason": m["reason"]}
-                                  for m in ans["missing_information"]], hide_index=True, column_config=WIDE)
-                st.caption("The agent explains the matching results; it does not decide. Its quotes are checked "
-                           "word for word against the criteria by code.")
+                    st.markdown("**Rules that need information**")
+                    st.dataframe([{"Trial ID": m["nct_id"], "Line": m["line_no"],
+                                   "Rule type": v.FIELD_LABELS.get(m["field"], m["field"]),
+                                   "Original criterion text": m["quote"], "Why": m["reason"]}
+                                  for m in ans["missing_information"]], hide_index=True, width="stretch",
+                                 column_config=COLS)
+                st.caption("The agent explains the matching results; it does not decide. Code checks every quote "
+                           "word for word against the criteria.")
 
-# ---------------------------------------------------------------- 2. Trial view
-with tab_view:
-    st.markdown("Which synthetic patients possibly match one trial: every living patient screened against it, "
-                "best results first.")
+# ---------------------------------------------------------------- Patients for a trial
+if page == PAGES[1]:
+    lead("Pick a trial to see how every synthetic patient fares against it, best results first.")
     nct_v = st.selectbox("Trial", trial_ids, format_func=trial_label.get, key="view_trial")
     try:
         tv = cached("trial_patients", nct_v)
@@ -246,48 +314,129 @@ with tab_view:
         show_error(e, "Could not load the trial view")
         tv = None
     if tv:
-        for col, r in zip(st.columns(4), v.ROLLUP_ORDER):
-            col.metric(v.ROLLUP_LABELS[r], tv["rollup_counts"][r], help=v.ROLLUP_HELP[r])
-        keep = st.multiselect("Show", v.ROLLUP_ORDER, default=list(v.ROLLUP_ORDER[:2]),
+        st.markdown(v.result_cards_html(tv["rollup_counts"]), unsafe_allow_html=True)
+        keep = st.multiselect("Show results", v.ROLLUP_ORDER, default=list(v.ROLLUP_ORDER[:2]),
                               format_func=v.ROLLUP_LABELS.get, key="view_keep")
         shown = {**tv, "patients": [p for p in tv["patients"] if p["rollup"] in keep]}
-        st.dataframe(v.trial_view_rows(shown), hide_index=True)
-        st.caption(f"{v.plural(tv['living_patients'], 'living patient')} screened against {nct_v} with ages at "
-                   f"{tv['reference_date']}. Each row is the same matching as tab 1 (GET /trials/{nct_v}/patients). "
-                   "Deceased patients are left out.")
+        st.dataframe(v.trial_view_rows(shown), hide_index=True, width="stretch")
+        st.caption(f"{v.plural(tv['living_patients'], 'living patient')} screened, with ages as of "
+                   f"{tv['reference_date']}. Deceased patients are left out.")
         ids = [p["patient_id"] for p in shown["patients"]]
         if ids:
-            pick = st.selectbox("Open one patient's results in tab 1", ids,
-                                format_func=lambda i: by_id[i]["short_id"] if i in by_id else i[:8], key="view_pick")
-            if st.button("Open in tab 1", on_click=open_in_tab1, args=(pick, nct_v)):
-                st.success("Done. Switch to tab 1: the patient is selected and this trial is opened.")
+            c1, c2 = st.columns([3, 1], vertical_alignment="bottom")
+            pick = c1.selectbox("Open one patient's full results", ids, key="view_pick",
+                                format_func=lambda i: v.patient_label(by_id[i]) if i in by_id else i[:8])
+            c2.button("Open in Screen a patient", on_click=open_in_screen_tab, args=(pick, nct_v), width="stretch")
 
-# ---------------------------------------------------------------- 3. Inside a trial
-with tab_trial:
-    st.markdown("Each line of a trial's eligibility text, and what the pipeline did with it.")
+# ---------------------------------------------------------------- Trial criteria
+if page == PAGES[2]:
+    lead("Every line of a trial's eligibility text, and what Eligo did with it.")
     nct_t = st.selectbox("Trial", trial_ids, format_func=trial_label.get, key="inside_trial")
     try:
         detail = cached("trial", nct_t)
-        hide = st.checkbox("Hide headings and blank lines", value=True)
-        crit = cached("criteria", nct_t, not hide)
+        crit = cached("criteria", nct_t, True)
     except ApiError as e:
         show_error(e, "Could not load the trial")
         detail = None
     if detail:
-        st.markdown(f"**{detail.get('brief_title') or nct_t}**")
-        a, b = st.columns([1, 3])
-        with a:
-            st.dataframe(v.coverage_rows(detail["coverage"]), hide_index=True)
-        with b:
-            st.dataframe(v.criteria_rows(crit, detail["rules"]), hide_index=True, column_config=WIDE)
-        st.caption("Sources: reports/coverage.csv, data/rules (rules.parquet), data/flat (criteria_lines.parquet), "
-                   f"through GET /trials/{nct_t} and /criteria.")
+        st.markdown(f"### {detail.get('brief_title') or nct_t}")
+        st.markdown(v.stat_cards_html(v.coverage_cards(detail["coverage"])), unsafe_allow_html=True)
+        with st.expander("What each label means"):
+            for key_, (label, meaning) in v.LINE_GROUPS.items():
+                st.markdown(f"**{label}.** {meaning}")
+            st.markdown("Lines left for a person also say why, for example *it applies to one study group only* or "
+                        "*it needs a clinician's judgement*.")
+        picked_groups = st.multiselect("Show lines that were", list(v.LINE_GROUPS),
+                                       default=["used", "held", "person"],
+                                       format_func=lambda g: v.LINE_GROUPS[g][0], key="crit_groups")
+        for section in ("inclusion", "exclusion"):
+            rows = v.criteria_rows(crit, detail["rules"], section=section, groups=set(picked_groups))
+            st.markdown(f"#### {v.SECTION_LABELS[section]} criteria ({len(rows)})")
+            if rows:
+                trial_table(rows)
+            else:
+                st.caption("No lines of this kind.")
+        other = v.criteria_rows(crit, detail["rules"], groups=set(picked_groups))
+        rest = [r for r in other if r["Line"] not in
+                {x["line_no"] for x in crit["lines"] if x["section"] in ("inclusion", "exclusion")}]
+        if rest:
+            st.markdown(f"#### Lines outside both sections ({len(rest)})")
+            trial_table(rest)
 
-# ---------------------------------------------------------------- 4. Review queue
-with tab_queue:
-    st.markdown("Results waiting for a coordinator: every *Possible match* and *Needs information* result for the "
-                "synthetic patients, across all trials. Confirm or reject each one; the API stores the decision "
-                "with your name and the time.")
+# ---------------------------------------------------------------- Look up any trial
+if page == PAGES[3]:
+    lead("Look up any trial in the registry snapshot by its NCT ID. For a trial Eligo has not read yet, you can have "
+         "its rules extracted. They are held for review and never used in matching.")
+    typed = st.text_input("NCT ID", placeholder="NCT01234567", key="lookup_id",
+                          help="Any of the trials in the snapshot. Find an NCT ID on ClinicalTrials.gov.").strip().upper()
+    if not typed:
+        st.caption("Type an NCT ID (NCT followed by 8 digits) and press Enter. There is no list to pick from: the "
+                   "snapshot holds every registered study, far too many for a dropdown. To see a trial Eligo has "
+                   f"already read, try {trial_ids[0]}." if trial_ids else "Type an NCT ID and press Enter.")
+    if typed and not re.match(v.NCT_PATTERN, typed):
+        st.error("An NCT ID is NCT followed by 8 digits, for example NCT01234567.")
+    elif typed:
+        try:
+            t = cached("trial", typed)
+        except ApiError as e:
+            t = None
+            if e.code == "trial_not_found":
+                st.error(f"{typed} is not in the snapshot ({health['snapshot_id']}).")
+            else:
+                show_error(e, "Could not load the trial")
+        if t:
+            st.markdown(f"### {t.get('brief_title') or typed}")
+            facts = v.trial_facts(t)
+            st.dataframe([{"": k, "Value": val} for k, val in facts], hide_index=True, width="stretch")
+            st.info(f"From ClinicalTrials.gov snapshot {health['snapshot_id']}. Check the current protocol before "
+                    "acting on it.")
+            if t.get("coverage"):
+                st.success("Eligo has already read this trial. See it on the Patients for a trial and Trial "
+                           "criteria pages.")
+            else:
+                held = st.session_state.setdefault("held", {}).get(typed)
+                if held is None:
+                    try:
+                        held = api.held_extraction(typed)
+                        st.session_state["held"][typed] = held
+                    except ApiError as e:
+                        if e.code != "not_held":
+                            show_error(e, "Could not read an earlier extraction")
+                if st.button("Extract rules (held for review)", key="extract_btn"):
+                    with st.spinner("Reading the criteria lines"):
+                        try:
+                            held = api.extract(typed)
+                            st.session_state["held"][typed] = held
+                        except ApiError as e:
+                            messages = {
+                                "already_extracted": "Eligo has already read this trial; see the Trial criteria tab.",
+                                "no_criteria": "This trial has no criteria lines to extract.",
+                                "daily_cap": f"The daily limit on model calls is reached. {e.message}",
+                                "llm_error": "Extraction stopped part way. Saved answers are kept; try again.",
+                            }
+                            st.error(messages.get(e.code) or f"Extraction failed: {e.message}")
+                if held:
+                    st.markdown("#### Extracted rules: held for review")
+                    st.warning("Held for review. Matching does not use these rules.")
+                    st.markdown(v.stat_cards_html(v.held_summary(held)), unsafe_allow_html=True)
+                    if held.get("mode") == "replay" and (held.get("categories") or {}).get("not_recorded"):
+                        st.caption(f"{v.plural(held['categories']['not_recorded'], 'line')} had no recorded model "
+                                   "answer: the API is in replay mode, which makes no new model calls.")
+                    rows = v.held_rule_rows(held)
+                    if rows:
+                        trial_table(rows)
+                try:
+                    lines = cached("criteria", typed, False)
+                    st.markdown(f"#### Criteria lines ({len(lines['lines'])})")
+                    trial_table([{"Line": x["line_no"], "Section": v.SECTION_LABELS.get(x["section"], x["section"]),
+                                  "Criterion": x.get("text") or ""} for x in lines["lines"]])
+                except ApiError as e:
+                    show_error(e, "Could not load the criteria")
+
+# ---------------------------------------------------------------- Review queue
+if page == PAGES[4]:
+    lead("Results waiting for a coordinator: every Possible match and Needs information result. Advance each to the "
+         "investigator, or exclude it at pre-screening with a reason. Only the investigator decides eligibility.")
     try:
         views = {n: cached("trial_patients", n) for n in trial_ids}
         decisions = api.decisions()
@@ -297,67 +446,85 @@ with tab_queue:
     if views is not None:
         queue = v.review_queue(views, decisions, titles)
         f1, f2, f3 = st.columns(3)
-        status = f1.selectbox("Status", ["Waiting", "Confirmed", "Rejected", "All"], key="q_status")
+        status = f1.selectbox("Status", ["Waiting", "Advanced", "Pre-screen excluded", "All"], key="q_status")
         which = f2.selectbox("Result", ["Both"] + [v.ROLLUP_LABELS[r] for r in v.QUEUE_ROLLUPS], key="q_result")
         only = f3.selectbox("Trial", [None] + trial_ids, key="q_trial",
                             format_func=lambda n: "All trials" if n is None else trial_label[n])
-        rows = [r for r in queue if (status == "All" or r["status"] == status)
-                and (which == "Both" or r["result"] == which) and (only is None or r["nct_id"] == only)]
-        waiting = sum(r["status"] == "Waiting" for r in queue)
+        rows = [r for r in queue if (status == "All" or r["Status"] == status)
+                and (which == "Both" or r["Result"] == which) and (only is None or r["Trial ID"] == only)]
+        waiting = sum(r["Status"] == "Waiting" for r in queue)
         st.caption(f"{v.plural(len(queue), 'result')} in the queue, {waiting} waiting. Showing {len(rows)}.")
-        st.dataframe([{k: x for k, x in r.items() if k not in ("patient_id", "rollup")} for r in rows],
-                     hide_index=True)
+        st.dataframe([v.shown(r) for r in rows], hide_index=True, width="stretch", column_config=COLS)
 
         if rows:
             with st.form("decide"):
-                st.markdown("**Record a decision**")
+                st.markdown("#### Record a decision")
                 item = st.selectbox("Result", range(len(rows)), format_func=lambda i: (
-                    f"{rows[i]['patient']} · {rows[i]['nct_id']} · {rows[i]['result']} · {rows[i]['status']}"))
+                    f"Patient {rows[i]['Patient']}, {rows[i]['Trial ID']}: {rows[i]['Result']} ({rows[i]['Status']})"))
                 decision = st.radio("Decision", ["confirm", "reject"], horizontal=True,
-                                    format_func={"confirm": "Confirm the result", "reject": "Reject the result"}.get)
+                                    format_func=v.DECISION_LABELS.get)
+                reason = st.selectbox("Reason (required to exclude)", [""] + list(v.REASONS),
+                                      format_func=lambda r: r or "Choose a reason")
                 reviewer = st.text_input("Your name", key="reviewer")
-                note = st.text_input("Note (optional)", max_chars=1000)
+                note = st.text_input("Note (optional)", max_chars=900)
                 if st.form_submit_button("Save decision"):
                     if not reviewer.strip():
                         st.error("Add your name first: every decision records who made it.")
+                    elif decision == "reject" and not reason:
+                        st.error("Choose a reason: every pre-screen exclusion records why.")
                     else:
                         r = rows[item]
                         try:
-                            api.decide(r["nct_id"], decision, reviewer.strip(), note, patient_id=r["patient_id"])
-                            st.session_state["saved"] = (f"Saved: {r['patient']} · {r['nct_id']} {decision}ed by "
-                                                         f"{reviewer.strip()}.")
+                            api.decide(r["Trial ID"], decision, reviewer.strip(),
+                                       v.note_with_reason(decision, reason, note), patient_id=r["_patient_id"])
+                            st.session_state["saved"] = (f"Saved: patient {r['Patient']}, {r['Trial ID']}: "
+                                                         f"{v.STATUS_WORDS[decision].lower()} by {reviewer.strip()}.")
                             st.rerun()
                         except ApiError as e:
                             show_error(e, "Not saved")
         if st.session_state.get("saved"):
             st.success(st.session_state.pop("saved"))
-        st.markdown("**Recorded decisions**")
+        st.markdown("#### Recorded decisions")
         if decisions:
-            st.dataframe(v.decision_rows(decisions), hide_index=True)
+            st.dataframe(v.decision_rows(decisions), hide_index=True, width="stretch")
+            results = {(r["_patient_id"], r["Trial ID"]): r["Result"] for r in queue}
+            st.download_button("Download the pre-screening log (CSV)", v.log_csv(v.log_rows(decisions, results)),
+                               file_name="eligo_prescreening_log.csv", mime="text/csv")
+            st.caption("The log holds the short patient id only: no names, birth dates or other identity details.")
         else:
-            st.caption("None yet.")
-        st.caption("Decisions are stored by POST /decisions in outputs/ledger/decisions.jsonl on the API's side.")
+            st.caption("No decisions yet.")
 
-# ---------------------------------------------------------------- 5. How we check it
-with tab_proof:
+# ---------------------------------------------------------------- How results are checked
+if page == PAGES[5]:
+    lead("The checks behind the numbers in this app, each with the file it comes from.")
     try:
         ev = api.evidence()
     except ApiError as e:
         show_error(e, "Could not load the evidence")
         ev = None
     if ev:
-        st.dataframe([{"what was checked": r["what_was_checked"], "result": r["result"], "source": r["source"]}
-                      for r in ev["evidence"]], hide_index=True)
+        st.dataframe([{"What was checked": r["what_was_checked"], "Result": r["result"], "Source file": r["source"]}
+                      for r in ev["evidence"]], hide_index=True, width="stretch")
         if ev["not_available"]:
             st.caption("Not available in this deployment: " + ", ".join(ev["not_available"]))
-    st.markdown("""
-**What Eligo does:** downloads a registry snapshot and reconciles it against the source counts; flattens and audits
-it; has an LLM turn criteria lines into rules under a fixed contract, with every response recorded so a run can be
-replayed; compares the LLM's age and sex rules with the registry's own fields; checks rules against a patient with
-plain code; matches related condition codes through the SNOMED CT hierarchy; and explains results through an agent
-whose quotes are checked word for word.
-
-**What it does not do:** decide eligibility (a coordinator does); read labs, medications, procedures or pregnancy
-from the record (rules on these show as not checked); check conditions that are not mapped to codes yet; extract a
-new trial on request; or use real patient data.
+    a, b = st.columns(2, gap="large")
+    a.markdown("""
+#### What Eligo does
+- Downloads a registry snapshot and checks it against the registry's own counts.
+- Has a language model turn each criteria line into a rule under a fixed contract, and records every answer so a run
+  can be replayed.
+- Compares the model's age and sex rules with the registry's own fields.
+- Checks rules against a patient with plain code, and links related conditions through medical codes.
+- Extracts a new trial's rules on request and holds them for review; matching does not use them.
+- Explains results through an agent whose quotes are checked word for word.
 """)
+    b.markdown("""
+#### What it does not do
+- Decide eligibility: the investigator does.
+- Read lab results, medications, procedures or pregnancy from the record; rules on these need information.
+- Check conditions that are not linked to medical codes yet.
+- Use real patient data.
+""")
+    with st.expander("About this app"):
+        st.caption(f"API {api.base_url}. Agent mode: {health['agent_mode']}. Snapshot {health['snapshot_id']}. "
+                   "Every number on these pages comes from the API at run time.")

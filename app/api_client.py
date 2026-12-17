@@ -101,6 +101,14 @@ class EligoClient:
     def trial_patients(self, nct_id, rollup=None):
         return self._send("GET", f"/trials/{nct_id}/patients", params={"rollup": rollup})
 
+    def extract(self, nct_id):
+        """POST /trials/{nct_id}/extract: rules for a trial not extracted yet, held for review (never matched)."""
+        return self._send("POST", f"/trials/{nct_id}/extract")
+
+    def held_extraction(self, nct_id):
+        """GET /trials/{nct_id}/extract: an earlier held extraction for this trial."""
+        return self._send("GET", f"/trials/{nct_id}/extract")
+
     # ---------- evidence and decisions
     def evidence(self):
         return self._send("GET", "/evidence")
