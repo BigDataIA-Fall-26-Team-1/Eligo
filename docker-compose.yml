@@ -4,7 +4,9 @@
 #   docker compose logs -f api           its output, including the copied ledger rows
 #   docker compose down                  stop and remove the containers
 #
-# The MCP server and the app are added here in steps B5 and B2.
+#   docker compose up --build -d mcp     build and start the MCP server at http://localhost:8765/mcp
+#
+# The app is added here in step B2.
 name: eligo
 
 services:
@@ -27,6 +29,22 @@ services:
       - ./src:/app/src:ro
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  mcp:
+    build:
+      context: .
+      dockerfile: docker/mcp.Dockerfile
+      target: full
+    image: eligo-mcp:dev
+    ports:
+      - "127.0.0.1:8765:8765"   # this laptop only; on AWS the MCP server has no public address
+    healthcheck:
+      # The MCP server has no /health page, so the check only opens a connection to its port.
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8765), timeout=3).close()"]
       interval: 15s
       timeout: 5s
       retries: 3
