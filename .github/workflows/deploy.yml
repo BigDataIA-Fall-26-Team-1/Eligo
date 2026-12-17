@@ -10,6 +10,31 @@ name: Deploy
 on:
   push:
     branches: [main]
+    # Only when something the images are built from changes (the COPY lines of docker/app.Dockerfile,
+    # docker/api.Dockerfile and docker/mcp.Dockerfile; data changes show up as dvc.lock and data/*.dvc).
+    # Merges that only touch docs, the README or other reports do not deploy. Run by hand from the Actions tab
+    # (workflow_dispatch) whenever needed. If a Dockerfile starts copying a new path, add it here.
+    paths:
+      - "src/**"
+      - "app/**"
+      - "docker/**"
+      - "prompts/**"
+      - "mappings/**"
+      - "outputs/cache_agent/**"
+      - "params.yaml"
+      - "requirements.txt"
+      - ".dockerignore"
+      - "dvc.lock"
+      - "data/*.dvc"
+      - "reports/manifest.json"
+      - "reports/coverage.csv"
+      - "reports/reconcile.json"
+      - "reports/audit_flatten.json"
+      - "reports/extract_stats.json"
+      - "reports/extract_stats_wide.json"
+      - "reports/agreement.csv"
+      - "deploy/**"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:

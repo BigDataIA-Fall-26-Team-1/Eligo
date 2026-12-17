@@ -306,16 +306,22 @@ explain results through an agent, and run on AWS, with a person still making eve
 
 ## Running the demo app
 
-The app screens any patient against the 30-trial sample, live, with the same matching code as the pipeline. No LLM
-call, no network and no API key.
+The app is the coordinator's screen on top of the API (`src/eligo/api.py`): every result comes from the API over
+HTTP, and the app reads no data file itself. Start the API, then the app (two terminals, from the repo root):
 
 ```
 dvc pull data/flat data/rules data/patients
-streamlit run app/streamlit_app.py
+uvicorn eligo.api:app --app-dir src --port 8000
+ELIGO_API_URL=http://localhost:8000 streamlit run app/streamlit_app.py
 ```
 
-It opens at http://localhost:8501 with three tabs: **1. Screen a patient** (describe a new patient or pick a synthetic
-one), **2. Inside a trial** (every criteria line and what happened to it), **3. How we know it is right** (the checks).
+It opens at http://localhost:8501 with six pages: **Screen a patient** (pick a synthetic patient or describe a new
+one; results first, then what to find out next), **Patients for a trial** (every patient against one trial),
+**Trial criteria** (every criteria line and what Eligo did with it), **Look up any trial** (any NCT ID in the
+snapshot; extract a new trial's rules, held for review and never used in matching), **Review queue** (advance a
+result to investigator review or pre-screen exclude it with a reason; download the pre-screening log as CSV) and
+**How results are checked** (the checks behind the numbers). Locally the agent runs in replay mode, so "Ask why"
+answers only the recorded questions.
 
 ## Running the MCP server
 

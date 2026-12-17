@@ -124,9 +124,12 @@ def test_line_and_decline_labels_are_plain_words():
     codes = ["rule", "low_confidence", "not_a_criterion", "decline:subjective", "decline:out_of_catalog",
              "schema_refused:both_rule_and_decline", "schema_refused:span_not_found", "inclusion_disjunction",
              "cohort_specific", "none_declared", "no_section_heading", "non_patient_population", "not_recorded", None]
+    group_labels = {label for label, _ in v.LINE_GROUPS.values()}
     for c in codes:
         label = v.line_label(c)
-        assert "_" not in label and (":" in label or label.startswith("Not a criterion")), label
+        assert "_" not in label and (label in group_labels or label.startswith("Left for a person: ")), label
+    assert v.line_label("rule") == "Used in matching" and v.line_label("cohort_specific") == (
+        "Left for a person: it applies to one study group only")
     for c in ["eligibility_question", "out_of_scope", "citation_failed", "tool_refused:not_found",
               "tool_refused:patient_deceased", "tool_error:FileNotFoundError", "rollup_mismatch"]:
         assert "_" not in v.agent_decline_label(c), c
@@ -146,9 +149,9 @@ def test_next_steps_split_ask_from_not_checkable():
             {"field": "pregnancy", "outcome": "unknown", "reason": "x"}]},
     ]
     ask, not_checkable = v.next_steps(trials)
-    assert [(r["information"], r["trials waiting on it"]) for r in ask] == [("Lab result: HbA1c", 2),
-                                                                           ("Pregnancy status", 1)]
-    assert [r["information"] for r in not_checkable] == ["Condition not yet mapped to codes: heart failure"]
+    assert [(r["What to find out"], r["Trials waiting on it"]) for r in ask] == [("Lab result: HbA1c", 2),
+                                                                                ("Pregnancy status", 1)]
+    assert [r["What to find out"] for r in not_checkable] == ["Condition the trial asks about: heart failure"]
 
 
 def test_only_recorded_questions_are_offered_in_replay():
@@ -177,7 +180,66 @@ def test_review_queue_shows_latest_decision_and_waiting_first():
                  {"patient_id": "p1", "nct_id": "NCT1", "decision": "confirm", "reviewer": "B", "note": "rechecked",
                   "ts_utc": "2026-12-14T11:00:00.000000Z"}]
     q = v.review_queue({"NCT1": view}, decisions, {"NCT1": "Trial one"})
-    assert [(r["patient"], r["status"], r["reviewer"]) for r in q] == [("p2", "Waiting", ""), ("p1", "Confirmed", "B")]
+    assert [(r["Patient"], r["Status"], r["Reviewer"]) for r in q] == [("p2", "Waiting", ""), ("p1", "Advanced", "B")]
+    assert all(not k.startswith("_") for k in v.shown(q[0]))
+
+
+def test_decision_reason_is_saved_in_the_note_and_read_back():
+    note = v.note_with_reason("reject", "Rule looks misparsed", "line 17 is the healthy-control rule")
+    assert note == "[Pre-screen exclude: rule looks misparsed] line 17 is the healthy-control rule"
+    assert v.split_reason(note) == ("rule looks misparsed", "line 17 is the healthy-control rule")
+    assert v.note_with_reason("confirm", "", "") == "[Advance to investigator review]"
+    assert v.split_reason("plain note") == ("", "plain note")
+    assert "eligible" not in " ".join([*v.DECISION_LABELS.values(), *v.STATUS_WORDS.values()]).lower()
+
+
+def test_prescreening_log_has_no_identity_columns():
+    decisions = [{"patient_id": "p1234567-xyz", "nct_id": "NCT1", "decision": "reject", "reviewer": "A",
+                  "note": "[Pre-screen exclude: out of scope] arm B only", "ts_utc": "2026-12-14T10:00:00.000000Z"}]
+    rows = v.log_rows(decisions, {("p1234567-xyz", "NCT1"): "Possible match"})
+    assert list(rows[0]) == list(v.LOG_COLUMNS)
+    assert rows[0]["Patient"] == "p1234567" and rows[0]["Reason"] == "out of scope" and rows[0]["Note"] == "arm B only"
+    text = v.log_csv(rows)
+    assert text.splitlines()[0] == ",".join(v.LOG_COLUMNS) and "p1234567-xyz" not in text
+    assert not any(w in text.lower() for w in ("birth", "name,", "address"))
+
+
+def test_first_failed_criterion_for_excluded_trials():
+    t = {"rule_results": [
+        {"line_no": 9, "rule_index": 0, "outcome": "fail", "source_span": "Later line", "reason": "r9"},
+        {"line_no": 3, "rule_index": 0, "outcome": "fail", "source_span": "Type 2 diabetes", "reason": "not in record"},
+        {"line_no": 1, "rule_index": 0, "outcome": "pass", "source_span": "Adults", "reason": "ok"}]}
+    assert v.first_fail(t) == 'Line 3: "Type 2 diabetes" (not in record)'
+    assert v.first_fail({"rule_results": []}) is None
+
+
+def test_criteria_rows_by_section_and_group():
+    crit = {"lines": [{"line_no": 1, "section": "inclusion", "text": "Inclusion Criteria:", "category": "not_a_criterion"},
+                      {"line_no": 2, "section": "inclusion", "text": "Aged 18 or older", "category": "rule"},
+                      {"line_no": 5, "section": "exclusion", "text": "Investigator's opinion", "category": "decline:subjective"}]}
+    rules = [{"line_no": 2, "field": "age", "op": "gte", "value_number": 18.0, "value_text": None, "unit": "years"}]
+    rows = v.criteria_rows(crit, rules, section="inclusion", groups={"used", "held", "person"})
+    assert rows == [{"Line": 2, "Criterion": "Aged 18 or older", "What Eligo did with it": "Used in matching",
+                     "Rule(s) it became": "Age >= 18 years"}]
+    ex = v.criteria_rows(crit, rules, section="exclusion")
+    assert ex[0]["What Eligo did with it"] == "Left for a person: it needs a clinician's judgement"
+    cards = dict((k, n) for k, n, _ in v.coverage_cards({"lines_in": 8, "rule_lines": 3, "low_confidence_lines": 1,
+                                                        "declined_lines": 2, "triaged_lines": 1, "refused_lines": 1}))
+    assert cards == {"Criteria lines in total": 8, "Used in matching": 3, "Held back for review": 1,
+                     "Left for a person to read": 4}
+
+
+def test_trial_facts_and_held_rules_for_a_looked_up_trial():
+    facts = dict(v.trial_facts({"overall_status": "RECRUITING", "last_update_post_date": "2026-11-20",
+                                "min_age_raw": "18 Years", "max_age_raw": None, "sex": "ALL", "phases": ["PHASE2"],
+                                "conditions": ["Type 2 Diabetes"], "n_sites": 3}))
+    assert facts["Status in the snapshot"] == "Recruiting" and facts["Ages"] == "18 Years" and facts["Sex"] == "All"
+    held = {"lines_in": 4, "rules_written": 1, "llm_calls": 2, "categories": {"rule": 1, "decline:administrative": 1},
+            "rules": [{"line_no": 2, "rule_index": 0, "section": "inclusion", "field": "age", "op": "gte",
+                       "value_number": 18.0, "value_text": None, "unit": "years", "source_span": "Adults 18+",
+                       "confidence": 0.95, "line_category": "rule"}]}
+    assert v.held_rule_rows(held)[0]["Rule"] == "Age >= 18 years"
+    assert dict((k, n) for k, n, _ in v.held_summary(held))["Left for a person to read"] == 1
 
 
 # ---------------------------------------------------------------- the page itself, through the API
@@ -193,14 +255,19 @@ def _app():
 def test_app_runs_every_tab_through_the_api(env):
     at = _app().run()
     assert not at.exception, at.exception
-    metrics = {m.label: m.value for m in list(at.metric)[:4]}   # tab 1's counters (tab 2 has its own)
-    assert metrics["Possible match"] == "1" and metrics["Needs information"] == "1"   # tab 1, patient LIVE_A
+    md = " ".join(m.value for m in at.markdown)
+    assert 'Possible match</div><div class="rnum">1<' in md and 'Needs information</div><div class="rnum">1<' in md
     headings = [m.value for m in at.markdown if m.value.startswith("#### ")]
     assert "#### Needs information (1)" in headings and "#### Possible match (1)" in headings   # same labels
-    assert any("eligibility rules extracted from **2 trials**" in m.value for m in at.markdown)
-    tables = [t.value for t in at.dataframe]
-    assert any("Lab result: HbA1c" in t.to_string() for t in tables)        # ask the patient
-    assert any("Waiting" in t.to_string() for t in tables)                  # review queue
+    assert "Rules extracted from 2 trials" in md and "Synthetic patients only, not for clinical use" in md
+    assert any("Lab result: HbA1c" in t.value.to_string() for t in at.dataframe)    # ask the patient
+    for page in ("Patients for a trial", "Trial criteria", "Look up any trial", "Review queue",
+                 "How results are checked"):
+        at.radio(key="page").set_value(page).run()
+        assert not at.exception, (page, at.exception)
+        assert "Synthetic patients only, not for clinical use" in " ".join(m.value for m in at.markdown), page
+        if page == "Review queue":
+            assert any("Waiting" in t.value.to_string() for t in at.dataframe)
 
 
 def test_app_ask_why_and_record_a_decision(env):
@@ -210,6 +277,7 @@ def test_app_ask_why_and_record_a_decision(env):
     assert any("HbA1c is not matched yet" in s.value for s in at.success)
     assert env["agent"].calls[-1][2] == "What should I collect next for this patient?"
 
+    at.radio(key="page").set_value("Review queue").run()
     at.text_input(key="reviewer").set_value("Preksha")   # inside the form: sent with the submit click
     next(b for b in at.button if b.label == "Save decision").click().run()
     assert not at.exception, at.exception
@@ -254,3 +322,22 @@ def test_app_client_matches_committed_reports_for_real_patients():
     nct = expected[0]["nct_id"]   # the trial view agrees with the same reports
     tv = {p["patient_id"]: p["rollup"] for p in client.trial_patients(nct)["patients"]}
     assert tv == {r["patient_id"]: r["rollup"] for r in expected if r["nct_id"] == nct}
+
+
+def test_look_up_tab_checks_the_nct_id(env):
+    at = _app().run()
+    at.radio(key="page").set_value("Look up any trial").run()
+    at.text_input(key="lookup_id").set_value("nct123").run()
+    assert not at.exception, at.exception
+    assert any("NCT followed by 8 digits" in e.value for e in at.error)
+    at.text_input(key="lookup_id").set_value("NCT99999999").run()
+    assert not at.exception, at.exception
+    assert any("NCT99999999 is not in the snapshot" in e.value for e in at.error)
+
+
+def test_open_in_screen_a_patient_switches_the_page(env):
+    at = _app().run()
+    at.radio(key="page").set_value("Patients for a trial").run()
+    next(b for b in at.button if b.label == "Open in Screen a patient").click().run()
+    assert not at.exception, at.exception
+    assert at.radio(key="page").value == "Screen a patient"
