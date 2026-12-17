@@ -11,7 +11,10 @@
       "Condition": {
         "StringEquals": {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:BigDataIA-Fall-26-Team-1/Eligo:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub": [
+            "repo:BigDataIA-Fall-26-Team-1@333988221/Eligo@1478662698:ref:refs/heads/main",
+            "repo:BigDataIA-Fall-26-Team-1/Eligo:ref:refs/heads/main"
+          ]
         }
       }
     }
