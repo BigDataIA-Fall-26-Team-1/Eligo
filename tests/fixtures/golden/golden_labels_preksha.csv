@@ -1,0 +1,9 @@
+sheet_id,sample,draw_rank,overlap,nct_id,line_no,section,section_qualifier,depth,parent_text,clean_text,labeller,rules,decline_reason,note
+G001,diabetes30,1,yes,NCT90000001,3,inclusion,,0,,Age 18 to 65 years,Preksha,age | gt | 18 | years | | ; age | lt | 65 | years | |,,
+G002,diabetes30,2,yes,NCT90000001,5,inclusion,,0,,Adults with diabetes or prediabetes,Preksha,,ambiguous,OR
+G003,diabetes30,3,no,NCT90000002,7,exclusion,,0,,HbA1c > 10%,Preksha,lab_range | gt | 10 | % | HbA1c |,,
+G004,diabetes30,4,no,NCT90000002,9,exclusion,,0,,"History of heart failure, strokes or COPD",Preksha,condition_present | present | heart failure ; condition_present | present | stroke ; condition_present | present | COPD,,
+G005,wide,1,yes,NCT90000003,4,exclusion,,0,,Insulin within 3 months,Preksha,medication_within | present | insulin | months | | 3,,
+G006,wide,2,yes,NCT90000003,6,inclusion,,0,,Type 2 diabetes,Preksha,condition_present | present | type 2 diabetes mellitus | | |,,
+G007,wide,3,no,NCT90000004,8,exclusion,,0,,Any condition the investigator deems unsuitable,Preksha,,subjective,
+G008,wide,4,no,NCT90000004,10,exclusion,,0,,Chronic kidney disease,Preksha,condition_present | present | chronic kidney disease,,PARTIAL

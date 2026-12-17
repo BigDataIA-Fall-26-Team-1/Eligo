@@ -1,0 +1,15 @@
+nct_id,line_no,section,clean_text
+NCT90000011,1,inclusion,Inclusion Criteria:
+NCT90000011,2,inclusion,age 18  years or OLDER
+NCT90000011,3,inclusion,Women or men
+NCT90000011,4,inclusion,Type 2 diabetes
+NCT90000011,5,inclusion,HbA1c between 7% and 10%
+NCT90000011,6,exclusion,No history of stroke
+NCT90000011,7,exclusion,Pregnant women
+NCT90000011,8,exclusion,Insulin use within 3 months
+NCT90000011,9,inclusion,Surgery in the past 6 months
+NCT90000011,10,exclusion,Aspirin allergy
+NCT90000012,1,inclusion,Adults with asthma
+NCT90000012,2,exclusion,Current smoker
+NCT90000013,1,inclusion,Age over 65
+NCT90000013,2,exclusion,Dementia

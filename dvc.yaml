@@ -136,7 +136,7 @@ stages:
     - src/eligo/llm_client.py
     - src/eligo/flatten.py
     - src/eligo/config.py
-    - prompts
+    - prompts/extract_v1.md
     - outputs/cache
     - data/flat
     - reports/manifest.json
@@ -184,6 +184,7 @@ stages:
     - src/eligo/flatten.py
     - src/eligo/config.py
     - data/rules
+    - data/flat
     - data/patients
     - mappings
     - reports/coverage.csv
@@ -208,7 +209,7 @@ stages:
     - src/eligo/llm_client.py
     - src/eligo/flatten.py
     - src/eligo/config.py
-    - prompts
+    - prompts/extract_v1.md
     - outputs/cache_wide
     - data/flat
     - reports/manifest.json
@@ -255,6 +256,7 @@ stages:
     - src/eligo/flatten.py
     - src/eligo/config.py
     - data/rules_wide
+    - data/flat
     - data/patients
     - mappings
     - reports/coverage_wide.csv

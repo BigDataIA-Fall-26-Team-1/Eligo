@@ -1,0 +1,4 @@
+nct_id,line_no,section,rule_index,field,op,value_number,value_text,unit,item,window,line_category
+NCT90000003,4,exclusion,0,medication_within,present,,insulin,days,,90,rule
+NCT90000003,6,inclusion,0,condition_present,present,,T2DM,,,,rule
+NCT90000004,8,exclusion,0,condition_present,present,,unsuitable condition,,,,rule

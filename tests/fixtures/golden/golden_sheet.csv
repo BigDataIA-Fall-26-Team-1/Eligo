@@ -1,0 +1,9 @@
+sheet_id,sample,draw_rank,overlap,nct_id,line_no,section,section_qualifier,depth,parent_text,clean_text,labeller,rules,decline_reason,note
+G001,diabetes30,1,yes,NCT90000001,3,inclusion,,0,,Age 18 to 65 years,,,,
+G002,diabetes30,2,yes,NCT90000001,5,inclusion,,0,,Adults with diabetes or prediabetes,,,,
+G003,diabetes30,3,no,NCT90000002,7,exclusion,,0,,HbA1c > 10%,,,,
+G004,diabetes30,4,no,NCT90000002,9,exclusion,,0,,"History of heart failure, strokes or COPD",,,,
+G005,wide,1,yes,NCT90000003,4,exclusion,,0,,Insulin within 3 months,,,,
+G006,wide,2,yes,NCT90000003,6,inclusion,,0,,Type 2 diabetes,,,,
+G007,wide,3,no,NCT90000004,8,exclusion,,0,,Any condition the investigator deems unsuitable,,,,
+G008,wide,4,no,NCT90000004,10,exclusion,,0,,Chronic kidney disease,,,,

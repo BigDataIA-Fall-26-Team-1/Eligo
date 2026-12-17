@@ -192,12 +192,21 @@ with tab_screen:
         start = choices.index(focus) if focus in choices else 0
         nct_q = st.selectbox("About which trial", choices, index=start,
                              format_func=lambda n: "All trials" if n is None else trial_label.get(n, n))
-        suggested = [x for x in (v.fill_question(s, nct_q) for s in q["suggested_questions"]) if x]
-        picked = st.selectbox("Question", suggested + ["Type my own question"])
+        replay = q["agent_mode"] == "replay"
+        if replay:   # only the questions recorded for this patient and trial can be answered
+            offered = v.recorded_for(q.get("recorded", []), kw, nct_q)
+        else:
+            offered = [x for x in (v.fill_question(s, nct_q) for s in q["suggested_questions"]) if x]
+        picked = st.selectbox("Question", offered + ["Type my own question"])
         question = st.text_input("Your question") if picked == "Type my own question" else picked
-        if q["agent_mode"] == "replay":
-            st.caption("Replay mode: only questions recorded in advance are answered. Others come back as not "
-                       "recorded.")
+        if replay and offered:
+            st.caption("Replay mode: these questions were recorded in advance for this patient and trial, and their "
+                       "answers are played back. A question of your own is answered only if it was recorded.")
+        elif replay:
+            st.info("No answers are recorded for this patient and "
+                    f"{'trial' if nct_q else 'a question about all trials'}. In replay mode the agent answers only "
+                    f"recorded questions, which exist for: {v.recorded_pairs(q.get('recorded', []))}. "
+                    "In live mode (ELIGO_AGENT_MODE=record) it answers any question.")
         if st.button("Ask", disabled=not question):
             with st.spinner("Asking the agent"):
                 try:
@@ -205,8 +214,8 @@ with tab_screen:
                 except ApiError as e:
                     ans = None
                     if e.code == "not_recorded":
-                        st.info("This question has not been recorded for this patient and trial, and the API runs "
-                                "the agent in replay mode. Pick a suggested question or a demo pair.")
+                        st.info("This exact question has no recorded answer for this patient and trial, and the "
+                                "API runs the agent in replay mode. Pick one of the listed questions.")
                     else:
                         show_error(e, "The agent did not answer")
             if ans is not None:

@@ -1,0 +1,12 @@
+sheet_id,draw_rank,nct_id,line_no,rule_index,section,parent_text,clean_text,field,op,value,unit,item,window,source_span,judge,correct,note
+P001,1,NCT91000001,3,0,inclusion,,constructed line,age,gte,18,years,,,constructed,Pranav,yes,
+P002,2,NCT91000002,3,0,inclusion,,constructed line,age,lte,65,years,,,constructed,Pranav,yes,
+P003,3,NCT91000003,3,0,inclusion,,constructed line,condition_present,present,type 2 diabetes,,,,constructed,Pranav,yes,
+P004,4,NCT91000004,3,0,exclusion,,constructed line,condition_present,present,stroke,,,,constructed,Pranav,yes,
+P005,5,NCT91000005,3,0,exclusion,,constructed line,condition_present,present,heart failure,,,,constructed,Pranav,yes,
+P006,6,NCT91000006,3,0,inclusion,,constructed line,lab_range,gte,7,%,HbA1c,,constructed,Pranav,yes,
+P007,7,NCT91000007,3,0,exclusion,,constructed line,pregnancy,present,,,,,constructed,Pranav,yes,
+P008,8,NCT91000008,3,0,exclusion,,constructed line,medication_within,present,insulin,days,,90,constructed,Pranav,yes,
+P009,9,NCT91000009,3,0,inclusion,,constructed line,sex,eq,female,,,,constructed,Pranav,yes,
+P010,10,NCT91000010,3,0,exclusion,,constructed line,condition_present,present,asthma,,,,constructed,Pranav,no,the rule inverts the line
+P011,11,NCT91000011,3,0,inclusion,,constructed line,lab_range,lte,11,%,A1C,,constructed,Pranav,,Is A1C the same item as HbA1c?

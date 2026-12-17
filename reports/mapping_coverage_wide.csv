@@ -1,160 +1,160 @@
 rule_term,fields,mapped,codes,match_on,rules,trials
 hiv infection,condition_absent | condition_present,yes,2,ever,168,166
-hiv,condition_absent | condition_present,no,0,,136,131
+hiv,condition_absent | condition_present,yes,2,ever,136,131
 active tuberculosis,condition_present,no,0,,71,70
-human immunodeficiency virus (hiv) infection,condition_absent | condition_present,no,0,,64,63
-epilepsy,condition_absent | condition_present,no,0,,63,62
+human immunodeficiency virus (hiv) infection,condition_absent | condition_present,yes,2,ever,64,63
+epilepsy,condition_absent | condition_present,yes,1,ever,63,62
 active infection,condition_absent | condition_present,no,0,,62,62
 diabetes,condition_absent | condition_present,yes,2,active,62,60
-hepatitis c,condition_absent | condition_present,no,0,,51,50
+hepatitis c,condition_absent | condition_present,yes,1,active,51,50
 interstitial lung disease,condition_absent | condition_present,no,0,,47,43
 stroke,condition_absent | condition_present,yes,1,ever,45,43
-dementia,condition_absent | condition_present,no,0,,42,42
+dementia,condition_absent | condition_present,yes,2,ever,42,42
 type 2 diabetes,condition_absent | condition_present,yes,1,active,42,40
-active hepatitis b,condition_present,no,0,,39,39
-hepatitis b,condition_absent | condition_present,no,0,,39,39
-hepatitis c virus infection,condition_absent | condition_present,no,0,,39,39
+active hepatitis b,condition_present,yes,1,active,39,39
+hepatitis b,condition_absent | condition_present,yes,1,active,39,39
+hepatitis c virus infection,condition_absent | condition_present,yes,1,active,39,39
 schizophrenia,condition_absent | condition_present,no,0,,38,37
 heart failure,condition_absent | condition_present,yes,2,active,37,32
 bipolar disorder,condition_absent | condition_present,no,0,,35,34
-diabetes mellitus,condition_absent | condition_present,no,0,,35,33
+diabetes mellitus,condition_absent | condition_present,yes,2,active,35,33
 inflammatory bowel disease,condition_present,no,0,,34,34
-seizure disorder,condition_absent | condition_present,no,0,,33,32
+seizure disorder,condition_absent | condition_present,yes,1,ever,33,32
 primary immunodeficiency,condition_present,no,0,,32,31
-autoimmune disease,condition_absent | condition_present,no,0,,31,31
+autoimmune disease,condition_absent | condition_present,yes,2,active,31,31
 immunodeficiency,condition_absent | condition_present,no,0,,31,31
-myocardial infarction,condition_absent | condition_present,no,0,,31,31
+myocardial infarction,condition_absent | condition_present,yes,4,ever,31,31
 central nervous system metastases,condition_absent | condition_present,no,0,,30,30
 psychosis,condition_absent | condition_present,no,0,,29,29
-seizures,condition_present,no,0,,29,29
-active hepatitis c,condition_present,no,0,,28,28
+seizures,condition_present,yes,1,ever,29,29
+active hepatitis c,condition_present,yes,1,active,28,28
 brain metastases,condition_absent | condition_present,no,0,,28,27
-hepatitis b surface antigen positive,condition_present,no,0,,28,27
-human immunodeficiency virus (hiv),condition_absent | condition_present,no,0,,28,28
-opioid use disorder,condition_present,no,0,,28,28
+hepatitis b surface antigen positive,condition_present,yes,1,active,28,27
+human immunodeficiency virus (hiv),condition_absent | condition_present,yes,2,ever,28,28
+opioid use disorder,condition_present,yes,1,active,28,28
 type 2 diabetes mellitus,condition_absent | condition_present,yes,1,active,28,26
-active malignancy,condition_present,no,0,,27,27
+active malignancy,condition_present,yes,19,active,27,27
 carcinomatous meningitis,condition_present,no,0,,27,27
-cancer,condition_absent | condition_present,no,0,,26,24
-chronic kidney disease,condition_absent | condition_present,no,0,,26,22
-hepatitis c infection,condition_present,no,0,,26,26
-unstable angina,condition_absent | condition_present,no,0,,26,26
-breast cancer,condition_absent | condition_present,no,0,,25,25
-active hepatitis b virus infection,condition_present,no,0,,23,23
-atrial fibrillation,condition_absent | condition_present,no,0,,23,21
-hepatitis b virus infection,condition_absent | condition_present,no,0,,23,23
-rheumatoid arthritis,condition_absent | condition_present,no,0,,23,21
+cancer,condition_absent | condition_present,yes,19,active,26,24
+chronic kidney disease,condition_absent | condition_present,yes,4,active,26,22
+hepatitis c infection,condition_present,yes,1,active,26,26
+unstable angina,condition_absent | condition_present,yes,1,ever,26,26
+breast cancer,condition_absent | condition_present,yes,1,active,25,25
+active hepatitis b virus infection,condition_present,yes,1,active,23,23
+atrial fibrillation,condition_absent | condition_present,yes,1,active,23,21
+hepatitis b virus infection,condition_absent | condition_present,yes,1,active,23,23
+rheumatoid arthritis,condition_absent | condition_present,yes,1,active,23,21
 type 1 diabetes,condition_absent | condition_present,no,0,,23,23
-active hepatitis c virus infection,condition_present,no,0,,22,22
-active cancer,condition_present,no,0,,21,21
+active hepatitis c virus infection,condition_present,yes,1,active,22,22
+active cancer,condition_present,yes,19,active,21,21
 acute promyelocytic leukemia,condition_present,no,0,,20,20
-aids,condition_present,no,0,,20,20
-alcoholism,condition_absent | condition_present,no,0,,20,20
-active autoimmune disease,condition_present,no,0,,19,17
+aids,condition_present,yes,1,ever,20,20
+alcoholism,condition_absent | condition_present,yes,1,active,20,20
+active autoimmune disease,condition_present,yes,2,active,19,17
 glaucoma,condition_absent | condition_present,no,0,,19,18
-coagulopathy,condition_absent | condition_present,no,0,,18,17
-congestive heart failure,condition_absent | condition_present,no,0,,18,18
-hepatitis b infection,condition_present,no,0,,18,18
-human immunodeficiency virus infection,condition_present,no,0,,18,18
+coagulopathy,condition_absent | condition_present,yes,1,active,18,17
+congestive heart failure,condition_absent | condition_present,yes,1,active,18,18
+hepatitis b infection,condition_present,yes,1,active,18,18
+human immunodeficiency virus infection,condition_present,yes,2,ever,18,18
 nasopharyngeal carcinoma,condition_absent | condition_present,no,0,,18,18
 progressive multifocal leukoencephalopathy,condition_present,no,0,,18,18
 prostate cancer,condition_absent | condition_present,no,0,,18,18
-traumatic brain injury,condition_present,no,0,,18,18
+traumatic brain injury,condition_present,yes,3,ever,18,18
 type 1 diabetes mellitus,condition_present,no,0,,18,18
-alcohol use disorder,condition_absent | condition_present,no,0,,17,16
-asthma,condition_absent | condition_present,no,0,,17,15
+alcohol use disorder,condition_absent | condition_present,yes,1,active,17,16
+asthma,condition_absent | condition_present,yes,2,active,17,15
 cirrhosis,condition_absent | condition_present,no,0,,17,17
-drug abuse,condition_present,no,0,,17,17
+drug abuse,condition_present,yes,1,active,17,17
 hepatocellular carcinoma,condition_absent | condition_present,no,0,,17,16
 leptomeningeal disease,condition_absent | condition_present,no,0,,17,17
-malignancy,condition_present,no,0,,17,17
+malignancy,condition_present,yes,19,active,17,17
 parkinson's disease,condition_absent | condition_present,no,0,,17,17
 active pulmonary tuberculosis,condition_present,no,0,,16,16
-colorectal cancer,condition_absent | condition_present,no,0,,16,16
+colorectal cancer,condition_absent | condition_present,yes,4,active,16,16
 intracranial hemorrhage,condition_absent | condition_present,no,0,,16,16
 bleeding disorder,condition_present,no,0,,15,14
 eating disorder,condition_present,no,0,,15,15
-hypertension,condition_absent | condition_present,no,0,,15,14
+hypertension,condition_absent | condition_present,yes,1,active,15,14
 psychotic disorder,condition_present,no,0,,15,15
-pulmonary embolism,condition_present,no,0,,15,15
-substance use disorder,condition_absent | condition_present,no,0,,15,15
+pulmonary embolism,condition_present,yes,1,ever,15,15
+substance use disorder,condition_absent | condition_present,yes,2,active,15,15
 syphilis,condition_absent | condition_present,no,0,,15,15
 active hepatitis,condition_present,no,0,,14,13
 bleeding diathesis,condition_present,no,0,,14,14
-cystic fibrosis,condition_present,no,0,,14,14
+cystic fibrosis,condition_present,yes,1,ever,14,14
 liver cirrhosis,condition_absent | condition_present,no,0,,14,14
-major depressive disorder,condition_absent | condition_present,no,0,,14,14
+major depressive disorder,condition_absent | condition_present,yes,2,active,14,14
 metastatic breast cancer,condition_present,no,0,,14,14
 organ transplantation,condition_absent | condition_present,no,0,,14,14
 schizoaffective disorder,condition_present,no,0,,14,14
 uncontrolled hypertension,condition_absent | condition_present,no,0,,14,14
-unstable angina pectoris,condition_present,no,0,,14,14
-urinary tract infection,condition_present,no,0,,14,14
+unstable angina pectoris,condition_present,yes,1,ever,14,14
+urinary tract infection,condition_present,yes,4,active,14,14
 active central nervous system metastases,condition_present,no,0,,13,13
-active hepatitis c infection,condition_present,no,0,,13,13
+active hepatitis c infection,condition_present,yes,1,active,13,13
 active ocular infection,condition_present,no,0,,13,13
 active systemic infection,condition_present,no,0,,13,13
-deep vein thrombosis,condition_present,no,0,,13,13
+deep vein thrombosis,condition_present,yes,1,ever,13,13
 multiple sclerosis,condition_absent | condition_present,no,0,,13,13
 other malignant tumors,condition_present,no,0,,13,13
 tuberculosis,condition_absent | condition_present,no,0,,13,13
 uveitis,condition_present,no,0,,13,13
 active infection requiring systemic therapy,condition_present,no,0,,12,12
-chronic obstructive pulmonary disease,condition_absent | condition_present,no,0,,12,11
+chronic obstructive pulmonary disease,condition_absent | condition_present,yes,1,active,12,11
 coronary artery disease,condition_absent | condition_present,yes,1,ever,12,12
-human immunodeficiency virus,condition_present,no,0,,12,12
-liver disease,condition_absent | condition_present,no,0,,12,12
-multiple myeloma,condition_absent | condition_present,no,0,,12,11
+human immunodeficiency virus,condition_present,yes,2,ever,12,12
+liver disease,condition_absent | condition_present,yes,2,active,12,12
+multiple myeloma,condition_absent | condition_present,yes,1,active,12,11
 spinal cord compression,condition_present,no,0,,12,12
-suicidal ideation,condition_present,no,0,,12,12
+suicidal ideation,condition_present,yes,1,active,12,12
 allergy to local anesthetics,condition_present,no,0,,11,11
 cognitive impairment,condition_absent | condition_present,no,0,,11,11
 congenital long qt syndrome,condition_absent | condition_present,no,0,,11,10
 crohn's disease,condition_absent | condition_present,no,0,,11,11
-diabetic retinopathy,condition_absent | condition_present,no,0,,11,10
+diabetic retinopathy,condition_absent | condition_present,yes,3,active,11,10
 endometriosis,condition_absent | condition_present,no,0,,11,11
 myocarditis,condition_absent | condition_present,no,0,,11,11
 periodontitis,condition_absent | condition_present,no,0,,11,11
 psoriasis,condition_present,no,0,,11,10
 psychiatric disorder,condition_absent | condition_present,no,0,,11,10
 sickle cell disease,condition_absent | condition_present,no,0,,11,11
-substance abuse,condition_present,no,0,,11,11
+substance abuse,condition_present,yes,2,active,11,11
 syphilis infection,condition_present,no,0,,11,11
 transient ischemic attack,condition_present,no,0,,11,11
 active bleeding,condition_absent | condition_present,no,0,,10,10
 adenocarcinoma of the prostate,condition_present,no,0,,10,10
-alcohol abuse,condition_absent | condition_present,no,0,,10,10
+alcohol abuse,condition_absent | condition_present,yes,1,active,10,10
 autism spectrum disorder,condition_present,no,0,,10,10
 cardiomyopathy,condition_present,no,0,,10,10
 cardiovascular disease,condition_absent | condition_present,no,0,,10,8
-chronic liver disease,condition_absent | condition_present,no,0,,10,10
-depression,condition_absent | condition_present,no,0,,10,10
-fibromyalgia,condition_present,no,0,,10,10
-hcv infection,condition_present,no,0,,10,10
-hiv antibody positive,condition_present,no,0,,10,10
+chronic liver disease,condition_absent | condition_present,yes,2,active,10,10
+depression,condition_absent | condition_present,yes,2,active,10,10
+fibromyalgia,condition_present,yes,2,active,10,10
+hcv infection,condition_present,yes,1,active,10,10
+hiv antibody positive,condition_present,yes,2,ever,10,10
 idiopathic pulmonary fibrosis,condition_present,no,0,,10,9
-non-small cell lung cancer,condition_present,no,0,,10,10
-osteoporosis,condition_present,no,0,,10,10
+non-small cell lung cancer,condition_present,yes,5,active,10,10
+osteoporosis,condition_present,yes,2,active,10,10
 pacemaker,condition_present,no,0,,10,10
 pancreatitis,condition_absent | condition_present,no,0,,10,10
 pneumonitis,condition_absent | condition_present,no,0,,10,10
-ptsd,condition_absent | condition_present,no,0,,10,10
+ptsd,condition_absent | condition_present,yes,1,active,10,10
 ulcerative colitis,condition_present,no,0,,10,10
-covid-19,condition_present,no,0,,9,9
+covid-19,condition_present,yes,1,active,9,9
 g6pd deficiency,condition_present,no,0,,9,7
 long qt syndrome,condition_present,no,0,,9,9
-obstructive sleep apnea,condition_present,no,0,,9,9
+obstructive sleep apnea,condition_present,yes,1,active,9,9
 renal insufficiency,condition_present,no,0,,9,9
-sepsis,condition_absent | condition_present,no,0,,9,9
-systemic lupus erythematosus,condition_present,no,0,,9,9
-active hepatitis b infection,condition_present,no,0,,8,8
+sepsis,condition_absent | condition_present,yes,6,active,9,9
+systemic lupus erythematosus,condition_present,yes,1,active,9,9
+active hepatitis b infection,condition_present,yes,1,active,8,8
 active syphilis infection,condition_present,no,0,,8,8
 acute ischemic stroke,condition_present,no,0,,8,8
-alcohol dependence,condition_present,no,0,,8,8
-alcohol or drug abuse,condition_present,no,0,,8,8
+alcohol dependence,condition_present,yes,1,active,8,8
+alcohol or drug abuse,condition_present,yes,2,active,8,8
 amblyopia,condition_absent | condition_present,no,0,,8,8
 central nervous system involvement,condition_present,no,0,,8,8
-chronic hepatitis b,condition_present,no,0,,8,8
+chronic hepatitis b,condition_present,yes,1,active,8,8
 chronic renal failure,condition_present,no,0,,8,8
 decompensated heart failure,condition_present,no,0,,8,8
 dialysis,condition_absent | condition_present,no,0,,8,8
@@ -162,43 +162,43 @@ end stage renal disease,condition_present,no,0,,8,7
 inflammatory breast cancer,condition_present,no,0,,8,8
 ischemic stroke,condition_present,no,0,,8,8
 leptomeningeal metastases,condition_present,no,0,,8,8
-malignant tumors,condition_absent | condition_present,no,0,,8,8
+malignant tumors,condition_absent | condition_present,yes,19,active,8,8
 other malignancies,condition_absent | condition_present,no,0,,8,7
 porphyria,condition_present,no,0,,8,8
-sars-cov-2 infection,condition_present,no,0,,8,7
+sars-cov-2 infection,condition_present,yes,1,active,8,7
 severe non-ischemic cardiomyopathy,condition_present,no,0,,8,8
-small cell lung cancer,condition_absent | condition_present,no,0,,8,8
+small cell lung cancer,condition_absent | condition_present,yes,5,active,8,8
 solid organ transplant,condition_absent | condition_present,no,0,,8,8
-spinal cord injury,condition_present,no,0,,8,8
+spinal cord injury,condition_present,yes,1,ever,8,8
 thrombocytopenia,condition_absent | condition_present,no,0,,8,7
-active urinary tract infection,condition_present,no,0,,7,7
-active viral hepatitis,condition_present,no,0,,7,7
+active urinary tract infection,condition_present,yes,4,active,7,7
+active viral hepatitis,condition_present,yes,2,active,7,7
 central nervous system leukemia,condition_present,no,0,,7,7
-cerebral palsy,condition_present,no,0,,7,6
+cerebral palsy,condition_present,yes,1,ever,7,6
 congenital heart disease,condition_absent | condition_present,no,0,,7,6
-copd,condition_present,no,0,,7,6
-deep venous thrombosis,condition_present,no,0,,7,7
+copd,condition_present,yes,1,active,7,6
+deep venous thrombosis,condition_present,yes,1,ever,7,7
 distant metastasis,condition_absent | condition_present,no,0,,7,7
 down syndrome,condition_absent | condition_present,no,0,,7,6
 drug dependence,condition_absent | condition_present,no,0,,7,7
 gastroparesis,condition_present,no,0,,7,7
-hbsag positive,condition_present,no,0,,7,7
-hbv infection,condition_present,no,0,,7,7
+hbsag positive,condition_present,yes,1,active,7,7
+hbv infection,condition_present,yes,1,active,7,7
 head and neck cancer,condition_absent | condition_present,no,0,,7,7
-hepatitis c antibody positive,condition_present,no,0,,7,6
-hepatitis c virus antibody positive,condition_present,no,0,,7,7
-hypothyroidism,condition_present,no,0,,7,7
+hepatitis c antibody positive,condition_present,yes,1,ever,7,6
+hepatitis c virus antibody positive,condition_present,yes,1,ever,7,7
+hypothyroidism,condition_present,yes,1,active,7,7
 mental illness,condition_absent | condition_present,no,0,,7,7
-obesity,condition_present,no,0,,7,6
+obesity,condition_present,yes,2,active,7,6
 obsessive-compulsive disorder,condition_present,no,0,,7,7
 pancreatic cancer,condition_absent | condition_present,no,0,,7,7
 plasma cell leukemia,condition_absent | condition_present,no,0,,7,7
-renal failure,condition_present,no,0,,7,7
+renal failure,condition_present,yes,2,active,7,7
 solid organ transplantation,condition_absent | condition_present,no,0,,7,7
 uncontrolled diabetes,condition_present,no,0,,7,7
 uncontrolled epilepsy,condition_present,no,0,,7,7
 venous thromboembolism,condition_present,no,0,,7,7
-acquired immunodeficiency syndrome (aids),condition_present,no,0,,6,6
+acquired immunodeficiency syndrome (aids),condition_present,yes,1,ever,6,6
 active cns metastases,condition_present,no,0,,6,6
 active infection requiring systemic treatment,condition_present,no,0,,6,6
 active syphilis,condition_present,no,0,,6,6

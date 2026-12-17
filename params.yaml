@@ -158,6 +158,8 @@ api:                     # Part 8 FastAPI (src/eligo/api.py); run: uvicorn eligo
   agent_mode: replay     # replay: recorded questions only, no key; record = live (Anthropic API on a cache miss). The environment variable ELIGO_AGENT_MODE overrides this; the deployed API sets record
   max_screens: 1000      # screens kept in memory for GET /screen/{id}/why, oldest dropped first; starting value
   decisions_path: outputs/ledger/decisions.jsonl   # coordinator decisions, one JSON line each; ignored by Git
+  extract_calls_per_day: 300   # POST /trials/{nct_id}/extract: real LLM calls allowed per UTC day; cached lines are free; starting value
+  extract_dir: outputs/ledger/extract   # held rules, the daily call count and new LLM responses for that endpoint; ignored by Git
   suggested_questions:   # offered by the app; {nct_id} is filled in by the app. Recorded for the demo pairs (src/eligo/agent_eval.py)
   - "What should I collect next for this patient?"
   - "Which rules are unknown for this patient, and what should I collect next?"

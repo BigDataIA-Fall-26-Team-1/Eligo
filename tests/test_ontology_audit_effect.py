@@ -69,3 +69,18 @@ def test_section_text_shows_before_after_and_the_guard():
 
 def test_section_without_a_diff_says_not_measured():
     assert "Not measured yet" in "\n".join(oa._effect_lines(None))
+
+
+def test_section_shows_unknowns_from_unmapped_terms_when_measured():
+    s = {**_summary(), "unknown_term_not_mapped": {"before": 2, "after": 0}}
+    e = oa.effect_on_matching(s, ROWS)
+    assert e["unknown_term_not_mapped"] == {"before": 2, "after": 0}
+    text = "\n".join(oa._effect_lines(e))
+    assert "| rule outcome unknown because the condition term is not mapped | 2 | 0 | -2 |" in text
+
+
+def test_section_shows_mapping_file_terms_when_measured():
+    s = {**_summary(), "mapping_terms": {"before": 11, "after": 107}, "mapping_terms_touched": 97}
+    text = "\n".join(oa._effect_lines(oa.effect_on_matching(s, ROWS)))
+    assert "| Condition terms with a mapping | 11 | 15 | +4 |" in text
+    assert "| Terms in the mapping file (any sample) | 11 | 107 | +96 |" in text

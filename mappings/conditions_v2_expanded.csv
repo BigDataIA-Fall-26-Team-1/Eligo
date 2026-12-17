@@ -55,3 +55,240 @@ heart disease,56265001,children,active,129574000,Postoperative myocardial infarc
 heart disease,56265001,children,active,401303003,Acute ST segment elevation myocardial infarction (disorder),4,401303003 > 57054005 > 413439005 > 127337006 > 56265001,19
 heart disease,56265001,children,active,401314000,Acute non-ST segment elevation myocardial infarction (disorder),4,401314000 > 57054005 > 413439005 > 127337006 > 56265001,19
 heart disease,56265001,children,active,414545008,Ischemic heart disease (disorder),2,414545008 > 86175003 > 56265001,19
+hiv,86406008,children,ever,62479008,Acquired immune deficiency syndrome (disorder),2,62479008 > 81000119104 > 86406008,20
+hiv,86406008,children,ever,86406008,Human immunodeficiency virus infection (disorder),0,86406008,20
+human immunodeficiency virus (hiv) infection,86406008,children,ever,62479008,Acquired immune deficiency syndrome (disorder),2,62479008 > 81000119104 > 86406008,21
+human immunodeficiency virus (hiv) infection,86406008,children,ever,86406008,Human immunodeficiency virus infection (disorder),0,86406008,21
+epilepsy,84757009,self,ever,84757009,Epilepsy (disorder),0,84757009,22
+hepatitis c,50711007,children,active,128302006,Chronic hepatitis C (disorder),1,128302006 > 50711007,23
+dementia,52448006,children,ever,26929004,Alzheimer's disease (disorder),1,26929004 > 52448006,24
+dementia,52448006,children,ever,230265002,Familial Alzheimer's disease of early onset (disorder),3,230265002 > 416780008 > 12348006 > 52448006,24
+active hepatitis b,66071002,children,active,61977001,Chronic type B viral hepatitis (disorder),1,61977001 > 66071002,25
+hepatitis b,66071002,children,active,61977001,Chronic type B viral hepatitis (disorder),1,61977001 > 66071002,26
+hepatitis c virus infection,50711007,children,active,128302006,Chronic hepatitis C (disorder),1,128302006 > 50711007,27
+diabetes mellitus,73211009,children,active,44054006,Diabetes mellitus type 2 (disorder),1,44054006 > 73211009,28
+diabetes mellitus,73211009,children,active,427089005,Diabetes mellitus due to cystic fibrosis (disorder),3,427089005 > 5969009 > 8801005 > 73211009,28
+seizure disorder,128613002,self,ever,128613002,Seizure disorder (disorder),0,128613002,29
+autoimmune disease,85828009,children,active,69896004,Rheumatoid arthritis (disorder),1,69896004 > 85828009,30
+autoimmune disease,85828009,children,active,200936003,Lupus erythematosus (disorder),1,200936003 > 85828009,30
+myocardial infarction,22298006,children,ever,22298006,Myocardial infarction (disorder),0,22298006,31
+myocardial infarction,22298006,children,ever,129574000,Postoperative myocardial infarction (disorder),1,129574000 > 22298006,31
+myocardial infarction,22298006,children,ever,401303003,Acute ST segment elevation myocardial infarction (disorder),2,401303003 > 57054005 > 22298006,31
+myocardial infarction,22298006,children,ever,401314000,Acute non-ST segment elevation myocardial infarction (disorder),2,401314000 > 57054005 > 22298006,31
+seizures,128613002,self,ever,128613002,Seizure disorder (disorder),0,128613002,32
+active hepatitis c,50711007,children,active,128302006,Chronic hepatitis C (disorder),1,128302006 > 50711007,33
+hepatitis b surface antigen positive,66071002,children,active,61977001,Chronic type B viral hepatitis (disorder),1,61977001 > 66071002,34
+human immunodeficiency virus (hiv),86406008,children,ever,62479008,Acquired immune deficiency syndrome (disorder),2,62479008 > 81000119104 > 86406008,35
+human immunodeficiency virus (hiv),86406008,children,ever,86406008,Human immunodeficiency virus infection (disorder),0,86406008,35
+opioid use disorder,1336192000,children,active,5602001,Opioid abuse,1,5602001 > 1336192000,36
+active malignancy,363346000,children,active,91861009,Acute myeloid leukemia (disorder),4,91861009 > 91855006 > 93143009 > 127221002 > 363346000,37
+active malignancy,363346000,children,active,93143009,"Leukemia, disease (disorder)",2,93143009 > 127221002 > 363346000,37
+active malignancy,363346000,children,active,93761005,Primary malignant neoplasm of colon (disorder),5,93761005 > 93854002 > 371992003 > 363745004 > 372087000 > 363346000,37
+active malignancy,363346000,children,active,94260004,Metastatic malignant neoplasm to colon (disorder),6,94260004 > 1286863002 > 94365007 > 94346004 > 94313005 > 128462008 > 363346000,37
+active malignancy,363346000,children,active,94503003,Metastatic malignant neoplasm to prostate (disorder),3,94503003 > 94480000 > 363484005 > 363346000,37
+active malignancy,363346000,children,active,109838007,Overlapping malignant neoplasm of colon (disorder),4,109838007 > 109821008 > 187824009 > 448675008 > 363346000,37
+active malignancy,363346000,children,active,109989006,Multiple myeloma (disorder),2,109989006 > 127221002 > 363346000,37
+active malignancy,363346000,children,active,254632001,Small cell carcinoma of lung (disorder),3,254632001 > 448993007 > 722688002 > 363346000,37
+active malignancy,363346000,children,active,254637007,Non-small cell lung cancer (disorder),3,254637007 > 448993007 > 722688002 > 363346000,37
+active malignancy,363346000,children,active,254837009,Malignant neoplasm of breast (disorder),2,254837009 > 188361007 > 363346000,37
+active malignancy,363346000,children,active,363406005,Malignant neoplasm of colon (disorder),6,363406005 > 1286877004 > 363510005 > 363508008 > 255077007 > 448675008 > 363346000,37
+active malignancy,363346000,children,active,422968005,"Non-small cell carcinoma of lung, TNM stage 3 (disorder)",4,422968005 > 254637007 > 448993007 > 722688002 > 363346000,37
+active malignancy,363346000,children,active,423121009,"Non-small cell carcinoma of lung, TNM stage 4 (disorder)",4,423121009 > 254637007 > 448993007 > 722688002 > 363346000,37
+active malignancy,363346000,children,active,424132000,"Non-small cell carcinoma of lung, TNM stage 1 (disorder)",4,424132000 > 254637007 > 448993007 > 722688002 > 363346000,37
+active malignancy,363346000,children,active,425048006,"Non-small cell carcinoma of lung, TNM stage 2 (disorder)",4,425048006 > 254637007 > 448993007 > 722688002 > 363346000,37
+active malignancy,363346000,children,active,67811000119102,"Primary small cell malignant neoplasm of lung, TNM stage 1 (disorder)",4,67811000119102 > 254625005 > 363358000 > 188361007 > 363346000,37
+active malignancy,363346000,children,active,67821000119109,"Primary small cell malignant neoplasm of lung, TNM stage 2 (disorder)",4,67821000119109 > 254625005 > 363358000 > 188361007 > 363346000,37
+active malignancy,363346000,children,active,67831000119107,"Primary small cell malignant neoplasm of lung, TNM stage 3 (disorder)",4,67831000119107 > 254625005 > 363358000 > 188361007 > 363346000,37
+active malignancy,363346000,children,active,67841000119103,"Primary small cell malignant neoplasm of lung, TNM stage 4 (disorder)",4,67841000119103 > 254625005 > 363358000 > 188361007 > 363346000,37
+cancer,363346000,children,active,91861009,Acute myeloid leukemia (disorder),4,91861009 > 91855006 > 93143009 > 127221002 > 363346000,38
+cancer,363346000,children,active,93143009,"Leukemia, disease (disorder)",2,93143009 > 127221002 > 363346000,38
+cancer,363346000,children,active,93761005,Primary malignant neoplasm of colon (disorder),5,93761005 > 93854002 > 371992003 > 363745004 > 372087000 > 363346000,38
+cancer,363346000,children,active,94260004,Metastatic malignant neoplasm to colon (disorder),6,94260004 > 1286863002 > 94365007 > 94346004 > 94313005 > 128462008 > 363346000,38
+cancer,363346000,children,active,94503003,Metastatic malignant neoplasm to prostate (disorder),3,94503003 > 94480000 > 363484005 > 363346000,38
+cancer,363346000,children,active,109838007,Overlapping malignant neoplasm of colon (disorder),4,109838007 > 109821008 > 187824009 > 448675008 > 363346000,38
+cancer,363346000,children,active,109989006,Multiple myeloma (disorder),2,109989006 > 127221002 > 363346000,38
+cancer,363346000,children,active,254632001,Small cell carcinoma of lung (disorder),3,254632001 > 448993007 > 722688002 > 363346000,38
+cancer,363346000,children,active,254637007,Non-small cell lung cancer (disorder),3,254637007 > 448993007 > 722688002 > 363346000,38
+cancer,363346000,children,active,254837009,Malignant neoplasm of breast (disorder),2,254837009 > 188361007 > 363346000,38
+cancer,363346000,children,active,363406005,Malignant neoplasm of colon (disorder),6,363406005 > 1286877004 > 363510005 > 363508008 > 255077007 > 448675008 > 363346000,38
+cancer,363346000,children,active,422968005,"Non-small cell carcinoma of lung, TNM stage 3 (disorder)",4,422968005 > 254637007 > 448993007 > 722688002 > 363346000,38
+cancer,363346000,children,active,423121009,"Non-small cell carcinoma of lung, TNM stage 4 (disorder)",4,423121009 > 254637007 > 448993007 > 722688002 > 363346000,38
+cancer,363346000,children,active,424132000,"Non-small cell carcinoma of lung, TNM stage 1 (disorder)",4,424132000 > 254637007 > 448993007 > 722688002 > 363346000,38
+cancer,363346000,children,active,425048006,"Non-small cell carcinoma of lung, TNM stage 2 (disorder)",4,425048006 > 254637007 > 448993007 > 722688002 > 363346000,38
+cancer,363346000,children,active,67811000119102,"Primary small cell malignant neoplasm of lung, TNM stage 1 (disorder)",4,67811000119102 > 254625005 > 363358000 > 188361007 > 363346000,38
+cancer,363346000,children,active,67821000119109,"Primary small cell malignant neoplasm of lung, TNM stage 2 (disorder)",4,67821000119109 > 254625005 > 363358000 > 188361007 > 363346000,38
+cancer,363346000,children,active,67831000119107,"Primary small cell malignant neoplasm of lung, TNM stage 3 (disorder)",4,67831000119107 > 254625005 > 363358000 > 188361007 > 363346000,38
+cancer,363346000,children,active,67841000119103,"Primary small cell malignant neoplasm of lung, TNM stage 4 (disorder)",4,67841000119103 > 254625005 > 363358000 > 188361007 > 363346000,38
+chronic kidney disease,709044004,children,active,431855005,Chronic kidney disease stage 1 (disorder),1,431855005 > 709044004,39
+chronic kidney disease,709044004,children,active,431856006,Chronic kidney disease stage 2 (disorder),1,431856006 > 709044004,39
+chronic kidney disease,709044004,children,active,431857002,Chronic kidney disease stage 4 (disorder),1,431857002 > 709044004,39
+chronic kidney disease,709044004,children,active,433144002,Chronic kidney disease stage 3 (disorder),1,433144002 > 709044004,39
+hepatitis c infection,50711007,children,active,128302006,Chronic hepatitis C (disorder),1,128302006 > 50711007,40
+unstable angina,4557003,self,ever,4557003,Preinfarction syndrome (disorder),0,4557003,41
+breast cancer,254837009,self,active,254837009,Malignant neoplasm of breast (disorder),0,254837009,42
+active hepatitis b virus infection,66071002,children,active,61977001,Chronic type B viral hepatitis (disorder),1,61977001 > 66071002,43
+atrial fibrillation,49436004,self,active,49436004,Atrial fibrillation (disorder),0,49436004,44
+hepatitis b virus infection,66071002,children,active,61977001,Chronic type B viral hepatitis (disorder),1,61977001 > 66071002,45
+rheumatoid arthritis,69896004,self,active,69896004,Rheumatoid arthritis (disorder),0,69896004,46
+active hepatitis c virus infection,50711007,children,active,128302006,Chronic hepatitis C (disorder),1,128302006 > 50711007,47
+active cancer,363346000,children,active,91861009,Acute myeloid leukemia (disorder),4,91861009 > 91855006 > 93143009 > 127221002 > 363346000,48
+active cancer,363346000,children,active,93143009,"Leukemia, disease (disorder)",2,93143009 > 127221002 > 363346000,48
+active cancer,363346000,children,active,93761005,Primary malignant neoplasm of colon (disorder),5,93761005 > 93854002 > 371992003 > 363745004 > 372087000 > 363346000,48
+active cancer,363346000,children,active,94260004,Metastatic malignant neoplasm to colon (disorder),6,94260004 > 1286863002 > 94365007 > 94346004 > 94313005 > 128462008 > 363346000,48
+active cancer,363346000,children,active,94503003,Metastatic malignant neoplasm to prostate (disorder),3,94503003 > 94480000 > 363484005 > 363346000,48
+active cancer,363346000,children,active,109838007,Overlapping malignant neoplasm of colon (disorder),4,109838007 > 109821008 > 187824009 > 448675008 > 363346000,48
+active cancer,363346000,children,active,109989006,Multiple myeloma (disorder),2,109989006 > 127221002 > 363346000,48
+active cancer,363346000,children,active,254632001,Small cell carcinoma of lung (disorder),3,254632001 > 448993007 > 722688002 > 363346000,48
+active cancer,363346000,children,active,254637007,Non-small cell lung cancer (disorder),3,254637007 > 448993007 > 722688002 > 363346000,48
+active cancer,363346000,children,active,254837009,Malignant neoplasm of breast (disorder),2,254837009 > 188361007 > 363346000,48
+active cancer,363346000,children,active,363406005,Malignant neoplasm of colon (disorder),6,363406005 > 1286877004 > 363510005 > 363508008 > 255077007 > 448675008 > 363346000,48
+active cancer,363346000,children,active,422968005,"Non-small cell carcinoma of lung, TNM stage 3 (disorder)",4,422968005 > 254637007 > 448993007 > 722688002 > 363346000,48
+active cancer,363346000,children,active,423121009,"Non-small cell carcinoma of lung, TNM stage 4 (disorder)",4,423121009 > 254637007 > 448993007 > 722688002 > 363346000,48
+active cancer,363346000,children,active,424132000,"Non-small cell carcinoma of lung, TNM stage 1 (disorder)",4,424132000 > 254637007 > 448993007 > 722688002 > 363346000,48
+active cancer,363346000,children,active,425048006,"Non-small cell carcinoma of lung, TNM stage 2 (disorder)",4,425048006 > 254637007 > 448993007 > 722688002 > 363346000,48
+active cancer,363346000,children,active,67811000119102,"Primary small cell malignant neoplasm of lung, TNM stage 1 (disorder)",4,67811000119102 > 254625005 > 363358000 > 188361007 > 363346000,48
+active cancer,363346000,children,active,67821000119109,"Primary small cell malignant neoplasm of lung, TNM stage 2 (disorder)",4,67821000119109 > 254625005 > 363358000 > 188361007 > 363346000,48
+active cancer,363346000,children,active,67831000119107,"Primary small cell malignant neoplasm of lung, TNM stage 3 (disorder)",4,67831000119107 > 254625005 > 363358000 > 188361007 > 363346000,48
+active cancer,363346000,children,active,67841000119103,"Primary small cell malignant neoplasm of lung, TNM stage 4 (disorder)",4,67841000119103 > 254625005 > 363358000 > 188361007 > 363346000,48
+aids,62479008,self,ever,62479008,Acquired immune deficiency syndrome (disorder),0,62479008,49
+alcoholism,7200002,self,active,7200002,Alcoholism (disorder),0,7200002,50
+active autoimmune disease,85828009,children,active,69896004,Rheumatoid arthritis (disorder),1,69896004 > 85828009,51
+active autoimmune disease,85828009,children,active,200936003,Lupus erythematosus (disorder),1,200936003 > 85828009,51
+coagulopathy,234466008,self,active,234466008,Acquired coagulation disorder (disorder),0,234466008,52
+congestive heart failure,42343007,children,active,88805009,Chronic congestive heart failure (disorder),1,88805009 > 42343007,53
+hepatitis b infection,66071002,children,active,61977001,Chronic type B viral hepatitis (disorder),1,61977001 > 66071002,54
+human immunodeficiency virus infection,86406008,children,ever,62479008,Acquired immune deficiency syndrome (disorder),2,62479008 > 81000119104 > 86406008,55
+human immunodeficiency virus infection,86406008,children,ever,86406008,Human immunodeficiency virus infection (disorder),0,86406008,55
+traumatic brain injury,127295002,children,ever,62564004,Concussion with loss of consciousness (disorder),2,62564004 > 110030002 > 127295002,56
+traumatic brain injury,127295002,children,ever,110030002,Concussion injury of brain (disorder),1,110030002 > 127295002,56
+traumatic brain injury,127295002,children,ever,127295002,Traumatic brain injury (disorder),0,127295002,56
+alcohol use disorder,1336085007,children,active,7200002,Alcoholism (disorder),1,7200002 > 1336085007,57
+asthma,195967001,children,active,195967001,Asthma (disorder),0,195967001,58
+asthma,195967001,children,active,233678006,Childhood asthma (disorder),1,233678006 > 195967001,58
+drug abuse,361055000,self,active,361055000,Misuses drugs (finding),0,361055000,59
+malignancy,363346000,children,active,91861009,Acute myeloid leukemia (disorder),4,91861009 > 91855006 > 93143009 > 127221002 > 363346000,60
+malignancy,363346000,children,active,93143009,"Leukemia, disease (disorder)",2,93143009 > 127221002 > 363346000,60
+malignancy,363346000,children,active,93761005,Primary malignant neoplasm of colon (disorder),5,93761005 > 93854002 > 371992003 > 363745004 > 372087000 > 363346000,60
+malignancy,363346000,children,active,94260004,Metastatic malignant neoplasm to colon (disorder),6,94260004 > 1286863002 > 94365007 > 94346004 > 94313005 > 128462008 > 363346000,60
+malignancy,363346000,children,active,94503003,Metastatic malignant neoplasm to prostate (disorder),3,94503003 > 94480000 > 363484005 > 363346000,60
+malignancy,363346000,children,active,109838007,Overlapping malignant neoplasm of colon (disorder),4,109838007 > 109821008 > 187824009 > 448675008 > 363346000,60
+malignancy,363346000,children,active,109989006,Multiple myeloma (disorder),2,109989006 > 127221002 > 363346000,60
+malignancy,363346000,children,active,254632001,Small cell carcinoma of lung (disorder),3,254632001 > 448993007 > 722688002 > 363346000,60
+malignancy,363346000,children,active,254637007,Non-small cell lung cancer (disorder),3,254637007 > 448993007 > 722688002 > 363346000,60
+malignancy,363346000,children,active,254837009,Malignant neoplasm of breast (disorder),2,254837009 > 188361007 > 363346000,60
+malignancy,363346000,children,active,363406005,Malignant neoplasm of colon (disorder),6,363406005 > 1286877004 > 363510005 > 363508008 > 255077007 > 448675008 > 363346000,60
+malignancy,363346000,children,active,422968005,"Non-small cell carcinoma of lung, TNM stage 3 (disorder)",4,422968005 > 254637007 > 448993007 > 722688002 > 363346000,60
+malignancy,363346000,children,active,423121009,"Non-small cell carcinoma of lung, TNM stage 4 (disorder)",4,423121009 > 254637007 > 448993007 > 722688002 > 363346000,60
+malignancy,363346000,children,active,424132000,"Non-small cell carcinoma of lung, TNM stage 1 (disorder)",4,424132000 > 254637007 > 448993007 > 722688002 > 363346000,60
+malignancy,363346000,children,active,425048006,"Non-small cell carcinoma of lung, TNM stage 2 (disorder)",4,425048006 > 254637007 > 448993007 > 722688002 > 363346000,60
+malignancy,363346000,children,active,67811000119102,"Primary small cell malignant neoplasm of lung, TNM stage 1 (disorder)",4,67811000119102 > 254625005 > 363358000 > 188361007 > 363346000,60
+malignancy,363346000,children,active,67821000119109,"Primary small cell malignant neoplasm of lung, TNM stage 2 (disorder)",4,67821000119109 > 254625005 > 363358000 > 188361007 > 363346000,60
+malignancy,363346000,children,active,67831000119107,"Primary small cell malignant neoplasm of lung, TNM stage 3 (disorder)",4,67831000119107 > 254625005 > 363358000 > 188361007 > 363346000,60
+malignancy,363346000,children,active,67841000119103,"Primary small cell malignant neoplasm of lung, TNM stage 4 (disorder)",4,67841000119103 > 254625005 > 363358000 > 188361007 > 363346000,60
+colorectal cancer,1286877004,children,active,93761005,Primary malignant neoplasm of colon (disorder),2,93761005 > 363406005 > 1286877004,61
+colorectal cancer,1286877004,children,active,94260004,Metastatic malignant neoplasm to colon (disorder),2,94260004 > 363406005 > 1286877004,61
+colorectal cancer,1286877004,children,active,109838007,Overlapping malignant neoplasm of colon (disorder),2,109838007 > 363406005 > 1286877004,61
+colorectal cancer,1286877004,children,active,363406005,Malignant neoplasm of colon (disorder),1,363406005 > 1286877004,61
+hypertension,59621000,self,active,59621000,Essential hypertension (disorder),0,59621000,62
+pulmonary embolism,59282003,children,ever,706870000,Acute pulmonary embolism (disorder),1,706870000 > 59282003,63
+substance use disorder,1306691007,children,active,5602001,Opioid abuse,2,5602001 > 1306692000 > 1306691007,64
+substance use disorder,1306691007,children,active,7200002,Alcoholism (disorder),3,7200002 > 1336085007 > 11061003 > 1306691007,64
+cystic fibrosis,190905008,self,ever,190905008,Cystic fibrosis (disorder),0,190905008,65
+major depressive disorder,370143000,children,active,36923009,"Major depression, single episode (disorder)",1,36923009 > 370143000,66
+major depressive disorder,370143000,children,active,370143000,Major depressive disorder (disorder),0,370143000,66
+unstable angina pectoris,4557003,self,ever,4557003,Preinfarction syndrome (disorder),0,4557003,67
+urinary tract infection,68566005,children,active,45816000,Pyelonephritis (disorder),3,45816000 > 129128006 > 422747000 > 68566005,68
+urinary tract infection,68566005,children,active,68566005,Urinary tract infectious disease (disorder),0,68566005,68
+urinary tract infection,68566005,children,active,197927001,Recurrent urinary tract infection (disorder),1,197927001 > 68566005,68
+urinary tract infection,68566005,children,active,307426000,Acute infective cystitis (disorder),3,307426000 > 236620008 > 4009004 > 68566005,68
+active hepatitis c infection,50711007,children,active,128302006,Chronic hepatitis C (disorder),1,128302006 > 50711007,69
+deep vein thrombosis,128053003,children,ever,132281000119108,Acute deep venous thrombosis (disorder),1,132281000119108 > 128053003,70
+chronic obstructive pulmonary disease,13645005,children,active,87433001,Pulmonary emphysema (disorder),1,87433001 > 13645005,71
+human immunodeficiency virus,86406008,children,ever,62479008,Acquired immune deficiency syndrome (disorder),2,62479008 > 81000119104 > 86406008,72
+human immunodeficiency virus,86406008,children,ever,86406008,Human immunodeficiency virus infection (disorder),0,86406008,72
+liver disease,235856003,children,active,61977001,Chronic type B viral hepatitis (disorder),4,61977001 > 10295004 > 76783007 > 328383001 > 235856003,73
+liver disease,235856003,children,active,128302006,Chronic hepatitis C (disorder),4,128302006 > 10295004 > 76783007 > 328383001 > 235856003,73
+multiple myeloma,109989006,self,active,109989006,Multiple myeloma (disorder),0,109989006,74
+suicidal ideation,6471006,self,active,6471006,Suicidal thoughts (finding),0,6471006,75
+diabetic retinopathy,4855003,children,active,1501000119109,Proliferative diabetic retinopathy due to type II diabetes mellitus,2,1501000119109 > 59276001 > 4855003,76
+diabetic retinopathy,4855003,children,active,1551000119108,Nonproliferative diabetic retinopathy due to type II diabetes mellitus,2,1551000119108 > 390834004 > 4855003,76
+diabetic retinopathy,4855003,children,active,97331000119101,Macular edema and retinopathy due to type 2 diabetes mellitus (disorder),4,97331000119101 > 769220000 > 312912001 > 232020009 > 4855003,76
+substance abuse,1306691007,children,active,5602001,Opioid abuse,2,5602001 > 1306692000 > 1306691007,77
+substance abuse,1306691007,children,active,7200002,Alcoholism (disorder),3,7200002 > 1336085007 > 11061003 > 1306691007,77
+alcohol abuse,7200002,self,active,7200002,Alcoholism (disorder),0,7200002,78
+chronic liver disease,328383001,children,active,61977001,Chronic type B viral hepatitis (disorder),3,61977001 > 10295004 > 76783007 > 328383001,79
+chronic liver disease,328383001,children,active,128302006,Chronic hepatitis C (disorder),3,128302006 > 10295004 > 76783007 > 328383001,79
+depression,35489007,children,active,36923009,"Major depression, single episode (disorder)",2,36923009 > 370143000 > 35489007,80
+depression,35489007,children,active,370143000,Major depressive disorder (disorder),1,370143000 > 35489007,80
+fibromyalgia,203082005,children,active,95417003,Primary fibromyalgia syndrome (disorder),1,95417003 > 203082005,81
+fibromyalgia,203082005,children,active,203082005,Fibromyalgia (disorder),0,203082005,81
+hcv infection,50711007,children,active,128302006,Chronic hepatitis C (disorder),1,128302006 > 50711007,82
+hiv antibody positive,86406008,children,ever,62479008,Acquired immune deficiency syndrome (disorder),2,62479008 > 81000119104 > 86406008,83
+hiv antibody positive,86406008,children,ever,86406008,Human immunodeficiency virus infection (disorder),0,86406008,83
+non-small cell lung cancer,254637007,children,active,254637007,Non-small cell lung cancer (disorder),0,254637007,84
+non-small cell lung cancer,254637007,children,active,422968005,"Non-small cell carcinoma of lung, TNM stage 3 (disorder)",1,422968005 > 254637007,84
+non-small cell lung cancer,254637007,children,active,423121009,"Non-small cell carcinoma of lung, TNM stage 4 (disorder)",1,423121009 > 254637007,84
+non-small cell lung cancer,254637007,children,active,424132000,"Non-small cell carcinoma of lung, TNM stage 1 (disorder)",1,424132000 > 254637007,84
+non-small cell lung cancer,254637007,children,active,425048006,"Non-small cell carcinoma of lung, TNM stage 2 (disorder)",1,425048006 > 254637007,84
+osteoporosis,64859006,children,active,64859006,Osteoporosis (disorder),0,64859006,85
+osteoporosis,64859006,children,active,443165006,Osteoporotic fracture of bone (disorder),1,443165006 > 64859006,85
+ptsd,47505003,self,active,47505003,Posttraumatic stress disorder (disorder),0,47505003,86
+covid-19,840539006,self,active,840539006,Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder),0,840539006,87
+obstructive sleep apnea,78275009,self,active,78275009,Obstructive sleep apnea syndrome (disorder),0,78275009,88
+sepsis,91302008,children,active,76571007,Septic shock (disorder),1,76571007 > 91302008,89
+sepsis,91302008,children,active,91302008,Sepsis (disorder),0,91302008,89
+sepsis,91302008,children,active,448417001,Sepsis caused by Staphylococcus aureus (disorder),4,448417001 > 447894003 > 194394004 > 10001005 > 91302008,89
+sepsis,91302008,children,active,448813005,Sepsis caused by Pseudomonas (disorder),3,448813005 > 449082003 > 10001005 > 91302008,89
+sepsis,91302008,children,active,698819004,Postoperative sepsis (disorder),1,698819004 > 91302008,89
+sepsis,91302008,children,active,770349000,Sepsis caused by virus (disorder),1,770349000 > 91302008,89
+systemic lupus erythematosus,200936003,self,active,200936003,Lupus erythematosus (disorder),0,200936003,90
+active hepatitis b infection,66071002,children,active,61977001,Chronic type B viral hepatitis (disorder),1,61977001 > 66071002,91
+alcohol dependence,7200002,self,active,7200002,Alcoholism (disorder),0,7200002,92
+alcohol or drug abuse,1306692000,children,active,5602001,Opioid abuse,1,5602001 > 1306692000,93
+alcohol or drug abuse,7200002,children,active,7200002,Alcoholism (disorder),0,7200002,94
+chronic hepatitis b,61977001,self,active,61977001,Chronic type B viral hepatitis (disorder),0,61977001,95
+malignant tumors,363346000,children,active,91861009,Acute myeloid leukemia (disorder),4,91861009 > 91855006 > 93143009 > 127221002 > 363346000,96
+malignant tumors,363346000,children,active,93143009,"Leukemia, disease (disorder)",2,93143009 > 127221002 > 363346000,96
+malignant tumors,363346000,children,active,93761005,Primary malignant neoplasm of colon (disorder),5,93761005 > 93854002 > 371992003 > 363745004 > 372087000 > 363346000,96
+malignant tumors,363346000,children,active,94260004,Metastatic malignant neoplasm to colon (disorder),6,94260004 > 1286863002 > 94365007 > 94346004 > 94313005 > 128462008 > 363346000,96
+malignant tumors,363346000,children,active,94503003,Metastatic malignant neoplasm to prostate (disorder),3,94503003 > 94480000 > 363484005 > 363346000,96
+malignant tumors,363346000,children,active,109838007,Overlapping malignant neoplasm of colon (disorder),4,109838007 > 109821008 > 187824009 > 448675008 > 363346000,96
+malignant tumors,363346000,children,active,109989006,Multiple myeloma (disorder),2,109989006 > 127221002 > 363346000,96
+malignant tumors,363346000,children,active,254632001,Small cell carcinoma of lung (disorder),3,254632001 > 448993007 > 722688002 > 363346000,96
+malignant tumors,363346000,children,active,254637007,Non-small cell lung cancer (disorder),3,254637007 > 448993007 > 722688002 > 363346000,96
+malignant tumors,363346000,children,active,254837009,Malignant neoplasm of breast (disorder),2,254837009 > 188361007 > 363346000,96
+malignant tumors,363346000,children,active,363406005,Malignant neoplasm of colon (disorder),6,363406005 > 1286877004 > 363510005 > 363508008 > 255077007 > 448675008 > 363346000,96
+malignant tumors,363346000,children,active,422968005,"Non-small cell carcinoma of lung, TNM stage 3 (disorder)",4,422968005 > 254637007 > 448993007 > 722688002 > 363346000,96
+malignant tumors,363346000,children,active,423121009,"Non-small cell carcinoma of lung, TNM stage 4 (disorder)",4,423121009 > 254637007 > 448993007 > 722688002 > 363346000,96
+malignant tumors,363346000,children,active,424132000,"Non-small cell carcinoma of lung, TNM stage 1 (disorder)",4,424132000 > 254637007 > 448993007 > 722688002 > 363346000,96
+malignant tumors,363346000,children,active,425048006,"Non-small cell carcinoma of lung, TNM stage 2 (disorder)",4,425048006 > 254637007 > 448993007 > 722688002 > 363346000,96
+malignant tumors,363346000,children,active,67811000119102,"Primary small cell malignant neoplasm of lung, TNM stage 1 (disorder)",4,67811000119102 > 254625005 > 363358000 > 188361007 > 363346000,96
+malignant tumors,363346000,children,active,67821000119109,"Primary small cell malignant neoplasm of lung, TNM stage 2 (disorder)",4,67821000119109 > 254625005 > 363358000 > 188361007 > 363346000,96
+malignant tumors,363346000,children,active,67831000119107,"Primary small cell malignant neoplasm of lung, TNM stage 3 (disorder)",4,67831000119107 > 254625005 > 363358000 > 188361007 > 363346000,96
+malignant tumors,363346000,children,active,67841000119103,"Primary small cell malignant neoplasm of lung, TNM stage 4 (disorder)",4,67841000119103 > 254625005 > 363358000 > 188361007 > 363346000,96
+sars-cov-2 infection,840539006,self,active,840539006,Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder),0,840539006,97
+small cell lung cancer,254632001,children,active,254632001,Small cell carcinoma of lung (disorder),0,254632001,98
+small cell lung cancer,254632001,children,active,67811000119102,"Primary small cell malignant neoplasm of lung, TNM stage 1 (disorder)",2,67811000119102 > 1268348008 > 254632001,98
+small cell lung cancer,254632001,children,active,67821000119109,"Primary small cell malignant neoplasm of lung, TNM stage 2 (disorder)",2,67821000119109 > 1268348008 > 254632001,98
+small cell lung cancer,254632001,children,active,67831000119107,"Primary small cell malignant neoplasm of lung, TNM stage 3 (disorder)",2,67831000119107 > 1268348008 > 254632001,98
+small cell lung cancer,254632001,children,active,67841000119103,"Primary small cell malignant neoplasm of lung, TNM stage 4 (disorder)",2,67841000119103 > 1268348008 > 254632001,98
+spinal cord injury,90584004,children,ever,1734006,Fracture of vertebral column with spinal cord injury (disorder),1,1734006 > 90584004,99
+active urinary tract infection,68566005,children,active,45816000,Pyelonephritis (disorder),3,45816000 > 129128006 > 422747000 > 68566005,100
+active urinary tract infection,68566005,children,active,68566005,Urinary tract infectious disease (disorder),0,68566005,100
+active urinary tract infection,68566005,children,active,197927001,Recurrent urinary tract infection (disorder),1,197927001 > 68566005,100
+active urinary tract infection,68566005,children,active,307426000,Acute infective cystitis (disorder),3,307426000 > 236620008 > 4009004 > 68566005,100
+active viral hepatitis,3738000,children,active,61977001,Chronic type B viral hepatitis (disorder),2,61977001 > 10295004 > 3738000,101
+active viral hepatitis,3738000,children,active,128302006,Chronic hepatitis C (disorder),2,128302006 > 10295004 > 3738000,101
+cerebral palsy,128188000,self,ever,128188000,Cerebral palsy (disorder),0,128188000,102
+copd,13645005,children,active,87433001,Pulmonary emphysema (disorder),1,87433001 > 13645005,103
+deep venous thrombosis,128053003,children,ever,132281000119108,Acute deep venous thrombosis (disorder),1,132281000119108 > 128053003,104
+hbsag positive,66071002,children,active,61977001,Chronic type B viral hepatitis (disorder),1,61977001 > 66071002,105
+hbv infection,66071002,children,active,61977001,Chronic type B viral hepatitis (disorder),1,61977001 > 66071002,106
+hepatitis c antibody positive,50711007,children,ever,128302006,Chronic hepatitis C (disorder),1,128302006 > 50711007,107
+hepatitis c virus antibody positive,50711007,children,ever,128302006,Chronic hepatitis C (disorder),1,128302006 > 50711007,108
+hypothyroidism,40930008,children,active,83664006,Idiopathic atrophic hypothyroidism (disorder),2,83664006 > 111566002 > 40930008,109
+obesity,414915002,children,active,162864005,Body mass index 30+ - obesity (finding),1,162864005 > 414915002,110
+obesity,414915002,children,active,408512008,Body mass index 40+ - severely obese (finding),1,408512008 > 414915002,110
+renal failure,42399005,children,active,275408006,Postoperative renal failure (disorder),1,275408006 > 42399005,111
+renal failure,42399005,children,active,129721000119106,Acute renal failure on dialysis (disorder),2,129721000119106 > 14669001 > 42399005,111
+acquired immunodeficiency syndrome (aids),62479008,self,ever,62479008,Acquired immune deficiency syndrome (disorder),0,62479008,112

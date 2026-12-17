@@ -212,11 +212,10 @@ stages:
       md5: 5a3702aea77bc188e1229d6fa82a776a.dir
       size: 670204
       nfiles: 625
-    - path: prompts
+    - path: prompts/extract_v1.md
       hash: md5
-      md5: 3257f388ec2dd60ee7af52cedf965026.dir
+      md5: 819f8c4b080b368460be91bd1d3fe25d
       size: 7326
-      nfiles: 2
     - path: reports/manifest.json
       hash: md5
       md5: ea63f708d164075069aaf521995574dc
@@ -364,6 +363,11 @@ stages:
   match:
     cmd: python src/eligo/match.py
     deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
     - path: data/patients
       hash: md5
       md5: 7bd3e0b1b4eb5df787ac5309bc1b869a.dir
@@ -376,8 +380,8 @@ stages:
       nfiles: 1
     - path: mappings
       hash: md5
-      md5: a57cabdf188d190eb6c288f13d632182.dir
-      size: 45656
+      md5: 6d696bdeb6c89d3a34185e67d7bbc107.dir
+      size: 114389
       nfiles: 4
     - path: reports/coverage.csv
       hash: md5
@@ -405,8 +409,8 @@ stages:
       size: 12276
     - path: src/eligo/match.py
       hash: md5
-      md5: 7ce0b351171ceb171f7daf6457408bef
-      size: 15755
+      md5: 442d40af21c0dd80652e88c0337fbff3
+      size: 19365
     params:
       params.yaml:
         patients:
@@ -432,12 +436,12 @@ stages:
       size: 2200
     - path: reports/match_results.csv
       hash: md5
-      md5: db5e8bbe534ae3cf172f4adfa811a7ec
-      size: 1175131
+      md5: dc3f2166724bdbe6be7789992f55e928
+      size: 1172401
     - path: reports/match_summary.csv
       hash: md5
-      md5: 11afb3e3170310135a05f476ff769cd5
-      size: 126443
+      md5: a23a62c5d358606f6e513f8986fa2c69
+      size: 126313
   sample_wide:
     cmd: python src/eligo/sample_wide.py
     deps:
@@ -515,11 +519,10 @@ stages:
       md5: 19f26b22beeca42af118feeaf4d9b468.dir
       size: 160478088
       nfiles: 132059
-    - path: prompts
+    - path: prompts/extract_v1.md
       hash: md5
-      md5: 3257f388ec2dd60ee7af52cedf965026.dir
+      md5: 819f8c4b080b368460be91bd1d3fe25d
       size: 7326
-      nfiles: 2
     - path: reports/manifest.json
       hash: md5
       md5: ea63f708d164075069aaf521995574dc
@@ -631,6 +634,11 @@ stages:
   match_wide:
     cmd: python src/eligo/match.py --scope wide
     deps:
+    - path: data/flat
+      hash: md5
+      md5: 222b8f8bd4385219cf979c827647a2df.dir
+      size: 1310773491
+      nfiles: 5
     - path: data/patients
       hash: md5
       md5: 7bd3e0b1b4eb5df787ac5309bc1b869a.dir
@@ -643,8 +651,8 @@ stages:
       nfiles: 1
     - path: mappings
       hash: md5
-      md5: a57cabdf188d190eb6c288f13d632182.dir
-      size: 45656
+      md5: 6d696bdeb6c89d3a34185e67d7bbc107.dir
+      size: 114389
       nfiles: 4
     - path: reports/coverage_wide.csv
       hash: md5
@@ -672,8 +680,8 @@ stages:
       size: 12276
     - path: src/eligo/match.py
       hash: md5
-      md5: 7ce0b351171ceb171f7daf6457408bef
-      size: 15755
+      md5: 442d40af21c0dd80652e88c0337fbff3
+      size: 19365
     params:
       params.yaml:
         patients:
@@ -695,13 +703,13 @@ stages:
     outs:
     - path: reports/mapping_coverage_wide.csv
       hash: md5
-      md5: 1ade19ff4b414ee451109e1b9b479152
-      size: 241354
+      md5: 92a5df83150cef1bab836b0ff8619aa3
+      size: 241955
     - path: reports/match_results_wide.csv
       hash: md5
-      md5: d85edd6249e2a1606c5df3b5559ee48f
-      size: 222214751
+      md5: 8041cda0da5d5dd3056777fab7c4b840
+      size: 222157966
     - path: reports/match_summary_wide.csv
       hash: md5
-      md5: 4ef74bbb65bce77c1d77708f62ecd0ec
-      size: 42430284
+      md5: 61080dcc105bea59165dbf23b4af5a58
+      size: 42237118

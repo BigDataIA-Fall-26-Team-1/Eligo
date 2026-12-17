@@ -1,0 +1,5 @@
+nct_id,line_no,category,detail,cache_key
+NCT90000003,4,rule,,
+NCT90000003,6,rule,,
+NCT90000004,8,rule,,
+NCT90000004,10,decline:out_of_catalog,,

@@ -61,7 +61,7 @@ TRIAGED_LABELS = {   # set aside before or after extraction (match.TRIAGED)
 }
 # The agent's decline codes (Part 7, agent_contracts.DECLINE_CODES), in plain words.
 AGENT_DECLINE_LABELS = {
-    "eligibility_question": "The question asks for an eligibility decision. Eligo does not decide; the coordinator does.",
+    "eligibility_question": "Declined: the question asks for an eligibility decision.",
     "out_of_scope": "The question is outside what the agent explains.",
     "invalid_output": "The agent's answer did not have the required form.",
     "citation_failed": "The agent's answer quoted text that is not in the criteria.",
@@ -206,6 +206,31 @@ def next_steps(trials):
                 for k, v in items.items()]
         out[group] = sorted(rows, key=lambda r: (-r["trials waiting on it"], r["information"]))
     return out["ask"], out["not_checkable"]
+
+
+def recorded_for(recorded, kw, nct_id):
+    """The recorded questions (GET /questions, recorded) for this patient and trial; nct_id None means a question
+    about every trial. kw is what was screened: {"patient_id": ...} or {"patient": {...typed in...}}."""
+    pid, typed = kw.get("patient_id"), kw.get("patient")
+    return [r["question"] for r in recorded if r["nct_id"] == nct_id
+            and ((pid is not None and r["patient_id"] == pid)
+                 or (typed is not None and r["typed_in_patient"] is not None
+                     and {**{"current_conditions": [], "past_conditions": []}, **r["typed_in_patient"]} == typed))]
+
+
+def recorded_pairs(recorded):
+    """Where recorded answers exist, in words: '08917fa9 with NCT07083336; ...'."""
+    out = []
+    for r in recorded:
+        if r["patient_id"]:
+            who = r["patient_id"][:8]
+        else:
+            t = r["typed_in_patient"] or {}
+            who = f"a typed-in patient ({t.get('age_years')}, {t.get('sex')})"
+        pair = f"{who} with {r['nct_id'] or 'all trials'}"
+        if pair not in out:
+            out.append(pair)
+    return "; ".join(out)
 
 
 def fill_question(question, nct_id):

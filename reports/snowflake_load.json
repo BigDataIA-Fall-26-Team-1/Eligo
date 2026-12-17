@@ -1,0 +1,127 @@
+{
+  "snapshot_id": "20261201T0531Z",
+  "loaded_at_utc": "2026-12-15T23:13:38Z",
+  "snowflake": {
+    "region": "AWS_CA_CENTRAL_1",
+    "version": "10.44.101",
+    "warehouse": "ELIGO_WH",
+    "database": "ELIGO",
+    "schema": "FLAT"
+  },
+  "default_varchar_bytes": 16777216,
+  "tables": [
+    {
+      "table": "trials",
+      "parquet": "data/flat/20261201T0531Z/trials.parquet",
+      "local": {
+        "rows": 613955,
+        "distinct_nct_ids": 613955,
+        "largest_text_bytes": 612,
+        "largest_text_column": "official_title"
+      },
+      "snowflake": {
+        "rows": 613955,
+        "distinct_nct_ids": 613955,
+        "rows_loaded": 613955
+      },
+      "checks": {
+        "rows_equal": true,
+        "distinct_nct_ids_equal": true,
+        "rows_loaded_equal": true,
+        "fits_default_varchar": true
+      },
+      "pass": true
+    },
+    {
+      "table": "conditions",
+      "parquet": "data/flat/20261201T0531Z/conditions.parquet",
+      "local": {
+        "rows": 1107012,
+        "distinct_nct_ids": 612926,
+        "largest_text_bytes": 163,
+        "largest_text_column": "condition"
+      },
+      "snowflake": {
+        "rows": 1107012,
+        "distinct_nct_ids": 612926,
+        "rows_loaded": 1107012
+      },
+      "checks": {
+        "rows_equal": true,
+        "distinct_nct_ids_equal": true,
+        "rows_loaded_equal": true,
+        "fits_default_varchar": true
+      },
+      "pass": true
+    },
+    {
+      "table": "mesh",
+      "parquet": "data/flat/20261201T0531Z/mesh.parquet",
+      "local": {
+        "rows": 4443827,
+        "distinct_nct_ids": 483482,
+        "largest_text_bytes": 107,
+        "largest_text_column": "term"
+      },
+      "snowflake": {
+        "rows": 4443827,
+        "distinct_nct_ids": 483482,
+        "rows_loaded": 4443827
+      },
+      "checks": {
+        "rows_equal": true,
+        "distinct_nct_ids_equal": true,
+        "rows_loaded_equal": true,
+        "fits_default_varchar": true
+      },
+      "pass": true
+    },
+    {
+      "table": "sites",
+      "parquet": "data/flat/20261201T0531Z/sites.parquet",
+      "local": {
+        "rows": 3570426,
+        "distinct_nct_ids": 552657,
+        "largest_text_bytes": 268,
+        "largest_text_column": "facility"
+      },
+      "snowflake": {
+        "rows": 3570426,
+        "distinct_nct_ids": 552657,
+        "rows_loaded": 3570426
+      },
+      "checks": {
+        "rows_equal": true,
+        "distinct_nct_ids_equal": true,
+        "rows_loaded_equal": true,
+        "fits_default_varchar": true
+      },
+      "pass": true
+    },
+    {
+      "table": "criteria_lines",
+      "parquet": "data/flat/20261201T0531Z/criteria_lines.parquet",
+      "local": {
+        "rows": 12088069,
+        "distinct_nct_ids": 612874,
+        "largest_text_bytes": 7899,
+        "largest_text_column": "raw_text"
+      },
+      "snowflake": {
+        "rows": 12088069,
+        "distinct_nct_ids": 612874,
+        "rows_loaded": 12088069
+      },
+      "checks": {
+        "rows_equal": true,
+        "distinct_nct_ids_equal": true,
+        "rows_loaded_equal": true,
+        "fits_default_varchar": true
+      },
+      "pass": true
+    }
+  ],
+  "tables_passing": 5,
+  "tables_total": 5,
+  "pass": true
+}

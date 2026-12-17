@@ -1,0 +1,9 @@
+nct_id,line_no,section,rule_index,field,op,value_number,value_text,unit,item,window,line_category
+NCT90000001,3,inclusion,0,age,gte,18,,years,,,rule
+NCT90000001,3,inclusion,1,age,lte,780,,months,,,rule
+NCT90000001,5,inclusion,0,condition_present,present,,diabetes,,,,rule
+NCT90000002,7,exclusion,0,lab_range,gt,10.0,,% ,hba1c,,rule
+NCT90000002,9,exclusion,0,condition_present,present,,Heart  Failure,,,,rule
+NCT90000002,9,exclusion,1,condition_present,present,,strokes,,,,rule
+NCT90000002,9,exclusion,2,condition_present,present,,chronic obstructive pulmonary disease,,,,rule
+NCT90000002,9,exclusion,3,condition_present,present,,cardiac failure,,,,low_confidence

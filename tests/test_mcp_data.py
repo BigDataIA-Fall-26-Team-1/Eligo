@@ -62,6 +62,11 @@ def test_rules_come_from_every_file_and_duplicates_are_refused(data, tmp_path):
     assert params["mcp"]["rules_paths"]   # the normal-mode list is set in params.yaml
 
 
+def test_server_rules_carry_their_line_text(data):
+    # the server loads rules through match.load_rules, so match_patient sees line_text as match.py does (#145)
+    assert data.rules and all("line_text" in r and r["line_text"] is not None for r in data.rules)
+
+
 def test_trial(data):
     t = data.trial("NCT07584135")
     c.GetTrialOutput(snapshot_id="FIXTURE", call_id="t", **t)
