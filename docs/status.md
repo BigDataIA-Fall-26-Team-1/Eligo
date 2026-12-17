@@ -5,6 +5,18 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
+17 December 2026 (Preksha), Part 8 app redesign on branch `part-8-api` (`app/streamlit_app.py`, `app/view.py`,
+`app/api_client.py`, `tests/test_app.py`; no API change):
+- Six pages with navigation the app can switch: Screen a patient, Patients for a trial, Trial criteria, Look up any
+  trial (new), Review queue, How results are checked. "Open in Screen a patient" now opens that patient and trial.
+- Plain-language labels and column names; one colour per result; long-text tables wrap instead of cutting text;
+  the warning "Synthetic patients only, not for clinical use" on every page.
+- Look up any trial: any NCT ID in the snapshot, trial facts with a snapshot notice, criteria lines, and "Extract
+  rules (held for review)" through `POST /trials/{nct_id}/extract` (#53); held rules are never used in matching.
+- Review queue: "Advance to investigator review" or "Pre-screen exclude" (stored as confirm or reject), a reason
+  required to exclude and saved at the start of the note, and a CSV pre-screening log with short patient ids only.
+- Screen a patient: Excluded trials collapsed with the first failed criterion; the agent mode shown above "Ask why".
+
 17 December 2026 (Pradyumna), agent re-record (Part 7, Next item 2) on branch `part-5-lab-matching`:
 - Recorded once with prompt v4, `claude-haiku-5-5`, the same 18 questions as v3 (`python src/eligo/agent_eval.py
   --record --fixture`, then `--record`). Measured from `reports/agent_eval.md` and `reports/agent_eval_v4_fixture.md`:
