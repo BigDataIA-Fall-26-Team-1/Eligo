@@ -38,13 +38,6 @@ FIELD_LABELS = {"age": "Age", "sex": "Sex", "condition_present": "Has condition"
                 "pregnancy": "Pregnancy", "lab_range": "Lab result", "medication_within": "Medication",
                 "procedure_within": "Procedure"}
 
-# The three demo pairs from the Parts 4-5 document (patient ids are prefixes).
-DEMO_PAIRS = [
-    ("144c2edf", "NCT07467460", "Possible match resting on one rule"),
-    ("08917fa9", "NCT07083336", "Same trial, non-diabetic patient: excluded"),
-    ("75d6a35c", "NCT07083336", "Same trial, diabetic patient: needs information"),
-]
-
 # What happened to a criteria line (reports/coverage.csv category), in plain words.
 LINE_GROUPS = {   # group key -> (label, one-sentence meaning), in the order they are shown
     "used": ("Used in matching", "The line became a rule, and Eligo checks it against each patient."),
@@ -222,6 +215,31 @@ def stat_cards_html(items):
     cells = [f'<div class="scard" title="{esc(h)}"><div class="snum">{int(n)}</div><div class="slabel">{esc(lbl)}</div>'
              f'</div>' for lbl, n, h in items]
     return '<div class="scards">' + "".join(cells) + "</div>"
+
+
+NOWRAP = ("Line", "Section", "Result", "Trial ID", "Status", "Model confidence")
+
+
+def html_table(rows, wide=(), nowrap=NOWRAP):
+    """A plain HTML table whose cells wrap, so long criteria text is shown in full (st.dataframe cuts it off).
+    wide: column names that get more room; nowrap: short columns kept on one line."""
+    if not rows:
+        return ""
+    cols = list(rows[0])
+
+    def cls(c):
+        return " ".join(x for x, on in (("w", c in wide), ("nw", c in nowrap)) if on)
+    head = "".join(f'<th class="{cls(c)}">{esc(c)}</th>' for c in cols)
+    body = "".join("<tr>" + "".join(f'<td class="{cls(c)}">{esc(r.get(c, ""))}</td>' for c in cols) + "</tr>"
+                   for r in rows)
+    return f'<div class="tblwrap"><table class="tbl"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def facts_html(facts):
+    """Trial facts as label and value pairs in a grid, not a two-column table."""
+    cells = "".join(f'<div class="fact"><div class="flabel">{esc(k)}</div><div class="fval">{esc(val)}</div></div>'
+                    for k, val in facts)
+    return f'<div class="facts">{cells}</div>'
 
 
 def result_badge(rollup):

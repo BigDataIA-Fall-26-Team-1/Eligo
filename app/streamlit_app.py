@@ -40,9 +40,21 @@ html, body, p, li, label, input, textarea, select, button, td, th, h1, h2, h3, h
 h1, h2, h3, h4 { color: var(--ink); letter-spacing: 0; }
 .eligo-head { border-left: 6px solid var(--accent); padding: .3rem 0 .5rem 1.1rem; margin-bottom: .6rem; }
 .eligo-mark { font-size: 2.6rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
-.eligo-tag { font-size: 1.15rem; color: var(--ink); margin: .25rem 0 .6rem; max-width: 62ch; }
+.eligo-tag { font-size: 1.15rem; color: var(--ink); margin: .25rem 0 .6rem; }
 .eligo-sub { font-size: .9rem; color: var(--muted); }
-.lead { color: var(--muted); font-size: 1rem; margin: -.2rem 0 .8rem; max-width: 75ch; }
+.lead { color: var(--muted); font-size: 1rem; margin: -.2rem 0 .8rem; }
+.tblwrap { overflow-x: auto; margin: .2rem 0 .8rem; }
+.tbl { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tbl th { text-align: left; font-weight: 700; color: var(--muted); background: var(--panel);
+  border-bottom: 1px solid var(--line); padding: .45rem .6rem; }
+.tbl th.w { width: 38%; }
+.tbl td { border-bottom: 1px solid var(--line); padding: .45rem .6rem; vertical-align: top; color: var(--ink);
+  white-space: normal; overflow-wrap: break-word; }
+.tbl .nw { white-space: nowrap; width: 1%; }
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .6rem; margin: .4rem 0 .9rem; }
+.fact { background: var(--panel); border-radius: 6px; padding: .55rem .8rem; }
+.flabel { font-size: .8rem; color: var(--muted); }
+.fval { font-size: 1rem; color: var(--ink); font-weight: 700; }
 .rcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin: .4rem 0 1rem; }
 .rcard { border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 6px; padding: .6rem .8rem;
   background: #fff; }
@@ -156,7 +168,8 @@ def what_to_find_out(trials):
 
 
 def trial_table(rows):
-    st.dataframe(rows, hide_index=True, width="stretch", column_config=COLS)
+    """Tables with long text (criteria, rules) as wrapping HTML, so nothing is cut off."""
+    st.markdown(v.html_table(rows, wide=("Criterion", "Original criterion text")), unsafe_allow_html=True)
 
 
 try:
@@ -186,14 +199,15 @@ by_id = {p["patient_id"]: p for p in patients}
 if page == PAGES[0]:
     lead("Pick a patient to see which trials could fit, the criterion that excludes the others, and what to find "
          "out next.")
-    left, right = st.columns([1, 2.6], gap="large")
-    with left:
-        mode = st.radio("Patient", ["Pick a synthetic patient", "Describe a new patient"], key="mode")
+    with st.container(border=True):
+        mode = st.radio("Patient", ["Pick a synthetic patient", "Describe a new patient"], key="mode",
+                        horizontal=True)
         if mode == "Describe a new patient":
-            age = st.number_input("Age (years)", min_value=0, max_value=120, value=60, step=1)
-            sex = st.radio("Sex", ["female", "male"], horizontal=True)
-            current = st.multiselect("Current conditions", options)
-            past = st.multiselect("Past conditions (resolved)", [o for o in options if o not in current])
+            c1, c2, c3, c4 = st.columns([1, 1, 2, 2])
+            age = c1.number_input("Age (years)", min_value=0, max_value=120, value=60, step=1)
+            sex = c2.radio("Sex", ["female", "male"], horizontal=True)
+            current = c3.multiselect("Current conditions", options)
+            past = c4.multiselect("Past conditions (resolved)", [o for o in options if o not in current])
             st.caption(f"Only conditions the rules can check are listed ({len(options)}). Lab results, medications, "
                        "procedures and pregnancy are not read yet, so rules on them show as needing information.")
             kw = {"patient": {"age_years": int(age), "sex": sex, "current_conditions": current,
@@ -207,102 +221,92 @@ if page == PAGES[0]:
                                key="pid")
             kw = {"patient_id": pid}
             who = labels[pid].replace("Patient ", "patient ")
-            with st.expander("Worked examples"):
-                st.caption("Three patient and trial pairs that show the main kinds of result.")
-                for prefix, nct, text in v.DEMO_PAIRS:
-                    hits = [p for p in by_id if p.startswith(prefix)]
-                    if st.button(text, help=f"Patient {prefix} with {nct}", disabled=len(hits) != 1,
-                                 key=f"pair_{prefix}", width="stretch"):
-                        st.session_state["pid"], st.session_state["focus"] = hits[0], nct
-                        st.rerun()
 
-    with right:
-        try:
-            key, res = screen_once(**kw)
-        except ApiError as e:
-            show_error(e, "Screening failed")
-            st.stop()
-        st.subheader(f"Results for {who}")
-        counts = v.rollup_counts(res["trials"])
-        st.markdown(v.result_cards_html(counts), unsafe_allow_html=True)
+    try:
+        key, res = screen_once(**kw)
+    except ApiError as e:
+        show_error(e, "Screening failed")
+        st.stop()
+    st.subheader(f"Results for {who}")
+    counts = v.rollup_counts(res["trials"])
+    st.markdown(v.result_cards_html(counts), unsafe_allow_html=True)
 
-        focus = st.session_state.get("focus")
-        for rollup, group in v.group_trials(res["trials"]):
-            if rollup == "excluded":   # ruled out first: collapsed, one failed criterion per trial
-                open_it = any(t["nct_id"] == focus for t in group)
-                with st.expander(f"Excluded ({len(group)}): show the trials and the criterion that ruled each out",
-                                 expanded=open_it):
-                    st.caption(v.ROLLUP_HELP[rollup])
-                    for t in group:
-                        with st.expander(f"{t['nct_id']}: {v.cut(titles.get(t['nct_id']), 60)}",
-                                         expanded=t["nct_id"] == focus):
-                            st.markdown(f"**First criterion not met.** {v.first_fail(t) or ''}")
-                            trial_table(v.rule_rows(t))
-                            st.caption(f"{v.evidence_text(t)}. {v.lines_not_used(t['coverage'])}")
-                continue
-            group_heading(rollup, len(group))
-            for t in group:
-                with st.expander(f"{t['nct_id']}: {v.cut(titles.get(t['nct_id']), 70)} ({v.evidence_text(t)})",
-                                 expanded=t["nct_id"] == focus):
-                    trial_table(v.rule_rows(t))
-                    st.caption(v.lines_not_used(t["coverage"]) + " The Trial criteria page shows every line.")
-            if rollup == "possible_needs_info":
-                what_to_find_out(res["trials"])
+    focus = st.session_state.get("focus")
+    for rollup, group in v.group_trials(res["trials"]):
+        if rollup == "excluded":   # ruled out first: collapsed, one failed criterion per trial
+            open_it = any(t["nct_id"] == focus for t in group)
+            with st.expander(f"Excluded ({len(group)}): show the trials and the criterion that ruled each out",
+                             expanded=open_it):
+                st.caption(v.ROLLUP_HELP[rollup])
+                for t in group:
+                    with st.expander(f"{t['nct_id']}: {v.cut(titles.get(t['nct_id']), 60)}",
+                                     expanded=t["nct_id"] == focus):
+                        st.markdown(f"**First criterion not met.** {v.first_fail(t) or ''}")
+                        trial_table(v.rule_rows(t))
+                        st.caption(f"{v.evidence_text(t)}. {v.lines_not_used(t['coverage'])}")
+            continue
+        group_heading(rollup, len(group))
+        for t in group:
+            with st.expander(f"{t['nct_id']}: {v.cut(titles.get(t['nct_id']), 70)} ({v.evidence_text(t)})",
+                             expanded=t["nct_id"] == focus):
+                trial_table(v.rule_rows(t))
+                st.caption(v.lines_not_used(t["coverage"]) + " The Trial criteria page shows every line.")
+        if rollup == "possible_needs_info":
+            what_to_find_out(res["trials"])
 
-        # ---- the agent
-        st.markdown("---")
-        st.markdown("#### Ask why")
-        st.caption(v.AGENT_MODE_TEXT.get(health["agent_mode"], f"Agent mode: {health['agent_mode']}."))
-        try:
-            q = cached("questions")
-        except ApiError as e:
-            show_error(e, "Could not load the suggested questions")
-            q = {"suggested_questions": [], "agent_mode": health["agent_mode"]}
-        screened = sorted(t["nct_id"] for t in res["trials"])
-        choices = [None] + screened
-        start = choices.index(focus) if focus in choices else 0
-        nct_q = st.selectbox("About which trial", choices, index=start,
-                             format_func=lambda n: "All trials" if n is None else trial_label.get(n, n))
-        replay = q["agent_mode"] == "replay"
-        if replay:   # only the questions recorded for this patient and trial can be answered
-            offered = v.recorded_for(q.get("recorded", []), kw, nct_q)
-        else:
-            offered = [x for x in (v.fill_question(s, nct_q) for s in q["suggested_questions"]) if x]
-        picked = st.selectbox("Question", offered + ["Type my own question"])
-        question = st.text_input("Your question") if picked == "Type my own question" else picked
-        if replay and not offered:
-            st.info("No answers are recorded for this patient and "
-                    f"{'trial' if nct_q else 'a question about all trials'}. Recorded answers exist for: "
-                    f"{v.recorded_pairs(q.get('recorded', []))}.")
-        if st.button("Ask", disabled=not question):
-            with st.spinner("Asking the agent"):
-                try:
-                    ans = ask_agent(key, kw, question, nct_q)
-                except ApiError as e:
-                    ans = None
-                    if e.code == "not_recorded":
-                        st.info("This exact question has no recorded answer for this patient and trial. Pick one "
-                                "of the listed questions.")
-                    else:
-                        show_error(e, "The agent did not answer")
-            if ans is not None:
-                if ans["declined"]:
-                    st.warning(f"**{v.agent_decline_label(ans['decline_reason'])}** {ans['answer']}")
+    # ---- the agent
+    st.markdown("---")
+    st.markdown("#### Ask why")
+    st.caption(v.AGENT_MODE_TEXT.get(health["agent_mode"], f"Agent mode: {health['agent_mode']}."))
+    try:
+        q = cached("questions")
+    except ApiError as e:
+        show_error(e, "Could not load the suggested questions")
+        q = {"suggested_questions": [], "agent_mode": health["agent_mode"]}
+    screened = sorted(t["nct_id"] for t in res["trials"])
+    choices = [None] + screened
+    start = choices.index(focus) if focus in choices else 0
+    nct_q = st.selectbox("About which trial", choices, index=start,
+                         format_func=lambda n: "All trials" if n is None else trial_label.get(n, n))
+    replay = q["agent_mode"] == "replay"
+    if replay:   # only the questions recorded for this patient and trial can be answered
+        offered = v.recorded_for(q.get("recorded", []), kw, nct_q)
+    else:
+        offered = [x for x in (v.fill_question(s, nct_q) for s in q["suggested_questions"]) if x]
+    picked = st.selectbox("Question", offered + ["Type my own question"])
+    question = st.text_input("Your question") if picked == "Type my own question" else picked
+    if replay and not offered:
+        st.info("No answers are recorded for this patient and "
+                f"{'trial' if nct_q else 'a question about all trials'}. Recorded answers exist for: "
+                f"{v.recorded_pairs(q.get('recorded', []))}.")
+    if st.button("Ask", disabled=not question):
+        with st.spinner("Asking the agent"):
+            try:
+                ans = ask_agent(key, kw, question, nct_q)
+            except ApiError as e:
+                ans = None
+                if e.code == "not_recorded":
+                    st.info("This exact question has no recorded answer for this patient and trial. Pick one "
+                            "of the listed questions.")
                 else:
-                    st.success(ans["answer"])
-                if ans.get("citations"):
-                    st.markdown("**Criteria the answer quotes**")
-                    st.dataframe([{"Trial ID": c["nct_id"], "Line": c["line_no"], "Quoted text": c["quote"]}
-                                  for c in ans["citations"]], hide_index=True, width="stretch")
-                if ans.get("missing_information"):
-                    st.markdown("**Rules that need information**")
-                    st.dataframe([{"Trial ID": m["nct_id"], "Line": m["line_no"],
-                                   "Rule type": v.FIELD_LABELS.get(m["field"], m["field"]),
-                                   "Original criterion text": m["quote"], "Why": m["reason"]}
-                                  for m in ans["missing_information"]], hide_index=True, width="stretch",
-                                 column_config=COLS)
-                st.caption("The agent explains the matching results; it does not decide. Code checks every quote "
-                           "word for word against the criteria.")
+                    show_error(e, "The agent did not answer")
+        if ans is not None:
+            if ans["declined"]:
+                st.warning(f"**{v.agent_decline_label(ans['decline_reason'])}** {ans['answer']}")
+            else:
+                st.success(ans["answer"])
+            if ans.get("citations"):
+                st.markdown("**Criteria the answer quotes**")
+                trial_table([{"Trial ID": c["nct_id"], "Line": c["line_no"], "Quoted text": c["quote"]}
+                             for c in ans["citations"]])
+            if ans.get("missing_information"):
+                st.markdown("**Rules that need information**")
+                trial_table([{"Trial ID": m["nct_id"], "Line": m["line_no"],
+                              "Rule type": v.FIELD_LABELS.get(m["field"], m["field"]),
+                              "Original criterion text": m["quote"], "Why": m["reason"]}
+                             for m in ans["missing_information"]])
+            st.caption("The agent explains the matching results; it does not decide. Code checks every quote "
+                       "word for word against the criteria.")
 
 # ---------------------------------------------------------------- Patients for a trial
 if page == PAGES[1]:
@@ -386,8 +390,7 @@ if page == PAGES[3]:
                 show_error(e, "Could not load the trial")
         if t:
             st.markdown(f"### {t.get('brief_title') or typed}")
-            facts = v.trial_facts(t)
-            st.dataframe([{"": k, "Value": val} for k, val in facts], hide_index=True, width="stretch")
+            st.markdown(v.facts_html(v.trial_facts(t)), unsafe_allow_html=True)
             st.info(f"From ClinicalTrials.gov snapshot {health['snapshot_id']}. Check the current protocol before "
                     "acting on it.")
             if t.get("coverage"):
@@ -402,6 +405,10 @@ if page == PAGES[3]:
                     except ApiError as e:
                         if e.code != "not_held":
                             show_error(e, "Could not read an earlier extraction")
+                st.markdown("#### Extract this trial's rules")
+                st.caption("Eligo's model reads each criteria line below and writes the rules it finds, the same "
+                           "way it did for the 30 trials Eligo has read. The rules are saved for a person to review. "
+                           "They do not change any screening result, and matching never uses them.")
                 if st.button("Extract rules (held for review)", key="extract_btn"):
                     with st.spinner("Reading the criteria lines"):
                         try:
