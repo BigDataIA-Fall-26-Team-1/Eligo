@@ -1,0 +1,560 @@
+{
+  "counts": {
+    "summary_rows": 5670,
+    "joined_pairs": 5670,
+    "patients": 189,
+    "trials": 30,
+    "both": 1454,
+    "eligo_only": 1505,
+    "registry_only": 417,
+    "neither": 2294,
+    "inline_removed": {
+      "NCT05651919": 137,
+      "NCT07702890": 140
+    },
+    "eligo_only_after_filter": 1228
+  },
+  "freeze_counts": {
+    "summary_rows": 1500,
+    "joined_pairs": 1500,
+    "patients": 50,
+    "trials": 30,
+    "both": 352,
+    "eligo_only": 330,
+    "registry_only": 101,
+    "neither": 717,
+    "inline_removed": {
+      "NCT05651919": 34,
+      "NCT07702890": 40
+    },
+    "eligo_only_after_filter": 256
+  },
+  "registry_only": [
+    {
+      "registry_field": "max age",
+      "rollup": "possible_needs_info",
+      "pairs": 193,
+      "eligo_has_rule_for_field": 0
+    },
+    {
+      "registry_field": "max age",
+      "rollup": "no_rules",
+      "pairs": 138,
+      "eligo_has_rule_for_field": 0
+    },
+    {
+      "registry_field": "sex",
+      "rollup": "possible_needs_info",
+      "pairs": 56,
+      "eligo_has_rule_for_field": 0
+    },
+    {
+      "registry_field": "sex",
+      "rollup": "possible_match",
+      "pairs": 28,
+      "eligo_has_rule_for_field": 0
+    },
+    {
+      "registry_field": "min age",
+      "rollup": "possible_needs_info",
+      "pairs": 2,
+      "eligo_has_rule_for_field": 0
+    }
+  ],
+  "sample": [
+    {
+      "k": 1,
+      "patient_id": "62f60bdb-cc5c-8305-b98b-f2b229a55eca",
+      "nct_id": "NCT07881458"
+    },
+    {
+      "k": 2,
+      "patient_id": "62beb9a9-e87f-9041-6a04-64edcc0945c0",
+      "nct_id": "NCT07549373"
+    },
+    {
+      "k": 3,
+      "patient_id": "e08cd545-95e9-06f8-3a5c-e7b0fd486513",
+      "nct_id": "NCT07467460"
+    },
+    {
+      "k": 4,
+      "patient_id": "aee51cc7-e128-6673-fa61-e3d81917fd27",
+      "nct_id": "NCT07083336"
+    },
+    {
+      "k": 5,
+      "patient_id": "6f45f2e9-a617-570a-8867-dec1260088bb",
+      "nct_id": "NCT07549373"
+    },
+    {
+      "k": 6,
+      "patient_id": "4aaa0001-3832-cc52-e2f3-47aad08f4284",
+      "nct_id": "NCT07549373"
+    },
+    {
+      "k": 7,
+      "patient_id": "86694380-2af0-a338-b247-080cb9effe39",
+      "nct_id": "NCT07911007"
+    },
+    {
+      "k": 8,
+      "patient_id": "ae9588e2-a5d3-3cb5-acdf-17a97eb9222b",
+      "nct_id": "NCT07467460"
+    },
+    {
+      "k": 9,
+      "patient_id": "623d58fd-c814-cab9-c258-ac64c43dc22f",
+      "nct_id": "NCT07662213"
+    },
+    {
+      "k": 10,
+      "patient_id": "99177594-2e47-8bac-fd47-1e78c9681e17",
+      "nct_id": "NCT07881458"
+    },
+    {
+      "k": 11,
+      "patient_id": "c3197b59-e922-93f1-df8e-1794a4c1d216",
+      "nct_id": "NCT07662213"
+    },
+    {
+      "k": 12,
+      "patient_id": "c0a47dee-cc72-29ce-df5a-ea6d306c36a4",
+      "nct_id": "NCT04101669"
+    },
+    {
+      "k": 13,
+      "patient_id": "f554427c-8d73-cd71-9b84-b4433f496c80",
+      "nct_id": "NCT07662213"
+    },
+    {
+      "k": 14,
+      "patient_id": "942cb10d-007d-aafa-2837-29f4cfe5faf5",
+      "nct_id": "NCT07467460"
+    },
+    {
+      "k": 15,
+      "patient_id": "b848f61c-551c-9932-a2f7-5397cec35f30",
+      "nct_id": "NCT07889388"
+    },
+    {
+      "k": 16,
+      "patient_id": "9d45409f-6a56-52fd-ffb7-b6175d5ad3d4",
+      "nct_id": "NCT06180837"
+    },
+    {
+      "k": 17,
+      "patient_id": "221ab1a1-8357-1cef-7363-738d5a9172d7",
+      "nct_id": "NCT04101669"
+    },
+    {
+      "k": 18,
+      "patient_id": "8e24bdd8-1d25-a11e-e559-63b0fc12569e",
+      "nct_id": "NCT06805786"
+    },
+    {
+      "k": 19,
+      "patient_id": "13680ca8-4f1e-0d86-3b43-8afa0f90dc78",
+      "nct_id": "NCT07467460"
+    },
+    {
+      "k": 20,
+      "patient_id": "96008de5-6d2c-7a4e-245c-0ad0937c4045",
+      "nct_id": "NCT07053293"
+    }
+  ],
+  "sheet": [
+    {
+      "k": 1,
+      "patient_id": "62f60bdb-cc5c-8305-b98b-f2b229a55eca",
+      "patient": "62f60bdb",
+      "nct_id": "NCT07881458",
+      "age": 46,
+      "sex": "F",
+      "failing": [
+        {
+          "line_no": 3,
+          "field": "condition_present",
+          "reason": "not in record (active, 1 mapped code)",
+          "source_span": "Have type 2 diabetes",
+          "section": "inclusion",
+          "clean_text": "Have type 2 diabetes"
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "patient_id": "62beb9a9-e87f-9041-6a04-64edcc0945c0",
+      "patient": "62beb9a9",
+      "nct_id": "NCT07549373",
+      "age": 47,
+      "sex": "F",
+      "failing": [
+        {
+          "line_no": 5,
+          "field": "condition_present",
+          "reason": "not in record (active, 1 mapped code)",
+          "source_span": "Type 2 diabetics",
+          "section": "inclusion",
+          "clean_text": "Type 2 diabetics between the ages of 25 years and 60 years will be chosen; both male and female patients"
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "patient_id": "e08cd545-95e9-06f8-3a5c-e7b0fd486513",
+      "patient": "e08cd545",
+      "nct_id": "NCT07467460",
+      "age": 78,
+      "sex": "M",
+      "failing": [
+        {
+          "line_no": 12,
+          "field": "condition_present",
+          "reason": "not in record (active, 1 mapped code)",
+          "source_span": "diagnosis of probable Alzheimer's disease",
+          "section": "inclusion",
+          "clean_text": "Patients with AD will be included following a diagnosis of probable Alzheimer's disease according to the McKhann criteria (2011), supported by positive biomarkers for amyloidopathy (amyloid PET or cerebrospinal fluid amyloid assay)."
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "patient_id": "aee51cc7-e128-6673-fa61-e3d81917fd27",
+      "patient": "aee51cc7",
+      "nct_id": "NCT07083336",
+      "age": 28,
+      "sex": "M",
+      "failing": [
+        {
+          "line_no": 3,
+          "field": "condition_present",
+          "reason": "not in record (active, 1 mapped code)",
+          "source_span": "Patients diagnosed with type 2 diabetes",
+          "section": "inclusion",
+          "clean_text": "Patients diagnosed with type 2 diabetes and NAFLD."
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "patient_id": "6f45f2e9-a617-570a-8867-dec1260088bb",
+      "patient": "6f45f2e9",
+      "nct_id": "NCT07549373",
+      "age": 57,
+      "sex": "M",
+      "failing": [
+        {
+          "line_no": 5,
+          "field": "condition_present",
+          "reason": "not in record (active, 1 mapped code)",
+          "source_span": "Type 2 diabetics",
+          "section": "inclusion",
+          "clean_text": "Type 2 diabetics between the ages of 25 years and 60 years will be chosen; both male and female patients"
+        },
+        {
+          "line_no": 7,
+          "field": "lab_range",
+          "reason": "4548-4 6.2 % on 2026-07-27, rule >= 6.5 %",
+          "source_span": "HbA1c (glycated haemoglobin) \u2265 6.5%",
+          "section": "inclusion",
+          "clean_text": "HbA1c (glycated haemoglobin) \u2265 6.5%"
+        }
+      ]
+    },
+    {
+      "k": 6,
+      "patient_id": "4aaa0001-3832-cc52-e2f3-47aad08f4284",
+      "patient": "4aaa0001",
+      "nct_id": "NCT07549373",
+      "age": 35,
+      "sex": "M",
+      "failing": [
+        {
+          "line_no": 5,
+          "field": "condition_present",
+          "reason": "not in record (active, 1 mapped code)",
+          "source_span": "Type 2 diabetics",
+          "section": "inclusion",
+          "clean_text": "Type 2 diabetics between the ages of 25 years and 60 years will be chosen; both male and female patients"
+        }
+      ]
+    },
+    {
+      "k": 7,
+      "patient_id": "86694380-2af0-a338-b247-080cb9effe39",
+      "patient": "86694380",
+      "nct_id": "NCT07911007",
+      "age": 47,
+      "sex": "F",
+      "failing": [
+        {
+          "line_no": 17,
+          "field": "condition_absent",
+          "reason": "found 44054006 (active), a kind of 73211009 (44054006 > 73211009)",
+          "source_span": "no previous diagnosis of any form of diabetes",
+          "section": "inclusion",
+          "clean_text": "no previous diagnosis of any form of diabetes"
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "patient_id": "ae9588e2-a5d3-3cb5-acdf-17a97eb9222b",
+      "patient": "ae9588e2",
+      "nct_id": "NCT07467460",
+      "age": 85,
+      "sex": "F",
+      "failing": [
+        {
+          "line_no": 12,
+          "field": "condition_present",
+          "reason": "not in record (active, 1 mapped code)",
+          "source_span": "diagnosis of probable Alzheimer's disease",
+          "section": "inclusion",
+          "clean_text": "Patients with AD will be included following a diagnosis of probable Alzheimer's disease according to the McKhann criteria (2011), supported by positive biomarkers for amyloidopathy (amyloid PET or cerebrospinal fluid amyloid assay)."
+        }
+      ]
+    },
+    {
+      "k": 9,
+      "patient_id": "623d58fd-c814-cab9-c258-ac64c43dc22f",
+      "patient": "623d58fd",
+      "nct_id": "NCT07662213",
+      "age": 60,
+      "sex": "M",
+      "failing": [
+        {
+          "line_no": 5,
+          "field": "lab_range",
+          "reason": "4548-4 6 % on 2026-04-22, rule >= 7 %",
+          "source_span": "HbA1c value of \u2265 7%",
+          "section": "inclusion",
+          "clean_text": "HbA1c value of \u2265 7% to \u2264 10.5% (53 to 91.3 mmol/mol)"
+        }
+      ]
+    },
+    {
+      "k": 10,
+      "patient_id": "99177594-2e47-8bac-fd47-1e78c9681e17",
+      "patient": "99177594",
+      "nct_id": "NCT07881458",
+      "age": 64,
+      "sex": "M",
+      "failing": [
+        {
+          "line_no": 3,
+          "field": "condition_present",
+          "reason": "not in record (active, 1 mapped code)",
+          "source_span": "Have type 2 diabetes",
+          "section": "inclusion",
+          "clean_text": "Have type 2 diabetes"
+        }
+      ]
+    },
+    {
+      "k": 11,
+      "patient_id": "c3197b59-e922-93f1-df8e-1794a4c1d216",
+      "patient": "c3197b59",
+      "nct_id": "NCT07662213",
+      "age": 72,
+      "sex": "F",
+      "failing": [
+        {
+          "line_no": 5,
+          "field": "lab_range",
+          "reason": "4548-4 6.4 % on 2026-07-01, rule >= 7 %",
+          "source_span": "HbA1c value of \u2265 7%",
+          "section": "inclusion",
+          "clean_text": "HbA1c value of \u2265 7% to \u2264 10.5% (53 to 91.3 mmol/mol)"
+        }
+      ]
+    },
+    {
+      "k": 12,
+      "patient_id": "c0a47dee-cc72-29ce-df5a-ea6d306c36a4",
+      "patient": "c0a47dee",
+      "nct_id": "NCT04101669",
+      "age": 39,
+      "sex": "M",
+      "failing": [
+        {
+          "line_no": 5,
+          "field": "condition_present",
+          "reason": "not in record (active, 1 mapped code)",
+          "source_span": "Diagnosis of type 2 diabetes",
+          "section": "inclusion",
+          "clean_text": "Diagnosis of type 2 diabetes"
+        },
+        {
+          "line_no": 6,
+          "field": "lab_range",
+          "reason": "4548-4 6.3 % on 2025-12-27, rule >= 7.5 %",
+          "source_span": "HbA1c \u2265 7.5%",
+          "section": "inclusion",
+          "clean_text": "HbA1c \u2265 7.5% and \u226410%"
+        }
+      ]
+    },
+    {
+      "k": 13,
+      "patient_id": "f554427c-8d73-cd71-9b84-b4433f496c80",
+      "patient": "f554427c",
+      "nct_id": "NCT07662213",
+      "age": 74,
+      "sex": "M",
+      "failing": [
+        {
+          "line_no": 5,
+          "field": "lab_range",
+          "reason": "4548-4 5.4 % on 2026-04-11, rule >= 7 %",
+          "source_span": "HbA1c value of \u2265 7%",
+          "section": "inclusion",
+          "clean_text": "HbA1c value of \u2265 7% to \u2264 10.5% (53 to 91.3 mmol/mol)"
+        }
+      ]
+    },
+    {
+      "k": 14,
+      "patient_id": "942cb10d-007d-aafa-2837-29f4cfe5faf5",
+      "patient": "942cb10d",
+      "nct_id": "NCT07467460",
+      "age": 56,
+      "sex": "F",
+      "failing": [
+        {
+          "line_no": 12,
+          "field": "condition_present",
+          "reason": "not in record (active, 1 mapped code)",
+          "source_span": "diagnosis of probable Alzheimer's disease",
+          "section": "inclusion",
+          "clean_text": "Patients with AD will be included following a diagnosis of probable Alzheimer's disease according to the McKhann criteria (2011), supported by positive biomarkers for amyloidopathy (amyloid PET or cerebrospinal fluid amyloid assay)."
+        }
+      ]
+    },
+    {
+      "k": 15,
+      "patient_id": "b848f61c-551c-9932-a2f7-5397cec35f30",
+      "patient": "b848f61c",
+      "nct_id": "NCT07889388",
+      "age": 63,
+      "sex": "F",
+      "failing": [
+        {
+          "line_no": 16,
+          "field": "lab_range",
+          "reason": "4544-3 29.9 % on 2026-05-06, rule < 30 %",
+          "source_span": "Hematocrit below 30%",
+          "section": "exclusion",
+          "clean_text": "Hematocrit below 30%."
+        }
+      ]
+    },
+    {
+      "k": 16,
+      "patient_id": "9d45409f-6a56-52fd-ffb7-b6175d5ad3d4",
+      "patient": "9d45409f",
+      "nct_id": "NCT06180837",
+      "age": 27,
+      "sex": "M",
+      "failing": [
+        {
+          "line_no": 4,
+          "field": "lab_range",
+          "reason": "39156-5 26.7 kg/m2 on 2026-07-21, rule >= 27.5 kg/m2",
+          "source_span": "Body mass index (BMI): 27.5-34.9 kg/m2",
+          "section": "inclusion",
+          "clean_text": "Body mass index (BMI): 27.5-34.9 kg/m2"
+        }
+      ]
+    },
+    {
+      "k": 17,
+      "patient_id": "221ab1a1-8357-1cef-7363-738d5a9172d7",
+      "patient": "221ab1a1",
+      "nct_id": "NCT04101669",
+      "age": 61,
+      "sex": "F",
+      "failing": [
+        {
+          "line_no": 5,
+          "field": "condition_present",
+          "reason": "not in record (active, 1 mapped code)",
+          "source_span": "Diagnosis of type 2 diabetes",
+          "section": "inclusion",
+          "clean_text": "Diagnosis of type 2 diabetes"
+        },
+        {
+          "line_no": 7,
+          "field": "lab_range",
+          "reason": "39156-5 27.8 kg/m2 on 2026-11-22, rule >= 30 kg/m2",
+          "source_span": "BMI \u226530kg/m2",
+          "section": "inclusion",
+          "clean_text": "BMI \u226530kg/m2 and \u2264 50kg/m2"
+        }
+      ]
+    },
+    {
+      "k": 18,
+      "patient_id": "8e24bdd8-1d25-a11e-e559-63b0fc12569e",
+      "patient": "8e24bdd8",
+      "nct_id": "NCT06805786",
+      "age": 80,
+      "sex": "F",
+      "failing": [
+        {
+          "line_no": 8,
+          "field": "lab_range",
+          "reason": "4548-4 5.9 % on 2026-11-14, rule >= 7.5 %",
+          "source_span": "Baseline HbA1c \u2265 7.5%",
+          "section": "inclusion",
+          "clean_text": "Baseline HbA1c \u2265 7.5%"
+        }
+      ]
+    },
+    {
+      "k": 19,
+      "patient_id": "13680ca8-4f1e-0d86-3b43-8afa0f90dc78",
+      "patient": "13680ca8",
+      "nct_id": "NCT07467460",
+      "age": 31,
+      "sex": "F",
+      "failing": [
+        {
+          "line_no": 12,
+          "field": "condition_present",
+          "reason": "not in record (active, 1 mapped code)",
+          "source_span": "diagnosis of probable Alzheimer's disease",
+          "section": "inclusion",
+          "clean_text": "Patients with AD will be included following a diagnosis of probable Alzheimer's disease according to the McKhann criteria (2011), supported by positive biomarkers for amyloidopathy (amyloid PET or cerebrospinal fluid amyloid assay)."
+        }
+      ]
+    },
+    {
+      "k": 20,
+      "patient_id": "96008de5-6d2c-7a4e-245c-0ad0937c4045",
+      "patient": "96008de5",
+      "nct_id": "NCT07053293",
+      "age": 46,
+      "sex": "M",
+      "failing": [
+        {
+          "line_no": 7,
+          "field": "lab_range",
+          "reason": "4548-4 5.8 % on 2026-03-24, rule >= 7 %",
+          "source_span": "HbA1c = 7.0-11%",
+          "section": "inclusion",
+          "clean_text": "HbA1c = 7.0-11%"
+        }
+      ]
+    }
+  ],
+  "score": {
+    "n": 20,
+    "judged": 0,
+    "invalid": [],
+    "status": "not_scored"
+  },
+  "target": "at least 18 of 20 Eligo-only exclusions correct",
+  "freeze_input": "git show 77c2b80:reports/match_summary.csv"
+}
