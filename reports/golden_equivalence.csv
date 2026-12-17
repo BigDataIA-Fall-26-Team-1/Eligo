@@ -1,0 +1,2 @@
+sheet_id,ai_term,gold_term,same,reason
+G002,other known heart disease,heart disease,yes,"other only excludes heart failure, already named on the line; both mean any diagnosed heart disease"
