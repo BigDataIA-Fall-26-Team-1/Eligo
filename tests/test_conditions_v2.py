@@ -6,6 +6,7 @@ Every row, whoever added it, must follow the Part 3 rules:
     expand = self rows use a code Synthea can generate (mappings/synthea_condition_codes.csv);
     type 2 diabetes terms map to 44054006 only, with expand = self, and 44054006 never has expand = children;
     prediabetes 714628002 is never mapped;
+    history of myocardial infarction 399211009 is never mapped;
     no duplicate (rule_term, snomed_code).
 The check that every expand = children row reaches at least one Synthea code needs the ancestors table,
 which is local; it runs on the committed expanded mapping in step 8.
@@ -23,6 +24,7 @@ SYNTHEA = ROOT / "mappings" / "synthea_condition_codes.csv"
 V1_COLUMNS = ["rule_term", "snomed_code", "description", "match_on", "source", "checked_by", "note"]
 COLUMNS = V1_COLUMNS + ["expand", "checked_on", "compared_against"]
 T2D, PREDIABETES = "44054006", "714628002"
+HISTORY_MI = "399211009"
 T2D_TERMS = {"type 2 diabetes", "type 2 diabetes mellitus", "t2d", "pregestational type 2 diabetes"}
 
 
@@ -78,6 +80,10 @@ def test_type_2_diabetes_guard():
         if r["snomed_code"] == T2D:
             assert r["expand"] == "self", r
     assert all(r["snomed_code"] != PREDIABETES for r in V2_ROWS)
+
+
+def test_history_of_mi_is_never_mapped():
+    assert all(r["snomed_code"] != HISTORY_MI for r in V2_ROWS)
 
 
 def test_no_duplicate_rows():

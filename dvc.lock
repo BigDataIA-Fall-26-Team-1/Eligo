@@ -234,8 +234,8 @@ stages:
       size: 10475
     - path: src/eligo/extract.py
       hash: md5
-      md5: 319a57c2cf3277558661a23a98581ee8
-      size: 15366
+      md5: a99cf783f130cbc54fbc048b90b54101
+      size: 14369
     - path: src/eligo/flatten.py
       hash: md5
       md5: 6ad16b98e75c941f152697c67e8f8e57
@@ -370,9 +370,9 @@ stages:
       nfiles: 5
     - path: data/patients
       hash: md5
-      md5: 7bd3e0b1b4eb5df787ac5309bc1b869a.dir
-      size: 68740638
-      nfiles: 21
+      md5: 86f7b9357c9472f13a07cbdc3508ef84.dir
+      size: 655977976
+      nfiles: 481
     - path: data/rules
       hash: md5
       md5: 9b74b7a2a06518cf289bbd346d81a44b.dir
@@ -380,9 +380,9 @@ stages:
       nfiles: 1
     - path: mappings
       hash: md5
-      md5: a57cabdf188d190eb6c288f13d632182.dir
-      size: 45656
-      nfiles: 4
+      md5: 879844ca066c2a301142f64209f3b44f.dir
+      size: 117579
+      nfiles: 5
     - path: reports/coverage.csv
       hash: md5
       md5: fcf36cc41c9ce9095d50da4b532434b3
@@ -409,8 +409,8 @@ stages:
       size: 12276
     - path: src/eligo/match.py
       hash: md5
-      md5: 442d40af21c0dd80652e88c0337fbff3
-      size: 19365
+      md5: 21546789aacb3cd75255fe5938cf3a47
+      size: 24974
     params:
       params.yaml:
         patients:
@@ -429,6 +429,145 @@ stages:
             --exporter.baseDirectory=./data/patients/ Massachusetts
           conditions_mapping: mappings/conditions_v1.csv
           match_mapping: mappings/conditions_v2_expanded.csv
+          lab_mapping: mappings/labs_v1.csv
+          lab_max_age_days: 365
+          expansion:
+            max_attempts_to_keep_patient: 5000
+            batches:
+            - name: hiv
+              seed: 4201
+              population: 12
+              codes:
+              - 86406008
+              - 62479008
+            - name: type2_diabetes
+              seed: 4202
+              population: 12
+              codes:
+              - 44054006
+            - name: breast_cancer
+              seed: 4203
+              population: 12
+              codes:
+              - 254837009
+            - name: colorectal_cancer
+              seed: 4204
+              population: 12
+              codes:
+              - 363406005
+              - 93761005
+              - 109838007
+              - 94260004
+            - name: lung_cancer_nsclc
+              seed: 4205
+              population: 12
+              codes:
+              - 254637007
+              - 424132000
+              - 425048006
+              - 422968005
+              - 423121009
+            - name: lung_cancer_sclc
+              seed: 4206
+              population: 12
+              codes:
+              - 254632001
+              - 67811000119102
+              - 67821000119109
+              - 67831000119107
+              - 67841000119103
+            - name: heart_failure_stroke
+              seed: 4208
+              population: 12
+              codes:
+              - 88805009
+              - 230690007
+            - name: rheumatoid_arthritis_lupus
+              seed: 4209
+              population: 12
+              codes:
+              - 69896004
+              - 200936003
+            - name: epilepsy_dementia
+              seed: 4210
+              population: 12
+              codes:
+              - 84757009
+              - 128613002
+              - 26929004
+            - name: substance_use
+              seed: 4211
+              population: 12
+              codes:
+              - 7200002
+              - 5602001
+            - name: kidney_disease_copd
+              seed: 4212
+              population: 12
+              codes:
+              - 433144002
+              - 431857002
+              - 87433001
+            - name: hiv_2
+              seed: 4213
+              population: 1
+              codes:
+              - 86406008
+              - 62479008
+            - name: breast_cancer_2
+              seed: 4214
+              population: 5
+              codes:
+              - 254837009
+            - name: colorectal_cancer_2
+              seed: 4215
+              population: 2
+              codes:
+              - 363406005
+              - 93761005
+              - 109838007
+              - 94260004
+            - name: lung_cancer_nsclc_2
+              seed: 4216
+              population: 5
+              codes:
+              - 254637007
+              - 424132000
+              - 425048006
+              - 422968005
+              - 423121009
+            - name: lung_cancer_sclc_2
+              seed: 4217
+              population: 6
+              codes:
+              - 254632001
+              - 67811000119102
+              - 67821000119109
+              - 67831000119107
+              - 67841000119103
+            - name: heart_failure_stroke_2
+              seed: 4218
+              population: 1
+              codes:
+              - 88805009
+              - 230690007
+            - name: rheumatoid_arthritis_lupus_2
+              seed: 4219
+              population: 3
+              codes:
+              - 69896004
+              - 200936003
+            - name: atrial_fibrillation
+              seed: 4220
+              population: 9
+              codes:
+              - 49436004
+            - name: major_depression
+              seed: 4221
+              population: 9
+              codes:
+              - 370143000
+              - 36923009
     outs:
     - path: reports/mapping_coverage.csv
       hash: md5
@@ -436,12 +575,12 @@ stages:
       size: 2200
     - path: reports/match_results.csv
       hash: md5
-      md5: dc3f2166724bdbe6be7789992f55e928
-      size: 1172401
+      md5: 778f649703fa89792e80b523027698a5
+      size: 4570486
     - path: reports/match_summary.csv
       hash: md5
-      md5: a23a62c5d358606f6e513f8986fa2c69
-      size: 126313
+      md5: 6d045fe610983a93cc82f1a3ccb46461
+      size: 472735
   sample_wide:
     cmd: python src/eligo/sample_wide.py
     deps:
@@ -541,8 +680,8 @@ stages:
       size: 10475
     - path: src/eligo/extract.py
       hash: md5
-      md5: 319a57c2cf3277558661a23a98581ee8
-      size: 15366
+      md5: a99cf783f130cbc54fbc048b90b54101
+      size: 14369
     - path: src/eligo/flatten.py
       hash: md5
       md5: 6ad16b98e75c941f152697c67e8f8e57
@@ -641,9 +780,9 @@ stages:
       nfiles: 5
     - path: data/patients
       hash: md5
-      md5: 7bd3e0b1b4eb5df787ac5309bc1b869a.dir
-      size: 68740638
-      nfiles: 21
+      md5: 86f7b9357c9472f13a07cbdc3508ef84.dir
+      size: 655977976
+      nfiles: 481
     - path: data/rules_wide
       hash: md5
       md5: cf3ef1c8aec598a507d5fe12c1a4765a.dir
@@ -651,9 +790,9 @@ stages:
       nfiles: 1
     - path: mappings
       hash: md5
-      md5: a57cabdf188d190eb6c288f13d632182.dir
-      size: 45656
-      nfiles: 4
+      md5: 879844ca066c2a301142f64209f3b44f.dir
+      size: 117579
+      nfiles: 5
     - path: reports/coverage_wide.csv
       hash: md5
       md5: 2c179893c839d4e40ac59ab0e16d2443
@@ -680,8 +819,8 @@ stages:
       size: 12276
     - path: src/eligo/match.py
       hash: md5
-      md5: 442d40af21c0dd80652e88c0337fbff3
-      size: 19365
+      md5: 21546789aacb3cd75255fe5938cf3a47
+      size: 24974
     params:
       params.yaml:
         patients:
@@ -700,92 +839,155 @@ stages:
             --exporter.baseDirectory=./data/patients/ Massachusetts
           conditions_mapping: mappings/conditions_v1.csv
           match_mapping: mappings/conditions_v2_expanded.csv
+          lab_mapping: mappings/labs_v1.csv
+          lab_max_age_days: 365
+          expansion:
+            max_attempts_to_keep_patient: 5000
+            batches:
+            - name: hiv
+              seed: 4201
+              population: 12
+              codes:
+              - 86406008
+              - 62479008
+            - name: type2_diabetes
+              seed: 4202
+              population: 12
+              codes:
+              - 44054006
+            - name: breast_cancer
+              seed: 4203
+              population: 12
+              codes:
+              - 254837009
+            - name: colorectal_cancer
+              seed: 4204
+              population: 12
+              codes:
+              - 363406005
+              - 93761005
+              - 109838007
+              - 94260004
+            - name: lung_cancer_nsclc
+              seed: 4205
+              population: 12
+              codes:
+              - 254637007
+              - 424132000
+              - 425048006
+              - 422968005
+              - 423121009
+            - name: lung_cancer_sclc
+              seed: 4206
+              population: 12
+              codes:
+              - 254632001
+              - 67811000119102
+              - 67821000119109
+              - 67831000119107
+              - 67841000119103
+            - name: heart_failure_stroke
+              seed: 4208
+              population: 12
+              codes:
+              - 88805009
+              - 230690007
+            - name: rheumatoid_arthritis_lupus
+              seed: 4209
+              population: 12
+              codes:
+              - 69896004
+              - 200936003
+            - name: epilepsy_dementia
+              seed: 4210
+              population: 12
+              codes:
+              - 84757009
+              - 128613002
+              - 26929004
+            - name: substance_use
+              seed: 4211
+              population: 12
+              codes:
+              - 7200002
+              - 5602001
+            - name: kidney_disease_copd
+              seed: 4212
+              population: 12
+              codes:
+              - 433144002
+              - 431857002
+              - 87433001
+            - name: hiv_2
+              seed: 4213
+              population: 1
+              codes:
+              - 86406008
+              - 62479008
+            - name: breast_cancer_2
+              seed: 4214
+              population: 5
+              codes:
+              - 254837009
+            - name: colorectal_cancer_2
+              seed: 4215
+              population: 2
+              codes:
+              - 363406005
+              - 93761005
+              - 109838007
+              - 94260004
+            - name: lung_cancer_nsclc_2
+              seed: 4216
+              population: 5
+              codes:
+              - 254637007
+              - 424132000
+              - 425048006
+              - 422968005
+              - 423121009
+            - name: lung_cancer_sclc_2
+              seed: 4217
+              population: 6
+              codes:
+              - 254632001
+              - 67811000119102
+              - 67821000119109
+              - 67831000119107
+              - 67841000119103
+            - name: heart_failure_stroke_2
+              seed: 4218
+              population: 1
+              codes:
+              - 88805009
+              - 230690007
+            - name: rheumatoid_arthritis_lupus_2
+              seed: 4219
+              population: 3
+              codes:
+              - 69896004
+              - 200936003
+            - name: atrial_fibrillation
+              seed: 4220
+              population: 9
+              codes:
+              - 49436004
+            - name: major_depression
+              seed: 4221
+              population: 9
+              codes:
+              - 370143000
+              - 36923009
     outs:
     - path: reports/mapping_coverage_wide.csv
       hash: md5
-      md5: 1ade19ff4b414ee451109e1b9b479152
-      size: 241354
+      md5: 92a5df83150cef1bab836b0ff8619aa3
+      size: 241955
     - path: reports/match_results_wide.csv
       hash: md5
-      md5: 39bf43da8d61a860dfe5ea9f68dd1e0a
-      size: 222134257
+      md5: 3cc661bbe7b19f3f522b7205544d480e
+      size: 852534217
     - path: reports/match_summary_wide.csv
       hash: md5
-      md5: a2ccbe5a4648f4981f7e279ccf500272
-      size: 42397064
-  extract_chia:
-    cmd: python src/eligo/extract.py --scope chia
-    deps:
-    - path: data/flat
-      hash: md5
-      md5: 222b8f8bd4385219cf979c827647a2df.dir
-      size: 1310773491
-      nfiles: 5
-    - path: outputs/cache_chia
-      hash: md5
-      md5: 6e020d20d0e62bcb287fff8a732e0dae.dir
-      size: 14224616
-      nfiles: 12267
-    - path: prompts/extract_v1.md
-      hash: md5
-      md5: 819f8c4b080b368460be91bd1d3fe25d
-      size: 7326
-    - path: reports/manifest.json
-      hash: md5
-      md5: ea63f708d164075069aaf521995574dc
-      size: 100839
-    - path: reports/sample_chia.json
-      hash: md5
-      md5: ea2a820c50c8ced8574d4d5d75d1e60d
-      size: 19582
-    - path: src/eligo/config.py
-      hash: md5
-      md5: f1118beefdc41c3537c91a42f0378e9c
-      size: 1514
-    - path: src/eligo/contract.py
-      hash: md5
-      md5: bd026dbde675aacbdfcac051ffed1f99
-      size: 10475
-    - path: src/eligo/extract.py
-      hash: md5
-      md5: 319a57c2cf3277558661a23a98581ee8
-      size: 15366
-    - path: src/eligo/flatten.py
-      hash: md5
-      md5: 6ad16b98e75c941f152697c67e8f8e57
-      size: 12276
-    - path: src/eligo/llm_client.py
-      hash: md5
-      md5: dc906ed7f929ec71aeb835d8a552b0e9
-      size: 8788
-    params:
-      params.yaml:
-        batch.chia_cache_dir: outputs/cache_chia
-        llm:
-          provider: anthropic
-          model: claude-haiku-5-5
-          prompt_version: v1
-          effort: low
-          max_tokens: 4096
-          max_retries: 5
-          request_delay_s: 0.5
-          cache_dir: outputs/cache
-          mode: replay
-        paths.flat: data/flat
-        paths.rules: data/rules
-        review:
-          confidence_threshold: 0.7
-    outs:
-    - path: data/rules_chia
-      hash: md5
-      md5: bb290fb3c51c99114ecc33fef5544c47.dir
-      size: 393420
-      nfiles: 1
-    - path: reports/coverage_chia.csv
-      hash: md5
-      md5: 4d3fca803be51ffd6f37521d55cf4f55
-      size: 2036918
-    - path: reports/extract_stats_chia.json
-      hash: md5
-      md5: 718c7d4576f3e15578a020174169546f
-      size: 1120
+      md5: d742c839ac051d497bdccecbb04988c7
+      size: 159246600

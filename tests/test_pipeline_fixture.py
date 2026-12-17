@@ -151,7 +151,9 @@ def test_match_one_row_per_living_patient_and_trial(fixture_run):
     counts = {}
     for s in summary:
         counts[s["rollup"]] = counts.get(s["rollup"], 0) + 1
-    assert counts == {"excluded": 5, "possible_needs_info": 9, "possible_match": 4, "no_rules": 3}
+    # Part 3 wide rows (#142): NCT00052104 line 3 "dementia" is now mapped (52448006 and its Synthea children):
+    # 144c2edf (Alzheimer's 26929004) possible_needs_info -> possible_match; 75d6a35c possible_needs_info -> excluded
+    assert counts == {"excluded": 6, "possible_needs_info": 7, "possible_match": 5, "no_rules": 3}
     assert {s["nct_id"] for s in summary if s["rollup"] == "no_rules"} == {"NCT07584135"}
 
 

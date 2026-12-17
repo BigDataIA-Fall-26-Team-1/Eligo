@@ -1,0 +1,100 @@
+patient_code,patient_description,wide_trials,wide_rules,living_patients_now,rule_terms
+62479008,Acquired immune deficiency syndrome (disorder),432,462,0,acquired immunodeficiency syndrome (aids); aids; hiv; hiv antibody positive; hiv infection; human immunodeficiency virus; human immunodeficiency virus (hiv); human immunodeficiency virus (hiv) infection; human immunodeficiency virus infection
+86406008,Human immunodeficiency virus infection (disorder),426,436,0,hiv; hiv antibody positive; hiv infection; human immunodeficiency virus; human immunodeficiency virus (hiv); human immunodeficiency virus (hiv) infection; human immunodeficiency virus infection
+128302006,Chronic hepatitis C (disorder),226,232,0,active hepatitis c; active hepatitis c infection; active hepatitis c virus infection; active viral hepatitis; chronic liver disease; hcv infection; hepatitis c; hepatitis c antibody positive; hepatitis c infection; hepatitis c virus antibody positive; hepatitis c virus infection; liver disease
+61977001,Chronic type B viral hepatitis (disorder),219,229,0,active hepatitis b; active hepatitis b infection; active hepatitis b virus infection; active viral hepatitis; chronic hepatitis b; chronic liver disease; hbsag positive; hbv infection; hepatitis b; hepatitis b infection; hepatitis b surface antigen positive; hepatitis b virus infection; liver disease
+44054006,Diabetes mellitus type 2 (disorder),158,170,4,diabetes; diabetes mellitus; pregestational type 2 diabetes; t2d; type 2 diabetes; type 2 diabetes mellitus
+254837009,Malignant neoplasm of breast (disorder),125,128,1,active cancer; active malignancy; breast cancer; cancer; malignancy; malignant disease; malignant tumors
+109838007,Overlapping malignant neoplasm of colon (disorder),116,119,0,active cancer; active malignancy; cancer; colorectal cancer; malignancy; malignant disease; malignant tumors
+93761005,Primary malignant neoplasm of colon (disorder),116,119,0,active cancer; active malignancy; cancer; colorectal cancer; malignancy; malignant disease; malignant tumors
+94260004,Metastatic malignant neoplasm to colon (disorder),116,119,0,active cancer; active malignancy; cancer; colorectal cancer; malignancy; malignant disease; malignant tumors
+363406005,Malignant neoplasm of colon (disorder),116,119,1,active cancer; active malignancy; cancer; colorectal cancer; malignancy; malignant disease; malignant tumors
+109989006,Multiple myeloma (disorder),111,115,1,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors; multiple myeloma
+254637007,Non-small cell lung cancer (disorder),110,113,0,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors; non-small cell lung cancer
+422968005,"Non-small cell carcinoma of lung, TNM stage 3 (disorder)",110,113,0,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors; non-small cell lung cancer
+423121009,"Non-small cell carcinoma of lung, TNM stage 4 (disorder)",110,113,0,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors; non-small cell lung cancer
+424132000,"Non-small cell carcinoma of lung, TNM stage 1 (disorder)",110,113,0,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors; non-small cell lung cancer
+425048006,"Non-small cell carcinoma of lung, TNM stage 2 (disorder)",110,113,0,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors; non-small cell lung cancer
+254632001,Small cell carcinoma of lung (disorder),108,111,0,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors; small cell lung cancer
+67811000119102,"Primary small cell malignant neoplasm of lung, TNM stage 1 (disorder)",108,111,0,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors; small cell lung cancer
+67821000119109,"Primary small cell malignant neoplasm of lung, TNM stage 2 (disorder)",108,111,0,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors; small cell lung cancer
+67831000119107,"Primary small cell malignant neoplasm of lung, TNM stage 3 (disorder)",108,111,0,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors; small cell lung cancer
+67841000119103,"Primary small cell malignant neoplasm of lung, TNM stage 4 (disorder)",108,111,0,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors; small cell lung cancer
+91861009,Acute myeloid leukemia (disorder),100,103,0,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors
+94503003,Metastatic malignant neoplasm to prostate (disorder),100,103,0,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors
+93143009,"Leukemia, disease (disorder)",100,103,1,active cancer; active malignancy; cancer; malignancy; malignant disease; malignant tumors
+427089005,Diabetes mellitus due to cystic fibrosis (disorder),94,98,0,diabetes; diabetes mellitus; secondary forms of diabetes
+7200002,Alcoholism (disorder),81,89,0,alcohol abuse; alcohol dependence; alcohol or drug abuse; alcohol use disorder; alcoholism; substance abuse; substance use disorder
+69896004,Rheumatoid arthritis (disorder),68,73,2,active autoimmune disease; autoimmune disease; rheumatoid arthritis
+5602001,Opioid abuse,62,62,0,alcohol or drug abuse; opioid use disorder; substance abuse; substance use disorder
+84757009,Epilepsy (disorder),62,63,1,epilepsy
+128613002,Seizure disorder (disorder),60,62,3,seizure disorder; seizures
+200936003,Lupus erythematosus (disorder),56,59,0,active autoimmune disease; autoimmune disease; systemic lupus erythematosus
+88805009,Chronic congestive heart failure (disorder),54,60,0,congestive heart failure; heart disease; heart failure
+4557003,Preinfarction syndrome (disorder),45,45,0,heart disease; unstable angina; unstable angina pectoris
+230690007,Cerebrovascular accident (disorder),43,45,0,stroke
+26929004,Alzheimer's disease (disorder),43,43,3,dementia; probable alzheimer's disease
+230265002,Familial Alzheimer's disease of early onset (disorder),42,42,0,dementia
+129574000,Postoperative myocardial infarction (disorder),36,36,0,heart disease; myocardial infarction
+84114007,Heart failure (disorder),36,42,0,heart disease; heart failure
+22298006,Myocardial infarction (disorder),36,36,1,heart disease; myocardial infarction
+401303003,Acute ST segment elevation myocardial infarction (disorder),36,36,1,heart disease; myocardial infarction
+401314000,Acute non-ST segment elevation myocardial infarction (disorder),36,36,2,heart disease; myocardial infarction
+49436004,Atrial fibrillation (disorder),26,28,1,atrial fibrillation; heart disease
+36923009,"Major depression, single episode (disorder)",24,24,0,depression; major depressive disorder
+370143000,Major depressive disorder (disorder),24,24,0,depression; major depressive disorder
+431857002,Chronic kidney disease stage 4 (disorder),22,26,0,chronic kidney disease
+433144002,Chronic kidney disease stage 3 (disorder),22,26,1,chronic kidney disease
+431855005,Chronic kidney disease stage 1 (disorder),22,26,5,chronic kidney disease
+431856006,Chronic kidney disease stage 2 (disorder),22,26,5,chronic kidney disease
+68566005,Urinary tract infectious disease (disorder),21,21,0,active urinary tract infection; urinary tract infection
+45816000,Pyelonephritis (disorder),21,21,1,active urinary tract infection; urinary tract infection
+197927001,Recurrent urinary tract infection (disorder),21,21,3,active urinary tract infection; urinary tract infection
+307426000,Acute infective cystitis (disorder),21,21,7,active urinary tract infection; urinary tract infection
+132281000119108,Acute deep venous thrombosis (disorder),20,20,0,deep vein thrombosis; deep venous thrombosis
+127295002,Traumatic brain injury (disorder),18,18,0,traumatic brain injury
+62564004,Concussion with loss of consciousness (disorder),18,18,0,traumatic brain injury
+110030002,Concussion injury of brain (disorder),18,18,1,traumatic brain injury
+234466008,Acquired coagulation disorder (disorder),17,18,0,coagulopathy
+87433001,Pulmonary emphysema (disorder),17,19,0,chronic obstructive pulmonary disease; copd
+361055000,Misuses drugs (finding),17,17,7,drug abuse
+414545008,Ischemic heart disease (disorder),16,17,12,coronary artery disease; heart disease
+233678006,Childhood asthma (disorder),15,17,0,asthma
+706870000,Acute pulmonary embolism (disorder),15,15,0,pulmonary embolism
+840539006,Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder),15,17,3,covid-19; sars-cov-2 infection
+195967001,Asthma (disorder),15,17,5,asthma
+190905008,Cystic fibrosis (disorder),14,14,0,cystic fibrosis
+59621000,Essential hypertension (disorder),14,15,17,hypertension
+1501000119109,Proliferative diabetic retinopathy due to type II diabetes mellitus,12,16,0,diabetic retinopathy; retinopathy
+6471006,Suicidal thoughts (finding),12,12,0,suicidal ideation
+97331000119101,Macular edema and retinopathy due to type 2 diabetes mellitus (disorder),12,16,0,diabetic retinopathy; retinopathy
+1551000119108,Nonproliferative diabetic retinopathy due to type II diabetes mellitus,12,16,1,diabetic retinopathy; retinopathy
+47505003,Posttraumatic stress disorder (disorder),10,10,0,ptsd
+95417003,Primary fibromyalgia syndrome (disorder),10,10,0,fibromyalgia
+203082005,Fibromyalgia (disorder),10,10,1,fibromyalgia
+443165006,Osteoporotic fracture of bone (disorder),10,10,1,osteoporosis
+64859006,Osteoporosis (disorder),10,10,3,osteoporosis
+448417001,Sepsis caused by Staphylococcus aureus (disorder),9,9,0,sepsis
+448813005,Sepsis caused by Pseudomonas (disorder),9,9,0,sepsis
+698819004,Postoperative sepsis (disorder),9,9,0,sepsis
+76571007,Septic shock (disorder),9,9,0,sepsis
+770349000,Sepsis caused by virus (disorder),9,9,0,sepsis
+91302008,Sepsis (disorder),9,9,1,sepsis
+78275009,Obstructive sleep apnea syndrome (disorder),9,9,2,obstructive sleep apnea
+1734006,Fracture of vertebral column with spinal cord injury (disorder),8,8,0,spinal cord injury
+129721000119106,Acute renal failure on dialysis (disorder),7,7,0,renal failure
+275408006,Postoperative renal failure (disorder),7,7,0,renal failure
+83664006,Idiopathic atrophic hypothyroidism (disorder),7,7,3,hypothyroidism
+128188000,Cerebral palsy (disorder),6,7,0,cerebral palsy
+408512008,Body mass index 40+ - severely obese (finding),6,7,1,obesity
+162864005,Body mass index 30+ - obesity (finding),6,7,37,obesity
+111287006,Tricuspid valve regurgitation (disorder),5,5,0,heart disease
+48724000,Mitral valve regurgitation (disorder),5,5,0,heart disease
+49915006,Tricuspid valve stenosis (disorder),5,5,0,heart disease
+56786000,Pulmonic valve stenosis (disorder),5,5,0,heart disease
+60234000,Aortic valve regurgitation (disorder),5,5,0,heart disease
+60573004,Aortic valve stenosis (disorder),5,5,0,heart disease
+79619009,Mitral valve stenosis (disorder),5,5,0,heart disease
+86175003,Injury of heart (disorder),5,5,0,heart disease
+91434003,Pulmonic valve regurgitation (disorder),5,5,0,heart disease
+368581000119106,Neuropathy due to type 2 diabetes mellitus (disorder),2,2,1,diabetic peripheral neuropathy
