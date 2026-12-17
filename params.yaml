@@ -98,6 +98,31 @@ patients:                # Synthea synthetic patients (data/patients, tracked wi
   command: "java -jar synthea-with-dependencies.jar -s 42 -cs 42 -p 50 -r 20261201 -a 18-90 --exporter.csv.export=true --exporter.fhir.export=false --exporter.baseDirectory=./data/patients/ Massachusetts"
   conditions_mapping: mappings/conditions_v1.csv
   match_mapping: mappings/conditions_v2_expanded.csv   # what match.py, mcp_data.py and the app match with (Part 3 step 10); conditions_mapping stays v1 for labels, seeds and checks
+  lab_mapping: mappings/labs_v1.csv   # lab_range item -> LOINC and unit (#116); every row a human decision
+  lab_max_age_days: 365   # a lab result older than this at reference_date is unknown; a choice, not tuned
+  expansion:              # Part 5: condition-targeted patients added next to the original 50 (src/eligo/synthea_expand.py)
+    max_attempts_to_keep_patient: 5000   # Synthea's default is 1000; rare conditions need more; starting value
+    batches:              # one Synthea run each: living patients with at least one of the codes (reports/patient_targets.csv)
+    - {name: hiv, seed: 4201, population: 12, codes: [86406008, 62479008]}
+    - {name: type2_diabetes, seed: 4202, population: 12, codes: [44054006]}
+    - {name: breast_cancer, seed: 4203, population: 12, codes: [254837009]}
+    - {name: colorectal_cancer, seed: 4204, population: 12, codes: [363406005, 93761005, 109838007, 94260004]}
+    - {name: lung_cancer_nsclc, seed: 4205, population: 12, codes: [254637007, 424132000, 425048006, 422968005, 423121009]}
+    - {name: lung_cancer_sclc, seed: 4206, population: 12, codes: [254632001, 67811000119102, 67821000119109, 67831000119107, 67841000119103]}
+    - {name: heart_failure_stroke, seed: 4208, population: 12, codes: [88805009, 230690007]}
+    - {name: rheumatoid_arthritis_lupus, seed: 4209, population: 12, codes: [69896004, 200936003]}
+    - {name: epilepsy_dementia, seed: 4210, population: 12, codes: [84757009, 128613002, 26929004]}
+    - {name: substance_use, seed: 4211, population: 12, codes: [7200002, 5602001]}
+    - {name: kidney_disease_copd, seed: 4212, population: 12, codes: [433144002, 431857002, 87433001]}
+    - {name: hiv_2, seed: 4213, population: 1, codes: [86406008, 62479008]}
+    - {name: breast_cancer_2, seed: 4214, population: 5, codes: [254837009]}
+    - {name: colorectal_cancer_2, seed: 4215, population: 2, codes: [363406005, 93761005, 109838007, 94260004]}
+    - {name: lung_cancer_nsclc_2, seed: 4216, population: 5, codes: [254637007, 424132000, 425048006, 422968005, 423121009]}
+    - {name: lung_cancer_sclc_2, seed: 4217, population: 6, codes: [254632001, 67811000119102, 67821000119109, 67831000119107, 67841000119103]}
+    - {name: heart_failure_stroke_2, seed: 4218, population: 1, codes: [88805009, 230690007]}
+    - {name: rheumatoid_arthritis_lupus_2, seed: 4219, population: 3, codes: [69896004, 200936003]}
+    - {name: atrial_fibrillation, seed: 4220, population: 9, codes: [49436004]}
+    - {name: major_depression, seed: 4221, population: 9, codes: [370143000, 36923009]}
 mcp:                     # Part 6 MCP server: six read-only tools; the ledger is the only thing it writes
   server_name: eligo
   server_version: "0.1.0"
@@ -117,7 +142,7 @@ mcp:                     # Part 6 MCP server: six read-only tools; the ledger is
 agent:                   # Part 7 LangGraph agent (src/eligo/agent.py); explains match_patient results, never decides
   provider: anthropic
   model: claude-haiku-5-5
-  prompt_version: v3     # prompts/agent_v3.md (v1 and v2 are baselines, kept with their caches and reports); bump on any prompt change
+  prompt_version: v4     # prompts/agent_v4.md (v1 to v3 are baselines, kept with their caches and reports); bump on any prompt change
   effort: low
   max_tokens: 2048       # starting value
   max_retries: 5         # starting value

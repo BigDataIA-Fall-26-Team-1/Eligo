@@ -20,7 +20,10 @@ Writes (LF line endings; codes and Synthea-coded reasons only, as in reports/mat
 Not a DVC stage: like spot_check.py it reads the local DVC data (data/rules, data/flat, data/patients) directly.
 Rules come from eligo.match.load_rules, as in match.py, so every rule carries its line_text and the
 subgroup sex check runs in both runs.
-Run it before `dvc repro -s match`: the "after" counts must then equal the new reports/match_summary.csv.
+Both runs call eligo.match.match without labs, so lab_range rules stay unknown ("lab_range not matched in
+prototype") on both sides and the diff isolates the condition mapping. Since lab matching (#116) the "after" counts
+therefore no longer equal reports/match_summary.csv, which match.py writes with labs; they differ on lab_range
+rules only.
 
 Usage (from the repo root):
     python src/eligo/ontology_match_diff.py
