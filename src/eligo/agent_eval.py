@@ -237,6 +237,7 @@ def write_report(params, rows):
 BASELINES = [   # earlier prompt versions, kept as recorded: (real data report, fixture report)
     ("reports/agent_eval_v1.json", "reports/agent_eval_v1_fixture.json"),
     ("reports/agent_eval_v2.json", "reports/agent_eval_v2_fixture.json"),
+    ("reports/agent_eval_v3.json", "reports/agent_eval_v3_fixture.json"),
 ]
 CURRENT = ("reports/agent_eval.json", "tests/fixtures/reports/agent_eval.json")
 

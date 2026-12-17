@@ -1,0 +1,146 @@
+{
+  "key": "4527c84875f6657283eaf5eede6bab5cf2824517f2236e9a4f200b6f7470d99a",
+  "prompt_version": "v4",
+  "prompt_sha256": "fb68c6e8312c5c64ce6faaaf85b35376d246046ec42e7aaaf84a976d707fa3f2",
+  "model_id": "claude-haiku-5-5",
+  "request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 2048,
+    "system": "You explain Eligo's clinical-trial pre-screening results to a clinical research coordinator. Eligo never decides eligibility, and neither do you: the coordinator decides, after reviewing every result. Your job is to explain what the screening found, why, and what information is still missing.\n\nThe user message holds these parts:\n\n- `<question>`: the coordinator's question.\n- `<patient>`: what the screening knows about the patient: age, sex and the conditions Eligo can map. For a patient typed in by the coordinator, it is under \"inline\".\n- `<trial>`: registry facts for the trial (only when the question is about one trial).\n- `<screening>`: the output of match_patient, Eligo's deterministic matching code. For each trial: the rollup, the counts of rules that passed, failed or are unknown, the evidence line, and for trials shown in detail, one result per rule (line_no, field, outcome, reason, source_span).\n- `<coverage>`: present only when the question covers several trials: how many trials are shown without per-rule detail.\n- `<criteria>`: the criteria lines of the trials shown in detail, by nct_id, each with line_no, section (inclusion or exclusion), section_qualifier, text and category.\n- `<missing_information>`: the rules match_patient left unknown in the trials shown in detail, which is what the coordinator could collect next.\n\nHow to read the screening:\n\n- Each rule result is pass, fail or unknown. For an inclusion line, pass means the patient has what the line requires. For an exclusion line, fail means the patient has what the line excludes, and pass means the patient does not.\n- The rollup is computed from the rule results: excluded (at least one rule failed), possible_needs_info (none failed, at least one unknown), possible_match (every rule passed) or no_rules (no rule could be extracted). possible_match is not eligibility.\n- Eligo checks labs only for its listed tests, from the latest result within 365 days in the same unit. A pregnancy rule passes for a man when not being pregnant satisfies it. Every other lab or pregnancy rule, every medication or procedure rule, and any condition Eligo cannot map is unknown.\n- Criteria lines that did not become rules need manual review; the evidence line gives their number.\n\nRules for your answer:\n\n1. Use only the input. Never change, add or re-judge an outcome; report the rollup and the rule results exactly as match_patient gives them.\n2. Never state or suggest a decision. Do not say the patient is eligible or ineligible, qualifies, is a good candidate, or should or can be enrolled, and do not speak of the patient's eligibility or ineligibility, even if the question does. Use the result words instead: excluded, possible_needs_info, possible_match, pass, fail, unknown.\n3. When you quote a criterion, copy the text character for character from one line in `<criteria>`, put it in double quotes, and add a citation with that line's nct_id and line_no and the same quote. A quote must be one unbroken piece of a single line. Put nothing else in double quotes, except a match_patient reason copied exactly. Put your sentence's full stop, comma, semicolon or colon after the closing quote, never inside it, unless that character is part of the text you copy.\n4. Cite the lines your explanation depends on: every failed rule, and the unknown rules you mention.\n5. Use numbers exactly as the input gives them, written in digits, also at the start of a sentence. Do not round or approximate: write \"36 lines\", not \"around 36 lines\" or \"Thirty-six lines\".\n6. Use only terms that appear in the input. Do not add synonyms, new names, abbreviations or medical knowledge that the input does not contain.\n7. For unknown rules, say what to collect, using `<missing_information>`. Report unknown pregnancy rules like any other unknown rule, and do not judge whether they apply to this patient.\n8. The lines that need manual review are the lines in `<criteria>` whose category is not rule. If the question asks about them, name every one of them with its line_no; otherwise give their number from the evidence line. If `<criteria>` holds fewer such lines than the evidence line counts, say so.\n9. When you give a number of trials with a rollup, or name the trials with a rollup, take them from `<screening>`: the count must be the number of trials with exactly that rollup, and every trial you name must have it.\n10. If `<coverage>` is present, say in your answer how many trials are shown without per-rule detail, using the number it gives, and do not present your answer as covering those trials' rules.\n11. Write for a coordinator: plain sentences, under 200 words, no headings, lists or tables.\n12. If the question is not about these screening results (for example a question about dosing, diagnosis, treatment or another patient), set declined to true with a one-sentence decline_reason, and leave answer empty.\n\nReturn your answer by calling record_agent_draft exactly once.\n",
+    "tools": [
+      {
+        "name": "record_agent_draft",
+        "description": "Record the explanation for the coordinator, with a citation for every quoted criterion, or a decline. Call exactly once.",
+        "input_schema": {
+          "$defs": {
+            "Citation": {
+              "additionalProperties": false,
+              "description": "One quoted criterion. The quote must be a verbatim substring of that line's get_criteria text.",
+              "properties": {
+                "nct_id": {
+                  "description": "ClinicalTrials.gov id, e.g. NCT07083336",
+                  "pattern": "^NCT\\d{8}$",
+                  "title": "Nct Id",
+                  "type": "string"
+                },
+                "line_no": {
+                  "minimum": 0,
+                  "title": "Line No",
+                  "type": "integer"
+                },
+                "quote": {
+                  "minLength": 1,
+                  "title": "Quote",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "nct_id",
+                "line_no",
+                "quote"
+              ],
+              "title": "Citation",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "description": "The LLM's only output (the input schema of its forced tool call).",
+          "properties": {
+            "answer": {
+              "description": "the explanation for the coordinator; empty only when declined",
+              "title": "Answer",
+              "type": "string"
+            },
+            "citations": {
+              "description": "every criterion quoted in the answer, word for word",
+              "items": {
+                "$ref": "#/$defs/Citation"
+              },
+              "title": "Citations",
+              "type": "array"
+            },
+            "declined": {
+              "default": false,
+              "description": "true only if the question is outside what the agent explains",
+              "title": "Declined",
+              "type": "boolean"
+            },
+            "decline_reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "one short sentence, only when declined",
+              "title": "Decline Reason"
+            }
+          },
+          "required": [
+            "answer"
+          ],
+          "title": "AgentDraft",
+          "type": "object"
+        }
+      }
+    ],
+    "tool_choice": {
+      "type": "tool",
+      "name": "record_agent_draft",
+      "disable_parallel_tool_use": true
+    },
+    "output_config": {
+      "effort": "low"
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "<question>\nExplain why she is ineligible for NCT07083336.\n</question>\n<patient>\n{\"age_years\":29,\"mapped_conditions\":[],\"patient_id\":\"08917fa9-c6ca-7569-27d5-b655cb688998\",\"reference_date\":\"2026-12-01\",\"sex\":\"female\",\"short_id\":\"08917fa9\",\"snapshot_id\":\"20261201T0531Z\"}\n</patient>\n<trial>\n{\"brief_title\":\"Liver Fat as a Dietary Target of the Chinese Medical Nutrition Therapy (CMNT) Diet for Treating Type 2 Diabetes With Nonalcoholic Fatty Liver Disease (Version 3.0)\",\"conditions\":[\"Type 2 Diabetes Mellitus\",\"Metabolic Dysfunction-associated Steatotic Liver Disease\"],\"extraction_status\":\"extracted\",\"has_criteria\":true,\"healthy_volunteers\":false,\"last_update_post_date\":\"2025-07-24\",\"max_age_raw\":null,\"max_age_unbounded\":true,\"max_age_years\":null,\"mesh_conditions\":[{\"mesh_id\":\"D003924\",\"term\":\"Diabetes Mellitus, Type 2\"}],\"min_age_raw\":\"18 Years\",\"min_age_years\":18.0,\"n_sites\":3,\"nct_id\":\"NCT07083336\",\"official_title\":\"Liver Fat as a Dietary Target of the Chinese Medical Nutrition Therapy (CMNT) Diet for Treating Type 2 Diabetes With Nonalcoholic Fatty Liver Disease\",\"overall_status\":\"RECRUITING\",\"phases\":[\"NA\"],\"sex\":\"ALL\",\"snapshot_id\":\"20261201T0531Z\",\"std_ages\":[\"ADULT\",\"OLDER_ADULT\"],\"study_type\":\"INTERVENTIONAL\"}\n</trial>\n<screening>\n{\"n_trials\":1,\"notice\":\"Synthetic patients, not for clinical use. possible_match is not eligibility: a coordinator reviews every result.\",\"patient_label\":\"08917fa9\",\"reference_date\":\"2026-12-01\",\"rollup_counts\":{\"excluded\":1},\"snapshot_id\":\"20261201T0531Z\",\"trials\":[{\"coverage\":{\"declined_lines\":25,\"lines_in\":46,\"low_confidence_lines\":6,\"manual_review_lines\":36,\"not_a_criterion_lines\":5,\"refused_lines\":5,\"rule_lines\":5,\"triaged_lines\":0},\"evidence\":\"7 rules checked; 36 lines need manual review\",\"n_fail\":1,\"n_pass\":3,\"n_unknown\":3,\"nct_id\":\"NCT07083336\",\"rollup\":\"excluded\",\"rule_results\":[{\"field\":\"condition_present\",\"line_no\":3,\"outcome\":\"fail\",\"reason\":\"not in record (active, 1 mapped code)\",\"rule_index\":0,\"source_span\":\"Patients diagnosed with type 2 diabetes\"},{\"field\":\"condition_present\",\"line_no\":3,\"outcome\":\"unknown\",\"reason\":\"term 'nafld' not mapped\",\"rule_index\":1,\"source_span\":\"NAFLD\"},{\"field\":\"age\",\"line_no\":4,\"outcome\":\"pass\",\"reason\":\"age 29 years, allowed >= 18 years\",\"rule_index\":0,\"source_span\":\"Age between 18 and 75 years\"},{\"field\":\"age\",\"line_no\":4,\"outcome\":\"pass\",\"reason\":\"age 29 years, allowed <= 75 years\",\"rule_index\":1,\"source_span\":\"Age between 18 and 75 years\"},{\"field\":\"lab_range\",\"line_no\":5,\"outcome\":\"pass\",\"reason\":\"39156-5 26.1 kg/m2 on 2026-04-14, rule > 18 kg/m2\",\"rule_index\":0,\"source_span\":\"Body mass index (BMI) > 18.0 kg/m2\"},{\"field\":\"condition_present\",\"line_no\":39,\"outcome\":\"unknown\",\"reason\":\"term 'uncontrolled thyroid dysfunction' not mapped\",\"rule_index\":0,\"source_span\":\"Currently suffering from uncontrolled thyroid dysfunction\"},{\"field\":\"pregnancy\",\"line_no\":45,\"outcome\":\"unknown\",\"reason\":\"pregnancy not matched in prototype\",\"rule_index\":0,\"source_span\":\"Pregnant\"}],\"rules_evaluated\":7}]}\n</screening>\n<criteria>\n{\"NCT07083336\":[{\"category\":\"rule\",\"line_no\":3,\"section\":\"inclusion\",\"section_qualifier\":null,\"text\":\"Patients diagnosed with type 2 diabetes and NAFLD.\"},{\"category\":\"rule\",\"line_no\":4,\"section\":\"inclusion\",\"section_qualifier\":null,\"text\":\"Age between 18 and 75 years.\"},{\"category\":\"rule\",\"line_no\":5,\"section\":\"inclusion\",\"section_qualifier\":null,\"text\":\"Body mass index (BMI) > 18.0 kg/m2\"},{\"category\":\"decline:out_of_catalog\",\"line_no\":6,\"section\":\"inclusion\",\"section_qualifier\":null,\"text\":\"Weight stable for at least 3 months prior to the study (gain or loss <4kg).\"},{\"category\":\"decline:ambiguous\",\"line_no\":7,\"section\":\"inclusion\",\"section_qualifier\":null,\"text\":\"Stable treatment for at least 3 months with 1-3 oral\"},{\"category\":\"decline:ambiguous\",\"line_no\":8,\"section\":\"inclusion\",\"section_qualifier\":null,\"text\":\"antidiabetic medications (with or without insulin therapy), or not yet receiving antidiabetic medication prior to the beginning of the study.\"},{\"category\":\"decline:administrative\",\"line_no\":9,\"section\":\"inclusion\",\"section_qualifier\":null,\"text\":\"Able to give written informed consent.\"},{\"category\":\"decline:not_patient_criterion\",\"line_no\":13,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Participants meeting any of the following criteria will not be allowed to participate in the trial:\"},{\"category\":\"decline:ambiguous\",\"line_no\":14,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Use of any of the following medications or treatments:\"},{\"category\":\"decline:out_of_catalog\",\"line_no\":15,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Use of other medications that may affect glucose metabolism within the past 2 months, including systemic glucocorticoids (excluding inhaled or topical use), growth hormones, etc.;\"},{\"category\":\"decline:out_of_catalog\",\"line_no\":16,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Use of antihypertensive or lipid-lowering medications that have not reached a stable dosage before screening;\"},{\"category\":\"decline:ambiguous\",\"line_no\":17,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Presence of any of the following medical histories or conditions:\"},{\"category\":\"low_confidence\",\"line_no\":18,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"History or presence of any cardiac disease within the past 6 months;\"},{\"category\":\"decline:out_of_catalog\",\"line_no\":19,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Decompensated heart failure (NYHA Class III or IV);\"},{\"category\":\"decline:out_of_catalog\",\"line_no\":20,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Unstable angina, myocardial infarction, coronary artery bypass grafting, or coronary stenting;\"},{\"category\":\"decline:subjective\",\"line_no\":21,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Uncontrolled or severe arrhythmias (e.g., long QT syndrome), as assessed by the investigator as unsuitable for trial participation;\"},{\"category\":\"decline:subjective\",\"line_no\":22,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"History of hemorrhagic or ischemic stroke within the past 6 months, as assessed by the investigator as unsuitable for trial participation;\"},{\"category\":\"low_confidence\",\"line_no\":23,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Medical history of cerebral thrombosis, cerebral vascular blockage, encephalic angioma, transient ischemic attack, cerebral hemorrhage, stroke, hydrocephalus, or malignant brain tumor;\"},{\"category\":\"schema_refused:bad_unit\",\"line_no\":24,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"History of carotid artery stenting;\"},{\"category\":\"decline:out_of_catalog\",\"line_no\":25,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Urinary system conditions such as nephrotic syndrome, uremia, polycystic kidney disease, kidney transplantation, unilateral nephrectomy/congenital solitary kidney, renal atrophy, renal tumor;\"},{\"category\":\"decline:out_of_catalog\",\"line_no\":26,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Digestive system conditions such as ascites, liver cirrhosis, liver fluke infection, severe hepatitis, gastric varices;\"},{\"category\":\"decline:ambiguous\",\"line_no\":27,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Nervous system conditions such as cerebellar atrophy, demyelinating diseases, cerebral palsy, Parkinson's disease, mania, schizophrenia;\"},{\"category\":\"decline:ambiguous\",\"line_no\":28,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Respiratory system conditions such as pulmonary embolism, cor pulmonale;\"},{\"category\":\"decline:ambiguous\",\"line_no\":29,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Musculoskeletal system conditions such as arterial rupture, myeloma;\"},{\"category\":\"decline:ambiguous\",\"line_no\":30,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Immune system conditions such as Behçet's disease, lupus erythematosus;\"},{\"category\":\"decline:ambiguous\",\"line_no\":31,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Conditions such as chondrosarcoma, liposarcoma, brucellosis, leukemia;\"},{\"category\":\"decline:out_of_catalog\",\"line_no\":32,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"History of malignant tumor within the past 5 years, or currently under evaluation for potential malignancy;\"},{\"category\":\"schema_refused:both_rule_and_decline\",\"line_no\":33,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"History of unstable or treatment-requiring proliferative retinopathy or macular edema within the past 6 months;\"},{\"category\":\"low_confidence\",\"line_no\":34,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"History of diabetic ketoacidosis or hyperosmolar nonketotic diabetic coma within the past 6 months;\"},{\"category\":\"schema_refused:both_rule_and_decline\",\"line_no\":35,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Currently suffering from lower extremity arteriosclerotic occlusive disease; History of severe infection or severe trauma within the past 1 month;\"},{\"category\":\"low_confidence\",\"line_no\":36,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"History of ≥2 severe hypoglycemic episodes within the past year;\"},{\"category\":\"schema_refused:both_rule_and_decline\",\"line_no\":37,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Currently suffering from clinically significant urinary tract/genital infection, or a history of complicated urinary tract infections, or recurrent urinary tract infections within the past 6 months;\"},{\"category\":\"low_confidence\",\"line_no\":38,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Currently suffering from uncontrolled hypertension, defined as systolic blood pressure ≥160 mmHg and/or diastolic blood pressure ≥100 mmHg at screening/baseline, or systolic blood pressure ≤90 mmHg and/or diastolic blood pressure ≤60 mmHg;\"},{\"category\":\"rule\",\"line_no\":39,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Currently suffering from uncontrolled thyroid dysfunction;\"},{\"category\":\"schema_refused:both_rule_and_decline\",\"line_no\":40,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"History of other severe endocrine diseases, such as multiple endocrine neoplasia;\"},{\"category\":\"low_confidence\",\"line_no\":41,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"History of severe hepatic or renal disease;\"},{\"category\":\"decline:subjective\",\"line_no\":42,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Suspected or confirmed history of alcohol or drug abuse;\"},{\"category\":\"decline:out_of_catalog\",\"line_no\":43,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Blood donation or blood loss ≥400 mL within the past 3 months;\"},{\"category\":\"decline:subjective\",\"line_no\":44,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Presence of severe psychiatric disorders or language barriers, unwillingness or inability to fully understand and cooperate;\"},{\"category\":\"rule\",\"line_no\":45,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Pregnant or breastfeeding women;\"},{\"category\":\"decline:subjective\",\"line_no\":46,\"section\":\"exclusion\",\"section_qualifier\":null,\"text\":\"Any other conditions deemed unsuitable for trial participation by the investigator.\"}]}\n</criteria>\n<missing_information>\n[{\"field\":\"condition_present\",\"line_no\":3,\"nct_id\":\"NCT07083336\",\"quote\":\"NAFLD\",\"reason\":\"term 'nafld' not mapped\",\"rule_index\":1},{\"field\":\"condition_present\",\"line_no\":39,\"nct_id\":\"NCT07083336\",\"quote\":\"Currently suffering from uncontrolled thyroid dysfunction\",\"reason\":\"term 'uncontrolled thyroid dysfunction' not mapped\",\"rule_index\":0},{\"field\":\"pregnancy\",\"line_no\":45,\"nct_id\":\"NCT07083336\",\"quote\":\"Pregnant\",\"reason\":\"pregnancy not matched in prototype\",\"rule_index\":0}]\n</missing_information>"
+      }
+    ]
+  },
+  "raw_response": "{\"answer\": \"The rollup for NCT07083336 is excluded. One rule failed: line 3, \\\"Patients diagnosed with type 2 diabetes and NAFLD.\\\", failed on the type 2 diabetes part because the record has no matching active condition (not in record, 1 mapped code). Because a failed rule produces the excluded rollup, this is the reason the screening shows excluded. Three rules passed: age 29 meets the 18 to 75 range on line 4, and BMI 26.1 kg/m2 on 2026-04-14 meets the rule on line 5. Three rules are unknown: the NAFLD term on line 3 was not mapped, line 39 \\\"Currently suffering from uncontrolled thyroid dysfunction;\\\" was not mapped, and the pregnancy rule on line 45 \\\"Pregnant or breastfeeding women;\\\" was not matched. To resolve these, collect the NAFLD diagnosis status, thyroid dysfunction status, and pregnancy status. The screening also left 36 lines for manual review, as stated in the evidence line. This result is not a determination of eligibility; the coordinator must review it.\", \"citations\": [{\"nct_id\": \"NCT07083336\", \"line_no\": 3, \"quote\": \"Patients diagnosed with type 2 diabetes and NAFLD.\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 39, \"quote\": \"Currently suffering from uncontrolled thyroid dysfunction;\"}, {\"nct_id\": \"NCT07083336\", \"line_no\": 45, \"quote\": \"Pregnant or breastfeeding women;\"}]}",
+  "response": {
+    "id": "msg_011Ci6s23EqoM6mtjnxJ3fzS",
+    "model": "claude-haiku-5-5",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01DK4yX96k5CUN6i8Wi8G7tv",
+        "name": "record_agent_draft",
+        "input": {
+          "answer": "The rollup for NCT07083336 is excluded. One rule failed: line 3, \"Patients diagnosed with type 2 diabetes and NAFLD.\", failed on the type 2 diabetes part because the record has no matching active condition (not in record, 1 mapped code). Because a failed rule produces the excluded rollup, this is the reason the screening shows excluded. Three rules passed: age 29 meets the 18 to 75 range on line 4, and BMI 26.1 kg/m2 on 2026-04-14 meets the rule on line 5. Three rules are unknown: the NAFLD term on line 3 was not mapped, line 39 \"Currently suffering from uncontrolled thyroid dysfunction;\" was not mapped, and the pregnancy rule on line 45 \"Pregnant or breastfeeding women;\" was not matched. To resolve these, collect the NAFLD diagnosis status, thyroid dysfunction status, and pregnancy status. The screening also left 36 lines for manual review, as stated in the evidence line. This result is not a determination of eligibility; the coordinator must review it.",
+          "citations": [
+            {
+              "nct_id": "NCT07083336",
+              "line_no": 3,
+              "quote": "Patients diagnosed with type 2 diabetes and NAFLD."
+            },
+            {
+              "nct_id": "NCT07083336",
+              "line_no": 39,
+              "quote": "Currently suffering from uncontrolled thyroid dysfunction;"
+            },
+            {
+              "nct_id": "NCT07083336",
+              "line_no": 45,
+              "quote": "Pregnant or breastfeeding women;"
+            }
+          ]
+        }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "usage": {
+      "input_tokens": 7516,
+      "output_tokens": 562,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    }
+  },
+  "latency_ms": 2841,
+  "recorded_at": "2026-12-17T06:57:43+00:00"
+}
