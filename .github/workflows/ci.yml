@@ -21,3 +21,18 @@ jobs:
 
       - name: Run tests on the committed fixture (no AWS, no network)
         run: pytest -q
+
+  docker-build:
+    # Part 9: build the ci stage of each Dockerfile (packages and code, no data), so a missing package or a broken
+    # Dockerfile fails here on the pull request. Its own job, so its result shows apart from the tests job.
+    name: docker build (${{ matrix.image }}, ci stage)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false   # one image failing does not cancel the other two
+      matrix:
+        image: [app, api, mcp]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build docker/${{ matrix.image }}.Dockerfile, stage ci (GitHub has no DVC data; this stage needs none)
+        run: docker build -f docker/${{ matrix.image }}.Dockerfile --target ci -t eligo-${{ matrix.image }}:ci .

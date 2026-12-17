@@ -27,13 +27,17 @@ COPY data/flat/20261201T0531Z/ data/flat/20261201T0531Z/
 COPY data/rules/20261201T0531Z/ data/rules/20261201T0531Z/
 COPY data/patients/csv/ data/patients/csv/
 COPY reports/manifest.json reports/coverage.csv reports/
+# GET /evidence (Part 8) reads these five
+COPY reports/reconcile.json reports/audit_flatten.json reports/extract_stats.json reports/extract_stats_wide.json reports/agreement.csv reports/
 COPY mappings/ mappings/
-COPY prompts/agent_v3.md prompts/
+# Every prompt file: the agent's (params.yaml agent.prompt_version, v4 after PR #158) and the
+# extraction prompt (llm.prompt_version) read by POST /trials/{nct_id}/extract.
+COPY prompts/ prompts/
 COPY outputs/cache_agent/ outputs/cache_agent/
 COPY params.yaml ./
 COPY src/ src/
 COPY docker/entrypoint.sh docker/
-# Only two folders are writable: the agent cache (live mode adds answers) and the ledgers.
+# Only two folders are writable: the agent cache (live mode adds answers) and outputs/ledger (ledgers, decisions).
 RUN mkdir -p outputs/ledger \
  && chown -R eligo:eligo outputs/cache_agent outputs/ledger
 USER eligo
@@ -41,4 +45,5 @@ EXPOSE 8000
 # The start script copies ledger rows to the container output (CloudWatch), then runs CMD.
 ENTRYPOINT ["sh", "/app/docker/entrypoint.sh"]
 # Agreed with Part 8: src/eligo/api.py, FastAPI object "app", port 8000, GET /health.
+# Live mode on ECS: ELIGO_AGENT_MODE=record and ANTHROPIC_API_KEY (from Secrets Manager); without them: replay.
 CMD ["uvicorn", "eligo.api:app", "--app-dir", "src", "--host", "0.0.0.0", "--port", "8000"]

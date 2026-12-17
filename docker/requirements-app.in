@@ -1,0 +1,6 @@
+# Top-level packages the app container imports (app/streamlit_app.py, app/view.py, app/api_client.py).
+# The app holds no data and imports nothing from src/eligo: it calls the API over HTTP.
+# No versions here: the Dockerfile installs this list with requirements.txt as a constraints file,
+# so every version comes from requirements.txt. tests/test_docker_requirements.py checks each name is pinned there.
+streamlit
+httpx

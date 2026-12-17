@@ -4,7 +4,9 @@
 #   docker compose logs -f api           its output, including the copied ledger rows
 #   docker compose down                  stop and remove the containers
 #
-# The MCP server and the app are added here in steps B5 and B2.
+#   docker compose up --build -d mcp     build and start the MCP server at http://localhost:8765/mcp
+#   docker compose up --build -d app     build and start the app (and the API it needs) at http://localhost:8501
+#   docker compose up --build -d         all three
 name: eligo
 
 services:
@@ -17,7 +19,9 @@ services:
     ports:
       - "127.0.0.1:8000:8000"   # reachable from this laptop only
     environment:
-      # Live agent mode only. Passed through from your own shell if you set it there; never written in this file.
+      # Live agent mode only: set both in your own shell before "docker compose up"; never written in this file.
+      # Without them the API runs in replay (recorded questions only, no key, no cost).
+      - ELIGO_AGENT_MODE
       - ANTHROPIC_API_KEY
     volumes:
       # Part 8 development: your edits under src/ reach the container after "docker compose restart api",
@@ -25,6 +29,47 @@ services:
       - ./src:/app/src:ro
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  mcp:
+    build:
+      context: .
+      dockerfile: docker/mcp.Dockerfile
+      target: full
+    image: eligo-mcp:dev
+    ports:
+      - "127.0.0.1:8765:8765"   # this laptop only; on AWS the MCP server has no public address
+    healthcheck:
+      # The MCP server has no /health page, so the check only opens a connection to its port.
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8765), timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+      target: full
+    image: eligo-app:dev
+    ports:
+      - "127.0.0.1:8501:8501"   # this laptop only; on AWS the load balancer is the public entry
+    environment:
+      # The API's address inside Compose (the service name "api"). On ECS the API is in the same task: localhost.
+      - ELIGO_API_URL=http://api:8000
+    volumes:
+      # Part 8 development: edits under app/ reach the container after "docker compose restart app", no rebuild.
+      # ECS does not do this; it runs the code baked into the image.
+      - ./app:/app/app:ro
+    depends_on:
+      api:
+        condition: service_healthy   # start the app only once the API answers /health
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
       interval: 15s
       timeout: 5s
       retries: 3
