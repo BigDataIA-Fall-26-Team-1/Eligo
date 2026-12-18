@@ -20,10 +20,10 @@ Writes (LF line endings; codes and Synthea-coded reasons only, as in reports/mat
 Not a DVC stage: like spot_check.py it reads the local DVC data (data/rules, data/flat, data/patients) directly.
 Rules come from eligo.match.load_rules, as in match.py, so every rule carries its line_text and the
 subgroup sex check runs in both runs.
-Both runs call eligo.match.match without labs, so lab_range rules stay unknown ("lab_range not matched in
-prototype") on both sides and the diff isolates the condition mapping. Since lab matching (#116) the "after" counts
-therefore no longer equal reports/match_summary.csv, which match.py writes with labs; they differ on lab_range
-rules only.
+Both runs pass the same labs as match.py (eligo.match.load_labs: patients.lab_mapping, the patients'
+observations.csv, patients.lab_max_age_days), so the "after" counts equal reports/match_summary.csv, and the diff
+still isolates the condition mapping because the labs are the same on both sides. The test fixture has no
+observations.csv, so there load_labs gives None and lab_range rules stay unknown, as in match.py.
 
 Usage (from the repo root):
     python src/eligo/ontology_match_diff.py
@@ -57,8 +57,10 @@ def _key(r):
 
 
 def not_mapped_unknowns(results):
-    """Rule outcomes that are unknown because the condition term has no mapping (reason: term '...' not mapped)."""
-    return sum(1 for r in results if r["outcome"] == "unknown" and r["reason"].endswith(" not mapped"))
+    """Rule outcomes that are unknown because the condition term has no mapping (reason: term '...' not mapped).
+    Condition rules only: since lab matching (#116) a lab rule can say "lab item '...' not mapped" too."""
+    return sum(1 for r in results if r["outcome"] == "unknown"
+               and r["field"] in CONDITION_FIELDS and r["reason"].endswith(" not mapped"))
 
 
 def touched_terms(before_map, after_map):
@@ -162,11 +164,12 @@ def main():
     patients, conditions = _read_csv(pdir / "patients.csv"), _read_csv(pdir / "conditions.csv")
     coverage = _read_csv(reports / "coverage.csv")
     ref = date.fromisoformat(str(pp["reference_date"]))
+    labs = m.load_labs(REPO_ROOT / pp["lab_mapping"], pdir / "observations.csv", ref, pp["lab_max_age_days"])
     before_map = m.load_mapping(REPO_ROOT / pp["conditions_mapping"])
     after_map = m.load_mapping(REPO_ROOT / pp["match_mapping"])
 
-    before_res, before_sum = m.match(patients, conditions, rules, before_map, coverage, ref)
-    after_res, after_sum = m.match(patients, conditions, rules, after_map, coverage, ref)
+    before_res, before_sum = m.match(patients, conditions, rules, before_map, coverage, ref, labs)
+    after_res, after_sum = m.match(patients, conditions, rules, after_map, coverage, ref, labs)
     try:
         rows, summary = compare(rules, before_res, after_res, before_sum, after_sum, before_map, after_map)
     except DiffError as e:

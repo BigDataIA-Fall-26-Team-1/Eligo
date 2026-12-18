@@ -82,27 +82,27 @@ From `reports/ontology_match_diff.json` and `.csv` (`python src/eligo/ontology_m
 |---|---|---|---|
 | Condition terms with a mapping | 11 | 15 | +4 |
 | Terms in the mapping file (any sample) | 11 | 107 | +96 |
-| rollup excluded | 677 | 682 | +5 |
-| rollup no_rules | 150 | 150 | +0 |
-| rollup possible_match | 107 | 107 | +0 |
-| rollup possible_needs_info | 566 | 561 | -5 |
-| rule outcome fail | 940 | 963 | +23 |
-| rule outcome pass | 2596 | 2823 | +227 |
-| rule outcome unknown | 5064 | 4814 | -250 |
-| rule outcome unknown because the condition term is not mapped | 1750 | 1500 | -250 |
+| rollup excluded | 2918 | 2959 | +41 |
+| rollup no_rules | 567 | 567 | +0 |
+| rollup possible_match | 428 | 428 | +0 |
+| rollup possible_needs_info | 1757 | 1716 | -41 |
+| rule outcome fail | 5007 | 5195 | +188 |
+| rule outcome pass | 13569 | 14326 | +757 |
+| rule outcome unknown | 13932 | 12987 | -945 |
+| rule outcome unknown because the condition term is not mapped | 6615 | 5670 | -945 |
 
-250 of 8600 rule outcomes changed; another 200 kept their outcome with a new reason text. 5 of 1500 patient-trial rollups changed (possible_needs_info -> excluded: 5), for 4 patient(s) in NCT06180837, NCT07911007.
+945 of 32508 rule outcomes changed; another 704 kept their outcome with a new reason text. 41 of 5670 patient-trial rollups changed (possible_needs_info -> excluded: 41), for 38 patient(s) in NCT06180837, NCT07420023, NCT07911007.
 
 | Term | Change | Rule outcomes |
 |---|---|---|
-| diabetes | unknown -> fail | 8 |
-| diabetes | unknown -> pass | 92 |
-| heart disease | unknown -> fail | 12 |
-| heart disease | unknown -> pass | 38 |
-| heart failure | reason only | 200 |
-| malignant disease | unknown -> fail | 3 |
-| malignant disease | unknown -> pass | 47 |
-| secondary forms of diabetes | unknown -> pass | 50 |
+| diabetes | unknown -> fail | 64 |
+| diabetes | unknown -> pass | 314 |
+| heart disease | unknown -> fail | 75 |
+| heart disease | unknown -> pass | 114 |
+| heart failure | reason only | 704 |
+| malignant disease | unknown -> fail | 49 |
+| malignant disease | unknown -> pass | 140 |
+| secondary forms of diabetes | unknown -> pass | 189 |
 
 Checks (the diff script stops and writes nothing if one fails): same rule outcomes and pairs: passed; only condition rules change: passed; only touched terms change: passed; type 2 diabetes terms changes: 0; no outcome becomes unknown: passed.
 
@@ -110,8 +110,8 @@ Inline-cohort trials (known limit): one group's rule is applied to every patient
 
 | Trial | Why | Changed rule outcomes |
 |---|---|---|
-| NCT05651919 | two cohorts in one inclusion section: one requires type 2 diabetes, one excludes it | heart disease (line 48) unknown -> fail: 12; heart disease (line 48) unknown -> pass: 38 |
-| NCT07911007 | three groups written as plain-text labels (line 3 LADA, line 9 T2D, line 14 healthy controls); line 17 "no previous diagnosis of any form of diabetes" is the healthy-control rule | diabetes (line 17) unknown -> fail: 4; diabetes (line 17) unknown -> pass: 46 |
+| NCT05651919 | two cohorts in one inclusion section: one requires type 2 diabetes, one excludes it | heart disease (line 48) unknown -> fail: 75; heart disease (line 48) unknown -> pass: 114 |
+| NCT07911007 | three groups written as plain-text labels (line 3 LADA, line 9 T2D, line 14 healthy controls); line 17 "no previous diagnosis of any form of diabetes" is the healthy-control rule | diabetes (line 17) unknown -> fail: 32; diabetes (line 17) unknown -> pass: 157 |
 
 ## Type 2 diabetes guard
 

@@ -1,0 +1,38 @@
+Eligo Airflow evidence: runs of eligo_daily read from https://d322e0pu7zufwh.cloudfront.net/api/v2 on 2026-12-18 00:11 UTC
+ECS service eligo-airflow (cluster eligo, us-east-2), task definition eligo-airflow:2, image eligo-airflow:def0f8e, data=fixture; times in UTC
+
+run scheduled__2026-12-17T00:00:00+00:00  type scheduled  state success  start 2026-12-17T23:53:20.749779Z  end 2026-12-17T23:53:56.339720Z
+  acquire          success  16.875 s
+  reconcile        success  0.263 s
+  flatten          success  1.013 s
+  audit            success  1.038 s
+  cleaning_log     success  0.483 s
+  metrics          success  0.416 s
+  sample           success  0.543 s
+  sample_wide      success  2.151 s
+  extract          success  1.401 s
+  crosscheck       success  0.623 s
+  match            success  0.613 s
+  extract_wide     skipped  0.187 s
+  extract_chia     skipped  0.000 s
+  crosscheck_wide  skipped  0.000 s
+  match_wide       skipped  0.000 s
+  totals: success 11, skipped 4
+
+run scheduled__2026-12-18T00:00:00+00:00  type scheduled  state success  start 2026-12-18T00:00:01.183769Z  end 2026-12-18T00:00:16.652030Z
+  acquire          success  0.518 s
+  reconcile        success  0.297 s
+  flatten          success  0.935 s
+  audit            success  0.720 s
+  cleaning_log     success  0.482 s
+  metrics          success  0.366 s
+  sample           success  0.541 s
+  sample_wide      success  0.683 s
+  extract          success  1.128 s
+  crosscheck       success  0.575 s
+  match            success  0.572 s
+  extract_wide     skipped  0.167 s
+  extract_chia     skipped  0.000 s
+  crosscheck_wide  skipped  0.000 s
+  match_wide       skipped  0.000 s
+  totals: success 11, skipped 4

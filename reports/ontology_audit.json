@@ -110,61 +110,62 @@
     ],
     "rollups": {
       "before": {
-        "excluded": 677,
-        "no_rules": 150,
-        "possible_match": 107,
-        "possible_needs_info": 566
+        "excluded": 2918,
+        "no_rules": 567,
+        "possible_match": 428,
+        "possible_needs_info": 1757
       },
       "after": {
-        "excluded": 682,
-        "no_rules": 150,
-        "possible_match": 107,
-        "possible_needs_info": 561
+        "excluded": 2959,
+        "no_rules": 567,
+        "possible_match": 428,
+        "possible_needs_info": 1716
       }
     },
     "outcomes": {
       "before": {
-        "fail": 940,
-        "pass": 2596,
-        "unknown": 5064
+        "fail": 5007,
+        "pass": 13569,
+        "unknown": 13932
       },
       "after": {
-        "fail": 963,
-        "pass": 2823,
-        "unknown": 4814
+        "fail": 5195,
+        "pass": 14326,
+        "unknown": 12987
       }
     },
-    "rule_outcomes_compared": 8600,
-    "rule_outcomes_changed": 250,
-    "reasons_changed_same_outcome": 200,
+    "rule_outcomes_compared": 32508,
+    "rule_outcomes_changed": 945,
+    "reasons_changed_same_outcome": 704,
     "changes_by_term": {
       "diabetes": {
-        "unknown -> fail": 8,
-        "unknown -> pass": 92
+        "unknown -> fail": 64,
+        "unknown -> pass": 314
       },
       "heart disease": {
-        "unknown -> fail": 12,
-        "unknown -> pass": 38
+        "unknown -> fail": 75,
+        "unknown -> pass": 114
       },
       "heart failure": {
-        "reason only": 200
+        "reason only": 704
       },
       "malignant disease": {
-        "unknown -> fail": 3,
-        "unknown -> pass": 47
+        "unknown -> fail": 49,
+        "unknown -> pass": 140
       },
       "secondary forms of diabetes": {
-        "unknown -> pass": 50
+        "unknown -> pass": 189
       }
     },
-    "patient_trial_pairs": 1500,
-    "rollups_changed": 5,
+    "patient_trial_pairs": 5670,
+    "rollups_changed": 41,
     "rollup_transitions": {
-      "possible_needs_info -> excluded": 5
+      "possible_needs_info -> excluded": 41
     },
-    "patients_with_a_changed_rollup": 4,
+    "patients_with_a_changed_rollup": 38,
     "trials_with_a_changed_rollup": [
       "NCT06180837",
+      "NCT07420023",
       "NCT07911007"
     ],
     "checks": {
@@ -175,49 +176,49 @@
       "no_outcome_becomes_unknown": "passed"
     },
     "unknown_term_not_mapped": {
-      "before": 1750,
-      "after": 1500
+      "before": 6615,
+      "after": 5670
     },
     "mapping_terms": {
       "before": 11,
       "after": 107
     },
     "mapping_terms_touched": 97,
-    "changed_rows_in_file": 450,
+    "changed_rows_in_file": 1649,
     "inline_cohort_trials_with_changes": {
       "NCT05651919": {
         "why": "two cohorts in one inclusion section: one requires type 2 diabetes, one excludes it",
-        "outcome_changes": 50,
+        "outcome_changes": 189,
         "changes": [
           {
             "rule_term": "heart disease",
             "line_no": 48,
             "change": "unknown -> fail",
-            "rule_outcomes": 12
+            "rule_outcomes": 75
           },
           {
             "rule_term": "heart disease",
             "line_no": 48,
             "change": "unknown -> pass",
-            "rule_outcomes": 38
+            "rule_outcomes": 114
           }
         ]
       },
       "NCT07911007": {
         "why": "three groups written as plain-text labels (line 3 LADA, line 9 T2D, line 14 healthy controls); line 17 \"no previous diagnosis of any form of diabetes\" is the healthy-control rule",
-        "outcome_changes": 50,
+        "outcome_changes": 189,
         "changes": [
           {
             "rule_term": "diabetes",
             "line_no": 17,
             "change": "unknown -> fail",
-            "rule_outcomes": 4
+            "rule_outcomes": 32
           },
           {
             "rule_term": "diabetes",
             "line_no": 17,
             "change": "unknown -> pass",
-            "rule_outcomes": 46
+            "rule_outcomes": 157
           }
         ]
       }
