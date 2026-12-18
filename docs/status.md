@@ -5,6 +5,23 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
+17 December 2026 (Preksha), Part 10 B3 extended on branch `part-10-golden-labels` (#173, closes #63):
+- `src/eligo/eval_matching.py` draws 20 pairs each for excluded, possible_needs_info and possible_match with the
+  selection query of `docs/evaluation_plan.md` section 8, on `reports/match_summary.csv` as of def0f8ee4 (same match
+  files as 9b7f814 in section 14 item 5: 189 living patients, lab matching, #142 mapping), and writes
+  `reports/eval_matching.md` with every rule, its outcome and reason, and the full criteria line per pair.
+- Hand-checked by Preksha (a pair with several failing rules counts only if every failing rule is right, item 5):
+  excluded 19 of 20, possible_needs_info 20 of 20, possible_match 19 of 20 correct, each with a 95% Wilson interval
+  in the report; target at least 18 of 20 per outcome: met for all three. Each "no" is explained in its note.
+- `tests/test_eval_matching.py`: 5 tests on a made-up repo.
+
+17 December 2026 (Preksha), two small fixes:
+- #61 on branch `part-2-snowflake`: the cleaning-log text for `population_qualifier_kept` now says what its count
+  covers (criterion lines under any heading qualifier except key, main, general and none_declared, 247,111 lines,
+  unchanged). `reports/cleaning_log.csv` is now written with LF line endings, so `dvc.lock` hashes the bytes a fresh
+  clone checks out. `dvc repro -s cleaning_log` and `-s metrics` updated `dvc.lock`.
+- Branch `part-5-synthea-population`: `csv.field_size_limit` in `src/eligo/synthea_expand.py` is capped at 2**31 - 1,
+  so `tests/test_synthea_expand.py` imports on Windows (C long is 32-bit there).
 17 December 2026 (Pradyumna), Part 10 on branch `part-10-eval`: B1 recall 0.425 and B1-P precision 0.615 scored,
 both target missed, with the wrong rules grouped by cause; B5 timed (median 0.8 minutes text arm, 0.47 Eligo arm,
 indicative only); B6 cost and latency measured (`reports/eval_cost_latency.md`). See the Part 10 rows under "Built".
@@ -543,8 +560,8 @@ Disease-area decision (2 December 2026): Type 2 diabetes.
     from `reports/match_results.csv` (see the Part 5 type 2 diabetes decision and data-quality finding).
 
 MCP server decisions (Part 6):
-- Read-only on data; the ledger is the only thing the server writes. Local JSONL file (`mcp.ledger_path`); on AWS,
-  `docker/entrypoint.sh` copies each row to CloudWatch Logs (Part 9, `reports/deploy_smoke_ledger.txt`).
+- Read-only on data; the ledger is the only thing the server writes. Local JSONL file (`mcp.ledger_path`); its AWS
+  location is decided in Part 9.
 - The ledger stores the exact `response_chars` of each answer, not tokens: the server calls no LLM. Real tokens are
   joined later from the agent by `call_id`.
 - Refusal codes: `invalid_input`, `not_found`, `not_extracted`, `patient_deceased`, `unknown_tool`, all ledgered.
@@ -559,8 +576,7 @@ MCP server decisions (Part 6):
 - The manual-review count copies the formula of `demo_data.add_manual_review()`; a test checks both give the same
   number.
 - Library: `mcp==1.30.0` (FastMCP). Version 2 renamed FastMCP; the pin changes if the agent's client needs it.
-- Known limit: HTTP has no authentication yet. Deployed (Part 9): no security group rule opens port 8765, so the
-  MCP server is reachable only from the containers of its own ECS task.
+- Known limit: HTTP has no authentication yet and listens on 127.0.0.1 only; securing it is decided in Part 9.
 
 Agent decisions (Part 7):
 - The agent explains match_patient results; it never decides eligibility. A question asking for a decision ("is
@@ -878,8 +894,8 @@ reported as a miss.
    `reports/eval_golden.md`, with the item equivalence log `reports/golden_equivalence.csv`. Owner: Pradyumna.
 8. **B3 extended, Thursday 17 December.** 20 pairs each for excluded, possible_needs_info and possible_match, on
    the frozen output; writes `reports/eval_matching.md`. Owner: Preksha.
-9. **Part 9 deployment: done.** Deploy on merge (#165, #166, #168), Airflow on AWS (#172), `docs/deployment.md`
-   (#177). Left: live agent mode (key), measured cost (#84, #95). Owner: Pranav.
+9. **#127, Thursday 17 December: review the Part 9 deployment PR.** Read the diff, check CI is green, and check the
+   numbers in the docs against their repo files. Owner: Pradyumna.
 10. **#125, Thursday 17 December: B6, token cost and API latency.** Writes `reports/eval_cost_latency.md`. Owner:
     Pradyumna.
 11. **#124, Thursday 17 December: B5, timed screening.** Writes `reports/eval_timing.md`. Owner: Pradyumna.
@@ -900,7 +916,7 @@ reported as a miss.
 |---|---|---|---|---|
 | Final delivery date | 18 or 19 December | Plan for 18 | | |
 | Spark/EMR | keep out, or add for a slow stage | Keep out: flatten runs in about two minutes on one machine (`reports/flatten_stats.json`) | | |
-| Airflow location | MWAA, one EC2 instance, ECS Fargate | Decided 17 December: its own ECS Fargate service `eligo-airflow` behind the existing load balancer (#172) | Pranav | done |
+| Airflow location | MWAA, one EC2 instance | Price both first | | |
 | On-demand rules | provisional or blocked until review | | | |
 | Where team notes live | in repo `docs/`, or outside the repo | | | |
 | Wide sample round 2 (the remaining recruiting trials) | record it, or stop at 9,918 trials | Stop at 9,918: 23 areas already cover the point, and a new run would land on the code freeze | Team | 15 December |
@@ -919,6 +935,6 @@ Decided: disease area Type 2 diabetes (see the disease-area decision above).
 
 ## 7. Not started
 
-None of the planned parts. Cloud deployment (Part 9) is built (#165, #172); see `docs/deployment.md`.
+None of the planned parts. Cloud deployment (Part 9) has a PR in review (#127).
 (Rule extraction, crosscheck, and coverage and triage were built in Part 4; prototype patients and matching in
 Part 5; the MCP server in Part 6; the ontology in Part 3; the agent in Part 7; the API and app in Part 8, PR #144.)
