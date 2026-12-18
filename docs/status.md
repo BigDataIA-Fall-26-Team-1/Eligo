@@ -5,6 +5,17 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
+17 December 2026 (Pranav), Part 3 reports refreshed for 189 living patients and lab matching (branch
+`part-3-refresh`, reports and the diff script only; matching, the mapping and the patients unchanged):
+- `src/eligo/ontology_match_diff.py` passes the same labs as `match.py` to both runs, so its "after" counts equal
+  `reports/match_summary.csv` again, and counts unknowns from unmapped terms on condition rules only (a lab rule can
+  also say "lab item '...' not mapped").
+- 30-trial sample, 189 patients: 945 of 32,508 rule outcomes changed by the ontology, all from unknown; 41 pairs
+  possible_needs_info to excluded; unknowns from unmapped condition terms 6,615 to 5,670 (see "Part 3 results").
+- `reports/ontology_audit.md` refreshed. `pytest -q --ignore=tests/test_synthea_expand.py` on Windows: 793 passed,
+  1 skipped (`tests/test_synthea_expand.py` cannot be imported on Windows: `csv.field_size_limit(sys.maxsize)` in
+  `src/eligo/synthea_expand.py` overflows there; it passes on Linux and in CI).
+
 17 December 2026 (Preksha), Part 8 app redesign on branch `part-8-api` (`app/streamlit_app.py`, `app/view.py`,
 `app/api_client.py`, `tests/test_app.py`; no API change):
 - Six pages with navigation the app can switch: Screen a patient, Patients for a trial, Trial criteria, Look up any
@@ -32,7 +43,7 @@ All numbers are measured unless labelled otherwise.
   the per-rule results; one count error (F03) and two vague manual-review sentences (R08, R10). The fixture changes
   (F01, F02, F05) come from the #142 dementia mapping, not from the prompt.
 - `src/eligo/ontology_match_diff.py` docstring: its "after" counts match without labs, so they differ from
-  `reports/match_summary.csv` on lab_range rules.
+  `reports/match_summary.csv` on lab_range rules. (Fixed 17 December in the Part 3 refresh: both runs now pass labs.)
 
 16 December 2026 (Pranav), Part 3 wide-sample mapping rows (#142) on branch `part-3-wide-mapping`:
 - `mappings/conditions_v2.csv` 19 to 112 rows: 93 rows for 92 wide-sample condition terms, Chroma candidates with
@@ -714,8 +725,10 @@ cache through `reports/agent_eval_v3.md` (then `reports/agent_eval.md`, with the
 Part 3 results (ontology; PR #99, merged; UMLS 2026AB, SNOMEDCT_US_2026_09_01, MSH2027_2026_09_18; numbers
 from `reports/ontology_audit.md` unless another file is named):
 - Seeds: the 333 condition codes Synthea can generate (`mappings/synthea_condition_codes.csv`, from 242 module
-  files; 153 of them occur in the 50 living patients), plus the v1 mapping codes. Codes only, so the slice does not
-  depend on which trials are loaded.
+  files; 153 of them occur in the 50 original living patients), plus the v1 mapping codes. Codes only, so the slice
+  does not depend on which trials are loaded. The `living_patients` column of that file still counts the original
+  50: it was not regenerated for the 189, because `mappings` is a dependency of the `match` and `match_wide` stages
+  and the agent was already re-recorded.
 - Slice from UMLS (SNOMED CT "is a" links only, `SUPPRESS = N` rows only): 1,670 concepts, 3,090 links, 430 concepts
   with a MeSH heading. 6 Synthea codes are inactive in this release and match only exactly (listed in the audit).
 - Ancestors table: 24,468 rows, longest chain 10 steps, 1,002 codes with more than one parent; 0 Synthea codes have
@@ -739,12 +752,20 @@ from `reports/ontology_audit.md` unless another file is named):
   `patients.conditions_mapping` stays `conditions_v1.csv` for condition labels, patient summaries, ontology seeds and
   checks, so no new condition is shown to a user. A match below the rule code names the path, for example
   "found 88805009 (active), a kind of 56265001 (88805009 > 42343007 > 415991003 > 56265001)".
-- Effect on matching (`reports/ontology_match_diff.json`, rerun after #145 with the rule loader of `match.py`):
-  mapped condition terms 11 to 15 of 42; 250 of 8,600 rule outcomes changed, all from unknown (pass 2,596 to 2,823,
-  fail 940 to 963, unknown 5,064 to 4,814; unknowns from unmapped terms 1,750 to 1,500); the wide rows (#142) change
-  none of these; 5 rollups
-  moved from possible_needs_info to excluded (excluded 677 to 682), for 4 patients in NCT06180837 and NCT07911007;
-  type 2 diabetes terms: 0 changes.
+- Effect on matching (`reports/ontology_match_diff.json`, rerun 17 December 2026 on 189 living patients with lab
+  matching; same rule loader and labs as `match.py`, so the "after" counts equal `reports/match_summary.csv`):
+  mapped condition terms 11 to 15 of 42; 945 of 32,508 rule outcomes changed, all from unknown (pass 13,569 to
+  14,326, fail 5,007 to 5,195, unknown 13,932 to 12,987; unknowns from unmapped condition terms 6,615 to 5,670);
+  704 more kept their outcome with a new reason; 41 rollups moved from possible_needs_info to excluded (excluded
+  2,918 to 2,959), for 38 patients in NCT06180837, NCT07420023 and NCT07911007; type 2 diabetes terms: 0 changes.
+  188 rule outcomes in `reports/match_results.csv` are decided through the hierarchy (reason "a kind of"), 107 of
+  them in the two inline-cohort trials (NCT05651919 line 48: 75; NCT07911007 line 17: 32). Earlier, on 50 patients
+  without labs: 250 of 8,600 changed, unmapped-term unknowns 1,750 to 1,500.
+- What limits the effect on the 30-trial sample (`reports/match_results.csv`, 17 December 2026): of 12,987 unknown
+  rule outcomes, 5,670 are condition terms with no mapping (27 of 42 terms, 30 rules), 4,650 lab rules, 1,344
+  pregnancy, 1,134 medications and 189 procedures; the hierarchy acts only on mapped condition terms. Next steps (not
+  done): rows for the 27 terms (each mapping change needs a new agent re-record), and LOINC or RxNorm classes for
+  labs and medications.
 - Known limit made visible: NCT07911007 line 17 ("no previous diagnosis of any form of diabetes") is the
   healthy-control rule (line 14 "for healthy controls:") applied to every patient: inline cohorts, as in NCT05651919
   and NCT07702890. Recorded in the audit; kept out of the demo.
