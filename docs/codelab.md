@@ -23,12 +23,12 @@ we hit and how we solved them, and our limits. Steps that have something to show
 
 | What | Where |
 |---|---|
-| Deployed app | https://d120v1g3ieyprh.cloudfront.net (no login; synthetic patients only) |
-| Deployed Airflow | https://d322e0pu7zufwh.cloudfront.net (user admin; password in the Canvas submission) |
-| Repository | https://github.com/BigDataIA-Fall-26-Team-1/eligo |
-| Kanban board | https://github.com/orgs/BigDataIA-Fall-26-Team-1/projects/2 |
-| Deploy runs | https://github.com/BigDataIA-Fall-26-Team-1/Eligo/actions/workflows/deploy.yml |
-| Video | https://drive.google.com/file/d/1mKx4aqqSJBBADsfEPjOY71B4P7swk4u8/view |
+| Deployed app | [d120v1g3ieyprh.cloudfront.net](https://d120v1g3ieyprh.cloudfront.net) (no login; synthetic patients only) |
+| Deployed Airflow | [d322e0pu7zufwh.cloudfront.net](https://d322e0pu7zufwh.cloudfront.net) (user admin; password in the Canvas submission) |
+| Repository | [BigDataIA-Fall-26-Team-1/eligo](https://github.com/BigDataIA-Fall-26-Team-1/eligo) |
+| Kanban board |[Eligo Delivery Roadmap](https://github.com/orgs/BigDataIA-Fall-26-Team-1/projects/2) |
+| Deploy runs | [deploy.yml runs](https://github.com/BigDataIA-Fall-26-Team-1/Eligo/actions/workflows/deploy.yml) |
+| Demo Video | [https://drive.google.com/file/d/1mKx4aqqSJBBADsfEPjOY71B4P7swk4u8/views](https://drive.google.com/file/d/1mKx4aqqSJBBADsfEPjOY71B4P7swk4u8/view) |
 | Proposal Codelab (4 December) | [eligo-proposal](../eligo-proposal/) |
 
 ### How numbers are labelled
@@ -776,8 +776,7 @@ eligibility). The numbers are not directly comparable: different data, tasks and
 ## Project management and reproducing it
 Duration: 0:03
 
-**Project management:** a GitHub Project board ("Eligo Delivery Roadmap",
-https://github.com/orgs/BigDataIA-Fall-26-Team-1/projects/2); every task an issue, every pull request linked with
+**Project management:** a GitHub Project board ([Eligo Delivery Roadmap](https://github.com/orgs/BigDataIA-Fall-26-Team-1/projects/2)); every task an issue, every pull request linked with
 "Closes #n"; work split by Part, one branch per Part, pull requests reviewed by someone who did not write the code
 where possible.
 
