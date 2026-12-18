@@ -34,7 +34,7 @@ one network address.
 | `deploy.yml` | push to `main` that changes what the images are built from | `dvc pull`, builds the three `full` images, pushes to ECR, registers a task definition revision, updates service `eligo` |
 
 **AWS services used:** ECS on Fargate (2 services, 1 cluster), ECR (4 repositories), an application load balancer
-(listeners 80 and 8080), CloudFront (2 distributions, HTTPS), Secrets Manager (`eligo/airflow-password`),
+(listeners 80 and 8080), CloudFront (2 distributions, HTTPS), Secrets Manager (`eligo/airflow-password`, `eligo/anthropic-api-key`),
 CloudWatch Logs (4 log groups, 7 days), IAM (task execution role, GitHub deploy role, OIDC provider), S3 (the DVC
 remote, from Part 0), the default VPC with three public subnets, and Cost Explorer for the measured cost.
 
@@ -92,8 +92,9 @@ remote, from Part 0), the default VPC with three public subnets, and Cost Explor
   and decision ledgers to the container's output, which ECS sends to CloudWatch Logs.
 - Measured smoke test (`reports/deploy_smoke_ledger.txt`): one "Ask why" in the deployed app gave 4 `[mcp_ledger]`
   rows and 1 `[agent_ledger]` row whose call ids match.
-- The Airflow admin password is a Secrets Manager secret, read by the task execution role at start-up; the repo and
-  the images hold no password and no account number (templates use placeholders filled in a temporary copy).
+- The Airflow admin password and the Anthropic API key are Secrets Manager secrets, read by the task execution role
+  at start-up; the repo and the images hold no password, no key and no account number (templates use placeholders
+  filled in a temporary copy).
 
 ## 8. Cost
 
@@ -116,7 +117,8 @@ remote, from Part 0), the default VPC with three public subnets, and Cost Explor
 
 - One task per service, no autoscaling; the app has no login (synthetic patients only).
 - HTTP between CloudFront and the load balancer is inside AWS but not encrypted.
-- Live agent mode (an Anthropic key in Secrets Manager, `ELIGO_AGENT_MODE=record`) is not on yet; the deployed agent
-  answers only recorded questions.
+- The deployed agent runs live since #184 (Deploy run 17): `ELIGO_AGENT_MODE=record`, key from
+  `eligo/anthropic-api-key` with a monthly spend limit (`docs/deployment.md` section 4). Recorded questions replay
+  from the cache; any other question calls the paid API, and the app has no login.
 - Airflow keeps its run history in SQLite inside the container, so it resets when the task restarts.
 - Tear-down after grading follows the order in `docs/deployment.md` section 12.

@@ -20,7 +20,7 @@ Region: us-east-2, United States (Ohio). Every resource is tagged `Project=eligo
 | Ledger rows on AWS (CloudWatch Logs) and a smoke test | Built (`reports/deploy_smoke_ledger.txt`) |
 | Deploy on merge to `main` through OIDC (`.github/workflows/deploy.yml`) | Built; 14 runs on `main`: all green, one cancelled as superseded (section 7); the first run passed on a re-run after a trust fix (section 7.1) |
 | Airflow `eligo_daily` as its own ECS service behind CloudFront | Built (PR #172); two scheduled runs recorded (`reports/airflow_deploy_runs.txt`) |
-| Live agent mode with an Anthropic key in Secrets Manager | Built on branch `part-9-agent-live` (section 4): the API runs in record mode with `ANTHROPIC_API_KEY` from `eligo/anthropic-api-key`; live after the merge deploys, once the repository variable `ANTHROPIC_SECRET_ARN` is set |
+| Live agent mode with an Anthropic key in Secrets Manager | Built and deployed (#184, Deploy run 17 green, section 4): the API runs in record mode with `ANTHROPIC_API_KEY` from `eligo/anthropic-api-key` |
 | Snowflake login in Secrets Manager | Not needed: nothing deployed reads Snowflake; the load is a one-time run (#58, `reports/snowflake_load.json`) and the API reading Snowflake was dropped (#59) |
 | Measured cost from the AWS bill | Recorded for 1 to 17 December (section 10, `reports/aws_cost_measured.md`); covered by credits |
 
