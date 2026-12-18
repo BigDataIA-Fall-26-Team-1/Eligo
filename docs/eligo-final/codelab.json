@@ -3,13 +3,13 @@
   "format": "html",
   "prefix": "https://storage.googleapis.com",
   "mainga": "UA-49880327-14",
-  "updated": "2026-12-18T00:11:58-05:00",
+  "updated": "2026-12-18T13:26:02-05:00",
   "id": "eligo-final",
-  "duration": 15,
-  "title": "Eligo: Clinical Trial Pre-Screening, Final Project",
+  "duration": 21,
+  "title": "Eligo: Clinical Trial Pre-Screening, Final Report",
   "authors": "Preksha, Pradyumna, Pranav",
-  "summary": "Eligo final project journey: clinical trial pre-screening from free-text eligibility criteria, from raw registry to a deployed, evaluated system",
-  "source": "codelab_final.md",
+  "summary": "Eligo final report: clinical trial pre-screening from free-text eligibility criteria, from the raw registry to a deployed, evaluated system",
+  "source": "codelab.md",
   "theme": "",
   "status": [
     "published"
