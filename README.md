@@ -1,12 +1,16 @@
 # Eligo: Clinical Trial Pre-Screening from Free-Text Eligibility Criteria
 
-DAMG 7245 Big Data and Intelligent Analytics, Fall 2026. Final project proposal, 4 December 2026.
+DAMG 7245 Big Data and Intelligent Analytics, Fall 2026. Final project, 18 December 2026 (proposal: 4 December 2026).
 
 | | |
 |---|---|
+| **Deployed app** | https://d120v1g3ieyprh.cloudfront.net (no login; synthetic patients only) |
+| **Deployed Airflow** | https://d322e0pu7zufwh.cloudfront.net/ (user `admin`; password in the Canvas submission, not in the repo) |
 | **Codelab** | https://bigdataia-fall-26-team-1.github.io/Eligo/ |
-| **Proposal (PDF)** | [docs/Eligo_Proposal.pdf](docs/Eligo_Proposal.pdf) |
+| **Repository** | https://github.com/BigDataIA-Fall-26-Team-1/eligo |
+| **Kanban board** | https://github.com/orgs/BigDataIA-Fall-26-Team-1/projects/2/views/3 |
 | **Demo Video** | https://drive.google.com/file/d/1mKx4aqqSJBBADsfEPjOY71B4P7swk4u8/view |
+| **Proposal (PDF)** | [docs/Eligo_Proposal.pdf](docs/Eligo_Proposal.pdf) |
 
 Every number in this README is **measured** and names the repository file it comes from, unless it is labelled
 publisher-reported, estimate or target.
@@ -20,7 +24,18 @@ publisher-reported, estimate or target.
 | Pranav | 33% |
 | **Total** | **100%** |
 
-WE ATTEST THAT WE HAVEN'T USED ANY OTHER STUDENTS' WORK IN OUR ASSIGNMENT AND ABIDE BY THE POLICIES LISTED IN THE STUDENT HANDBOOK.
+WE ATTEST THAT WE HAVEN'T USED ANY OTHER STUDENTS' WORK IN OUR ASSIGNMENT AND ABIDE BY THE POLICIES LISTED IN THE STUDENT HANDBOOK
+
+- Preksha: 34%
+- Pradyumna: 33%
+- Pranav: 33%
+
+**AI usage disclosure.** Claude (Anthropic), through claude.ai and Claude Code, was used to help write and test code,
+draft documentation, the proposal, the report and the Codelab, suggest condition mapping rows, and review designs. The
+team reviewed, ran and verified everything submitted. Every mapping row was approved by a person. The golden-set
+labels (B1, B2) and the hand checks (B3, B4, B1-P) were done by people, blind to AI output where
+`docs/evaluation_plan.md` requires it. Claude Haiku 5.5 is also a component of the system: it proposes rules from
+criteria text behind a validation contract, and the deployed agent explains results; neither decides eligibility.
 
 ---
 
@@ -49,9 +64,9 @@ and lets a coordinator screen any patient against them with a clear reason for e
 decision; the system pre-screens.
 
 - **Data engineering component:** ingest, reconcile, flatten, audit and version the full registry (built).
-- **Agentic components:** an MCP server and a LangGraph agent that explains results and asks for missing information (planned).
+- **Agentic components:** an MCP server with six read-only tools and a LangGraph agent that explains results and asks for missing information (built; `src/eligo/mcp_server.py`, `src/eligo/agent.py`, `reports/agent_eval.md`).
 - **Deployed cloud-native architecture:** AWS: S3, ECS Fargate (app, API and MCP server in one task; Airflow in its own), ECR, Secrets Manager, CloudWatch, a load balancer and CloudFront (built; see `docs/deployment.md`).
-- **User-facing application:** a screening app; Streamlit runs live screening today, served behind FastAPI on AWS in the final system.
+- **User-facing application:** a six-page Streamlit screening app behind FastAPI, served on AWS (built; `app/`, `src/eligo/api.py`).
 
 ## 3. Project overview
 
@@ -61,10 +76,10 @@ decision; the system pre-screens.
 |---|---|---|
 | Data sources | Full ClinicalTrials.gov registry; Synthea synthetic patients; MeSH, SNOMED CT and UMLS (built, UMLS 2026AB) | Real patient data; other registries |
 | ETL pipelines | acquire, reconcile, flatten, audit, cleaning log, metrics, sample, extract, crosscheck, match as DVC stages; Airflow runs them daily on AWS on the committed fixture (a refresh of the real snapshot is not built) | Streaming ingestion |
-| LLM components | Rule extraction behind a contract; an agent that explains results (planned) | An LLM deciding eligibility |
+| LLM components | Rule extraction behind a contract; an agent that explains results (built) | An LLM deciding eligibility |
 | Cloud infrastructure | S3 DVC remote; ECS Fargate, ECR, Secrets Manager, CloudWatch, a load balancer and CloudFront (built) | Multi-region deployment |
 | Guardrails and logging | Pydantic contract, quote check, triage before the LLM, human review, recorded responses | Clinical safety certification |
-| Evaluation and validation | Reconciliation, audit, crosscheck, hand spot-check, golden set (planned) | Clinical outcome studies |
+| Evaluation and validation | Reconciliation, audit, crosscheck, hand checks, golden set, baseline, timing, cost and the Chia corpus (built; results in 9.1) | Clinical outcome studies |
 
 **Stretch goals:** more disease areas; change tracking across trial versions; Claude Desktop through the MCP server.
 
@@ -112,7 +127,7 @@ independent check on what is extracted from the text.
 |---|---|---|---|
 | Cloud | AWS (us-east-2); Snowflake | One cloud for storage and serving; Snowflake only if account access and record-size limits are confirmed | AWS built: S3 (DVC remote), and the app, API and Airflow served on AWS (`deploy/`); Snowflake: one-time load built, 5 of 5 tables reconcile (`reports/snowflake_load.json`), not used by the deployed system |
 | Storage | S3 as the DVC remote; Parquet files | Raw data never in Git; graders restore it with `dvc pull`; Parquet is columnar and typed | Built |
-| Compute | Python + DuckDB on one machine; ECS Fargate for serving | Flatten of the full snapshot runs on one laptop in about two minutes (`reports/flatten_stats.json`), so Spark is not justified; Fargate runs containers without managing servers | DuckDB built; serving containers on AWS ECS built (`deploy/`) |
+| Compute | Python + DuckDB on one machine; ECS Fargate for serving | Flatten of the full snapshot runs on one laptop in about two minutes (`reports/flatten_stats.json`), so Spark is not justified; Fargate runs containers without managing servers | DuckDB built; serving containers on ECS Fargate built (`deploy/ecs-taskdef.json`) |
 | Data orchestration | DVC pipeline (`dvc.yaml`); Airflow | DVC gives a one-command, hash-checked rebuild; Airflow adds the scheduled daily refresh using the same stage scripts | DVC built; Airflow built and deployed as its own ECS task, running the DAG on the committed fixture (`dags/eligo_daily.py`, `reports/airflow_deploy_runs.txt`) |
 | LLM provider | Claude Haiku 5.5 | The task is narrow (criteria line to typed rules); a small model behind a strict contract is enough and cheap | Built |
 | Agent orchestration | LangGraph | Explicit states and stopping rules: the agent explains and asks, never decides | Built (`src/eligo/agent.py`; `reports/agent_eval.md`) |
@@ -124,8 +139,8 @@ independent check on what is extracted from the text.
 
 ### 5.3 Architecture
 
-**System architecture** (generated from [`docs/diagrams/architecture.py`](docs/diagrams/architecture.py); solid = built
-today, dashed = planned):
+**System architecture** (generated from [`docs/diagrams/architecture.py`](docs/diagrams/architecture.py); drawn on
+4 December, when solid meant built and dashed meant planned; everything dashed is now built, as the table below says):
 
 ![Eligo system architecture](docs/diagrams/architecture.png)
 
@@ -159,7 +174,7 @@ today, dashed = planned):
 
 - **Prompt design:** a frozen, versioned prompt (`prompts/extract_v1.md`) with a closed catalog of eight fields, literal polarity (the code, not the model, applies inclusion or exclusion), decline reasons and invented examples. The model gets only one line's clean text and its parent line, and must answer with one forced tool call.
 - **Retrieval-augmented generation:** not used for extraction. Built for the condition mapping: retrieve up to 10 candidate ontology codes so a person picks a code from a closed list (`src/eligo/candidates.py`, `mappings/conditions_v2.csv`).
-- **Agentic workflows (planned):** a LangGraph agent calls read-only MCP tools (get trial, get rules, match patient), explains results in plain language and asks for missing information. It never decides eligibility.
+- **Agentic workflows (built):** a LangGraph agent calls read-only MCP tools (get trial, get rules, match patient), explains results in plain language and asks for missing information. It never decides eligibility (`src/eligo/agent.py`; measured in `reports/agent_eval.md`).
 - **API usage pattern:** record once, replay forever. Each response is cached under a hash of prompt version, model, effort and text; replay needs no key. Only lines that survive routing are sent: 572 of 795 lines in the sample (`reports/extract_stats.json`).
 
 ### 5.6 Guardrails and fallbacks
@@ -172,11 +187,11 @@ today, dashed = planned):
 
 ### 5.7 Evaluation and testing
 
-- **LLM evaluation framework:** crosscheck agreement with registry fields: 32 of 36 comparable rows (`reports/agreement.md`); a hand spot-check of 20 excluded patient-trial pairs (`reports/spot_check_matching.md`, in progress); a golden set of hand-labelled rules (planned). Public answer keys to check: the Chia corpus and the TREC Clinical Trials track.
+- **LLM evaluation framework:** fixed in `docs/evaluation_plan.md` before any labelling: crosscheck agreement with registry fields (`reports/agreement.md`, `reports/agreement_wide.md`); a golden set of hand-labelled rules for recall and precision (B1, B1-P) and agreement between two labellers (B2) (`reports/eval_golden.md`); hand checks of matching outcomes (B3, `reports/spot_check_matching.md`, `reports/eval_matching.md`); a registry-only baseline (B4, `reports/eval_baseline.md`); screening time (B5, `reports/eval_timing.md`); cost and latency (B6, `reports/eval_cost_latency.md`); and the public Chia corpus (`reports/eval_chia.md`). Results are in 9.1. The TREC Clinical Trials track was not run.
 - **Unit tests:** one per cleaning rule and per refusal code; age, sex and condition matching; demo data functions.
 - **Integration tests:** the whole pipeline runs on 7 committed real trials with no AWS; live screening must reproduce `reports/match_summary.csv` for real patients.
 - **CI pipeline:** GitHub Actions runs `pytest -q` on every pull request and push to main (`.github/workflows/ci.yml`).
-- **Metrics:** accuracy (agreement, spot check, golden set), latency (flatten run time in `reports/flatten_stats.json`; screening time per patient, to be measured), cost (tokens per call from the replay cache), throughput (trials and lines per run).
+- **Metrics:** accuracy (agreement, hand checks, golden set, baseline), latency (flatten run time in `reports/flatten_stats.json`; `/screen` latency in `reports/eval_cost_latency.md`), screening time (`reports/eval_timing.md`), cost (tokens per call from the replay cache, `reports/eval_cost_latency.md`), throughput (trials and lines per run).
 
 ### 5.8 Proof of concept (data prototyping)
 
@@ -199,15 +214,15 @@ limit), NCT07911007 (a schema-valid rule that is still wrong, kept out of matchi
 
 ### 6.1 Milestones
 
-| Milestone | Focus | Status on 4 December |
+| Milestone | Focus | Status at submission (18 December) |
 |---|---|---|
 | M1 | Data ingestion: acquire, reconcile, manifest | Done |
 | M2 | Big-data processing: flatten, audit, cleaning log, metrics | Done |
-| M3 | LLM integration and guardrails: extraction, contract, crosscheck | Done on a 30-trial sample; ontology and wider coverage next |
-| M4 | Backend APIs: MCP server, FastAPI | MCP server built; FastAPI planned |
-| M5 | Front end: screening app | Prototype done (live screening); review queue and new-trial flow next |
+| M3 | LLM integration and guardrails: extraction, contract, crosscheck | Done: 30-trial sample and a wide sample of 9,918 trials (`reports/extract_stats_wide.json`); ontology built (Part 3) |
+| M4 | Backend APIs: MCP server, FastAPI | Done: MCP server and FastAPI (`src/eligo/mcp_server.py`, `src/eligo/api.py`) |
+| M5 | Front end: screening app | Done: six pages, including the review queue and the new-trial lookup (`app/streamlit_app.py`) |
 | M6 | Cloud deployment on AWS | Done: S3, ECS Fargate, ECR, Secrets Manager, CloudWatch, CloudFront (`docs/deployment.md`) |
-| M7 | Testing and evaluation | Tests and CI done; golden set and spot check in progress |
+| M7 | Testing and evaluation | Done: tests and CI; golden set, hand checks, baseline, timing, cost and Chia (results in 9.1) |
 | M8 | Final polish: code freeze 15 December, rehearsed deployment | Deployment rehearsed 17 December (#85) |
 
 ### 6.2 Timeline
@@ -274,7 +289,7 @@ trusted to decide.
 
 ## 10. Token and cost report
 
-- **Total tokens:** 2,181,530 input and 70,811 output tokens over 542 calls for the sample (`reports/extract_stats.json`); the full report will sum every entry in `outputs/cache/`.
+- **Total tokens:** 2,181,530 input and 70,811 output tokens over 542 calls for the sample (`reports/extract_stats.json`); the wide sample's batch recording and the per-line cost are in `reports/eval_cost_latency.md` (from `reports/batch_spend.json`); the agent's tokens are in `reports/agent_eval.md`.
 - **Cost:** about $0.25 at the published Haiku 5.5 price (estimate, from a publisher-reported price); replay runs cost nothing.
 - **Cost drivers:** the repeated system prompt on every call; the number of lines sent to the model.
 - **Prompt optimisation:** a short, frozen prompt; one line per call; forced tool output; routing removes lines that need no model.
@@ -284,9 +299,10 @@ trusted to decide.
 
 Trial recruitment depends on matching patients to criteria written for people, not machines. Eligo makes that step
 checkable: the whole registry is ingested and reconciled, criteria become validated rules, and a coordinator can screen
-any patient in seconds and see exactly why each trial is a match, an exclusion or a question. The prototype runs end to
-end today on real trial data and synthetic patients. By the final submission it will match related medical codes,
-explain results through an agent, and run on AWS, with a person still making every decision.
+any patient in seconds and see exactly why each trial is a match, an exclusion or a question. It runs end to end on
+real trial data and synthetic patients, matches related medical codes, explains results through an agent, and runs on
+AWS, with a person still making every decision. Its measured weak point is rule extraction (B1 and B1-P missed their
+targets, 9.1); matching on the rules it does produce met every hand-check target.
 
 ## 12. References
 
@@ -298,9 +314,10 @@ explain results through an agent, and run on AWS, with a person still making eve
 - Model Context Protocol: https://modelcontextprotocol.io. LangGraph: https://langchain-ai.github.io/langgraph/
 - FastAPI: https://fastapi.tiangolo.com. Streamlit: https://streamlit.io. Chroma: https://www.trychroma.com
 - MeSH: https://www.nlm.nih.gov/mesh/. UMLS: https://www.nlm.nih.gov/research/umls/. SNOMED CT: https://www.snomed.org
-- Kury F. et al., Chia, a large annotated corpus of clinical trial eligibility criteria, Scientific Data, 2020 (to be checked for licence and fit)
-- TREC Clinical Trials track: https://www.trec-cds.org (to be checked for licence and fit)
-- Amazon Web Services documentation (S3, ECS Fargate, ECR, Secrets Manager, CloudWatch); GitHub Actions documentation
+- Kury F. et al., Chia, a large annotated corpus of clinical trial eligibility criteria, Scientific Data, 2020 (used for the external comparison, `reports/eval_chia.md`)
+- TREC Clinical Trials track: https://www.trec-cds.org (considered; not run)
+- Amazon Web Services documentation (S3, ECS Fargate, ECR, Secrets Manager, CloudWatch, CloudFront); GitHub Actions documentation
+- Apache Airflow: https://airflow.apache.org. Snowflake: https://docs.snowflake.com
 
 ---
 
@@ -327,8 +344,8 @@ key.
 
 **Deployed version.** The same app runs on AWS at https://d120v1g3ieyprh.cloudfront.net (no login, synthetic
 patients only), and the Airflow UI for the daily `eligo_daily` run at https://d322e0pu7zufwh.cloudfront.net/ (user
-`admin`; the password is in AWS Secrets Manager, not in the repo). The deployed agent also runs in replay mode. How it
-is built, deployed on merge, priced and torn down: [`docs/deployment.md`](docs/deployment.md).
+`admin`; the password is in AWS Secrets Manager, not in the repo). How it is built, deployed on merge, priced and
+torn down: [`docs/deployment.md`](docs/deployment.md).
 
 ## Running the MCP server
 
