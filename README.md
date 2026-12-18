@@ -19,9 +19,9 @@ publisher-reported, estimate or target.
 
 | Member | Contribution |
 |---|---|
-| Preksha | 34% |
-| Pradyumna | 33% |
-| Pranav | 33% |
+| Preksha | 33.% |
+| Pradyumna | 33.3% |
+| Pranav | 33.3% |
 | **Total** | **100%** |
 
 WE ATTEST THAT WE HAVEN'T USED ANY OTHER STUDENTS' WORK IN OUR ASSIGNMENT AND ABIDE BY THE POLICIES LISTED IN THE STUDENT HANDBOOK
