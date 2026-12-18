@@ -5,11 +5,9 @@ All numbers are measured unless labelled otherwise.
 
 ## 1. Last updated
 
-<<<<<<< HEAD
 17 December 2026 (Pradyumna), Part 10 on branch `part-10-eval`: B1 recall 0.425 and B1-P precision 0.615 scored,
 both target missed, with the wrong rules grouped by cause; B5 timed (median 0.8 minutes text arm, 0.47 Eligo arm,
 indicative only); B6 cost and latency measured (`reports/eval_cost_latency.md`). See the Part 10 rows under "Built".
-=======
 18 December 2026 (Pranav), Part 9 cloud deployment (branch `part-9-docs`):
 - Deploy on merge: `.github/workflows/deploy.yml` with OIDC, no stored AWS keys (#165, rehearsed on 17 December
   with `103f0d0`, #85); the trust policy accepts GitHub's id-form token subject (#166); a paths filter so only
@@ -25,7 +23,6 @@ indicative only); B6 cost and latency measured (`reports/eval_cost_latency.md`).
   task and are reachable only from it.
 - Not done: live agent mode (waits for the Anthropic key); measured cost from the AWS bill (#84, #95). A Snowflake
   login in Secrets Manager is not needed: nothing deployed reads Snowflake (#58, #59).
->>>>>>> b2f3865cb5cebb1c08ecd1da4e86aab8b582e2eb
 
 17 December 2026 (Pranav), Part 3 reports refreshed for 189 living patients and lab matching (branch
 `part-3-refresh`, reports and the diff script only; matching, the mapping and the patients unchanged):
