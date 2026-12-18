@@ -139,8 +139,7 @@ independent check on what is extracted from the text.
 
 ### 5.3 Architecture
 
-**System architecture** (generated from [`docs/diagrams/architecture.py`](docs/diagrams/architecture.py); drawn on
-4 December, when solid meant built and dashed meant planned; everything dashed is now built, as the table below says):
+**System architecture**, as delivered (generated from [`docs/diagrams/architecture.py`](docs/diagrams/architecture.py)):
 
 ![Eligo system architecture](docs/diagrams/architecture.png)
 
