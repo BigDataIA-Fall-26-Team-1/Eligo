@@ -708,6 +708,55 @@ Cost controls: record once and replay; the Batches API with prompt caching; rout
 the model on the 30 trials (223 of 795); the live key is capped at $20 a month; new-trial extraction is capped at 300
 calls a day.
 
+## Impact: how Eligo optimises the work
+Duration: 0:05
+
+Eligo does not replace the coordinator; it removes the reading and sorting so the coordinator's time goes to the
+patients who might enrol. Below, every claim says whether it is **measured**, **reasoned** from how the system works,
+or an **estimate**.
+
+### Measured
+- **Screening is effectively instant:** `POST /screen` answers in a median of 13.1 ms, one patient against every
+  extracted trial (measured, local, replay, `reports/eval_cost_latency.md`). By hand, every criteria line of every
+  trial is read again for every patient.
+- **Time per decision (B5):** median 0.8 minutes from the criteria text alone vs 0.47 minutes with Eligo, about 41%
+  less per patient-trial pair (`reports/eval_timing.md`). Indicative only: one reader who knows the system, 10 pairs.
+- **The outcomes a coordinator sees are right:** 58 of 60 hand-checked outcomes (B3 extended) and 20 of 20 Eligo-only
+  exclusions (B4) (`reports/eval_matching.md`, `reports/eval_baseline.md`).
+
+### Reasoned: how the work changes
+- **Triage instead of reading everything.** Of the 5,670 patient-trial pairs, 2,959 (52%) come back Excluded with the
+  exact failing line quoted (`reports/match_summary.csv`). A coordinator confirms an exclusion by reading one line, not
+  the whole criteria text, and spends the effort on the 2,144 pairs (38%) that are a possible match or need
+  information.
+- **A next step instead of a dead end.** "Needs information" comes with what to collect (for example a recent HbA1c or
+  a pregnancy status), so the coordinator knows exactly what to ask the patient or look up in the chart.
+- **Read each trial once.** Rules are extracted once per trial and reused for every patient; manual screening repeats
+  the reading for every patient.
+- **Coverage.** Every patient is checked against every extracted trial, including pairs nobody would have time to
+  check by hand.
+- **The record comes for free.** Every decision is saved with who, when and why, and exported as a pre-screening log,
+  which sites otherwise keep by hand.
+- **Errors cost reading, not wrong calls.** When Eligo is unsure it says unknown or declines, so a weak rule sends a
+  pair to a person instead of excluding a patient silently (see "Per rule vs per outcome" in the evaluation).
+
+### Estimates
+- **Scale of the reading Eligo pre-sorts:** 5,670 pairs at the B5 manual median of 0.8 minutes is about 75.6 hours of
+  reading for 189 patients and 30 trials (estimate built on an indicative number).
+- **Cost of the automation:** about $0.00006 per extracted criteria line, paid once per trial (estimate,
+  `reports/eval_cost_latency.md`); screening patients has no model cost at all, because matching is plain code.
+- **Outside support:** TrialGPT (Jin et al., Nature Communications, 2024) reported 42.6% less screening time in a user
+  study (publisher-reported). Our 41% points the same way but is not directly comparable: different data, task and
+  design.
+
+### Not proven yet
+We have not measured time saved with real coordinators and real health records. That study, with several coordinators
+and a larger sample, is the next step after prompt v2.
+
+> aside positive
+> In the demo: on "Screen a patient", point at the Excluded group (one quoted failing line per trial) and at "What to
+> find out for this patient": that is the triage and the next step described here.
+
 ## Testing
 Duration: 0:03
 
