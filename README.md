@@ -50,7 +50,7 @@ decision; the system pre-screens.
 
 - **Data engineering component:** ingest, reconcile, flatten, audit and version the full registry (built).
 - **Agentic components:** an MCP server and a LangGraph agent that explains results and asks for missing information (planned).
-- **Deployed cloud-native architecture:** AWS: S3 today; ECS Fargate, ECR, Secrets Manager and CloudWatch for the final system (planned).
+- **Deployed cloud-native architecture:** AWS: S3, ECS Fargate (app, API and MCP server in one task; Airflow in its own), ECR, Secrets Manager, CloudWatch, a load balancer and CloudFront (built; see `docs/deployment.md`).
 - **User-facing application:** a screening app; Streamlit runs live screening today, served behind FastAPI on AWS in the final system.
 
 ## 3. Project overview
@@ -60,9 +60,9 @@ decision; the system pre-screens.
 | Area | In scope | Out of scope |
 |---|---|---|
 | Data sources | Full ClinicalTrials.gov registry; Synthea synthetic patients; MeSH, SNOMED CT and UMLS (planned) | Real patient data; other registries |
-| ETL pipelines | acquire, reconcile, flatten, audit, cleaning log, metrics, sample, extract, crosscheck, match as DVC stages; daily refresh (planned) | Streaming ingestion |
+| ETL pipelines | acquire, reconcile, flatten, audit, cleaning log, metrics, sample, extract, crosscheck, match as DVC stages; Airflow runs them daily on AWS on the committed fixture (a refresh of the real snapshot is not built) | Streaming ingestion |
 | LLM components | Rule extraction behind a contract; an agent that explains results (planned) | An LLM deciding eligibility |
-| Cloud infrastructure | S3 DVC remote; ECS Fargate, ECR, Secrets Manager, CloudWatch (planned) | Multi-region deployment |
+| Cloud infrastructure | S3 DVC remote; ECS Fargate, ECR, Secrets Manager, CloudWatch, a load balancer and CloudFront (built) | Multi-region deployment |
 | Guardrails and logging | Pydantic contract, quote check, triage before the LLM, human review, recorded responses | Clinical safety certification |
 | Evaluation and validation | Reconciliation, audit, crosscheck, hand spot-check, golden set (planned) | Clinical outcome studies |
 
@@ -89,7 +89,7 @@ decision; the system pre-screens.
 - **Scalable pipeline:** the whole registry is ingested, reconciled and flattened reproducibly with one command.
 - **LLM-assisted analysis with guardrails:** the LLM only proposes rules; code routes lines first and a contract checks every output.
 - **Automated, explainable screening:** deterministic matching gives pass, fail or unknown per rule, always with a reason.
-- **Near-real-time insight:** screening runs live in the app; a daily refresh (planned) keeps trials current.
+- **Near-real-time insight:** screening runs live in the app; Airflow runs the pipeline daily on AWS on the committed fixture, but a refresh that keeps the app's trials current is not built.
 
 ## 5. Methodology
 
@@ -119,7 +119,7 @@ independent check on what is extracted from the text.
 | Tool access | MCP server | One read-only gate between any agent and the data, with a closed tool catalog | Built |
 | Vector store | Chroma | Retrieves candidate ontology codes for condition terms, so the LLM picks from a closed list | Built, local (`src/eligo/candidates.py`; a person approves every mapping row) |
 | API | FastAPI | Typed endpoints, input validation with Pydantic, the single audited write path | Built (`src/eligo/api.py`), served on AWS |
-| CI/CD | GitHub Actions | Tests on every pull request with no AWS or keys; deploy to ECR and ECS later | CI built; images built and deployed from the final commit (`deploy/`) |
+| CI/CD | GitHub Actions | Tests on every pull request with no AWS or keys; deploy to ECR and ECS on every merge that changes the images (OIDC, no stored AWS keys) | CI built; deploy on merge built (`.github/workflows/deploy.yml`) |
 | Front end | Streamlit | Fast to build; runs live screening | Built, served on AWS |
 
 ### 5.3 Architecture
@@ -149,7 +149,7 @@ today, dashed = planned):
 
 ### 5.4 Data processing and transformation
 
-- **Batch or stream:** batch. One reconciled snapshot (`20261201T0531Z`) feeds every stage; a scheduled daily refresh is planned. Streaming adds no value for trials that change daily at most.
+- **Batch or stream:** batch. One reconciled snapshot (`20261201T0531Z`) feeds every stage; Airflow runs the stages daily on the committed fixture, and a refresh of the real snapshot is not built. Streaming adds no value for trials that change daily at most.
 - **Formats and storage schemas:** raw API pages as JSON (exact bytes, hashed); five Parquet tables: `trials`, `conditions`, `mesh`, `criteria_lines`, `sites`; rules as `rules.parquet` (19 typed columns, including field, operator, value, unit, source span, confidence); reports as JSON, CSV and Markdown in Git.
 - **Processing strategy:** every hand-off reconciles or explains its gap: download counts against two source counts, every trial exactly once, lines that join back to the original text, every criteria line in exactly one category.
 - **Feature engineering:** ages normalised to years with an explicit `max_age_unbounded` flag; section labels and population qualifiers on every line; MeSH condition and ancestor terms kept for hierarchy.
@@ -206,9 +206,9 @@ limit), NCT07911007 (a schema-valid rule that is still wrong, kept out of matchi
 | M3 | LLM integration and guardrails: extraction, contract, crosscheck | Done on a 30-trial sample; ontology and wider coverage next |
 | M4 | Backend APIs: MCP server, FastAPI | MCP server built; FastAPI planned |
 | M5 | Front end: screening app | Prototype done (live screening); review queue and new-trial flow next |
-| M6 | Cloud deployment on AWS | S3 done; ECS Fargate, ECR, Secrets Manager, CloudWatch planned |
+| M6 | Cloud deployment on AWS | Done: S3, ECS Fargate, ECR, Secrets Manager, CloudWatch, CloudFront (`docs/deployment.md`) |
 | M7 | Testing and evaluation | Tests and CI done; golden set and spot check in progress |
-| M8 | Final polish: code freeze 15 December, rehearsed deployment | Planned |
+| M8 | Final polish: code freeze 15 December, rehearsed deployment | Deployment rehearsed 17 December (#85) |
 
 ### 6.2 Timeline
 
@@ -322,6 +322,11 @@ snapshot; extract a new trial's rules, held for review and never used in matchin
 result to investigator review or pre-screen exclude it with a reason; download the pre-screening log as CSV) and
 **How results are checked** (the checks behind the numbers). Locally the agent runs in replay mode, so "Ask why"
 answers only the recorded questions.
+
+**Deployed version.** The same app runs on AWS at https://d120v1g3ieyprh.cloudfront.net (no login, synthetic
+patients only), and the Airflow UI for the daily `eligo_daily` run at https://d322e0pu7zufwh.cloudfront.net/ (user
+`admin`; the password is in AWS Secrets Manager, not in the repo). The deployed agent also runs in replay mode. How it
+is built, deployed on merge, priced and torn down: [`docs/deployment.md`](docs/deployment.md).
 
 ## Running the MCP server
 
