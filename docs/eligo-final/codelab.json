@@ -1,0 +1,39 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-18T00:11:58-05:00",
+  "id": "eligo-final",
+  "duration": 15,
+  "title": "Eligo: Clinical Trial Pre-Screening, Final Project",
+  "authors": "Preksha, Pradyumna, Pranav",
+  "summary": "Eligo final project journey: clinical trial pre-screening from free-text eligibility criteria, from raw registry to a deployed, evaluated system",
+  "source": "codelab_final.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "dataengineering",
+    "bigdata",
+    "llm",
+    "cloud"
+  ],
+  "tags": [
+    "airflow",
+    "aws",
+    "claude",
+    "duckdb",
+    "dvc",
+    "ecs",
+    "fastapi",
+    "langgraph",
+    "mcp",
+    "pydantic",
+    "snowflake",
+    "streamlit"
+  ],
+  "feedback": "https://github.com/BigDataIA-Fall-26-Team-1/eligo/issues",
+  "url": "eligo-final"
+}
