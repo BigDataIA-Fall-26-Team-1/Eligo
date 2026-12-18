@@ -39,7 +39,8 @@ def test_command_reuses_the_original_settings_with_the_batch_seed():
     cmd = se.synthea_command(P, {"seed": 4203, "population": 12}, Path("/x/batches/b"), 5000)
     s = " ".join(cmd)
     assert "-s 4203" in s and "-cs 42" in s and "-p 12" in s and "-r 20261201" in s and "-a 18-90" in s
-    assert "-k /x/batches/b/keep.json" in s and "--generate.only_alive_patients=true" in s
+    keep = str(Path("/x/batches/b") / "keep.json")   # backslashes on Windows, slashes elsewhere
+    assert f"-k {keep}" in s and "--generate.only_alive_patients=true" in s
     assert "--generate.max_attempts_to_keep_patient=5000" in s and cmd[-1] == "Massachusetts"
 
 
