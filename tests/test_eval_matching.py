@@ -88,7 +88,8 @@ def test_filled_answers_are_kept_and_scored(repo):
     path.write_text("\n".join(out) + "\n")
     em.main()   # rerun keeps the answers and scores each outcome
     text = path.read_text()
-    assert "**excluded**: 19 of 20 correct (target at least 18 of 20): **met**." in text
+    assert "**excluded**: 19 of 20 correct (95% Wilson interval 0.764 to 0.991; target at least 18 of 20): **met**." in text
+    assert "Judged by Preksha" in text
     assert "**possible_needs_info**: 20 of 20 correct" in text and text.count("| checked |") == 60
 
 
@@ -103,7 +104,13 @@ def test_rerun_stops_if_a_filled_pair_is_no_longer_selected(repo):
 def test_summary_needs_all_twenty_and_target_is_per_outcome():
     keys = [(f"p{i}", "NCT1") for i in range(20)]
     filled = {k: ("yes", "") for k in keys[:17]} | {k: ("no", "") for k in keys[17:]}
-    assert em.outcome_summary("excluded", keys, filled).endswith("17 of 20 correct (target at least 18 of 20): "
-                                                                 "**missed**.")
+    assert em.outcome_summary("excluded", keys, filled).endswith("17 of 20 correct (95% Wilson interval 0.640 to "
+                                                                 "0.948; target at least 18 of 20): **missed**.")
     assert "19 of 20 pairs judged" in em.outcome_summary("excluded", keys, dict(list(filled.items())[:19]))
     assert "only 5 pairs available" in em.outcome_summary("excluded", keys[:5], filled)
+
+
+def test_wilson_interval_matches_known_values():
+    assert tuple(round(x, 3) for x in em.wilson(19, 20)) == (0.764, 0.991)
+    assert tuple(round(x, 3) for x in em.wilson(20, 20)) == (0.839, 1.0)
+    assert em.wilson(0, 0) == (0.0, 1.0)

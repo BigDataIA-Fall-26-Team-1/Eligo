@@ -4,15 +4,17 @@ Is each matching outcome right for a patient and trial pair, given the trial's c
 
 ## Result
 
-- **excluded**: 19 of 20 correct (target at least 18 of 20): **met**.
-- **possible_needs_info**: 20 of 20 correct (target at least 18 of 20): **met**.
-- **possible_match**: 19 of 20 correct (target at least 18 of 20): **met**.
+Judged by Preksha, 17 December 2026, by the plan's definition of correct for each outcome; a pair with several failing rules counts as correct only if every failing rule is right (section 14, item 5).
+
+- **excluded**: 19 of 20 correct (95% Wilson interval 0.764 to 0.991; target at least 18 of 20): **met**.
+- **possible_needs_info**: 20 of 20 correct (95% Wilson interval 0.839 to 1.000; target at least 18 of 20): **met**.
+- **possible_match**: 19 of 20 correct (95% Wilson interval 0.764 to 0.991; target at least 18 of 20): **met**.
 
 First measurement, kept as is: 19 of 20 exclusions correct (`reports/spot_check_matching.md`, 3 December 2026).
 
 ## How the pairs were chosen
 
-- Commit def0f8ee4; snapshot 20261201T0531Z; patients from `data/patients/csv`; matching mapping `mappings/conditions_v2_expanded.csv`.
+- Commit 3dc81860f; snapshot 20261201T0531Z; patients from `data/patients/csv`; matching mapping `mappings/conditions_v2_expanded.csv`.
 - Pairs from `reports/match_summary.csv`; rules with their outcome and reason from `reports/match_results.csv`; criteria text is `clean_text` from `data/flat/20261201T0531Z/criteria_lines.parquet`.
 - Age is completed years at `patients.reference_date` 2026-12-01; sex is Synthea `GENDER`. Patient ids are the first 8 characters (unique among the 189 living patients).
 - "Not in record" counts as absent because Synthea records are complete for the conditions it models; with real records it would be unknown (see `docs/status.md`).

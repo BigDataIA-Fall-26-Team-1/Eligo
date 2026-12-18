@@ -25,6 +25,7 @@ Usage (from the repo root):
 
 import csv
 import json
+import math
 import re
 import subprocess
 import sys
@@ -39,6 +40,8 @@ OUT_NAME = "eval_matching.md"
 OUTCOMES = ("excluded", "possible_needs_info", "possible_match")
 PER_OUTCOME = 20
 TARGET = 18
+JUDGED_BY = "Preksha, 17 December 2026"   # the person who filled correct? and note (the plan names her as B3 judge)
+Z95 = 1.959964   # two-sided 95% normal quantile, for the Wilson interval (docs/evaluation_plan.md section 1 rule 5)
 COHORT_TRIALS = ("NCT05651919", "NCT07702890")
 CHECKED_3_DEC = (   # reports/spot_check_matching.md, as listed in docs/evaluation_plan.md section 8
     "922fb35e:NCT07467460", "dd9da64b:NCT04101669", "144c2edf:NCT07827625", "d57841fa:NCT07602036",
@@ -124,6 +127,16 @@ def pair_row(i, pid, nct, patient, ref, rules, lines, filled):
     return f"| {i} | {pid[:8]} | {age} | {patient['GENDER']} | {nct} | {shown} | {texts} | {correct} | {note} |"
 
 
+def wilson(k, n, z=Z95):
+    """95% Wilson score interval for k successes out of n, as (low, high)."""
+    if n == 0:
+        return (0.0, 1.0)
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return (max(0.0, centre - half), min(1.0, centre + half))
+
+
 def outcome_summary(outcome, keys, filled):
     """'excluded: 19 of 20 correct (target at least 18): met' once all are filled; progress before that."""
     answers = [filled.get(k, ("", ""))[0].strip().lower() for k in keys]
@@ -134,7 +147,9 @@ def outcome_summary(outcome, keys, filled):
         return f"- **{outcome}**: {len(done)} of {len(keys)} pairs judged so far; not scored yet."
     yes = done.count("yes")
     verdict = "met" if yes >= TARGET else "missed"
-    return f"- **{outcome}**: {yes} of {len(keys)} correct (target at least {TARGET} of {PER_OUTCOME}): **{verdict}**."
+    lo, hi = wilson(yes, len(keys))
+    return (f"- **{outcome}**: {yes} of {len(keys)} correct (95% Wilson interval {lo:.3f} to {hi:.3f}; "
+            f"target at least {TARGET} of {PER_OUTCOME}): **{verdict}**.")
 
 
 def git_commit():
@@ -199,7 +214,9 @@ def main():
            "Is each matching outcome right for a patient and trial pair, given the trial's criteria lines and the "
            "patient's record? `docs/evaluation_plan.md`, section 8. Fill in `correct? (yes/no)` and `note` for "
            "each pair. Rerunning `python src/eligo/eval_matching.py` keeps filled values.", "",
-           "## Result", ""]
+           "## Result", "",
+           f"Judged by {JUDGED_BY}, by the plan's definition of correct for each outcome; a pair with several failing "
+           "rules counts as correct only if every failing rule is right (section 14, item 5).", ""]
     out += [outcome_summary(o, [(pid[:8], nct) for pid, nct in by_outcome[o]], filled) for o in OUTCOMES]
     out += ["", "First measurement, kept as is: 19 of 20 exclusions correct (`reports/spot_check_matching.md`, "
             "3 December 2026).", "",
