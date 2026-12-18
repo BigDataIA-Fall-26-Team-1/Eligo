@@ -18,7 +18,9 @@ All numbers are measured unless labelled otherwise.
 - `docs/deployment.md` (#177): what runs on AWS, request flow, CI and deploy, rollback, prices and estimate,
   tear-down. The public address serves only the Streamlit app; the API and the MCP server run in the same Fargate
   task and are reachable only from it.
-- Not done: live agent mode (waits for the Anthropic key); measured cost from the AWS bill (#84, #95). A Snowflake
+- Measured AWS cost (`reports/aws_cost_measured.md`): 3.9872 USD of usage from 1 to 17 December before credits,
+  all covered by credits; 17 December most likely incomplete.
+- Not done: live agent mode (waits for the Anthropic key). A Snowflake
   login in Secrets Manager is not needed: nothing deployed reads Snowflake (#58, #59).
 
 17 December 2026 (Pranav), Part 3 reports refreshed for 189 living patients and lab matching (branch
