@@ -1,0 +1,467 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Eligo: Clinical Trial Pre-Screening, Final Project</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="eligo-final"
+                  title="Eligo: Clinical Trial Pre-Screening, Final Project"
+                  environment="web"
+                  feedback-link="https://github.com/BigDataIA-Fall-26-Team-1/eligo/issues">
+    
+      <google-codelab-step label="Overview" duration="1">
+        <p>Eligo turns the free-text eligibility criteria of clinical trials into validated, machine-checkable rules, and pre-screens patients against them with a reason and the exact criterion behind every answer. A clinical research coordinator makes every decision; Eligo never decides eligibility.</p>
+<p>This Codelab is our project journey: the problem, the architecture and services, every stage of the pipeline, the challenges we hit and how we solved them, and the metrics that tell us whether it works. Each step ends with what to show in the demo video.</p>
+<h2 is-upgraded>Links</h2>
+<table>
+<tr><td colspan="1" rowspan="1"><p>What</p>
+</td><td colspan="1" rowspan="1"><p>Where</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Deployed app</p>
+</td><td colspan="1" rowspan="1"><p>https://d120v1g3ieyprh.cloudfront.net</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Deployed Airflow</p>
+</td><td colspan="1" rowspan="1"><p>https://d322e0pu7zufwh.cloudfront.net (login: user admin, password in the Canvas submission)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Repository</p>
+</td><td colspan="1" rowspan="1"><p>https://github.com/BigDataIA-Fall-26-Team-1/eligo</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Kanban board</p>
+</td><td colspan="1" rowspan="1"><p>https://github.com/orgs/BigDataIA-Fall-26-Team-1/projects/2: GitHub Project &#34;Eligo Delivery Roadmap&#34;</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Video</p>
+</td><td colspan="1" rowspan="1"><p>Link added after recording (also in the README and the Canvas submission)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Proposal Codelab (4 December)</p>
+</td><td colspan="1" rowspan="1"><p><a href="../eligo-proposal/" target="_blank">eligo-proposal</a></p>
+</td></tr>
+</table>
+<h2 is-upgraded>How numbers are labelled</h2>
+<p>Every number names the repo file it comes from. <strong>Measured</strong> numbers come from <code>reports/</code>. Anything else is labelled estimate or target.</p>
+<aside class="special"><p> In the demo: open the deployed app on the first page and say the one-line purpose under the Eligo name. Point at the line &#34;Synthetic patients only, not for clinical use&#34;.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="The problem and the user" duration="1">
+        <p><strong>The user.</strong> A clinical research coordinator finds patients for clinical trials. Each trial&#39;s sponsor writes the eligibility criteria as free text: ages, diagnoses, lab limits, recent treatments, and sections that apply only to caregivers, donors or one study arm. The coordinator reads that text by hand for every patient and every trial. Most possible matches are never checked, and the reason behind a decision is rarely written down.</p>
+<p><strong>Why it is hard</strong></p>
+<ul>
+<li>The rules live in unstructured text, written in many styles: &#34;Non-inclusion criteria&#34; means exclusion; &#34;No exclusion criteria&#34; is a statement, not a heading; 18,622 trials with criteria have no inclusion or exclusion heading at all (measured, <code>reports/metrics.json</code>).</li>
+<li>Some criteria are about other people or one cohort: 247,111 criteria lines sit under a heading qualifier (measured, <code>reports/cleaning_log.csv</code>). Matching them against every patient would be wrong.</li>
+<li>Some criteria are judgement calls (&#34;adequate organ function&#34;) that no system should decide alone.</li>
+<li>The registry is large and changes daily: 64,893 trials were recruiting in our snapshot (measured, <code>reports/metrics.json</code>).</li>
+</ul>
+<p><strong>What Eligo gives the coordinator</strong></p>
+<ul>
+<li>Each trial&#39;s criteria become typed rules once, and every rule is checked before it is used.</li>
+<li>Screening a patient takes seconds, and every result shows the rule, the reason and the quoted criterion.</li>
+<li>Unknowns are never guessed: they become a list of what to find out next, such as a recent HbA1c.</li>
+<li>A review queue records every decision, with who made it and why.</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Architecture and services" duration="1">
+        <p class="image-container"><img alt="Eligo system architecture" src="img/e43b30d92fe338f4.png"></p>
+<p class="image-container"><img alt="Eligo data flow" src="img/424cc79c0d944128.png"></p>
+<p><em>The figures were drawn for the 4 December proposal; the dashed band 5 (API, agent, MCP server, deployment) is now built and deployed, as the table below says.</em></p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Layer</p>
+</td><td colspan="1" rowspan="1"><p>Services</p>
+</td><td colspan="1" rowspan="1"><p>Status</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Sources</p>
+</td><td colspan="1" rowspan="1"><p>ClinicalTrials.gov API v2; Synthea synthetic patients; MeSH, SNOMED CT and UMLS (local, licensed)</p>
+</td><td colspan="1" rowspan="1"><p>Built</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Data engineering</p>
+</td><td colspan="1" rowspan="1"><p>acquire, reconcile, flatten, audit, cleaning log, metrics as DVC stages; Parquet + DuckDB</p>
+</td><td colspan="1" rowspan="1"><p>Built</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Orchestration</p>
+</td><td colspan="1" rowspan="1"><p>DVC pipeline (<code>dvc.yaml</code>); Airflow DAG <code>eligo_daily</code>, one task per DVC stage</p>
+</td><td colspan="1" rowspan="1"><p>Built, Airflow deployed</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Warehouse</p>
+</td><td colspan="1" rowspan="1"><p>Snowflake: one-time load of the five tables with a reconciliation report</p>
+</td><td colspan="1" rowspan="1"><p>Built (not used by the deployed system)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Intelligence</p>
+</td><td colspan="1" rowspan="1"><p>Claude Haiku 5.5 behind a Pydantic contract and a replay cache; deterministic matching; ontology with Chroma candidates</p>
+</td><td colspan="1" rowspan="1"><p>Built</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Agentic</p>
+</td><td colspan="1" rowspan="1"><p>MCP server (read-only tools); LangGraph agent that explains results and never decides</p>
+</td><td colspan="1" rowspan="1"><p>Built</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Serving</p>
+</td><td colspan="1" rowspan="1"><p>FastAPI (<code>src/eligo/api.py</code>); Streamlit app (<code>app/</code>)</p>
+</td><td colspan="1" rowspan="1"><p>Built, deployed</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>AWS</p>
+</td><td colspan="1" rowspan="1"><p>S3 (DVC remote); ECR; ECS Fargate (<code>deploy/ecs-taskdef.json</code>, <code>deploy/ecs-taskdef-airflow.json</code>); CloudFront; Secrets Manager</p>
+</td><td colspan="1" rowspan="1"><p>Built</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>CI/CD</p>
+</td><td colspan="1" rowspan="1"><p>GitHub Actions: tests on every pull request (<code>.github/workflows/ci.yml</code>), deploy (<code>.github/workflows/deploy.yml</code>)</p>
+</td><td colspan="1" rowspan="1"><p>Built</p>
+</td></tr>
+</table>
+<p><strong>Design principles</strong></p>
+<ul>
+<li>The LLM only turns one criteria line into typed rules. It never decides eligibility.</li>
+<li>Matching is plain code: pass, fail or unknown per rule, always with a reason.</li>
+<li>People approve uncertain rules, every condition mapping and every patient-trial decision.</li>
+<li>Every hand-off reconciles or explains its gap. Honest coverage beats forced coverage.</li>
+</ul>
+<aside class="special"><p> In the demo: show this architecture figure for 20 seconds while saying the four parts: data pipeline, rule extraction and matching, agent, deployed app.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Ingest and reconcile" duration="1">
+        <p><code>src/eligo/acquire.py</code> pages through the ClinicalTrials.gov API, retries timeouts, 429 and 5xx with backoff, saves every response as raw bytes, can resume a stopped run, and writes a manifest with the SHA-256 of every file. The stats endpoint is captured in the same run, so the download is checked against two independent counts.</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Check</p>
+</td><td colspan="1" rowspan="1"><p>Result (measured)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Studies downloaded vs API total vs stats endpoint</p>
+</td><td colspan="1" rowspan="1"><p>613,955 each (<code>reports/manifest.json</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Raw size</p>
+</td><td colspan="1" rowspan="1"><p>10,640,562,479 bytes (<code>reports/manifest.json</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Reconcile checks, including a re-hash of every file</p>
+</td><td colspan="1" rowspan="1"><p>7 of 7 pass (<code>reports/reconcile.json</code>)</p>
+</td></tr>
+</table>
+<p>The acquire stage is frozen in <code>dvc.yaml</code>, so <code>dvc repro</code> never downloads the registry again by accident.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Transform, audit and cleaning" duration="1">
+        <p><code>src/eligo/flatten.py</code> writes five Parquet tables one page at a time and never reads people&#39;s contact details.</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Table</p>
+</td><td colspan="1" rowspan="1"><p>Rows (measured, <code>reports/metrics.json</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>trials</p>
+</td><td colspan="1" rowspan="1"><p>613,955</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>conditions</p>
+</td><td colspan="1" rowspan="1"><p>1,107,012</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>mesh</p>
+</td><td colspan="1" rowspan="1"><p>4,443,827</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>criteria_lines</p>
+</td><td colspan="1" rowspan="1"><p>12,088,069</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>sites</p>
+</td><td colspan="1" rowspan="1"><p>3,570,426</p>
+</td></tr>
+</table>
+<ul>
+<li><strong>Lossless split:</strong> 0 failures; every line joins back to the original text (<code>reports/metrics.json</code>).</li>
+<li><strong>Audit:</strong> 25 of 25 checks pass (<code>reports/audit_flatten.json</code>).</li>
+<li><strong>Cleaning log:</strong> 8 rules, each with a real example the script verifies (<code>reports/cleaning_log.csv</code>, <code>docs/cleaning_log.md</code>). Heading coverage: 0.969615 of trials with criteria (<code>reports/metrics.json</code>).</li>
+</ul>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Trial</p>
+</td><td colspan="1" rowspan="1"><p>Text</p>
+</td><td colspan="1" rowspan="1"><p>What a naive parser gets wrong</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>NCT05893030</p>
+</td><td colspan="1" rowspan="1"><p>&#34;Non inclusion criteria:&#34;</p>
+</td><td colspan="1" rowspan="1"><p>Treats exclusion criteria as inclusion</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>NCT06610045</p>
+</td><td colspan="1" rowspan="1"><p>&#34;No exclusion criteria&#34;</p>
+</td><td colspan="1" rowspan="1"><p>Treats a statement as a heading over missing criteria</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>NCT07060235</p>
+</td><td colspan="1" rowspan="1"><p>A heading with the Turkish dotted capital I</p>
+</td><td colspan="1" rowspan="1"><p>Mislabels the section</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>NCT07584135</p>
+</td><td colspan="1" rowspan="1"><p>No maximum age in the registry</p>
+</td><td colspan="1" rowspan="1"><p>Treats &#34;no upper limit&#34; as unknown</p>
+</td></tr>
+</table>
+<p><strong>Why no Spark:</strong> the full flatten runs on one laptop in about two minutes with DuckDB (<code>reports/flatten_stats.json</code>), so a cluster would add cost without need.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Rule extraction with guardrails" duration="1">
+        <p>Every criteria line ends in exactly one category, and the stage fails if lines in and lines accounted for differ.</p>
+<ol type="1">
+<li><strong>Routing in code, before any LLM call:</strong> headings and blanks, &#34;No exclusion criteria&#34; statements, lines with no section heading, non-patient populations, cohort-only sections and &#34;at least one of&#34; lists are triaged, never guessed.</li>
+<li><strong>Claude Haiku 5.5</strong> proposes rules for the remaining lines from a frozen, versioned prompt (<code>prompts/extract_v1.md</code>), with one forced tool call.</li>
+<li><strong>A Pydantic contract</strong> accepts a closed catalog of eight fields and refuses anything else with one of five codes; every rule must quote its source words verbatim from the line.</li>
+<li><strong>Record once, replay forever:</strong> every response is cached under a hash of the full request, so the pipeline and CI run with no API key.</li>
+</ol>
+<p><strong>30 recruiting type 2 diabetes trials</strong> (measured, <code>reports/extract_stats.json</code>, <code>reports/sample.json</code>): 795 lines in, 795 accounted for; 172 matchable rules in 27 of the 30 trials.</p>
+<p><strong>Wide sample, 9,918 trials across 23 disease areas</strong> (measured, <code>reports/extract_stats_wide.json</code>): 218,361 lines, balanced, 46,785 rules, recorded through the Batches API.</p>
+<aside class="special"><p> In the demo: open &#34;Trial criteria&#34;, pick a trial, and point at the four cards and the &#34;What Eligo did with it&#34; column: used in matching, held back for review, or left for a person, with the reason.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Crosscheck, ontology and the patients" duration="1">
+        <p><strong>Crosscheck.</strong> The LLM&#39;s age and sex rules are compared with the registry&#39;s structured fields, which the LLM never saw: 32 of 36 comparable rows agree on the 30-trial sample (measured, <code>reports/agreement.md</code>); 8,275 of 10,069 = 0.822 on the wide sample (measured, <code>reports/agreement_wide.md</code>). Every disagreement is explained; for example, NCT07083336&#39;s text says &#34;Age between 18 and 75 years&#34; while the registry has no upper limit.</p>
+<p><strong>Ontology.</strong> Related medical codes must match (&#34;type 2 diabetes&#34; in a trial and a more specific code in a record). From UMLS (SNOMED CT &#34;is a&#34; links only) we built a slice of 1,670 concepts and 3,090 links (<code>docs/status.md</code>, Part 3). Condition terms were mapped to codes with Chroma suggesting candidates and a person approving every row: 112 mapping rows, expanded to 293 patient-code rows (<code>mappings/conditions_v2.csv</code>, <code>docs/status.md</code>). The licensed UMLS files stay local, never in Git or the DVC bucket.</p>
+<p><strong>Patients.</strong> All patients are synthetic (Synthea). The original 50 living patients covered few of the conditions the wide sample asks about, so we added 139 condition-targeted living patients in 12 disease groups, keeping the original 50 unchanged: 189 living patients in total (measured, <code>reports/patient_expansion.json</code>). Each batch is a Synthea run with its own seed and a &#34;keep&#34; module, so the population is reproducible (<code>src/eligo/synthea_expand.py</code>, <code>params.yaml patients.expansion</code>).</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Matching and the coordinator&#39;s app" duration="1">
+        <p><code>src/eligo/match.py</code> evaluates every rule for every living patient as pass, fail or unknown, with a reason, and rolls up each patient-trial pair: any failing rule means <strong>Excluded</strong>; otherwise any unknown means <strong>Needs information</strong>; no checkable rules means <strong>Review manually</strong>, never a match.</p>
+<p><strong>30-trial sample, 189 living patients, 5,670 pairs</strong> (measured, <code>reports/match_summary.csv</code>): 2,959 excluded, 1,716 need information, 428 possible matches, 567 review manually.</p>
+<p><strong>The app</strong> (<code>app/streamlit_app.py</code>, served on AWS) talks only to the API. Six pages:</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Page</p>
+</td><td colspan="1" rowspan="1"><p>What the coordinator does</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Screen a patient</p>
+</td><td colspan="1" rowspan="1"><p>Pick a synthetic patient or describe a new one; results first, then what to find out next; Excluded collapsed with the first failed criterion</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Patients for a trial</p>
+</td><td colspan="1" rowspan="1"><p>Every patient against one trial; open one patient&#39;s full results</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Trial criteria</p>
+</td><td colspan="1" rowspan="1"><p>Every criteria line, what Eligo did with it, and the rules it became</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Look up any trial</p>
+</td><td colspan="1" rowspan="1"><p>Any NCT ID in the snapshot; extract a new trial&#39;s rules, held for review and never used in matching</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Review queue</p>
+</td><td colspan="1" rowspan="1"><p>Advance a result to investigator review or pre-screen exclude it with a reason; download the pre-screening log</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>How results are checked</p>
+</td><td colspan="1" rowspan="1"><p>The checks behind the numbers, each with its file</p>
+</td></tr>
+</table>
+<aside class="special"><p> In the demo (about 3 minutes):</p>
+<ol type="1">
+<li>Screen a patient: pick patient 08917fa9. Show the four result cards, then open Excluded: NCT07083336 shows its first failed criterion, line 3.</li>
+<li>Open a Needs information trial and its rule table; then &#34;What to find out for this patient&#34;.</li>
+<li>Ask why: &#34;What should I collect next for this patient?&#34; Show the answer and its quoted criteria.</li>
+<li>Look up any trial: type a trial Eligo has not read, show the facts and press &#34;Extract rules (held for review)&#34;.</li>
+<li>Review queue: pre-screen exclude a result with a reason; show it in Recorded decisions; download the CSV.</li>
+</ol>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="The agent and the MCP server" duration="1">
+        <p>The MCP server (<code>src/eligo/mcp_server.py</code>) is the only door from an agent to the data: a closed set of read-only tools. The LangGraph agent (<code>src/eligo/agent.py</code>) explains screening results in plain language and lists what to collect; it never decides eligibility. Every quote it gives is checked word for word against the criteria, and an answer that states an eligibility decision is refused.</p>
+<p><strong>Measured, prompt v4</strong> (<code>reports/agent_eval.md</code>, <code>docs/status.md</code>): 18 questions; 15 LLM calls; 122,013 input and 7,398 output tokens; $0.0159 at the standard price. 14 passed first time, 1 dosing question was declined as out of scope, and 3 eligibility questions were declined with no LLM call. Every citation is word for word.</p>
+<p>Locally the agent replays recorded answers (no key); the deployed API answers live, with a dedicated API key under a monthly spend limit.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Airflow and Snowflake" duration="1">
+        <p><strong>Airflow.</strong> The DAG <code>eligo_daily</code> (<code>dags/eligo_daily.py</code>) has one task per <code>dvc.yaml</code> stage, in order, read from <code>dvc.yaml</code> so the two cannot drift. On the committed fixture, stages that run on the real snapshot only are skipped. It is deployed as its own ECS Fargate task (<code>deploy/ecs-taskdef-airflow.json</code>). Deployed runs: a fixture run succeeded with 11 tasks done and 4 skipped (extract_wide, extract_chia, crosscheck_wide, match_wide); a run with <code>fail_at=reconcile</code> left every later task upstream_failed (<code>reports/airflow_deploy_runs.txt</code>).</p>
+<p><strong>Snowflake. </strong><code>src/eligo/snowflake_load.py</code> loads the five tables into Snowflake and reconciles them against the Parquet files: 5 of 5 tables match, including 12,088,069 criteria lines (measured, <code>reports/snowflake_load.json</code>). It is a one-time cloud load, not a DVC stage, and the deployed system does not read Snowflake.</p>
+<aside class="special"><p> In the demo (about 1 minute): log in to the deployed Airflow, open eligo_daily, show the grid of the fixture run (green and skipped tasks) and the run with fail_at=reconcile (red reconcile, orange upstream_failed).</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Evaluation and metrics" duration="1">
+        <p>All targets were fixed in <code>docs/evaluation_plan.md</code> before anyone labelled or judged anything. Every proportion is given as k of n with a 95% Wilson interval.</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Benchmark</p>
+</td><td colspan="1" rowspan="1"><p>Question</p>
+</td><td colspan="1" rowspan="1"><p>Target</p>
+</td><td colspan="1" rowspan="1"><p>Result</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>B3 extended</p>
+</td><td colspan="1" rowspan="1"><p>Is each matching outcome right? 20 pairs per outcome, fresh md5 draw</p>
+</td><td colspan="1" rowspan="1"><p>at least 18 of 20 per outcome</p>
+</td><td colspan="1" rowspan="1"><p>Excluded 19 of 20 (0.764 to 0.991); needs information 20 of 20 (0.839 to 1.000); possible match 19 of 20 (0.764 to 0.991): met (<code>reports/eval_matching.md</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>B3 first check</p>
+</td><td colspan="1" rowspan="1"><p>20 excluded pairs, 3 December</p>
+</td><td colspan="1" rowspan="1"><p>at least 18 of 20</p>
+</td><td colspan="1" rowspan="1"><p>19 of 20 (<code>reports/spot_check_matching.md</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Crosscheck</p>
+</td><td colspan="1" rowspan="1"><p>Do age and sex rules agree with the registry?</p>
+</td><td colspan="1" rowspan="1"><p>at least 0.85</p>
+</td><td colspan="1" rowspan="1"><p>32 of 36 on the 30-trial sample; 0.822 on the wide sample (<code>reports/agreement.md</code>, <code>reports/agreement_wide.md</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>B1</p>
+</td><td colspan="1" rowspan="1"><p>Recall of rules against the human golden set</p>
+</td><td colspan="1" rowspan="1"><p>at least 0.70</p>
+</td><td colspan="1" rowspan="1"><p>17 of 40 = 0.425: missed (<code>reports/eval_golden.md</code>; equivalence decisions in <code>reports/golden_equivalence.csv</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>B1-P</p>
+</td><td colspan="1" rowspan="1"><p>Precision of AI rules (judged sample)</p>
+</td><td colspan="1" rowspan="1"><p>at least 0.90</p>
+</td><td colspan="1" rowspan="1"><p>48 of 78 = 0.615: missed (<code>reports/eval_golden.md</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>B2</p>
+</td><td colspan="1" rowspan="1"><p>Agreement between two human labellers (40 lines)</p>
+</td><td colspan="1" rowspan="1"><p>Cohen&#39;s kappa at least 0.70</p>
+</td><td colspan="1" rowspan="1"><p>kappa 0.726: met (<code>reports/eval_golden.md</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>B4</p>
+</td><td colspan="1" rowspan="1"><p>Are Eligo-only exclusions (beyond the registry fields) correct?</p>
+</td><td colspan="1" rowspan="1"><p>at least 18 of 20</p>
+</td><td colspan="1" rowspan="1"><p>20 of 20: met (<code>reports/eval_baseline.md</code>, judged sheet <code>reports/eval_baseline_check.md</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>B5</p>
+</td><td colspan="1" rowspan="1"><p>Does screening a pair take less time with Eligo&#39;s output?</p>
+</td><td colspan="1" rowspan="1"><p>none (indicative only)</p>
+</td><td colspan="1" rowspan="1"><p>median 0.8 min from the text vs 0.47 min with Eligo (<code>reports/eval_timing.md</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>B6 and Chia</p>
+</td><td colspan="1" rowspan="1"><p>Cost and latency; agreement with an external annotated corpus</p>
+</td><td colspan="1" rowspan="1"><p>none (report only)</p>
+</td><td colspan="1" rowspan="1"><p>about $0.00006 per extracted line (batch, estimate); <code>/screen</code> 13 ms median (local, replay) (<code>reports/eval_cost_latency.md</code>). Chia: precision 0.899, recall 0.199, rule-line recall 0.800 (<code>reports/eval_chia.md</code>)</p>
+</td></tr>
+</table>
+<p><strong>How the human checks stayed honest:</strong> the golden-set labellers labelled blind to AI output; the B3 judge did not write the matching code; a pair with several failing rules counts as correct only if every failing rule is right.</p>
+<p><strong>Testing:</strong> unit tests per cleaning rule, refusal code, route and matching outcome; an integration test runs the whole pipeline on 7 committed real trials with no AWS and no key; the app is tested through the real API code; CI runs every test on every pull request.</p>
+<p><strong>Tokens and cost:</strong> the 30-trial recording used 2,181,530 input and 70,811 output tokens over 542 calls (measured, <code>reports/extract_stats.json</code>); replay runs cost nothing. Batch recording spend is logged in <code>reports/batch_spend.json</code>.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Challenges and how we overcame them" duration="1">
+        <table>
+<tr><td colspan="1" rowspan="1"><p>Challenge</p>
+</td><td colspan="1" rowspan="1"><p>What happened</p>
+</td><td colspan="1" rowspan="1"><p>How we solved it</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>An &#34;or&#34; inside one line</p>
+</td><td colspan="1" rowspan="1"><p>NCT07602036 line 3 (&#34;type 2 diabetes or HbA1c &gt; 6.5%&#34;) was encoded as a required diagnosis, excluding a patient who could still qualify; found by the 3 December hand check</p>
+</td><td colspan="1" rowspan="1"><p>Triage routes nested &#34;at least one of&#34; lists away from matching; the in-line OR is a documented limit and a prompt candidate</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Criteria for other people</p>
+</td><td colspan="1" rowspan="1"><p>Caregiver, donor and single-arm sections would be matched against every patient</p>
+</td><td colspan="1" rowspan="1"><p>Qualifiers are stored per line and triaged before the LLM; the cleaning log states exactly what its 247,111-line count covers</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>A patient population too small</p>
+</td><td colspan="1" rowspan="1"><p>50 living Synthea patients had none of the conditions many wide-sample trials ask about</p>
+</td><td colspan="1" rowspan="1"><p>139 condition-targeted patients added with Synthea keep modules, the original 50 unchanged; rare cancers fell short and AML found none, reported per batch (<code>reports/patient_expansion.json</code>)</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>&#34;Nothing counts if it only runs locally&#34;</p>
+</td><td colspan="1" rowspan="1"><p>A local Airflow would not satisfy the course rule</p>
+</td><td colspan="1" rowspan="1"><p>Airflow packaged as its own image and deployed on ECS Fargate, with deployed runs as evidence</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>A new pipeline stage broke the DAG</p>
+</td><td colspan="1" rowspan="1"><p><code>extract_chia</code> (<code>--scope chia</code>) ran on the fixture and failed, so later tasks were upstream_failed; found in review</p>
+</td><td colspan="1" rowspan="1"><p>The DAG now skips any <code>--scope</code> other than sample, read from <code>dvc.yaml</code>, so future stages are covered</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Line endings and reproducibility</p>
+</td><td colspan="1" rowspan="1"><p><code>cleaning_log.csv</code> was written with CRLF while Git stored LF, so a fresh clone&#39;s <code>dvc repro</code> would rerun the stage</p>
+</td><td colspan="1" rowspan="1"><p>The file is written with LF, like the other stage CSVs</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Windows-only failure</p>
+</td><td colspan="1" rowspan="1"><p><code>csv.field_size_limit(sys.maxsize)</code> overflowed on Windows, where C long is 32-bit, so tests could not import</p>
+</td><td colspan="1" rowspan="1"><p>Capped at 2**31 - 1; path checks built with <code>Path</code></p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Merge order and recorded answers</p>
+</td><td colspan="1" rowspan="1"><p>A mapping change merged before the agent re-record turned 12 replay tests red</p>
+</td><td colspan="1" rowspan="1"><p>One re-record on top of lab matching, the mapping and the patients; merges ordered from then on</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Unclear UI wording</p>
+</td><td colspan="1" rowspan="1"><p>Columns copied from data fields; long text cut off</p>
+</td><td colspan="1" rowspan="1"><p>Plain-language labels, one colour per result, wrapping tables, pages the app can switch</p>
+</td></tr>
+</table>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reproduce it yourself" duration="1">
+        <p><strong>Exact numbers (needs the project data key from the team)</strong></p>
+<pre><code language="language-bash" class="language-bash">git clone https://github.com/BigDataIA-Fall-26-Team-1/eligo.git
+cd eligo
+python3.11 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+aws configure --profile eligo
+dvc remote modify --local storage profile eligo
+dvc pull
+dvc repro          # reports that the pipeline is up to date
+pytest -q
+</code></pre>
+<p><strong>No AWS at all</strong></p>
+<pre><code language="language-bash" class="language-bash">pytest -q          # runs the whole pipeline on the 7 committed fixture trials
+</code></pre>
+<p><strong>Run the app locally</strong></p>
+<pre><code language="language-bash" class="language-bash">uvicorn eligo.api:app --app-dir src --port 8000
+ELIGO_API_URL=http://localhost:8000 streamlit run app/streamlit_app.py
+</code></pre>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Limits" duration="1">
+        <ul>
+<li>Rule extraction missed its two accuracy targets: recall 0.425 (B1, target 0.70) and precision 0.615 (B1-P, target 0.90) against the human golden set (<code>reports/eval_golden.md</code>); README section 9.1 records the B1-P miss as a deviation. Matching on the rules it does produce met every B3 and B4 target.</li>
+<li>Synthetic patients only; &#34;not in record&#34; counts as absent because Synthea records are complete for the conditions it models, which would not hold for real records.</li>
+<li>Matching does not read lab values for a typed-in patient, medications or procedures; such rules need information.</li>
+<li>An &#34;or&#34; inside one criteria line can be encoded as a required condition.</li>
+<li>Some disease batches came up short of 12 patients, and AML produced none (<code>reports/patient_expansion.json</code>).</li>
+<li>Snowflake is a one-time load, not a DVC stage.</li>
+<li>The deployed Airflow runs the committed fixture, not the full snapshot.</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Team, attestation and AI use" duration="1">
+        <p>WE ATTEST THAT WE HAVEN&#39;T USED ANY OTHER STUDENTS&#39; WORK IN OUR ASSIGNMENT AND ABIDE BY THE POLICIES LISTED IN THE STUDENT HANDBOOK</p>
+<ul>
+<li>Preksha: 33.3%</li>
+<li>Pradyumna: 33.3%</li>
+<li>Pranav: 33.3%</li>
+</ul>
+<p><strong>AI usage disclosure.</strong> Claude (Anthropic) was used to draft code, tests, mapping suggestions, documentation and this Codelab, and to review designs; the team reviewed, ran and verified everything submitted. Every condition mapping row was suggested by Claude and approved by a person. The golden-set labels and the B3 hand check were done by people, blind to AI output where the plan requires it. Claude Haiku 5.5 is also a component of the system: it proposes rules from criteria text behind a validation contract, and never decides eligibility.</p>
+<p><strong>References:</strong> ClinicalTrials.gov API v2; Synthea; Anthropic Claude documentation; DVC; DuckDB; Apache Airflow; Snowflake; FastAPI; Streamlit; LangGraph; Model Context Protocol; MeSH; SNOMED CT; UMLS; Amazon Web Services documentation (S3, ECR, ECS Fargate, CloudFront, Secrets Manager).</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>
