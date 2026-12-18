@@ -43,7 +43,7 @@ from eligo.config import load_params  # noqa: E402
 
 JAR = "data/synthea/synthea-with-dependencies.jar"
 SHARED_TABLES = {"organizations.csv", "providers.csv", "payers.csv"}
-csv.field_size_limit(sys.maxsize)
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))   # Windows: C long is 32-bit, so sys.maxsize overflows there
 
 
 def keep_module(name, codes):
