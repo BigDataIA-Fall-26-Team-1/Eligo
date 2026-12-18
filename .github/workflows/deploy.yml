@@ -6,6 +6,9 @@ name: Deploy
 # AWS access is through OIDC: no AWS key is stored in GitHub. The role (deploy/github-deploy-trust.json and
 # deploy/github-deploy-policy.json) trusts only runs from main of this repository. Its address is the repository
 # variable AWS_DEPLOY_ROLE_ARN; while that variable is not set, the job is skipped instead of failing.
+# The API runs the agent live (ELIGO_AGENT_MODE=record) with ANTHROPIC_API_KEY from the Secrets Manager secret
+# eligo/anthropic-api-key. Its full ARN is the repository variable ANTHROPIC_SECRET_ARN (an address, not the key);
+# the job stops before building if it is not set, so no task definition with an unfilled secret is registered.
 
 on:
   push:
@@ -56,6 +59,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check the Anthropic key's secret ARN is set (repository variable ANTHROPIC_SECRET_ARN)
+        env:
+          ANTHROPIC_SECRET_ARN: ${{ vars.ANTHROPIC_SECRET_ARN }}
+        run: |
+          case "$ANTHROPIC_SECRET_ARN" in
+            arn:aws:secretsmanager:*:secret:eligo/anthropic-api-key-*) echo "ANTHROPIC_SECRET_ARN is set" ;;
+            "") echo "::error::repository variable ANTHROPIC_SECRET_ARN is not set (full ARN of eligo/anthropic-api-key)"; exit 1 ;;
+            *) echo "::error::ANTHROPIC_SECRET_ARN is not the full ARN of eligo/anthropic-api-key"; exit 1 ;;
+          esac
+
       - name: Free disk space (the data and three images need more than the runner's default free space)
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
@@ -99,8 +112,11 @@ jobs:
           echo "ACCOUNT=$ACCOUNT" >> "$GITHUB_ENV"
 
       - name: New task definition revision and service update
+        env:
+          ANTHROPIC_SECRET_ARN: ${{ vars.ANTHROPIC_SECRET_ARN }}
         run: |
-          sed -e "s/ACCOUNT_ID/$ACCOUNT/g" -e "s/IMAGE_TAG/$TAG/g" deploy/ecs-taskdef.json > /tmp/taskdef.json
+          sed -e "s/ACCOUNT_ID/$ACCOUNT/g" -e "s/IMAGE_TAG/$TAG/g" -e "s|ANTHROPIC_SECRET_ARN|$ANTHROPIC_SECRET_ARN|g" \
+            deploy/ecs-taskdef.json > /tmp/taskdef.json
           REV="$(aws ecs register-task-definition --cli-input-json file:///tmp/taskdef.json \
             --query taskDefinition.taskDefinitionArn --output text)"
           echo "registered: ${REV##*/}"
