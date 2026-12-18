@@ -19,7 +19,7 @@ publisher-reported, estimate or target.
 
 | Member | Contribution |
 |---|---|
-| Preksha | 33.% |
+| Preksha | 33.3% |
 | Pradyumna | 33.3% |
 | Pranav | 33.3% |
 | **Total** | **100%** |
