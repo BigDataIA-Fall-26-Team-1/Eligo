@@ -933,6 +933,37 @@
 
       </google-codelab-step>
     
+      <google-codelab-step label="Impact: how Eligo optimises the work" duration="1">
+        <p>Eligo does not replace the coordinator; it removes the reading and sorting so the coordinator&#39;s time goes to the patients who might enrol. Below, every claim says whether it is <strong>measured</strong>, <strong>reasoned</strong> from how the system works, or an <strong>estimate</strong>.</p>
+<h2 is-upgraded>Measured</h2>
+<ul>
+<li><strong>Screening is effectively instant: </strong><code>POST /screen</code> answers in a median of 13.1 ms, one patient against every extracted trial (measured, local, replay, <code>reports/eval_cost_latency.md</code>). By hand, every criteria line of every trial is read again for every patient.</li>
+<li><strong>Time per decision (B5):</strong> median 0.8 minutes from the criteria text alone vs 0.47 minutes with Eligo, about 41% less per patient-trial pair (<code>reports/eval_timing.md</code>). Indicative only: one reader who knows the system, 10 pairs.</li>
+<li><strong>The outcomes a coordinator sees are right:</strong> 58 of 60 hand-checked outcomes (B3 extended) and 20 of 20 Eligo-only exclusions (B4) (<code>reports/eval_matching.md</code>, <code>reports/eval_baseline.md</code>).</li>
+</ul>
+<h2 is-upgraded>Reasoned: how the work changes</h2>
+<ul>
+<li><strong>Triage instead of reading everything.</strong> Of the 5,670 patient-trial pairs, 2,959 (52%) come back Excluded with the exact failing line quoted (<code>reports/match_summary.csv</code>). A coordinator confirms an exclusion by reading one line, not the whole criteria text, and spends the effort on the 2,144 pairs (38%) that are a possible match or need information.</li>
+<li><strong>A next step instead of a dead end.</strong> &#34;Needs information&#34; comes with what to collect (for example a recent HbA1c or a pregnancy status), so the coordinator knows exactly what to ask the patient or look up in the chart.</li>
+<li><strong>Read each trial once.</strong> Rules are extracted once per trial and reused for every patient; manual screening repeats the reading for every patient.</li>
+<li><strong>Coverage.</strong> Every patient is checked against every extracted trial, including pairs nobody would have time to check by hand.</li>
+<li><strong>The record comes for free.</strong> Every decision is saved with who, when and why, and exported as a pre-screening log, which sites otherwise keep by hand.</li>
+<li><strong>Errors cost reading, not wrong calls.</strong> When Eligo is unsure it says unknown or declines, so a weak rule sends a pair to a person instead of excluding a patient silently (see &#34;Per rule vs per outcome&#34; in the evaluation).</li>
+</ul>
+<h2 is-upgraded>Estimates</h2>
+<ul>
+<li><strong>Scale of the reading Eligo pre-sorts:</strong> 5,670 pairs at the B5 manual median of 0.8 minutes is about 75.6 hours of reading for 189 patients and 30 trials (estimate built on an indicative number).</li>
+<li><strong>Cost of the automation:</strong> about $0.00006 per extracted criteria line, paid once per trial (estimate, <code>reports/eval_cost_latency.md</code>); screening patients has no model cost at all, because matching is plain code.</li>
+<li><strong>Outside support:</strong> TrialGPT (Jin et al., Nature Communications, 2024) reported 42.6% less screening time in a user study (publisher-reported). Our 41% points the same way but is not directly comparable: different data, task and design.</li>
+</ul>
+<h2 is-upgraded>Not proven yet</h2>
+<p>We have not measured time saved with real coordinators and real health records. That study, with several coordinators and a larger sample, is the next step after prompt v2.</p>
+<aside class="special"><p> In the demo: on &#34;Screen a patient&#34;, point at the Excluded group (one quoted failing line per trial) and at &#34;What to find out for this patient&#34;: that is the triage and the next step described here.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
       <google-codelab-step label="Testing" duration="1">
         <ul>
 <li><strong>824 tests pass</strong> with no API key (measured, pytest run on 18 December 2026). CI (<code>.github/workflows/ci.yml</code>) runs them on every pull request and push to main, plus Docker builds of the app, API and MCP images.</li>
