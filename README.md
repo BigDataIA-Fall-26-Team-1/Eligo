@@ -59,7 +59,7 @@ decision; the system pre-screens.
 
 | Area | In scope | Out of scope |
 |---|---|---|
-| Data sources | Full ClinicalTrials.gov registry; Synthea synthetic patients; MeSH, SNOMED CT and UMLS (planned) | Real patient data; other registries |
+| Data sources | Full ClinicalTrials.gov registry; Synthea synthetic patients; MeSH, SNOMED CT and UMLS (built, UMLS 2026AB) | Real patient data; other registries |
 | ETL pipelines | acquire, reconcile, flatten, audit, cleaning log, metrics, sample, extract, crosscheck, match as DVC stages; Airflow runs them daily on AWS on the committed fixture (a refresh of the real snapshot is not built) | Streaming ingestion |
 | LLM components | Rule extraction behind a contract; an agent that explains results (planned) | An LLM deciding eligibility |
 | Cloud infrastructure | S3 DVC remote; ECS Fargate, ECR, Secrets Manager, CloudWatch, a load balancer and CloudFront (built) | Multi-region deployment |
@@ -99,7 +99,7 @@ decision; the system pre-screens.
 |---|---|---|---|
 | ClinicalTrials.gov API v2 | Public REST API, paged JSON | 613,955 studies; 10,640,562,479 bytes (`reports/manifest.json`) | Structured fields and free-text criteria |
 | Synthea | Open-source generator, fixed seed | 203 records, 189 living: the 50 original plus 139 condition-targeted (`data/patients`, `reports/patient_expansion.json`, `src/eligo/match.py`) | Synthetic patients with SNOMED-coded conditions |
-| MeSH, SNOMED CT, UMLS | NLM; UMLS licence requested 1 December 2026 | Not measured yet (planned) | Hierarchy so related codes match |
+| MeSH, SNOMED CT, UMLS | NLM; UMLS licence requested 1 December 2026 | Slice of 1,670 concepts and 3,090 "is a" links (`reports/ontology_audit.md`) | Hierarchy so related codes match |
 
 **Why this is big data:** 10.6 GB of deeply nested JSON across 613,955 records, a long tail of very large records,
 daily change in the registry, and 12,088,069 criteria lines that must be transformed into structured rules. The data is
@@ -153,12 +153,12 @@ today, dashed = planned):
 - **Formats and storage schemas:** raw API pages as JSON (exact bytes, hashed); five Parquet tables: `trials`, `conditions`, `mesh`, `criteria_lines`, `sites`; rules as `rules.parquet` (19 typed columns, including field, operator, value, unit, source span, confidence); reports as JSON, CSV and Markdown in Git.
 - **Processing strategy:** every hand-off reconciles or explains its gap: download counts against two source counts, every trial exactly once, lines that join back to the original text, every criteria line in exactly one category.
 - **Feature engineering:** ages normalised to years with an explicit `max_age_unbounded` flag; section labels and population qualifiers on every line; MeSH condition and ancestor terms kept for hierarchy.
-- **Embedding generation:** planned for ontology concept names (Chroma); criteria lines are not embedded, because citations use exact line lookups.
+- **Embedding generation:** built for ontology concept names (Chroma, `all-MiniLM-L6-v2`, local index, `src/eligo/candidates.py`); criteria lines are not embedded, because citations use exact line lookups.
 
 ### 5.5 LLM integration strategy
 
 - **Prompt design:** a frozen, versioned prompt (`prompts/extract_v1.md`) with a closed catalog of eight fields, literal polarity (the code, not the model, applies inclusion or exclusion), decline reasons and invented examples. The model gets only one line's clean text and its parent line, and must answer with one forced tool call.
-- **Retrieval-augmented generation:** not used for extraction. Planned: retrieve candidate ontology codes so the model picks a code from a closed list.
+- **Retrieval-augmented generation:** not used for extraction. Built for the condition mapping: retrieve up to 10 candidate ontology codes so a person picks a code from a closed list (`src/eligo/candidates.py`, `mappings/conditions_v2.csv`).
 - **Agentic workflows (planned):** a LangGraph agent calls read-only MCP tools (get trial, get rules, match patient), explains results in plain language and asks for missing information. It never decides eligibility.
 - **API usage pattern:** record once, replay forever. Each response is cached under a hash of prompt version, model, effort and text; replay needs no key. Only lines that survive routing are sent: 572 of 795 lines in the sample (`reports/extract_stats.json`).
 
