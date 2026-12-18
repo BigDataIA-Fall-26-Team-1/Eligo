@@ -1,0 +1,3 @@
+rule_term,snomed_code,match_on
+type 2 diabetes,44054006,active
+hypertension,59621000,ever

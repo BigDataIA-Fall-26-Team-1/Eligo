@@ -1,0 +1,4 @@
+rule_item,loinc,synthea_description,unit,rule_unit_spellings,note
+hba1c,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,%,percentage,
+bmi,39156-5,Body mass index (BMI) [Ratio],kg/m2,,
+body mass index,39156-5,Body mass index (BMI) [Ratio],kg/m2,,

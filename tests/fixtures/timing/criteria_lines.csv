@@ -1,0 +1,47 @@
+nct_id,line_no,section,section_qualifier,kind,depth,parent_line_no,raw_text,clean_text
+NCT07467460,1,inclusion,,heading,0,,Inclusion Criteria:,Inclusion Criteria:
+NCT07467460,2,inclusion,,blank,0,,,
+NCT07467460,3,inclusion,,star,0,,* Adults with type 2 diabetes (NCT07467460),Adults with type 2 diabetes
+NCT07467460,4,inclusion,,star,0,,* HbA1c \>= 7% at screening (NCT07467460),HbA1c \>= 7% at screening
+NCT07467460,5,exclusion,,heading,0,,Exclusion Criteria:,Exclusion Criteria:
+NCT07467460,6,exclusion,,blank,0,,,
+NCT07467460,7,exclusion,,star,0,,* Any of the following: (NCT07467460),Any of the following:
+NCT07467460,8,exclusion,,nested_star,1,7,  * hypertension,hypertension
+NCT07467460,9,exclusion,,nested_star,1,7,  * BMI over 40 kg/m2,BMI over 40 kg/m2
+NCT05651919,1,inclusion,,heading,0,,Inclusion Criteria:,Inclusion Criteria:
+NCT05651919,2,inclusion,,blank,0,,,
+NCT05651919,3,inclusion,,star,0,,* Adults with type 2 diabetes (NCT05651919),Adults with type 2 diabetes
+NCT05651919,4,inclusion,,star,0,,* HbA1c \>= 7% at screening (NCT05651919),HbA1c \>= 7% at screening
+NCT05651919,5,exclusion,,heading,0,,Exclusion Criteria:,Exclusion Criteria:
+NCT05651919,6,exclusion,,blank,0,,,
+NCT05651919,7,exclusion,,star,0,,* Any of the following: (NCT05651919),Any of the following:
+NCT05651919,8,exclusion,,nested_star,1,7,  * hypertension,hypertension
+NCT05651919,9,exclusion,,nested_star,1,7,  * BMI over 40 kg/m2,BMI over 40 kg/m2
+NCT90000011,1,inclusion,,heading,0,,Inclusion Criteria:,Inclusion Criteria:
+NCT90000011,2,inclusion,,blank,0,,,
+NCT90000011,3,inclusion,,star,0,,* Adults with type 2 diabetes (NCT90000011),Adults with type 2 diabetes
+NCT90000011,4,inclusion,,star,0,,* HbA1c \>= 7% at screening (NCT90000011),HbA1c \>= 7% at screening
+NCT90000011,5,exclusion,,heading,0,,Exclusion Criteria:,Exclusion Criteria:
+NCT90000011,6,exclusion,,blank,0,,,
+NCT90000011,7,exclusion,,star,0,,* Any of the following: (NCT90000011),Any of the following:
+NCT90000011,8,exclusion,,nested_star,1,7,  * hypertension,hypertension
+NCT90000011,9,exclusion,,nested_star,1,7,  * BMI over 40 kg/m2,BMI over 40 kg/m2
+NCT90000011,10,exclusion,,star,0,,| 1 | a line that looks like a table row | (NCT90000011),| 1 | a line that looks like a table row |
+NCT90000012,1,inclusion,,heading,0,,Inclusion Criteria:,Inclusion Criteria:
+NCT90000012,2,inclusion,,blank,0,,,
+NCT90000012,3,inclusion,,star,0,,* Adults with type 2 diabetes (NCT90000012),Adults with type 2 diabetes
+NCT90000012,4,inclusion,,star,0,,* HbA1c \>= 7% at screening (NCT90000012),HbA1c \>= 7% at screening
+NCT90000012,5,exclusion,,heading,0,,Exclusion Criteria:,Exclusion Criteria:
+NCT90000012,6,exclusion,,blank,0,,,
+NCT90000012,7,exclusion,,star,0,,* Any of the following: (NCT90000012),Any of the following:
+NCT90000012,8,exclusion,,nested_star,1,7,  * hypertension,hypertension
+NCT90000012,9,exclusion,,nested_star,1,7,  * BMI over 40 kg/m2,BMI over 40 kg/m2
+NCT90000013,1,inclusion,,heading,0,,Inclusion Criteria:,Inclusion Criteria:
+NCT90000013,2,inclusion,,blank,0,,,
+NCT90000013,3,inclusion,,star,0,,* Adults with type 2 diabetes (NCT90000013),Adults with type 2 diabetes
+NCT90000013,4,inclusion,,star,0,,* HbA1c \>= 7% at screening (NCT90000013),HbA1c \>= 7% at screening
+NCT90000013,5,exclusion,,heading,0,,Exclusion Criteria:,Exclusion Criteria:
+NCT90000013,6,exclusion,,blank,0,,,
+NCT90000013,7,exclusion,,star,0,,* Any of the following: (NCT90000013),Any of the following:
+NCT90000013,8,exclusion,,nested_star,1,7,  * hypertension,hypertension
+NCT90000013,9,exclusion,,nested_star,1,7,  * BMI over 40 kg/m2,BMI over 40 kg/m2

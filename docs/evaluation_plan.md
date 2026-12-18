@@ -580,6 +580,10 @@ None yet. Any change to a method after 15 December is logged here with the date 
 
 5. 17 December 2026: B4 (and B3 extended) use reports/match_summary.csv as of commit 9b7f814: 189 living patients, lab matching (#116) and the #142 mapping, instead of the frozen file named in sections 8 and 9, because the checks should judge the system as delivered. The freeze file's B4 counts are reported alongside. Section 13's "50 Synthea patients" and "lab matching is stretch" no longer describe these inputs. A pair with several failing rules counts as correct only if every failing rule is right. Decided before any pair was judged.
 
+6. 17 December 2026: B5 draws its 10 pairs from reports/match_summary.csv as of commit 9b7f814, for the same reason as item 5 (judge the system as delivered). Decided before drawing.
+
+7. 17 December 2026: the plan gives no B5 query. The draw applies section 11's three conditions as SQL, with the plan's B3 query for the B3 extended pairs and the 20 pairs of reports/eval_baseline_check.md for B4; the query is written into reports/eval_timing.md. Decided before timing.
+
 ---
 
 # Appendix: B1 labelling guide (one page)

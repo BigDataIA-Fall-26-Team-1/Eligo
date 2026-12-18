@@ -1,0 +1,29 @@
+{
+ "key": "a1",
+ "prompt_version": "v4",
+ "model_id": "claude-haiku-5-5",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 2048,
+  "system": "S4",
+  "messages": [
+   {
+    "role": "user",
+    "content": "question one"
+   }
+  ]
+ },
+ "raw_response": "{\"answer\": \"constructed\"}",
+ "response": {
+  "content": [],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 7000,
+   "output_tokens": 500,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  }
+ },
+ "latency_ms": 2000,
+ "recorded_at": "2026-12-17T06:00:00+00:00"
+}

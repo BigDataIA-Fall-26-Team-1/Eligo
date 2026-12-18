@@ -248,6 +248,8 @@ __marimo__/
 /tests/fixtures/golden/out/
 /tests/fixtures/chia/out/
 /tests/fixtures/baseline/out/
+/tests/fixtures/timing/out/
+/tests/fixtures/cost/out/
 outputs/batches/
 outputs/batches_chia/
 

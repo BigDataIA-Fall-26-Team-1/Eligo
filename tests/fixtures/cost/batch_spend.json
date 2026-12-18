@@ -1,0 +1,41 @@
+{
+  "runs": [
+    {
+      "collected_at": "2026-12-13T05:08:27+00:00",
+      "entries_written": 20,
+      "results": {
+        "succeeded": 20,
+        "errored": 0,
+        "expired": 0,
+        "canceled": 0
+      },
+      "tokens": {
+        "input_tokens": 5000,
+        "output_tokens": 2000,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 60000
+      },
+      "estimated_usd": 0.0015,
+      "note": "estimate at batch.price_per_mtok; the Anthropic Console bill is the authority"
+    },
+    {
+      "collected_at": "2026-12-16T20:47:09+00:00",
+      "scope": "chia",
+      "entries_written": 1000,
+      "results": {
+        "succeeded": 1000,
+        "errored": 0,
+        "expired": 0,
+        "canceled": 0
+      },
+      "tokens": {
+        "input_tokens": 250000,
+        "output_tokens": 120000,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3000000
+      },
+      "estimated_usd": 0.06,
+      "note": "estimate at batch.price_per_mtok; the Anthropic Console bill is the authority"
+    }
+  ]
+}

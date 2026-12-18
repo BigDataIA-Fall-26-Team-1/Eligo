@@ -1,2 +1,9 @@
 sheet_id,ai_term,gold_term,same,reason
 G002,other known heart disease,heart disease,yes,"other only excludes heart failure, already named on the line; both mean any diagnosed heart disease"
+G029,dipeptidyl peptidase 4 (DPP-4) inhibitors,dipeptidyl peptidase 4 inhibitors,yes,"same concept; the abbreviation in brackets does not change it"
+G090,"outer, middle or inner ear malformation",outer ear malformation,no,"one AI term bundles three conditions; it is not any single one of them"
+G090,"outer, middle or inner ear malformation",middle ear malformation,no,"one AI term bundles three conditions; it is not any single one of them"
+G090,"outer, middle or inner ear malformation",inner ear malformation,no,"one AI term bundles three conditions; it is not any single one of them"
+P004,HCV infection,,no,"HCV infection is broader than active HCV infection"
+P033,platelet count,,yes,"same lab test; mean refers to averaging measurements, not a different test"
+P041,active ocular or periocular infection,,no,"drops 'suspected', so it is narrower than the line, and it bundles two terms"
