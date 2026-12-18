@@ -40,8 +40,11 @@ indicative only); B6 cost and latency measured (`reports/eval_cost_latency.md`).
   task and are reachable only from it.
 - Measured AWS cost (`reports/aws_cost_measured.md`): 3.9872 USD of usage from 1 to 17 December before credits,
   all covered by credits; 17 December most likely incomplete.
-- Not done: live agent mode (waits for the Anthropic key). A Snowflake
-  login in Secrets Manager is not needed: nothing deployed reads Snowflake (#58, #59).
+- Live agent mode (branch `part-9-agent-live`): the deployed API runs the agent live (`ELIGO_AGENT_MODE=record`)
+  with `ANTHROPIC_API_KEY` from the Secrets Manager secret `eligo/anthropic-api-key` (workspace "eligo-deploy", $20
+  monthly limit as set by Preksha; "Look up any trial" at most 300 LLM calls per UTC day, `api.extract_calls_per_day`)
+  until grading ends; local runs and CI stay in replay with no key. A Snowflake login in Secrets Manager is not
+  needed: nothing deployed reads Snowflake (#58, #59).
 
 17 December 2026 (Pranav), Part 3 reports refreshed for 189 living patients and lab matching (branch
 `part-3-refresh`, reports and the diff script only; matching, the mapping and the patients unchanged):

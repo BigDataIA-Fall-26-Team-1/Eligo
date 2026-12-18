@@ -321,7 +321,9 @@ one; results first, then what to find out next), **Patients for a trial** (every
 snapshot; extract a new trial's rules, held for review and never used in matching), **Review queue** (advance a
 result to investigator review or pre-screen exclude it with a reason; download the pre-screening log as CSV) and
 **How results are checked** (the checks behind the numbers). Locally the agent runs in replay mode, so "Ask why"
-answers only the recorded questions.
+answers only the recorded questions. The deployed app's agent runs live (`ELIGO_AGENT_MODE=record`) with a
+spend-capped Anthropic key from AWS Secrets Manager until grading ends; local runs and CI stay in replay and need no
+key.
 
 ## Running the MCP server
 
