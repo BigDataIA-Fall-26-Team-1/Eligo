@@ -6,7 +6,7 @@ DAMG 7245 Big Data and Intelligent Analytics, Fall 2026. Final project, 18 Decem
 |---|---|
 | **Deployed app** | https://d120v1g3ieyprh.cloudfront.net (no login; synthetic patients only) |
 | **Deployed Airflow** | https://d322e0pu7zufwh.cloudfront.net/ (user `admin`; password in the Canvas submission, not in the repo) |
-| **Codelab** | [[https://bigdataia-fall-26-team-1.github.io/Eligo/](https://bigdataia-fall-26-team-1.github.io/Eligo/)]|
+| **Codelab** | [https://bigdataia-fall-26-team-1.github.io/Eligo/](https://bigdataia-fall-26-team-1.github.io/Eligo/)|
 | **Repository** | https://github.com/BigDataIA-Fall-26-Team-1/eligo |
 | **Kanban board** | [https://github.com/orgs/BigDataIA-Fall-26-Team-1/projects/2](https://github.com/orgs/BigDataIA-Fall-26-Team-1/projects/2) |
 | **Demo Video** | [https://drive.google.com/file/d/1mKx4aqqSJBBADsfEPjOY71B4P7swk4u8/view](https://drive.google.com/file/d/1yzRPMbjVlIEse4QpGjy7mW3_HNMAgkvy/view) |
