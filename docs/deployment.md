@@ -22,7 +22,7 @@ Region: us-east-2, United States (Ohio). Every resource is tagged `Project=eligo
 | Airflow `eligo_daily` as its own ECS service behind CloudFront | Built (PR #172); two scheduled runs recorded (`reports/airflow_deploy_runs.txt`) |
 | Live agent mode with an Anthropic key in Secrets Manager | Planned: waits for the key; the deployed agent runs in replay |
 | Snowflake login in Secrets Manager | Not needed: nothing deployed reads Snowflake; the load is a one-time run (#58, `reports/snowflake_load.json`) and the API reading Snowflake was dropped (#59) |
-| Measured cost from the AWS bill | Planned (section 10 has prices and an estimate only) |
+| Measured cost from the AWS bill | Recorded for 1 to 17 December (section 10, `reports/aws_cost_measured.md`); covered by credits |
 
 ## 2. How a request flows
 
@@ -269,7 +269,11 @@ Estimate, not measured, for 7 days with everything on: about 19 USD for the app 
 1.34, 4 public IPs 3.36, Fargate 1 vCPU and 4 GB 9.79, other items under 1), about 30 USD with an Airflow task of
 the same size (estimated before the Airflow task was set to 3 GB).
 
-Measured cost from the AWS bill: not recorded yet (#84, #95).
+Measured (Cost Explorer, read 18 December 2026, estimated by AWS and not final; `reports/aws_cost_measured.md`):
+3.9872 USD of usage from 1 to 17 December 2026 before credits, all covered by credits, so 0.00 USD charged. The
+largest items are Virtual Private Cloud 2.0383, S3 0.9519 and EC2 - Other 0.8602; ECS shows 0.0905 because
+17 December, when the deployment started, is most likely not complete yet. Charges before 17 December come before
+the deployment.
 
 ## 11. Planned, not built
 
