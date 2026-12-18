@@ -20,65 +20,66 @@
   "mapping_terms_touched": 97,
   "rollups": {
     "before": {
-      "excluded": 677,
-      "no_rules": 150,
-      "possible_match": 107,
-      "possible_needs_info": 566
+      "excluded": 2918,
+      "no_rules": 567,
+      "possible_match": 428,
+      "possible_needs_info": 1757
     },
     "after": {
-      "excluded": 682,
-      "no_rules": 150,
-      "possible_match": 107,
-      "possible_needs_info": 561
+      "excluded": 2959,
+      "no_rules": 567,
+      "possible_match": 428,
+      "possible_needs_info": 1716
     }
   },
   "outcomes": {
     "before": {
-      "fail": 940,
-      "pass": 2596,
-      "unknown": 5064
+      "fail": 5007,
+      "pass": 13569,
+      "unknown": 13932
     },
     "after": {
-      "fail": 963,
-      "pass": 2823,
-      "unknown": 4814
+      "fail": 5195,
+      "pass": 14326,
+      "unknown": 12987
     }
   },
   "unknown_term_not_mapped": {
-    "before": 1750,
-    "after": 1500
+    "before": 6615,
+    "after": 5670
   },
-  "rule_outcomes_compared": 8600,
-  "rule_outcomes_changed": 250,
-  "reasons_changed_same_outcome": 200,
+  "rule_outcomes_compared": 32508,
+  "rule_outcomes_changed": 945,
+  "reasons_changed_same_outcome": 704,
   "changes_by_term": {
     "diabetes": {
-      "unknown -> fail": 8,
-      "unknown -> pass": 92
+      "unknown -> fail": 64,
+      "unknown -> pass": 314
     },
     "heart disease": {
-      "unknown -> fail": 12,
-      "unknown -> pass": 38
+      "unknown -> fail": 75,
+      "unknown -> pass": 114
     },
     "heart failure": {
-      "reason only": 200
+      "reason only": 704
     },
     "malignant disease": {
-      "unknown -> fail": 3,
-      "unknown -> pass": 47
+      "unknown -> fail": 49,
+      "unknown -> pass": 140
     },
     "secondary forms of diabetes": {
-      "unknown -> pass": 50
+      "unknown -> pass": 189
     }
   },
-  "patient_trial_pairs": 1500,
-  "rollups_changed": 5,
+  "patient_trial_pairs": 5670,
+  "rollups_changed": 41,
   "rollup_transitions": {
-    "possible_needs_info -> excluded": 5
+    "possible_needs_info -> excluded": 41
   },
-  "patients_with_a_changed_rollup": 4,
+  "patients_with_a_changed_rollup": 38,
   "trials_with_a_changed_rollup": [
     "NCT06180837",
+    "NCT07420023",
     "NCT07911007"
   ],
   "checks": {

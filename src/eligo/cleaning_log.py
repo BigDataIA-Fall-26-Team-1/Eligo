@@ -72,9 +72,12 @@ RULES = [
     {
         "rule": "population_qualifier_kept",
         "table": "criteria_lines",
-        "artifact": "Some headings name who the criteria apply to (caregiver, donor, healthy volunteers).",
-        "action": "The qualifier is stored in section_qualifier for every line under the heading, "
-                  "so later stages can keep non-patient criteria out of patient matching.",
+        "artifact": "Some headings carry a qualifier saying which group the criteria apply to: other people "
+                    "(caregivers, donors, healthy volunteers), one cohort or study arm, or another label.",
+        "action": "The qualifier is stored in section_qualifier for every line under the heading, so later "
+                  "stages can keep non-patient and cohort-only criteria out of patient matching. Rows "
+                  "affected counts criterion lines under any qualifier except 'key', 'main', 'general' and "
+                  "none_declared, not only caregiver or donor headings.",
         "example": None,  # filled from the data below: first trial with a 'caregiver' heading
         "example_sql": "SELECT min(nct_id) FROM criteria_lines WHERE kind = 'heading' "
                        "AND section_qualifier = 'caregiver'",
@@ -132,8 +135,9 @@ def main():
                     "example_rows_affected": hit, "rows_affected": affected,
                     "test": r["test"], "snapshot_id": snap})
 
-    with open(reports / "cleaning_log.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
+    with open(reports / "cleaning_log.csv", "w", newline="", encoding="utf-8") as f:
+        # LF, not the csv default CRLF: Git stores LF, and dvc.lock must hash the same bytes a fresh clone gets
+        w = csv.DictWriter(f, fieldnames=list(out[0].keys()), lineterminator="\n")
         w.writeheader()
         w.writerows(out)
 

@@ -137,3 +137,9 @@ def test_terms_mapped_ignores_lines_that_are_not_matched():
     rules = [_rule("heart disease"), {**_rule("epilepsy", line_no=2), "line_category": "low_confidence"}]
     _, s = _run(rules, [_patient("P1")], [])
     assert s["terms_mapped"] == {"before": 0, "after": 1}           # epilepsy is mapped, but its line is not matched
+
+
+def test_unknowns_from_unmapped_terms_leave_out_lab_items():
+    rows = [{"outcome": "unknown", "field": "condition_present", "reason": "term 'nafld' not mapped"},
+            {"outcome": "unknown", "field": "lab_range", "reason": "lab item 'egfr' not mapped"}]
+    assert d.not_mapped_unknowns(rows) == 1                          # the lab item is not a condition term
