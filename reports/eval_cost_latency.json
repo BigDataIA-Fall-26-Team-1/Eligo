@@ -1,0 +1,526 @@
+{
+  "extraction": {
+    "entries": 624,
+    "skipped_files": [
+      ".gitkeep"
+    ],
+    "versions": {
+      "claude-haiku-5-5 / prompt v1 / effort low": 624
+    },
+    "recorded": [
+      "2026-12-02T12:49:32+00:00",
+      "2026-12-02T22:26:29+00:00"
+    ],
+    "input_tokens": {
+      "n": 624,
+      "median": 4012.0,
+      "p90": 4060.7,
+      "max": 4650,
+      "min": 3989,
+      "mean": 4026.2772435897436
+    },
+    "output_tokens": {
+      "n": 624,
+      "median": 106.0,
+      "p90": 200.0,
+      "max": 735,
+      "min": 74,
+      "mean": 129.7403846153846
+    },
+    "total_tokens": {
+      "n": 624,
+      "median": 4127.0,
+      "p90": 4244.7,
+      "max": 5385,
+      "min": 4063,
+      "mean": 4156.017628205128
+    },
+    "latency_ms": {
+      "n": 624,
+      "median": 793.0,
+      "p90": 1215.0,
+      "max": 349770,
+      "min": 567,
+      "mean": 1829.5689102564102
+    },
+    "latency_over_10s": 4,
+    "entries_without_latency": 0
+  },
+  "batch": {
+    "runs": [
+      {
+        "run": 1,
+        "scope": "wide",
+        "scope_in_file": false,
+        "collected_at": "2026-12-13T05:08:27+00:00",
+        "entries_written": 20,
+        "results": {
+          "succeeded": 20,
+          "errored": 0,
+          "expired": 0,
+          "canceled": 0
+        },
+        "estimated_usd": 0.0015,
+        "usd_per_line": 7.500000000000001e-05,
+        "tokens_per_line": {
+          "input_tokens": 260.95,
+          "output_tokens": 108.4,
+          "cache_creation_input_tokens": 188.8,
+          "cache_read_input_tokens": 3587.2
+        },
+        "note": "estimate at batch.price_per_mtok; the Anthropic Console bill is the authority"
+      },
+      {
+        "run": 2,
+        "scope": "wide",
+        "scope_in_file": false,
+        "collected_at": "2026-12-13T05:21:48+00:00",
+        "entries_written": 131496,
+        "results": {
+          "succeeded": 131496,
+          "errored": 0,
+          "expired": 0,
+          "canceled": 0
+        },
+        "estimated_usd": 8.0024,
+        "usd_per_line": 6.0856604003163594e-05,
+        "tokens_per_line": {
+          "input_tokens": 253.07679321043986,
+          "output_tokens": 117.28124049400742,
+          "cache_creation_input_tokens": 0.028715702378779583,
+          "cache_read_input_tokens": 3775.9712842976214
+        },
+        "note": "estimate at batch.price_per_mtok; the Anthropic Console bill is the authority"
+      },
+      {
+        "run": 3,
+        "scope": "chia",
+        "scope_in_file": true,
+        "collected_at": "2026-12-16T20:47:09+00:00",
+        "entries_written": 11652,
+        "results": {
+          "succeeded": 11652,
+          "errored": 0,
+          "expired": 0,
+          "canceled": 0
+        },
+        "estimated_usd": 0.7045,
+        "usd_per_line": 6.046172330930313e-05,
+        "tokens_per_line": {
+          "input_tokens": 245.01536216958462,
+          "output_tokens": 117.21240988671472,
+          "cache_creation_input_tokens": 0.3240645382766907,
+          "cache_read_input_tokens": 3775.6759354617234
+        },
+        "note": "estimate at batch.price_per_mtok; the Anthropic Console bill is the authority"
+      }
+    ],
+    "by_scope": {
+      "wide": {
+        "entries_written": 131516,
+        "estimated_usd": 8.0039,
+        "usd_per_line": 6.085875482830986e-05
+      },
+      "chia": {
+        "entries_written": 11652,
+        "estimated_usd": 0.7045,
+        "usd_per_line": 6.046172330930313e-05
+      }
+    }
+  },
+  "agent": {
+    "skipped_files": [],
+    "models": {
+      "claude-haiku-5-5": 62
+    },
+    "all": {
+      "calls": 62,
+      "answers": 60,
+      "repair_calls": 2,
+      "input_tokens": {
+        "n": 62,
+        "median": 7084.5,
+        "p90": 14103.8,
+        "max": 30395,
+        "min": 3375,
+        "mean": 8316.709677419354
+      },
+      "output_tokens": {
+        "n": 62,
+        "median": 495.5,
+        "p90": 752.8,
+        "max": 1155,
+        "min": 122,
+        "mean": 505.0
+      },
+      "cache_tokens": 0,
+      "latency_ms": {
+        "n": 62,
+        "median": 2360.5,
+        "p90": 3118.9,
+        "max": 4258,
+        "min": 942,
+        "mean": 2393.532258064516
+      },
+      "usd_per_call": {
+        "n": 62,
+        "median": 0.0009754,
+        "p90": 0.00182787,
+        "max": 0.0034845,
+        "min": 0.000489,
+        "mean": 0.0010841709677419356
+      },
+      "usd_per_answer": {
+        "n": 60,
+        "median": 0.00098745,
+        "p90": 0.00182203,
+        "max": 0.0067128000000000005,
+        "min": 0.000489,
+        "mean": 0.00112031
+      },
+      "usd_total": 0.06721860000000002
+    },
+    "by_version": {
+      "v1": {
+        "calls": 16,
+        "answers": 15,
+        "repair_calls": 1,
+        "input_tokens": {
+          "n": 16,
+          "median": 7013.0,
+          "p90": 10417.0,
+          "max": 28752,
+          "min": 3375,
+          "mean": 7455.375
+        },
+        "output_tokens": {
+          "n": 16,
+          "median": 542.0,
+          "p90": 783.0,
+          "max": 909,
+          "min": 135,
+          "mean": 506.6875
+        },
+        "cache_tokens": 0,
+        "latency_ms": {
+          "n": 16,
+          "median": 2587.5,
+          "p90": 3169.0,
+          "max": 3579,
+          "min": 942,
+          "mean": 2395.75
+        },
+        "usd_per_call": {
+          "n": 16,
+          "median": 0.00088145,
+          "p90": 0.0014332000000000001,
+          "max": 0.0033297,
+          "min": 0.000489,
+          "mean": 0.00099888125
+        },
+        "usd_per_answer": {
+          "n": 15,
+          "median": 0.0009996,
+          "p90": 0.0015151200000000002,
+          "max": 0.0033297,
+          "min": 0.000489,
+          "mean": 0.0010654733333333333
+        },
+        "usd_total": 0.0159821
+      },
+      "v2": {
+        "calls": 15,
+        "answers": 15,
+        "repair_calls": 0,
+        "input_tokens": {
+          "n": 15,
+          "median": 7407,
+          "p90": 11459.8,
+          "max": 29280,
+          "min": 3752,
+          "mean": 8062.4
+        },
+        "output_tokens": {
+          "n": 15,
+          "median": 536,
+          "p90": 665.0,
+          "max": 818,
+          "min": 122,
+          "mean": 500.3333333333333
+        },
+        "cache_tokens": 0,
+        "latency_ms": {
+          "n": 15,
+          "median": 2323,
+          "p90": 2966.4,
+          "max": 3293,
+          "min": 1071,
+          "mean": 2281.9333333333334
+        },
+        "usd_per_call": {
+          "n": 15,
+          "median": 0.0010256,
+          "p90": 0.0015227,
+          "max": 0.003196,
+          "min": 0.0005152000000000001,
+          "mean": 0.0010564066666666667
+        },
+        "usd_per_answer": {
+          "n": 15,
+          "median": 0.0010256,
+          "p90": 0.0015227,
+          "max": 0.003196,
+          "min": 0.0005152000000000001,
+          "mean": 0.0010564066666666667
+        },
+        "usd_total": 0.015846100000000002
+      },
+      "v3": {
+        "calls": 16,
+        "answers": 15,
+        "repair_calls": 1,
+        "input_tokens": {
+          "n": 16,
+          "median": 7545.5,
+          "p90": 21839.5,
+          "max": 30395,
+          "min": 3890,
+          "mean": 9587.5625
+        },
+        "output_tokens": {
+          "n": 16,
+          "median": 538.5,
+          "p90": 731.5,
+          "max": 938,
+          "min": 139,
+          "mean": 518.75
+        },
+        "cache_tokens": 0,
+        "latency_ms": {
+          "n": 16,
+          "median": 2549.5,
+          "p90": 3114.5,
+          "max": 3816,
+          "min": 1035,
+          "mean": 2450.4375
+        },
+        "usd_per_call": {
+          "n": 16,
+          "median": 0.00100665,
+          "p90": 0.0025927,
+          "max": 0.0034225,
+          "min": 0.000543,
+          "mean": 0.00121813125
+        },
+        "usd_per_answer": {
+          "n": 15,
+          "median": 0.0009635,
+          "p90": 0.0015687,
+          "max": 0.0067128000000000005,
+          "min": 0.000543,
+          "mean": 0.00129934
+        },
+        "usd_total": 0.0194901
+      },
+      "v4": {
+        "calls": 15,
+        "answers": 15,
+        "repair_calls": 0,
+        "input_tokens": {
+          "n": 15,
+          "median": 7499,
+          "p90": 11379.0,
+          "max": 29070,
+          "min": 3916,
+          "mean": 8134.2
+        },
+        "output_tokens": {
+          "n": 15,
+          "median": 472,
+          "p90": 690.2,
+          "max": 1155,
+          "min": 130,
+          "mean": 493.2
+        },
+        "cache_tokens": 0,
+        "latency_ms": {
+          "n": 15,
+          "median": 2293,
+          "p90": 3024.0,
+          "max": 4258,
+          "min": 1391,
+          "mean": 2442.0666666666666
+        },
+        "usd_per_call": {
+          "n": 15,
+          "median": 0.0009586,
+          "p90": 0.001483,
+          "max": 0.0034845,
+          "min": 0.0005749,
+          "mean": 0.0010600199999999998
+        },
+        "usd_per_answer": {
+          "n": 15,
+          "median": 0.0009586,
+          "p90": 0.001483,
+          "max": 0.0034845,
+          "min": 0.0005749,
+          "mean": 0.0010600199999999998
+        },
+        "usd_total": 0.015900300000000003
+      }
+    }
+  },
+  "agent_price_per_mtok": {
+    "input": 0.1,
+    "output": 0.5
+  },
+  "api": {
+    "machine": {
+      "cpu": "13th Gen Intel(R) Core(TM) i7-1360P",
+      "logical_cpus": 16,
+      "ram_bytes": 8164048896,
+      "os": "Ubuntu 26.04.1 LTS (Linux 6.18.58.1-microsoft-standard-WSL2)",
+      "wsl": true,
+      "python": "CPython 3.11.18"
+    },
+    "requests_each": 20,
+    "ready_s": 2.57272136499887,
+    "health": {
+      "snapshot_id": "20261201T0531Z",
+      "extracted_trials": 30,
+      "rules": 274,
+      "living_patients": 189,
+      "agent_mode": "replay"
+    },
+    "demo": {
+      "qid": "R03",
+      "kind": "why_excluded",
+      "patient_id": "08917fa9-c6ca-7569-27d5-b655cb688998",
+      "nct_id": "NCT07083336",
+      "question": "Why was this patient excluded from NCT07083336?"
+    },
+    "endpoints": {
+      "screen": {
+        "request": "POST /screen {\"patient_id\": \"08917fa9-c6ca-7569-27d5-b655cb688998\"} (every extracted trial)",
+        "detail": "30 trials in each response",
+        "ms": {
+          "n": 20,
+          "median": 13.091937000353937,
+          "p90": 14.313005597432493,
+          "max": 19.67837700067321,
+          "min": 11.482562000310281,
+          "mean": 13.344170700111135
+        },
+        "first_ms": 19.67837700067321,
+        "all_ms": [
+          19.7,
+          15.2,
+          11.8,
+          11.5,
+          12.8,
+          14.2,
+          13.4,
+          12.8,
+          11.8,
+          12.8,
+          11.5,
+          12.8,
+          13.2,
+          12.1,
+          13.6,
+          13.7,
+          13.8,
+          13.8,
+          13.5,
+          13.0
+        ]
+      },
+      "why": {
+        "request": "GET /screen/{screen_id}/why?question=...&nct_id=NCT07083336",
+        "detail": "recorded question R03 (why_excluded): \"Why was this patient excluded from NCT07083336?\"; one screen_id from an untimed POST /screen for 08917fa9 and NCT07083336; declined: False",
+        "ms": {
+          "n": 20,
+          "median": 2493.47211749955,
+          "p90": 2861.1012585006392,
+          "max": 4231.12301600122,
+          "min": 2253.7687590011046,
+          "mean": 2587.2251973503808
+        },
+        "first_ms": 4231.12301600122,
+        "all_ms": [
+          4231.1,
+          2537.9,
+          2550.2,
+          2543.2,
+          2467.2,
+          2563.5,
+          2451.2,
+          2432.5,
+          2253.8,
+          2383.5,
+          2449.7,
+          2476.7,
+          2561.3,
+          2510.2,
+          2334.5,
+          2429.1,
+          2280.1,
+          2872.4,
+          2556.5,
+          2859.8
+        ]
+      },
+      "trial_patients": {
+        "request": "GET /trials/NCT07083336/patients",
+        "detail": "189 living patients in each response",
+        "ms": {
+          "n": 20,
+          "median": 196.8786720008211,
+          "p90": 233.68344560076366,
+          "max": 284.2987469994114,
+          "min": 137.08808999945177,
+          "mean": 199.3038857499414
+        },
+        "first_ms": 283.4697500002221,
+        "all_ms": [
+          283.5,
+          284.3,
+          218.8,
+          228.2,
+          188.3,
+          137.1,
+          198.5,
+          176.8,
+          173.8,
+          211.0,
+          183.4,
+          211.0,
+          206.0,
+          203.7,
+          201.5,
+          180.1,
+          165.2,
+          195.2,
+          188.4,
+          151.2
+        ]
+      }
+    },
+    "where": "local, replay, not AWS"
+  },
+  "labels": {
+    "extraction": "measured",
+    "batch_usd": "estimate (Anthropic Console bill is the authority)",
+    "batch_tokens": "measured",
+    "agent_tokens_latency": "measured",
+    "agent_usd": "estimate (standard price, publisher-reported)",
+    "api_ms": "measured, local, replay, not AWS"
+  },
+  "p90_method": "statistics.quantiles(values, n=10, method=\"inclusive\")[8], linear interpolation",
+  "sources": {
+    "extract_cache": "outputs/cache",
+    "agent_cache": "outputs/cache_agent",
+    "batch_spend": "reports/batch_spend.json"
+  }
+}

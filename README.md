@@ -260,10 +260,10 @@ teammate who did not write the code reviews it.
 | Download reconciliation gap | 0 (`reports/reconcile.json`) | 0 |
 | Lossless-split failures | 0 (`reports/flatten_stats.json`) | 0 |
 | Criteria lines accounted for | 795 of 795 (`reports/extract_stats.json`) | All lines, every run |
-| Crosscheck agreement | 32 of 36 (`reports/agreement.md`) | At least 0.85 on a larger sample (target) |
-| Excluded pairs correct on hand check | In progress (`reports/spot_check_matching.md`) | At least 18 of 20 (target) |
-| Rule extraction accuracy on golden set | Not measured yet | Field-level precision at least 0.90 (target) |
-| Recording cost per trial | About $0.25 for 30 trials (estimate) | Reported per run from the cache |
+| Crosscheck agreement | 32 of 36 = 0.889 on 30 trials (`reports/agreement.md`); 8,275 of 10,069 = 0.822 on the wide sample of 9,918 trials, target missed (`reports/agreement_wide.md`) | At least 0.85 on a larger sample (target) |
+| Excluded pairs correct on hand check | B3 extended: excluded 19 of 20, possible_needs_info 20 of 20, possible_match 19 of 20 (`reports/eval_matching.md`); B4 Eligo-only exclusions 20 of 20 (`reports/eval_baseline.md`) | At least 18 of 20 (target) |
+| Rule extraction accuracy on golden set | B1-P precision 48 of 78 = 0.615, target missed: a deviation from the 0.90 promised here; B1 recall 17 of 40 = 0.425, target missed (target at least 0.70, `docs/evaluation_plan.md`) (`reports/eval_golden.md`) | Field-level precision at least 0.90 (target) |
+| Cost per extracted line | $0.000061 per extracted line (batch, wide sample, estimate; `reports/eval_cost_latency.md`, from `reports/batch_spend.json`) | Reported per run from the cache |
 
 ### 9.2 Expected benefits
 
