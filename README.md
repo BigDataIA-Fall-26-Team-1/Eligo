@@ -26,11 +26,11 @@ publisher-reported, estimate or target.
 
 WE ATTEST THAT WE HAVEN'T USED ANY OTHER STUDENTS' WORK IN OUR ASSIGNMENT AND ABIDE BY THE POLICIES LISTED IN THE STUDENT HANDBOOK
 
-- Preksha: 34%
-- Pradyumna: 33%
-- Pranav: 33%
+- Preksha: 33.3%
+- Pradyumna: 33.3%
+- Pranav: 33.3%
 
-**AI usage disclosure.** Claude (Anthropic), through claude.ai and Claude Code, was used to help write and test code,
+**AI usage disclosure.** Claude (Anthropic), through claude.ai, was used to help write and test code,
 draft documentation, the proposal, the report and the Codelab, suggest condition mapping rows, and review designs. The
 team reviewed, ran and verified everything submitted. Every mapping row was approved by a person. The golden-set
 labels (B1, B2) and the hand checks (B3, B4, B1-P) were done by people, blind to AI output where
