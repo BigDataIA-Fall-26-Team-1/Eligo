@@ -40,8 +40,11 @@ indicative only); B6 cost and latency measured (`reports/eval_cost_latency.md`).
   task and are reachable only from it.
 - Measured AWS cost (`reports/aws_cost_measured.md`): 3.9872 USD of usage from 1 to 17 December before credits,
   all covered by credits; 17 December most likely incomplete.
-- Not done: live agent mode (waits for the Anthropic key). A Snowflake
-  login in Secrets Manager is not needed: nothing deployed reads Snowflake (#58, #59).
+- Live agent mode (branch `part-9-agent-live`): the deployed API runs the agent live (`ELIGO_AGENT_MODE=record`)
+  with `ANTHROPIC_API_KEY` from the Secrets Manager secret `eligo/anthropic-api-key` (workspace "eligo-deploy", $20
+  monthly limit as set by Preksha; "Look up any trial" at most 300 LLM calls per UTC day, `api.extract_calls_per_day`)
+  until grading ends; local runs and CI stay in replay with no key. A Snowflake login in Secrets Manager is not
+  needed: nothing deployed reads Snowflake (#58, #59).
 
 17 December 2026 (Pranav), Part 3 reports refreshed for 189 living patients and lab matching (branch
 `part-3-refresh`, reports and the diff script only; matching, the mapping and the patients unchanged):
@@ -560,8 +563,8 @@ Disease-area decision (2 December 2026): Type 2 diabetes.
     from `reports/match_results.csv` (see the Part 5 type 2 diabetes decision and data-quality finding).
 
 MCP server decisions (Part 6):
-- Read-only on data; the ledger is the only thing the server writes. Local JSONL file (`mcp.ledger_path`); its AWS
-  location is decided in Part 9.
+- Read-only on data; the ledger is the only thing the server writes. Local JSONL file (`mcp.ledger_path`); on AWS,
+  `docker/entrypoint.sh` copies each row to CloudWatch Logs (Part 9, `reports/deploy_smoke_ledger.txt`).
 - The ledger stores the exact `response_chars` of each answer, not tokens: the server calls no LLM. Real tokens are
   joined later from the agent by `call_id`.
 - Refusal codes: `invalid_input`, `not_found`, `not_extracted`, `patient_deceased`, `unknown_tool`, all ledgered.
@@ -576,7 +579,8 @@ MCP server decisions (Part 6):
 - The manual-review count copies the formula of `demo_data.add_manual_review()`; a test checks both give the same
   number.
 - Library: `mcp==1.30.0` (FastMCP). Version 2 renamed FastMCP; the pin changes if the agent's client needs it.
-- Known limit: HTTP has no authentication yet and listens on 127.0.0.1 only; securing it is decided in Part 9.
+- Known limit: HTTP has no authentication yet. Deployed (Part 9): no security group rule opens port 8765, so the
+  MCP server is reachable only from the containers of its own ECS task.
 
 Agent decisions (Part 7):
 - The agent explains match_patient results; it never decides eligibility. A question asking for a decision ("is
@@ -894,8 +898,8 @@ reported as a miss.
    `reports/eval_golden.md`, with the item equivalence log `reports/golden_equivalence.csv`. Owner: Pradyumna.
 8. **B3 extended, Thursday 17 December.** 20 pairs each for excluded, possible_needs_info and possible_match, on
    the frozen output; writes `reports/eval_matching.md`. Owner: Preksha.
-9. **#127, Thursday 17 December: review the Part 9 deployment PR.** Read the diff, check CI is green, and check the
-   numbers in the docs against their repo files. Owner: Pradyumna.
+9. **Part 9 deployment: done.** Deploy on merge (#165, #166, #168), Airflow on AWS (#172), `docs/deployment.md`
+   (#177), measured cost (#180). Left: live agent mode (key). Owner: Pranav.
 10. **#125, Thursday 17 December: B6, token cost and API latency.** Writes `reports/eval_cost_latency.md`. Owner:
     Pradyumna.
 11. **#124, Thursday 17 December: B5, timed screening.** Writes `reports/eval_timing.md`. Owner: Pradyumna.
@@ -916,7 +920,7 @@ reported as a miss.
 |---|---|---|---|---|
 | Final delivery date | 18 or 19 December | Plan for 18 | | |
 | Spark/EMR | keep out, or add for a slow stage | Keep out: flatten runs in about two minutes on one machine (`reports/flatten_stats.json`) | | |
-| Airflow location | MWAA, one EC2 instance | Price both first | | |
+| Airflow location | MWAA, one EC2 instance, ECS Fargate | Decided 17 December: its own ECS Fargate service `eligo-airflow` behind the existing load balancer (#172) | Pranav | done |
 | On-demand rules | provisional or blocked until review | | | |
 | Where team notes live | in repo `docs/`, or outside the repo | | | |
 | Wide sample round 2 (the remaining recruiting trials) | record it, or stop at 9,918 trials | Stop at 9,918: 23 areas already cover the point, and a new run would land on the code freeze | Team | 15 December |
@@ -935,6 +939,6 @@ Decided: disease area Type 2 diabetes (see the disease-area decision above).
 
 ## 7. Not started
 
-None of the planned parts. Cloud deployment (Part 9) has a PR in review (#127).
+None of the planned parts. Cloud deployment (Part 9) is built (#165, #172); see `docs/deployment.md`.
 (Rule extraction, crosscheck, and coverage and triage were built in Part 4; prototype patients and matching in
 Part 5; the MCP server in Part 6; the ontology in Part 3; the agent in Part 7; the API and app in Part 8, PR #144.)

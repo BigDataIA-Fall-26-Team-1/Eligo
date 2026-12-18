@@ -20,7 +20,7 @@ Region: us-east-2, United States (Ohio). Every resource is tagged `Project=eligo
 | Ledger rows on AWS (CloudWatch Logs) and a smoke test | Built (`reports/deploy_smoke_ledger.txt`) |
 | Deploy on merge to `main` through OIDC (`.github/workflows/deploy.yml`) | Built; 14 runs on `main`: all green, one cancelled as superseded (section 7); the first run passed on a re-run after a trust fix (section 7.1) |
 | Airflow `eligo_daily` as its own ECS service behind CloudFront | Built (PR #172); two scheduled runs recorded (`reports/airflow_deploy_runs.txt`) |
-| Live agent mode with an Anthropic key in Secrets Manager | Planned: waits for the key; the deployed agent runs in replay |
+| Live agent mode with an Anthropic key in Secrets Manager | Built on branch `part-9-agent-live` (section 4): the API runs in record mode with `ANTHROPIC_API_KEY` from `eligo/anthropic-api-key`; live after the merge deploys, once the repository variable `ANTHROPIC_SECRET_ARN` is set |
 | Snowflake login in Secrets Manager | Not needed: nothing deployed reads Snowflake; the load is a one-time run (#58, `reports/snowflake_load.json`) and the API reading Snowflake was dropped (#59) |
 | Measured cost from the AWS bill | Recorded for 1 to 17 December (section 10, `reports/aws_cost_measured.md`); covered by credits |
 
@@ -38,8 +38,8 @@ Region: us-east-2, United States (Ohio). Every resource is tagged `Project=eligo
 4. The app calls the API at `http://localhost:8000` (`ELIGO_API_URL` in `deploy/ecs-taskdef.json`). The containers
    of one Fargate task share one network address, so `localhost` reaches the API container.
 5. The API screens with the deterministic matching code. "Ask" runs the Part 7 agent inside the API container, which
-   calls the Part 6 tools in the same process and reads its answer from the recorded cache
-   (`ELIGO_AGENT_MODE=replay`).
+   calls the Part 6 tools in the same process. It runs live (`ELIGO_AGENT_MODE=record`): a recorded answer is
+   replayed from the cache, and any other question calls the Anthropic API with the key from Secrets Manager.
 
 The public address serves only the Streamlit app; the API and the MCP server run in the same Fargate task and are
 reachable only from it. No security group rule opens port 8000 or 8765. Because Streamlit answers every path with its
@@ -64,7 +64,7 @@ Traffic between CloudFront and the load balancer is HTTP inside AWS; only the br
 | Network | default VPC, three public subnets (2a, 2b, 2c) | tasks get a public IP so they can pull images from ECR without a NAT gateway |
 | Image registry (ECR) | `eligo-app`, `eligo-api`, `eligo-mcp`, `eligo-airflow` | scan on push; keep the last 3 images per repository (`deploy/ecr-lifecycle.json`) |
 | Task execution role | `eligo-ecs-task-execution` | AWS managed `AmazonECSTaskExecutionRolePolicy` (pull images, write logs) plus `deploy/ecs-execution-secrets-policy.json` (read secrets named `eligo/*`) |
-| Secrets Manager | `eligo/airflow-password` | read by the execution role at task start; passed to Airflow as `ELIGO_AIRFLOW_PASSWORD` |
+| Secrets Manager | `eligo/airflow-password`, `eligo/anthropic-api-key` | read by the execution role at task start; passed to Airflow as `ELIGO_AIRFLOW_PASSWORD` and to the API as `ANTHROPIC_API_KEY` |
 | Logs (CloudWatch) | `/ecs/eligo-app`, `/ecs/eligo-api`, `/ecs/eligo-mcp`, `/ecs/eligo-airflow` | 7-day retention |
 | Security groups | `eligo-alb-sg` (80 from CloudFront), `eligo-alb-airflow-sg` (8080 from CloudFront), `eligo-task-sg` (8501 and 8080 from `eligo-alb-sg` only) | the 8080 rule has its own group so the CloudFront address list is not added twice to one group |
 | ECS cluster | `eligo` | |
@@ -75,16 +75,27 @@ Traffic between CloudFront and the load balancer is HTTP inside AWS; only the br
 | GitHub access | OIDC provider `token.actions.githubusercontent.com`, role `eligo-github-deploy` | section 6 |
 
 The AWS account number is not written in any repo file. The templates hold placeholders that are filled into a
-temporary copy when they are used: `ACCOUNT_ID` and `IMAGE_TAG` (both task definitions), `AIRFLOW_SECRET_ARN`
+temporary copy when they are used: `ACCOUNT_ID` and `IMAGE_TAG` (both task definitions), `ANTHROPIC_SECRET_ARN`
+(app task definition, filled by Deploy from the repository variable of the same name), `AIRFLOW_SECRET_ARN`
 (Airflow task definition), `ALB_DNS` and `CALLER_REF` (both CloudFront files).
 
 ## 4. The app task: three containers in one Fargate task
 
 | Container | Image | Port | Essential | Health check | Notes |
 |---|---|---|---|---|---|
-| `api` | `eligo-api` | 8000 | yes | `GET /health` | `ELIGO_AGENT_MODE=replay`; runs the agent and its MCP tools in process |
+| `api` | `eligo-api` | 8000 | yes | `GET /health` | `ELIGO_AGENT_MODE=record` with `ANTHROPIC_API_KEY` from `eligo/anthropic-api-key`; runs the agent and its MCP tools in process |
 | `mcp` | `eligo-mcp` | 8765 | no | TCP connect to 8765 | Part 6 server over HTTP; if it stops, the task keeps running |
 | `app` | `eligo-app` | 8501 | yes | `GET /_stcore/health` | starts only after `api` reports HEALTHY |
+
+**Live agent mode.** The `api` container runs with `ELIGO_AGENT_MODE=record` (`src/eligo/api.py`: record is the live
+mode, calling the Anthropic API on a cache miss) and gets `ANTHROPIC_API_KEY` from the Secrets Manager secret
+`eligo/anthropic-api-key` (workspace "eligo-deploy", $20 monthly limit as set by Preksha), read by the execution role
+at task start. `deploy/ecs-taskdef.json` holds the placeholder `ANTHROPIC_SECRET_ARN`; Deploy fills it from the
+repository variable of the same name and stops before building if that variable is not the secret's full ARN.
+Record mode also lets "Look up any trial" (`POST /trials/{nct_id}/extract`) make live LLM calls, up to 300 per UTC
+day (`params.yaml` `api.extract_calls_per_day`); the count is kept inside the container, so it starts again when the
+task restarts. Agent questions have no daily cap of their own: the workspace limit is the cap. Local runs and CI stay
+in replay with no key. After grading: revoke the key, delete the secret and set the mode back to `replay`.
 
 Task size: 1 vCPU and 4 GB. Measured memory after requests in the local Compose run (`docker stats`): app 52.14 MiB,
 API 626.7 MiB, MCP 946.5 MiB, about 1,625 MiB in total. 4 GB (4,096 MiB) leaves about 2,470 MiB of headroom.
@@ -277,11 +288,6 @@ the deployment.
 
 ## 11. Planned, not built
 
-- **Live agent mode**: a secret `eligo/anthropic-api-key`, passed to the API container as `ANTHROPIC_API_KEY`, with
-  `ELIGO_AGENT_MODE=record` (`src/eligo/api.py`: record is the live mode, calling the Anthropic API on a cache miss),
-  added to `deploy/ecs-taskdef.json` so Deploy keeps it. Record mode also lets "Look up any trial"
-  (`POST /trials/{nct_id}/extract`) make live LLM calls, up to 300 per UTC day (`params.yaml`
-  `api.extract_calls_per_day`). Without a key the deployed agent answers only the recorded questions.
 - **Airflow in Deploy**: building and deploying `eligo-airflow` on merge is not built; it is updated by hand.
 
 ## 12. Tear-down (after grading)
