@@ -29,17 +29,16 @@ Drawn 2026-12-17 by `src/eligo/eval_timing.py`, as fixed in `docs/evaluation_pla
 
 | # | arm | patient (short id in the app) | trial | minutes | my decision (excluded / needs information / possible match) | note |
 |---|---|---|---|---|---|---|
-| 1 | text | 4c7fd028 | NCT06805786 |  |  |  |
-| 2 | text | 6ea170e1 | NCT06180837 |  |  |  |
-| 3 | text | 6fbddf55 | NCT04101669 |  |  |  |
-| 4 | text | d56e0694 | NCT07911007 |  |  |  |
-| 5 | text | 9aaa6406 | NCT07659574 |  |  |  |
-| 6 | Eligo | d8d74606 | NCT07702890 |  |  |  |
-| 7 | Eligo | 7512bbb4 | NCT07053293 |  |  |  |
-| 8 | Eligo | 8c022e9c | NCT06180837 |  |  |  |
-| 9 | Eligo | cee1a231 | NCT06329375 |  |  |  |
-| 10 | Eligo | 75d6a35c | NCT06805786 |  |  |  |
-
+| 1 | text | 4c7fd028 | NCT06805786 | 0.75 | needs information | |
+| 2 | text | 6ea170e1 | NCT06180837 | 0.8 | excluded | trial excludes diabetes, patient has it |
+| 3 | text | 6fbddf55 | NCT04101669 | 0.4 | excluded | age outside the range |
+| 4 | text | d56e0694 | NCT07911007 | 1 | needs information | |
+| 5 | text | 9aaa6406 | NCT07659574 | 1.03 | needs information | |
+| 6 | Eligo | d8d74606 | NCT07702890 | 0.82 | excluded | local; most of the time went to finding the trial in the list |
+| 7 | Eligo | 7512bbb4 | NCT07053293 | 0.88 | excluded | local |
+| 8 | Eligo | 8c022e9c | NCT06180837 | 0.47 | excluded | local |
+| 9 | Eligo | cee1a231 | NCT06329375 | 0.3 | possible match | local |
+| 10 | Eligo | 75d6a35c | NCT06805786 | 0.27 | possible match | local |
 ## Pair 1 (text arm): patient 4c7fd028, NCT06805786
 
 - Patient id: `4c7fd028-6b70-4e2d-e8c0-ba1697316393`
