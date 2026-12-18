@@ -38,8 +38,8 @@ Region: us-east-2, United States (Ohio). Every resource is tagged `Project=eligo
 4. The app calls the API at `http://localhost:8000` (`ELIGO_API_URL` in `deploy/ecs-taskdef.json`). The containers
    of one Fargate task share one network address, so `localhost` reaches the API container.
 5. The API screens with the deterministic matching code. "Ask" runs the Part 7 agent inside the API container, which
-   calls the Part 6 tools in the same process and reads its answer from the recorded cache
-   (`ELIGO_AGENT_MODE=replay`).
+   calls the Part 6 tools in the same process. It runs live (`ELIGO_AGENT_MODE=record`): a recorded answer is
+   replayed from the cache, and any other question calls the Anthropic API with the key from Secrets Manager.
 
 The public address serves only the Streamlit app; the API and the MCP server run in the same Fargate task and are
 reachable only from it. No security group rule opens port 8000 or 8765. Because Streamlit answers every path with its
