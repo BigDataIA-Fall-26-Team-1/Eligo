@@ -1,0 +1,27 @@
+{
+  "family": "eligo-airflow",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "3072",
+  "runtimePlatform": {"cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX"},
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/eligo-ecs-task-execution",
+  "containerDefinitions": [
+    {
+      "name": "airflow",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/eligo-airflow:IMAGE_TAG",
+      "essential": true,
+      "portMappings": [{"containerPort": 8080, "protocol": "tcp"}],
+      "secrets": [{"name": "ELIGO_AIRFLOW_PASSWORD", "valueFrom": "AIRFLOW_SECRET_ARN"}],
+      "healthCheck": {
+        "command": ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/v2/monitor/health', timeout=5)"],
+        "interval": 30, "timeout": 10, "retries": 3, "startPeriod": 120
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {"awslogs-group": "/ecs/eligo-airflow", "awslogs-region": "us-east-2", "awslogs-stream-prefix": "airflow"}
+      }
+    }
+  ],
+  "tags": [{"key": "Project", "value": "eligo"}]
+}

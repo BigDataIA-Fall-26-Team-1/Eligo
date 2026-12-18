@@ -1,0 +1,69 @@
+{
+  "DistributionConfig": {
+    "CallerReference": "CALLER_REF",
+    "Comment": "Eligo HTTPS in front of eligo-alb port 8080 (Airflow UI)",
+    "Enabled": true,
+    "PriceClass": "PriceClass_100",
+    "HttpVersion": "http2",
+    "IsIPV6Enabled": true,
+    "Origins": {
+      "Quantity": 1,
+      "Items": [
+        {
+          "Id": "eligo-alb-8080",
+          "DomainName": "ALB_DNS",
+          "CustomOriginConfig": {
+            "HTTPPort": 8080,
+            "HTTPSPort": 443,
+            "OriginProtocolPolicy": "http-only",
+            "OriginReadTimeout": 60,
+            "OriginKeepaliveTimeout": 5,
+            "OriginSslProtocols": {
+              "Quantity": 1,
+              "Items": [
+                "TLSv1.2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "DefaultCacheBehavior": {
+      "TargetOriginId": "eligo-alb-8080",
+      "ViewerProtocolPolicy": "redirect-to-https",
+      "AllowedMethods": {
+        "Quantity": 7,
+        "Items": [
+          "GET",
+          "HEAD",
+          "OPTIONS",
+          "PUT",
+          "POST",
+          "PATCH",
+          "DELETE"
+        ],
+        "CachedMethods": {
+          "Quantity": 2,
+          "Items": [
+            "GET",
+            "HEAD"
+          ]
+        }
+      },
+      "Compress": true,
+      "CachePolicyId": "4135ea2d-6df8-44a3-9df3-4b5a84be39ad",
+      "OriginRequestPolicyId": "216adef6-5c7f-47e4-b989-5492eafa07d3"
+    },
+    "ViewerCertificate": {
+      "CloudFrontDefaultCertificate": true
+    }
+  },
+  "Tags": {
+    "Items": [
+      {
+        "Key": "Project",
+        "Value": "eligo"
+      }
+    ]
+  }
+}
